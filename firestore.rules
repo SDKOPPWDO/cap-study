@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // ↓↓↓ 把下面的 email 換成你登入後台用的 Google 帳號（可以放好幾個，用逗號隔開）
+    function isTeacher() {
+      return signedIn() && request.auth.token.email != null
+        && request.auth.token.email.lower() in ['your.name@gmail.com'];
+    }
+    // 題目、講義、清單：學生可以讀，只有老師可以改
+    match /meta/{doc}     { allow read: if signedIn(); allow write: if isTeacher(); }
+    match /sets/{id}      { allow read: if signedIn(); allow write: if isTeacher(); }
+    match /handouts/{id}  { allow read: if signedIn(); allow write: if isTeacher(); }
+    // 學生資料：學生可以建立、更新自己的紀錄；只有老師可以刪除
+    match /students/{sid} {
+      allow read, create, update: if signedIn();
+      allow delete: if isTeacher();
+      match /attempts/{aid} {
+        allow read, create: if signedIn();
+        allow update, delete: if isTeacher();
+      }
+    }
+  }
+}

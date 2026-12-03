@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<title>會考複習站</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="會考複習">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+/* v3 VOICE classroom companion: calm, encouraging, exact
+   IDEA a study desk with four notebooks (handouts) and a stack of quizzes from the teacher
+   PICTURE subject cards; one question per screen; a result report with topic bars that say where to practise
+   COLOUR paper white, graphite ink; math blue, science orange, history crimson, English teal; green/amber/red only for mastery
+   TYPE Noto Sans TC for words, Inter Tight for numbers
+   LAYOUT tablet first: sticky top bar, large touch targets, single column with generous spacing */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#121417);--paper:light-dark(#ffffff,#1b1e22);--ink:light-dark(#1b1d21,#eeece6);--soft:light-dark(#62666d,#a7abb2);--line:light-dark(#dcdcd4,#30353c);--tint:light-dark(#f7f7f2,#22262b);--hl:light-dark(#ffe14a,#6f5c00);
+--math:light-dark(#1f56d8,#86a8ff);--s-chi:light-dark(#a8326e,#ff8fc4);--s-eng:light-dark(#0f8a7e,#4fd1c2);--s-math:light-dark(#1f56d8,#86a8ff);--s-earth:light-dark(#8a5a14,#e3b26a);--s-sci:light-dark(#d86a00,#ffab4d);--s-bio:light-dark(#2f8a3a,#6fd47c);--s-hist:light-dark(#c0283c,#ff7d8c);--s-geo:light-dark(#0b7fa8,#5cc8ee);--s-civ:light-dark(#7446b0,#b994ee);
+--good:light-dark(#18864a,#4fd18a);--mid:light-dark(#b87500,#ffc04d);--bad:light-dark(#d7261e,#ff6b61)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.n{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--math);outline-offset:2px}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px max(3vw,12px);flex-wrap:wrap}
+.brand{font-weight:900;font-size:19px;margin-right:auto;text-decoration:none;color:var(--ink);padding:8px 4px}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;color:var(--soft);font-weight:700;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav a.on{background:var(--ink);color:var(--paper)}
+.who{font-size:14px;color:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;background:transparent;cursor:pointer;min-height:40px}
+main{max-width:1100px;margin:0 auto;padding:20px max(3vw,14px) 60px}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:4px 0 6px;font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(20px,2.4vw,24px);margin:26px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+.lede{color:var(--soft);margin:0 0 18px}
+.cap{font-size:14px;color:var(--soft)}
+.btn{font-weight:700;font-size:16px;padding:10px 18px;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.small{min-height:40px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.subj{position:relative;overflow:hidden}
+.subj::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--sc)}
+.subj h3{font-size:22px;color:var(--sc)}
+.subj p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--soft)}
+.chip.c{background:color-mix(in srgb,var(--sc) 16%,var(--paper));color:var(--sc)}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;color:#fff}
+.lv1{background:#3f8f2f}.lv2{background:#c47f00}.lv3{background:#c0245a}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.filters .btn{min-height:42px;font-size:15px;padding:6px 16px}
+.filters .btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:10px}
+.set h3{margin:4px 0 2px}
+.set .meta{font-size:14px;color:var(--soft)}
+.done{font-size:13px;font-weight:700}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 16px}
+.prog i{display:block;height:100%;background:var(--sc,var(--ink));transition:width .3s}
+.qcard{padding:22px clamp(16px,3vw,30px)}
+.qtext{font-size:clamp(19px,2.3vw,22px);font-weight:600;line-height:1.8;margin:10px 0 14px;font-family:"Noto Sans TC","Inter Tight",sans-serif}
+.qtext img,.qimg{max-width:100%;border-radius:10px;margin:8px 0}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:baseline;text-align:left;padding:12px 16px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:18px;line-height:1.6}
+.opt b{font-family:"Inter Tight",system-ui,sans-serif;color:var(--soft)}
+.opt.sel{border-color:var(--sc,var(--ink));background:color-mix(in srgb,var(--sc,var(--ink)) 10%,var(--paper))}
+.opt.sel b{color:var(--sc,var(--ink))}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--paper))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
+.inp{font:600 20px "Inter Tight","Noto Sans TC",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--tint);color:var(--ink);min-height:54px;width:min(360px,100%)}
+.inp:focus{border-color:var(--sc,var(--ink));outline:none}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.dot{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--soft);font:700 14px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.dot.a{background:color-mix(in srgb,var(--sc,var(--ink)) 18%,var(--paper));color:var(--ink);border-color:transparent}
+.dot.cur{border:2.5px solid var(--ink);color:var(--ink)}
+.dot.ok{background:color-mix(in srgb,var(--good) 25%,var(--paper));color:var(--ink)}
+.dot.no{background:color-mix(in srgb,var(--bad) 22%,var(--paper));color:var(--ink)}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--tint);border-left:5px solid var(--hl)}
+.fb .t{font-weight:900}
+.fb .t.ok{color:var(--good)}.fb .t.no{color:var(--bad)}
+.key{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:800}
+/* result */
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.ring{width:150px;height:150px}
+.big{font:900 44px/1 "Inter Tight",system-ui,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.stat{background:var(--tint);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.stat span{font:800 24px/1.3 "Inter Tight","Noto Sans TC"}
+.tbar{display:grid;grid-template-columns:minmax(6em,11em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.tbar:first-of-type{border-top:0}
+.tbar .nm{font-weight:700}
+.tbar .tr{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.tbar .tr i{display:block;height:100%;border-radius:8px}
+.tbar .pc{text-align:right;font:800 16px "Inter Tight",system-ui,sans-serif}
+.lvl{font-size:13px;font-weight:800;padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.g{color:var(--good)}.m{color:var(--mid)}.b{color:var(--bad)}
+.bg-g{background:var(--good)}.bg-m{background:var(--mid)}.bg-b{background:var(--bad)}
+.weak{border-left:5px solid var(--bad)}
+.weak li{margin:6px 0}
+.rv{border-top:1px solid var(--line);padding:14px 0}
+.rv .q{font-weight:600;margin:6px 0}
+.rv .a{font-size:15px}
+.rv .a .no{color:var(--bad);font-weight:700}.rv .a .ok{color:var(--good);font-weight:700}
+.ex{background:var(--tint);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px}
+textarea{width:100%;min-height:280px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--tint);color:var(--ink)}
+.err{color:var(--bad);font-weight:700}
+.okmsg{color:var(--good);font-weight:700}
+pre{white-space:pre-wrap;background:var(--tint);border-radius:12px;padding:12px;font-size:13px;overflow:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal .card{max-width:440px;width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-weight:700;z-index:60}
+@media(max-width:640px){.score{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.tbar{grid-template-columns:minmax(0,1fr) 4.5em}.tbar .tr{grid-column:1/-1;grid-row:2}.nav a{padding:8px 10px}}
+
+/* v2 layout */
+.reader{position:fixed;left:0;right:0;bottom:0;top:var(--top,60px);display:flex;flex-direction:column;background:var(--bg);z-index:10}
+.reader[hidden]{display:none}
+.rhead{display:flex;align-items:center;gap:10px;padding:8px max(2vw,10px);background:var(--paper);border-bottom:1.5px solid var(--line)}
+.rhead .rt{font-size:18px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbody{flex:1;display:flex;min-height:0;position:relative}
+.rframe{flex:1;border:0;width:100%;height:100%;background:var(--bg)}
+.rside{width:330px;flex:none;background:var(--paper);border-left:1.5px solid var(--line);padding:14px 16px;overflow-y:auto;display:none}
+.reader.open .rside{display:block}
+.sh{display:flex;justify-content:space-between;align-items:center}
+.pset{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--paper)}
+.pset:hover{border-color:var(--ink)}
+.pset .go{font-weight:800;font-size:14px;color:var(--math)}
+@media(max-width:999px){.rside{position:absolute;right:0;top:0;bottom:0;width:min(340px,88vw);box-shadow:-8px 0 30px rgba(0,0,0,.25);z-index:5}}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft);margin-bottom:4px}
+.crumbs a{color:var(--soft)}
+.grades{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.gchip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:88px;min-height:58px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:800;font-size:17px;line-height:1.2}
+.gchip small{font-weight:500;font-size:12px;color:var(--soft);margin-top:2px}
+.gchip.on{background:var(--sc);border-color:var(--sc);color:var(--paper)}.gchip.on small{color:var(--paper);opacity:.85}
+.gchip.empty{opacity:.55}
+.tile{text-decoration:none;color:var(--ink);display:block;min-height:140px}
+.tile .go,.hcard .go{font-weight:800;color:var(--sc)}
+.hcard{text-decoration:none;color:var(--ink);display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 8px}
+.kpi{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font-size:14px;color:var(--soft);font-weight:500}
+.kpi span{font:900 26px/1.3 "Inter Tight","Noto Sans TC",sans-serif}
+.kpi.warn span{color:var(--bad)}
+.dash{margin-top:8px}
+.dh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dh h2{margin:24px 0 10px}
+.wrongbar{display:flex;height:36px;border-radius:10px;overflow:hidden;gap:2px}
+.wrongbar div{color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:56px}
+.wl{list-style:none;margin:0;padding:0}
+.wl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
+.wl li:first-child{border-top:0}
+.wl b{font-weight:600}
+.cnt{font:800 14px "Inter Tight","Noto Sans TC";color:var(--bad);white-space:nowrap}
+.dotc{display:inline-block;width:12px;height:12px;border-radius:50%;margin-top:7px;flex:none}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:"Inter Tight","Noto Sans TC",sans-serif}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.donut{width:150px;height:150px}
+.tr2{display:grid;grid-template-columns:auto auto 1fr;gap:2px 8px;align-items:center;padding:5px 0;border-top:1px dashed var(--line)}
+.tr2:first-child{border-top:0}
+.tr2 .dotc{margin-top:0}
+.tr2 .n{font-weight:800;text-align:right}
+.tr2 .cap{grid-column:2/-1;font-size:12.5px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.sw{border-top:5px solid var(--sc)}
+.swh{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.mring{width:76px;height:76px;flex:none}
+.tl{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.tl span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .tr{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.tl .tr i{display:block;height:100%;border-radius:5px}
+.tl b{text-align:right;font-family:"Inter Tight",system-ui,sans-serif}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.tt{grid-template-columns:minmax(0,1fr);justify-items:center}.tt .ttl{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* v3 */
+.sbtn{background:var(--sc)!important;border-color:var(--sc)!important;color:var(--paper)!important}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.login{max-width:440px;margin:8vh auto 0}
+.demotag{font-size:12px;font-weight:800;color:var(--mid);border:1.5px solid var(--mid);border-radius:999px;padding:2px 8px;margin-left:8px}
+.anav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding-bottom:10px;border-bottom:1.5px solid var(--line)}
+.anav a{text-decoration:none;color:var(--soft);font-weight:700;padding:8px 14px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center}
+.anav a.on{background:var(--ink);color:var(--paper)}.anav .back{margin-left:auto}
+.demo{background:color-mix(in srgb,var(--mid) 16%,var(--paper));border:1.5px solid var(--mid);border-radius:12px;padding:8px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
+.tblwrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl td:last-child{white-space:normal}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover{background:var(--tint)}
+.th{border:0;background:transparent;color:var(--soft);font-weight:800;cursor:pointer;padding:0;font-size:14px}.th.on{color:var(--ink)}
+.live{font-size:11px;font-weight:800;color:var(--good);border:1px solid var(--good);border-radius:999px;padding:0 6px}
+.chip.warnc{background:color-mix(in srgb,var(--mid) 20%,var(--paper));color:var(--mid)}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line);text-decoration:none;color:var(--ink)}
+.arow:first-child{border-top:0}
+a.arow:hover{background:var(--tint)}
+.qrow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 120px 3.5em;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.qrow:first-child{border-top:0}
+.qrow .qi{font-weight:800;color:var(--soft)}
+.qrow .tr{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.qrow .tr i{display:block;height:100%}
+.qrow b{text-align:right;font-family:"Inter Tight",system-ui,sans-serif}
+.histo{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;height:180px;align-items:end;padding-top:10px}
+.histo div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.histo span{width:70%;border-radius:6px 6px 0 0;min-height:2px}
+.histo b{font-family:"Inter Tight",system-ui,sans-serif;margin-top:4px}.histo small{font-size:12px;color:var(--soft)}
+details.att{border-top:1px dashed var(--line);padding:8px 0}details.att:first-child{border-top:0}
+details.att summary{display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;list-style:none}
+.atd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ai{font-size:13px;padding:2px 8px;border-radius:8px;background:var(--tint)}.ai.no{color:var(--bad)}.ai.ok{color:var(--good)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stile{border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 12px;display:grid;gap:4px;border-left:6px solid var(--sc)}
+.stile b{color:var(--sc);font-size:18px}.stile a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:4px 0}
+.form label{display:block;font-size:14px;font-weight:700;color:var(--soft)}
+.form .inp,.qed .inp{width:100%;font-size:16px;min-height:46px;font-family:"Noto Sans TC","Inter Tight",sans-serif;font-weight:500}
+.form textarea,.qed textarea{min-height:60px;font:15px/1.6 "Noto Sans TC",sans-serif;margin-top:4px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 14px;margin-bottom:10px}
+.qed{margin-bottom:12px}.qed label{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-top:8px}
+.oe{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.radio{display:flex!important;align-items:center;gap:4px;margin:0!important;color:var(--ink)!important;font-family:"Inter Tight",system-ui,sans-serif}
+.radio input,.chk input,.gp input{width:20px;height:20px}
+.chk{display:flex!important;align-items:center;gap:8px;margin-top:10px;color:var(--ink)!important}
+.gpick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.gp{display:flex!important;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink)!important;margin:0!important}
+.bho{padding:12px 0;border-top:1px dashed var(--line)}.bho:first-child{border-top:0}
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:5;border-top:1.5px solid var(--line);margin-top:14px}
+.tb{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:var(--top,60px);background:var(--bg);padding:8px 0;z-index:4;margin-top:14px}
+.editor{min-height:420px;border:2px solid var(--line);border-radius:14px;padding:18px 22px;background:var(--paper);outline:none}
+.editor:focus{border-color:var(--ink)}
+.doc{font-size:18px;line-height:1.85}
+.doc h1{font-size:clamp(26px,3.4vw,34px)}
+.doc h2{font-size:24px;margin:28px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--sc,var(--ink));color:var(--ink)}
+.doc h3{font-size:20px;margin:20px 0 8px;color:var(--sc,var(--ink))}
+.doc mark{background:linear-gradient(transparent 50%,var(--hl) 50%);color:inherit;font-weight:700}
+.doc .box{border-radius:14px;padding:12px 18px;margin:14px 0;background:color-mix(in srgb,var(--sc,var(--ink)) 8%,var(--paper));border-left:6px solid var(--sc,var(--ink))}
+.doc .box>b:first-child{color:var(--sc,var(--ink))}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--tint)}
+.doc img{max-width:100%;border-radius:10px}
+.rdoc{flex:1;overflow-y:auto;padding:24px max(4vw,18px) 80px;background:var(--bg)}
+.rdoc .doc{max-width:860px;margin:0 auto;background:var(--paper);border-radius:16px;padding:24px clamp(18px,3vw,36px)}
+@media(max-width:640px){.qrow{grid-template-columns:4em minmax(0,1fr) 3em}.qrow .tr{display:none}.arow{grid-template-columns:minmax(0,1fr) auto}.arow>span:nth-child(2){display:none}}
+
+.nav[hidden]{display:none}
+.foot{max-width:1100px;margin:0 auto;padding:10px max(3vw,14px) 40px;text-align:right}
+.foot a{color:var(--soft);font-size:13px}
+body.adminmode .foot{display:none}
+
+/* ================= mobile-first student UI ================= */
+html{-webkit-tap-highlight-color:transparent}
+.tabbar{display:none}
+.pfab,.scrim,.grab{display:none}
+.hint{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--s-math) 10%,var(--paper));border:1.5px solid color-mix(in srgb,var(--s-math) 40%,var(--line));border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.5}
+.hint button{border:0;background:transparent;color:var(--soft);font-size:16px;min-width:32px;min-height:32px;cursor:pointer}
+.set{cursor:pointer}
+@media(max-width:720px){
+ body{font-size:16px}
+ .bar .in{padding:4px 12px;gap:4px;flex-wrap:nowrap}
+ .brand{font-size:17px;padding:8px 2px}
+ .demotag{font-size:10px;padding:1px 6px;margin-left:6px}
+ .nav{display:none!important}
+ .who{max-width:44vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;padding:5px 10px;min-height:36px}
+ main{padding:14px 14px calc(92px + env(safe-area-inset-bottom))}
+ .foot{display:none}
+ h1{font-size:24px;margin:2px 0 4px}
+ h2{font-size:19px;margin:22px 0 8px}
+ .lede{font-size:14px;margin-bottom:12px}
+ .card{padding:14px 14px;border-radius:14px}
+ /* bottom tab bar */
+ .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .tabbar[hidden],body.inquiz .tabbar,body.reading .tabbar,body.adminmode .tabbar{display:none}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;text-decoration:none;color:var(--soft);font-size:11.5px;font-weight:700}
+ .tabbar a i{font-style:normal;font-size:21px;line-height:1;filter:grayscale(1);opacity:.7}
+ .tabbar a.on{color:var(--ink)}
+ .tabbar a.on i{filter:none;opacity:1;transform:translateY(-1px)}
+ /* dashboard */
+ .kpis{grid-template-columns:1fr 1fr;gap:8px}
+ .kpi{padding:10px 12px;border-radius:14px}
+ .kpi b{font-size:12.5px}.kpi span{font-size:20px}
+ .dh{gap:4px 10px}.dh .cap{font-size:12.5px}
+ .dh h2{margin:20px 0 6px}
+ .wrongbar{height:30px}.wrongbar div{font-size:12.5px;min-width:44px}
+ .wl li{grid-template-columns:auto minmax(0,1fr);font-size:15px}
+ .wl .cnt{grid-column:2;font-size:12.5px}
+ .row .btn.sbtn{flex:1 1 auto}
+ .legend{gap:6px 10px;font-size:12px}
+ .tt{grid-template-columns:110px minmax(0,1fr);justify-items:stretch;gap:10px}
+ .donut{width:110px;height:110px}
+ .tr2{grid-template-columns:auto 1fr auto;font-size:14px}
+ .grid4{grid-template-columns:1fr;gap:10px}
+ .swh{margin-bottom:4px}.mring{width:62px;height:62px}
+ .sgrid{grid-template-columns:repeat(3,1fr);gap:8px}
+ .stile{padding:8px 10px;border-left-width:5px}
+ .stile b{font-size:16px}.stile a{font-size:13px;padding:5px 0}
+ /* subject tiles → 3×3 grid */
+ .grid{grid-template-columns:1fr;gap:10px}
+ .grid:has(.tile){grid-template-columns:repeat(3,1fr);gap:8px}
+ .tile{min-height:0;padding:12px 10px 10px 14px;border-radius:14px}
+ .tile::before{width:5px}
+ .tile h3{font-size:18px;margin:0 0 2px}
+ .tile p{font-size:12px;margin:0;line-height:1.4}
+ .tile .go{display:none}
+ /* grade chips scroll sideways */
+ .grades{flex-wrap:nowrap;overflow-x:auto;margin:8px -14px 4px;padding:2px 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .grades::-webkit-scrollbar{display:none}
+ .gchip{flex:none;min-width:74px;min-height:52px;font-size:15px;padding:4px 10px}
+ .crumbs{font-size:13px}
+ /* lists */
+ .set{grid-template-columns:minmax(0,1fr);gap:10px}
+ .set>.btn{width:100%}
+ .set h3{font-size:17px}
+ .hcard h3{font-size:19px}
+ /* quiz */
+ .qtop{gap:4px}.qtop>div{font-size:14px}
+ .prog{margin:8px 0 12px;height:8px}
+ .qcard{padding:16px 14px}
+ .qtext{font-size:18px;line-height:1.75;margin:8px 0 12px}
+ .opt{font-size:17px;min-height:54px;padding:11px 12px;grid-template-columns:2.3em minmax(0,1fr);border-radius:12px}
+ .inp{width:100%;font-size:18px}
+ .qnav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1.5px solid var(--line);z-index:30;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+ .qnav .btn{min-height:52px;font-size:16px}
+ .dots{flex-wrap:nowrap;overflow-x:auto;margin:14px -14px 0;padding:2px 14px 6px;scrollbar-width:none}
+ .dots::-webkit-scrollbar{display:none}
+ .dot{flex:none;width:38px;height:38px}
+ .fb{font-size:15px}
+ /* result */
+ .score{padding:16px 12px}
+ .ring{width:120px!important;height:120px!important}
+ .big{font-size:30px}
+ .stats{grid-template-columns:repeat(3,1fr);gap:6px}
+ .stat{padding:8px 8px;text-align:center}.stat b{font-size:12px}.stat span{font-size:17px}
+ .tbar{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0}
+ .tbar .tr{grid-column:1/-1;grid-row:2;height:12px}
+ .tbar .nm{font-size:15px}.lvl{font-size:11.5px}
+ .weak ul{padding-left:18px;font-size:15px}
+ .rv .q{font-size:15.5px}
+ /* modal → bottom sheet */
+ .modal{align-items:flex-end;padding:0}
+ .modal .card{max-width:none;border-radius:20px 20px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+ .modal .row{justify-content:stretch!important}.modal .row .btn{flex:1}
+ .login{margin:4vh auto 0}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+/* reader on phones/tablets: practice panel becomes a bottom sheet */
+@media(max-width:999px){
+ .rhead{gap:6px;padding:6px 10px}
+ .rhead .btn.small{min-height:38px;padding:4px 10px;font-size:13px}
+ .rhead .rt{font-size:15px}
+ .rhead #ptoggle{display:none}
+ .rside{display:block!important;position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-height:72vh;border-left:0;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .25s ease;padding:6px 16px calc(16px + env(safe-area-inset-bottom));z-index:22}
+ .reader.open .rside{transform:none}
+ .grab{display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:6px auto 8px}
+ .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:21}
+ .reader.open .scrim{opacity:1;pointer-events:auto}
+ .pfab{display:flex;align-items:center;gap:6px;position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:999px;padding:12px 18px;min-height:50px;font:800 16px "Noto Sans TC",sans-serif;background:var(--ink);color:var(--paper);box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+ .pfab[hidden]{display:none}
+ .pfab b{background:var(--paper);color:var(--ink);border-radius:999px;min-width:22px;height:22px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+ .rdoc{padding:14px 10px 90px}
+ .rdoc .doc{padding:18px 16px;border-radius:14px}
+ .doc{font-size:17px}.doc h2{font-size:21px}.doc table{font-size:14px;display:block;overflow-x:auto}
+}
+@media(hover:none){.btn:hover,.opt:hover{border-color:var(--line)}.opt.sel:hover{border-color:var(--sc,var(--ink))}}
+
+.doc th,.doc td{min-width:5.5em}
+@media(max-width:720px){.wl li.more{display:none}.wl.all li.more{display:grid}.wlmore{margin-top:6px}}
+@media(min-width:721px){.wlmore{display:none}}
+
+.inst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:18px;padding:12px 12px 12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:up .25s ease-out}
+.inst>div{flex:1;display:flex;flex-direction:column;gap:2px;font-size:14px}.inst>div>span{opacity:.85;font-size:13px}
+.inst .x{background:transparent;color:var(--paper);border:0;font-size:18px;min-width:36px;min-height:36px;cursor:pointer}
+.inst .shr{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 4px;font-size:11px}
+@media(min-width:1000px){.inst{left:auto;right:20px;bottom:20px;max-width:420px}}
+@media(display-mode:standalone){.foot{padding-bottom:calc(90px + env(safe-area-inset-bottom))}}
+
+</style>
+<script src="config.js"></script>
+<script>if(window.SITE_CONFIG&&SITE_CONFIG.firebase&&SITE_CONFIG.firebase.apiKey){document.write('<script src="firebase.js"><\/script>');document.title=SITE_CONFIG.siteName||document.title}</script>
+</head>
+<body>
+<header class="bar"><div class="in">
+<a class="brand" href="#/">會考複習站<span class="demotag" id="demoTag" hidden>示範模式</span></a>
+<nav class="nav" id="topnav" hidden><a href="#/" data-r="home">首頁</a><a href="#/handout" data-r="handout">講義</a><a href="#/practice" data-r="practice">練習</a><a href="#/record" data-r="record">紀錄</a></nav>
+<button class="who" id="who"></button>
+</div></header>
+<main id="main"></main>
+<div class="foot"><a href="#/admin">老師後台</a></div>
+<nav class="tabbar" id="tabbar" hidden><a href="#/" data-r="home"><i>🏠</i>首頁</a><a href="#/handout" data-r="handout"><i>📖</i>講義</a><a href="#/practice" data-r="practice"><i>✏️</i>練習</a><a href="#/record" data-r="record"><i>📊</i>紀錄</a></nav>
+<div id="reader" class="reader" hidden><div class="rhead" id="rhead"></div><div class="rbody"><iframe class="rframe" id="rframe" title="講義"></iframe><div class="rdoc" id="rdoc" hidden></div><aside class="rside" id="rside"></aside><button class="pfab" id="pfab" hidden>✏️ 練習</button></div><div class="scrim" id="scrim"></div></div>
+<script>
+{
+/* ===================== data stores =====================
+   Both stores expose the same async API.
+   Student doc: {name, created, lastSeen, daily:{date:{subj:{r,p}}}, wrong:{key:{...}}, progress:{setId:{...}}, latest:{setId:{subject,title,score,total,date,dur,topics:{t:[ok,n]},q:{i:0|1}}}, fixed}
+   Index doc:   {sets:[meta], handouts:[meta], overrides:{builtinId:{grades,hidden,title,desc}}}  */
+const sidOf=name=>String(name).trim().replace(/\s+/g,' ').replace(/[\/\\.#$\[\]~*]/g,'_').slice(0,40);
+const newStudent=name=>({name,created:Date.now(),lastSeen:Date.now(),daily:{},wrong:{},progress:{},latest:{},fixed:0});
+function setMeta(s){return{id:s.id,subject:s.subject,grade:s.grade||'',handout:s.handout||'',title:s.title,date:s.date||'',count:(s.questions||[]).length,description:s.description||'',published:s.published!==false,feedback:s.feedback||'end'}}
+function hoMeta(h){return{id:h.id,subject:h.subject,grades:h.grades||[],title:h.title,desc:h.desc||'',published:h.published!==false,updated:h.updated||Date.now()}}
+function applyPatch(obj,path,val){/* path array; val===undefined → delete; {__inc:n} → increment */let o=obj;for(let i=0;i<path.length-1;i++){o[path[i]]=o[path[i]]&&typeof o[path[i]]==='object'?o[path[i]]:{};o=o[path[i]]}const k=path[path.length-1];
+ if(val===undefined)delete o[k];else if(val&&val.__inc!==undefined)o[k]=(+o[k]||0)+val.__inc;else o[k]=val}
+
+/* ---------- Local (demo) store: everything in this browser ---------- */
+class LocalStore{
+ constructor(seed){this.mode='local';this.KEY='cap-local-db-v4';this.seed=seed}
+ _load(){try{return JSON.parse(localStorage.getItem(this.KEY))}catch(e){return null}}
+ _save(){try{localStorage.setItem(this.KEY,JSON.stringify(this.db))}catch(e){}}
+ async init(){this.db=this._load();if(!this.db){this.db={students:{},attempts:{},sets:{},handouts:{},index:{sets:[],handouts:[],overrides:{}}};(this.seed.sets||[]).forEach(s=>this._putSet(s));(this.seed.handouts||[]).forEach(h=>this._putHo(h));this._save()}
+  this.sid=localStorage.getItem('cap-sid')||null;if(this.sid&&!this.db.students[this.sid])this.sid=null;return true}
+ _putSet(s){this.db.sets[s.id]=s;const L=this.db.index.sets.filter(x=>x.id!==s.id);L.push(setMeta(s));this.db.index.sets=L}
+ _putHo(h){this.db.handouts[h.id]=h;const L=this.db.index.handouts.filter(x=>x.id!==h.id);L.push(hoMeta(h));this.db.index.handouts=L}
+ async login(name){const sid=sidOf(name);if(!sid)throw new Error('請輸入名字');if(!this.db.students[sid])this.db.students[sid]=newStudent(name.trim());this.db.students[sid].lastSeen=Date.now();this.sid=sid;localStorage.setItem('cap-sid',sid);this._save();return sid}
+ logout(){this.sid=null;localStorage.removeItem('cap-sid')}
+ async loadMe(){const s=this.db.students[this.sid];return s?JSON.parse(JSON.stringify(s)):null}
+ async patchMe(changes){/* changes: [[pathArray, value]] */const s=this.db.students[this.sid];if(!s)return;changes.forEach(([p,v])=>applyPatch(s,p,v));s.lastSeen=Date.now();this._save()}
+ async saveAttempt(att){(this.db.attempts[this.sid]=this.db.attempts[this.sid]||[]).push(att);this._save()}
+ async myAttempts(n=60){return(this.db.attempts[this.sid]||[]).slice(-n).reverse()}
+ async getIndex(){return JSON.parse(JSON.stringify(this.db.index))}
+ async getSet(id){const s=this.db.sets[id];if(!s)throw new Error('找不到題組 '+id);return JSON.parse(JSON.stringify(s))}
+ async getHandout(id){const h=this.db.handouts[id];if(!h)throw new Error('找不到講義 '+id);return JSON.parse(JSON.stringify(h))}
+ /* admin */
+ async adminLogin(){return'demo-teacher'}
+ isAdmin(){return true}
+ async adminLogout(){}
+ async listStudents(){return Object.entries(this.db.students).map(([sid,s])=>({sid,...JSON.parse(JSON.stringify(s))}))}
+ async studentAttempts(sid,n=100){return(this.db.attempts[sid]||[]).slice(-n).reverse()}
+ async renameStudent(sid,name){this.db.students[sid].name=name;this._save()}
+ async resetStudent(sid){const s=this.db.students[sid];Object.assign(s,{daily:{},wrong:{},progress:{},latest:{},fixed:0});delete this.db.attempts[sid];this._save()}
+ async deleteStudent(sid){delete this.db.students[sid];delete this.db.attempts[sid];this._save()}
+ async saveSet(s){s.updated=Date.now();this._putSet(s);this._save()}
+ async deleteSet(id){delete this.db.sets[id];this.db.index.sets=this.db.index.sets.filter(x=>x.id!==id);this._save()}
+ async saveHandout(h){h.updated=Date.now();this._putHo(h);this._save()}
+ async deleteHandout(id){delete this.db.handouts[id];this.db.index.handouts=this.db.index.handouts.filter(x=>x.id!==id);this._save()}
+ async saveOverrides(o){this.db.index.overrides=o;this._save()}
+ async resetDemo(){localStorage.removeItem(this.KEY);localStorage.removeItem('cap-sid');}
+}
+
+/* ---------- Firebase store ---------- */
+class FirebaseStore{
+ constructor(cfg){this.mode='firebase';this.cfg=cfg}
+ async init(){const F=window.FB;this.F=F;this.app=F.initializeApp(this.cfg.firebase);this.auth=F.getAuth(this.app);this.db=F.getFirestore(this.app);
+  await new Promise(res=>{const un=F.onAuthStateChanged(this.auth,u=>{un();res(u)})});
+  if(!this.auth.currentUser)await F.signInAnonymously(this.auth);
+  this.sid=localStorage.getItem('cap-sid')||null;return true}
+ _ref(...p){return this.F.doc(this.db,...p)}
+ async _ensureAnon(){if(!this.auth.currentUser)await this.F.signInAnonymously(this.auth)}
+ async login(name){await this._ensureAnon();const sid=sidOf(name);if(!sid)throw new Error('請輸入名字');const ref=this._ref('students',sid);const snap=await this.F.getDoc(ref);
+  if(!snap.exists())await this.F.setDoc(ref,newStudent(name.trim()));else await this.F.updateDoc(ref,{lastSeen:Date.now()});
+  this.sid=sid;localStorage.setItem('cap-sid',sid);return sid}
+ logout(){this.sid=null;localStorage.removeItem('cap-sid')}
+ async loadMe(){if(!this.sid)return null;const snap=await this.F.getDoc(this._ref('students',this.sid));return snap.exists()?snap.data():null}
+ async patchMe(changes){if(!this.sid||!changes.length)return;const F=this.F;const args=[];
+  changes.forEach(([p,v])=>{args.push(new F.FieldPath(...p));args.push(v===undefined?F.deleteField():(v&&v.__inc!==undefined)?F.increment(v.__inc):(v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v))});
+  args.push(new F.FieldPath('lastSeen'));args.push(Date.now());
+  await F.updateDoc(this._ref('students',this.sid),...args)}
+ async saveAttempt(att){att=JSON.parse(JSON.stringify(att));await this.F.addDoc(this.F.collection(this.db,'students',this.sid,'attempts'),att)}
+ async _attempts(sid,n){const F=this.F;const q=F.query(F.collection(this.db,'students',sid,'attempts'),F.orderBy('date','desc'),F.limit(n));const r=await F.getDocs(q);return r.docs.map(d=>({id:d.id,...d.data()}))}
+ async myAttempts(n=60){return this._attempts(this.sid,n)}
+ async getIndex(){const s=await this.F.getDoc(this._ref('meta','index'));const d=s.exists()?s.data():{};return{sets:d.sets||[],handouts:d.handouts||[],overrides:d.overrides||{}}}
+ async getSet(id){const s=await this.F.getDoc(this._ref('sets',id));if(!s.exists())throw new Error('找不到題組 '+id);return s.data()}
+ async getHandout(id){const s=await this.F.getDoc(this._ref('handouts',id));if(!s.exists())throw new Error('找不到講義 '+id);return s.data()}
+ /* admin */
+ async adminLogin(){const F=this.F;const r=await F.signInWithPopup(this.auth,new F.GoogleAuthProvider());const email=(r.user.email||'').toLowerCase();
+  if(!this.isAdmin()){await F.signOut(this.auth);await F.signInAnonymously(this.auth);throw new Error(`${email} 不在老師名單裡（config.js 的 teachers）`)}return email}
+ isAdmin(){const u=this.auth&&this.auth.currentUser;return!!(u&&u.email&&(this.cfg.teachers||[]).map(x=>x.toLowerCase()).includes(u.email.toLowerCase()))}
+ async adminLogout(){await this.F.signOut(this.auth);await this.F.signInAnonymously(this.auth)}
+ async listStudents(){const r=await this.F.getDocs(this.F.collection(this.db,'students'));return r.docs.map(d=>({sid:d.id,...d.data()}))}
+ async studentAttempts(sid,n=100){return this._attempts(sid,n)}
+ async renameStudent(sid,name){await this.F.updateDoc(this._ref('students',sid),{name})}
+ async _delAttempts(sid){const L=await this._attempts(sid,500);for(let i=0;i<L.length;i+=400){const b=this.F.writeBatch(this.db);L.slice(i,i+400).forEach(a=>b.delete(this._ref('students',sid,'attempts',a.id)));await b.commit()}return L.length}
+ async resetStudent(sid){let n;do{n=await this._delAttempts(sid)}while(n>=500);await this.F.updateDoc(this._ref('students',sid),{daily:{},wrong:{},progress:{},latest:{},fixed:0})}
+ async deleteStudent(sid){let n;do{n=await this._delAttempts(sid)}while(n>=500);await this.F.deleteDoc(this._ref('students',sid))}
+ async _index(mut){const I=await this.getIndex();mut(I);await this.F.setDoc(this._ref('meta','index'),JSON.parse(JSON.stringify(I)))}
+ async saveSet(s){s.updated=Date.now();s=JSON.parse(JSON.stringify(s));await this.F.setDoc(this._ref('sets',s.id),s);await this._index(I=>{I.sets=I.sets.filter(x=>x.id!==s.id);I.sets.push(setMeta(s))})}
+ async deleteSet(id){await this.F.deleteDoc(this._ref('sets',id));await this._index(I=>{I.sets=I.sets.filter(x=>x.id!==id)})}
+ async saveHandout(h){h.updated=Date.now();h=JSON.parse(JSON.stringify(h));await this.F.setDoc(this._ref('handouts',h.id),h);await this._index(I=>{I.handouts=I.handouts.filter(x=>x.id!==h.id);I.handouts.push(hoMeta(h))})}
+ async deleteHandout(id){await this.F.deleteDoc(this._ref('handouts',id));await this._index(I=>{I.handouts=I.handouts.filter(x=>x.id!==id)})}
+ async saveOverrides(o){await this._index(I=>{I.overrides=o})}
+}
+
+/* ================= config ================= */
+const CFG=window.SITE_CONFIG||{};
+const SUBJECTS={
+ chi:{name:'國文',color:'var(--s-chi)'},eng:{name:'英文',color:'var(--s-eng)'},math:{name:'數學',color:'var(--s-math)'},
+ earth:{name:'地科',color:'var(--s-earth)'},sci:{name:'理化',color:'var(--s-sci)'},bio:{name:'生物',color:'var(--s-bio)'},
+ hist:{name:'歷史',color:'var(--s-hist)'},geo:{name:'地理',color:'var(--s-geo)'},civ:{name:'公民',color:'var(--s-civ)'}};
+const SUBJ_ALIAS=Object.fromEntries(Object.entries(SUBJECTS).map(([k,v])=>[v.name,k]));
+const subjKey=s=>SUBJECTS[s]?s:SUBJ_ALIAS[s]||'math';
+const GRADES=['國一上','國一下','國二上','國二下','國三上','國三下','總複習'];
+const ONLY_REVIEW=new Set(['eng']);/* 這些科目只有總複習，不分學期 */
+let BUILTIN=[];/* 由 content.json 載入（GitHub 的「講義」資料夾） */
+let FILESETS={},FILESETMETA=[],CONTENT_WARN=[],CONTENT_TIME='';
+async function loadContent(){try{const r=await fetch('content.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const c=await r.json();
+ BUILTIN=(c.handouts||[]).map(h=>({...h,path:h.file}));FILESETS={};(c.sets||[]).forEach(s=>FILESETS[s.id]=s);
+ FILESETMETA=(c.sets||[]).map(s=>({id:s.id,subject:s.subject,grade:s.grade,title:s.title,count:s.count,description:s.description,date:s.date||'',published:true,fromFile:true,file:s.file}));
+ CONTENT_WARN=c.warnings||[];CONTENT_TIME=c.generated||''}catch(e){console.warn('content.json',e)}}
+async function getSetAny(id){if(FILESETS[id])return JSON.parse(JSON.stringify(FILESETS[id]));return STORE.getSet(id)}
+
+const SEED={"sets": [], "handouts": []};
+
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LV=['','基礎','進階','困難'];
+const fmt=s=>String(s??'').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\^(-?\d+)/g,'<sup>$1</sup>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/\n/g,'<br>');
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const plain=s=>String(s??'').replace(/<[^>]+>/g,'').replace(/\^\{([^}]*)\}|\^(-?\d+)/g,(m,a,b)=>[...(a??b)].map(c=>SUP[c]||c).join(''));
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>dkey(new Date());
+const hm=s=>{s=Math.round(s||0);return s>=3600?`${Math.floor(s/3600)} 小時 ${Math.round(s%3600/60)} 分`:`${Math.round(s/60)} 分`};
+const mmss=s=>`${Math.floor(s/60)} 分 ${s%60} 秒`;
+const ago=t=>{if(!t)return'—';const m=(Date.now()-t)/60000;return m<2?'剛剛':m<60?Math.round(m)+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}
+function modal(html,btns){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card">${html}<div class="row" style="margin-top:14px;justify-content:flex-end">${btns.map((b,i)=>`<button class="btn${b.main?' main':''}${b.danger?' danger':''}" data-i="${i}">${b.t}</button>`).join('')}</div></div>`;document.body.appendChild(m);
+ const inp=m.querySelector('input,textarea');if(inp)setTimeout(()=>inp.focus(),50);
+ m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const v=inp?inp.value:null;m.remove();res({i:+b.dataset.i,v})})})}
+const confirmBox=(t,msg,ok='確定',danger)=>modal(`<h3>${t}</h3>${msg?`<p class="cap">${msg}</p>`:''}`,[{t:'取消'},{t:ok,main:!danger,danger}]).then(r=>r.i===1);
+function sanitize(html){const t=document.createElement('template');t.innerHTML=String(html||'');t.content.querySelectorAll('script,iframe,object,embed,style,link,meta').forEach(e=>e.remove());
+ t.content.querySelectorAll('*').forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))e.removeAttribute(a.name)}));return t.innerHTML}
+const band=p=>p>=80?['g','熟練']:p>=60?['m','再熟練']:['b','需要加強'];
+function groupBy(items,key){const m={};items.forEach(x=>{const k=x[key];(m[k]=m[k]||{k,ok:0,n:0});m[k].n++;if(x.ok)m[k].ok++});return Object.values(m)}
+function bars(groups,label){return groups.map(g=>{const p=Math.round(g.ok/g.n*100);const[c,t]=band(p);return`<div class="tbar"><span class="nm">${label?label(g.k):esc(g.k)}<span class="lvl ${c}">${t}</span></span><span class="tr"><i class="bg-${c}" style="width:${Math.max(p,3)}%"></i></span><span class="pc ${c}">${g.ok}/${g.n}</span></div>`}).join('')}
+function ring(p,size=150){const r=62,C=2*Math.PI*r;const[c]=band(p);return`<svg class="ring" viewBox="0 0 150 150" style="width:${size}px;height:${size}px"><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--${c==='g'?'good':c==='m'?'mid':'bad'})" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" font-family="Inter Tight, Noto Sans TC, system-ui, sans-serif" font-weight="900" font-size="34" fill="var(--ink)">${p}</text></svg>`}
+function miniRing(p,color){const r=30,C=2*Math.PI*r;return`<svg viewBox="0 0 76 76" class="mring"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/>${p!==null?`<circle cx="38" cy="38" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 38 38)"/>`:''}<text x="38" y="44" text-anchor="middle" font-family="Inter Tight, Noto Sans TC, system-ui, sans-serif" font-weight="900" font-size="18" fill="var(--ink)">${p===null?'—':p}</text></svg>`}
+
+/* ================= answer checking ================= */
+const half=s=>String(s).replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/　/g,' ');
+const normT=s=>half(s).trim().toLowerCase().replace(/[−–—]/g,'-').replace(/\s+/g,' ').replace(/^[a-z]\s*=\s*/,'').replace(/[。．.]$/,'');
+const normC=s=>normT(s).replace(/\s/g,'');
+function num(s){s=normC(s).replace(/,/g,'');const f=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/);if(f)return(+f[1])/(+f[2]);const m=s.match(/^-?\d*\.?\d+(?:e-?\d+)?/);return m?+m[0]:NaN}
+function checkInput(q,val){if(!String(val??'').trim())return false;const acc=[].concat(q.answer).map(String);
+ if(q.unordered){const sp=x=>normC(x).split(/[,，、;；]/).filter(Boolean).map(t=>isNaN(num(t))?t:String(num(t))).sort().join('|');return acc.some(a=>sp(a)===sp(val))}
+ return acc.some(a=>{if(normC(a)===normC(val))return true;const na=num(a),nv=num(val);if(!isNaN(na)&&!isNaN(nv)&&/^[-\d.\/]+$/.test(normC(a))){const tol=q.tolerance??1e-6;return Math.abs(na-nv)<=tol+1e-12}return false})}
+const ansIndex=a=>typeof a==='number'?a:'ABCDEFGH'.indexOf(String(a).trim().toUpperCase());
+function validateSet(s){const e=[];if(!s||typeof s!=='object')return['不是正確的題組資料'];
+ if(!s.id||!/^[A-Za-z0-9_-]+$/.test(s.id))e.push('題組代號 id 只能用英文、數字、- 和 _（例如 math-003）');
+ if(!s.title)e.push('缺少題組名稱');if(!SUBJECTS[subjKey(s.subject)]||(!SUBJECTS[s.subject]&&!SUBJ_ALIAS[s.subject]))e.push('科目要是：'+Object.values(SUBJECTS).map(x=>x.name).join('、'));
+ if(s.grade&&!GRADES.includes(s.grade))e.push('學期要是：'+GRADES.join('、'));
+ if(!Array.isArray(s.questions)||!s.questions.length)e.push('至少要有一題');
+ (s.questions||[]).forEach((q,i)=>{const n=`第 ${i+1} 題`;if(!q.q)e.push(`${n}：缺少題目`);if(!q.topic)e.push(`${n}：缺少單元／觀念（分析要用）`);
+  const t=q.type||'choice';if(t==='choice'){if(!Array.isArray(q.options)||q.options.filter(x=>String(x).trim()).length<2)e.push(`${n}：選擇題至少要 2 個選項`);const k=ansIndex(q.answer);if(!(k>=0&&k<(q.options||[]).length))e.push(`${n}：還沒選正確答案`)}
+  else if(t==='input'){if([].concat(q.answer??[]).filter(x=>String(x).trim()).length===0)e.push(`${n}：填充題要有答案`)}else e.push(`${n}：題型只能是選擇或填充`)});
+ return e}
+
+/* ================= state ================= */
+let STORE=null,ME=null,INDEX=null;
+window.__app={get store(){return STORE},reset(){INDEX=null}};/* 測試用 */
+const main=$('main');
+async function getIndex(force){if(!INDEX||force){INDEX=await STORE.getIndex();INDEX.sets=[...FILESETMETA,...INDEX.sets.filter(x=>!FILESETS[x.id])]}return INDEX}
+function allHandouts(I){const ov=I.overrides||{};const b=BUILTIN.map(h=>({...h,...(ov[h.id]||{}),builtin:true})).filter(h=>!h.hidden);return[...b,...I.handouts.filter(h=>h.published!==false)]}
+const pubSets=I=>I.sets.filter(s=>s.published!==false);
+async function patchMe(changes){if(!ME)return;changes.forEach(([p,v])=>applyPatch(ME,p,v));try{await STORE.patchMe(changes)}catch(e){console.warn(e);toast('同步失敗，稍後會再試')}}
+
+/* ================= time tracking: auto while logged in & active ================= */
+let CTX=null;let lastAct=Date.now();const bump=()=>{lastAct=Date.now()};
+['pointerdown','keydown','scroll','touchstart','wheel'].forEach(e=>addEventListener(e,bump,{passive:true,capture:true}));
+let pend={};const TICK=10;
+setInterval(()=>{if(!ME||document.body.classList.contains('adminmode')||document.visibilityState!=='visible'||Date.now()-lastAct>180000)return;const s=CTX?CTX.subj:'_',k=CTX&&CTX.kind==='practice'?'p':'r';const d=today();
+ pend[d]=pend[d]||{};pend[d][s]=pend[d][s]||{r:0,p:0};pend[d][s][k]+=TICK;applyPatch(ME,['daily',d,s,k],{__inc:TICK})},TICK*1000);
+async function flushTime(){const P=pend;pend={};const ch=[];Object.entries(P).forEach(([d,o])=>Object.entries(o).forEach(([s,v])=>['r','p'].forEach(k=>{if(v[k])ch.push([['daily',d,s,k],{__inc:v[k]}])})));
+ if(ch.length&&STORE&&STORE.sid){try{await STORE.patchMe(ch)}catch(e){Object.entries(P).forEach(([d,o])=>Object.entries(o).forEach(([s,v])=>{pend[d]=pend[d]||{};pend[d][s]=pend[d][s]||{r:0,p:0};pend[d][s].r+=v.r;pend[d][s].p+=v.p}))}}}
+setInterval(flushTime,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushTime()});addEventListener('pagehide',flushTime);
+function timeTotals(days,doc=ME){const out={};Object.keys(SUBJECTS).concat('_').forEach(s=>out[s]={r:0,p:0});const D=(doc&&doc.daily)||{};const now=Date.now();
+ Object.entries(D).forEach(([k,o])=>{if(days&&(now-new Date(k+'T00:00:00'))/864e5>=days)return;Object.entries(o).forEach(([s,v])=>{if(out[s]){out[s].r+=v.r||0;out[s].p+=v.p||0}})});return out}
+const tsum=v=>(v.r||0)+(v.p||0);
+
+/* ================= router ================= */
+function setNav(r){document.querySelectorAll('.nav a,.tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.r===r))}
+let RUN=null;
+async function route(){const h=location.hash.replace(/^#\/?/,'');const[p,a,b]=h.split('/').map(x=>decodeURIComponent(x||''));
+ $('reader').hidden=p!=='read';document.body.style.overflow=p==='read'?'hidden':'';CTX=null;document.body.classList.toggle('adminmode',p==='admin');document.body.classList.toggle('reading',p==='read');document.body.classList.remove('inquiz');$('reader').classList.remove('open');
+ if(p==='admin'){setNav('');return showAdmin(a,b)}
+ if(!ME){return showLogin()}
+ if(p==='read'){setNav('handout');return showReader(a)}
+ window.scrollTo(0,0);
+ if(p==='handout'){setNav('handout');return showHandoutList(a,b)}
+ if(p==='practice'){setNav('practice');return showPractice(a,b)}
+ if(p==='set'){setNav('practice');return startSet(a)}
+ if(p==='wrong'){setNav('home');return startWrong(a)}
+ if(p==='record'){setNav('record');return showRecord()}
+ setNav('home');showHome()}
+addEventListener('hashchange',()=>{if(RUN&&RUN.active&&!/^#\/(set|wrong)\//.test(location.hash))RUN.active=false;route()});
+function renderWho(){$('who').innerHTML=ME?`👤 <span>${esc(ME.name)}</span>`:'👤 登入';$('topnav').hidden=!ME;$('tabbar').hidden=!ME}
+$('who').onclick=async()=>{if(!ME)return;const ok=await confirmBox(`登出 ${esc(ME.name)}？`,'換人使用這台平板時才需要登出。','登出');if(ok){await flushTime();STORE.logout();ME=null;renderWho();location.hash='#/'}};
+
+/* ================= login ================= */
+function showLogin(){setNav('');main.innerHTML=`<div class="login card"><h1>${esc(CFG.siteName||'會考複習站')}</h1><p class="lede">輸入你的名字開始學習。之後用同一個名字登入，在別台平板也能接著用。</p>
+ <input class="inp" id="lname" placeholder="例如：王小明" autocomplete="off" style="width:100%"><button class="btn main" id="lgo" style="width:100%;margin-top:12px">開始學習 →</button>
+ <p class="cap" style="margin-top:16px">登入後會自動記錄學習時間（放著不動超過 3 分鐘就不算）。</p></div>`;
+ const go=async()=>{const v=$('lname').value.trim();if(!v)return $('lname').focus();$('lgo').disabled=true;try{await STORE.login(v);ME=await STORE.loadMe();renderWho();route()}catch(e){toast(e.message||'登入失敗');$('lgo').disabled=false}};
+ $('lgo').onclick=go;$('lname').onkeydown=e=>{if(e.key==='Enter')go()}}
+
+/* ================= mastery & charts ================= */
+function mastery(subj,doc=ME){const L=Object.values((doc&&doc.latest)||{}).filter(x=>!subj||x.subject===subj);const m={};let ok=0,n=0;L.forEach(x=>Object.entries(x.topics||{}).forEach(([t,[a,b]])=>{(m[t]=m[t]||{k:t,ok:0,n:0});m[t].ok+=a;m[t].n+=b;ok+=a;n+=b}));
+ return{topics:Object.values(m).sort((a,b)=>a.ok/a.n-b.ok/b.n),p:n?Math.round(ok/n*100):null,n,sets:L.length}}
+function weekChart(daily,ndays=7){const mob=matchMedia('(max-width: 720px)').matches;const days=[...Array(ndays)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(ndays-1)+i);return[dkey(d),d]});const keys=Object.keys(SUBJECTS).concat('_');
+ const vals=days.map(([k])=>keys.map(s=>{const v=((daily||{})[k]||{})[s];return v?tsum(v)/60:0}));const mx=Math.max(10,...vals.map(v=>v.reduce((a,b)=>a+b,0)));
+ const W=mob?340:560,H=mob?190:200,L=28,B=24,bw=(W-L-10)/ndays;let g='';const y=v=>H-B-(v/mx)*(H-B-14);
+ const step=mx>120?60:mx>40?20:10;for(let t=0;t<=mx;t+=step)g+=`<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--soft)">${t}</text>`;
+ days.forEach(([k,d],i)=>{let acc=0;const x=L+4+i*bw,w=Math.max(4,bw-(ndays>10?4:12));keys.forEach((s,j)=>{const v=vals[i][j];if(v>0.05){g+=`<rect x="${x}" y="${y(acc+v)}" width="${w}" height="${Math.max(1,y(acc)-y(acc+v))}" fill="${s==='_'?'var(--line)':SUBJECTS[s].color}" rx="2"><title>${s==='_'?'其他':SUBJECTS[s].name} ${Math.round(v)} 分</title></rect>`;acc+=v}});
+  const tot=vals[i].reduce((a,b)=>a+b,0);if(tot>=1&&ndays<=10)g+=`<text x="${x+w/2}" y="${y(tot)-4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${Math.round(tot)}</text>`;
+  if((ndays<=10&&(!mob||ndays<=7))||i%(mob?3:2)===(ndays-1)%(mob?3:2))g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="${ndays>10?10:11}" fill="${i===ndays-1?'var(--ink)':'var(--soft)'}" font-weight="${i===ndays-1?800:500}">${i===ndays-1?'今天':`${d.getMonth()+1}/${d.getDate()}`}</text>`});
+ return`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="每天各科學習分鐘數">${g}<text x="4" y="12" font-size="11" fill="var(--soft)">分鐘</text></svg>`}
+function donut(tot){const E=Object.entries(tot).filter(([,v])=>tsum(v)>0);const sum=E.reduce((a,[,v])=>a+tsum(v),0);const R=58,C=2*Math.PI*R;let off=0,g='';
+ if(sum)E.forEach(([s,v])=>{const f=tsum(v)/sum;g+=`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${s==='_'?'var(--line)':SUBJECTS[s].color}" stroke-width="20" stroke-dasharray="${C*f} ${C}" stroke-dashoffset="${-C*off}" transform="rotate(-90 75 75)"/>`;off+=f});
+ else g=`<circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--line)" stroke-width="20"/>`;
+ return`<svg viewBox="0 0 150 150" class="donut">${g}<text x="75" y="72" text-anchor="middle" font-size="12" fill="var(--soft)">累積</text><text x="75" y="94" text-anchor="middle" font-family="Inter Tight, Noto Sans TC, system-ui, sans-serif" font-weight="900" font-size="22" fill="var(--ink)">${sum>=3600?(sum/3600).toFixed(1)+'h':Math.round(sum/60)+'m'}</text></svg>`}
+function timeTable(tot){const E=Object.entries(tot).filter(([s,v])=>tsum(v)>=30).sort((a,b)=>tsum(b[1])-tsum(a[1]));if(!E.length)return'<p class="cap">還沒有學習時間紀錄。</p>';
+ return E.map(([s,v])=>`<div class="tr2"><span class="dotc" style="background:${s==='_'?'var(--line)':SUBJECTS[s].color}"></span><b>${s==='_'?'其他（首頁、紀錄）':SUBJECTS[s].name}</b><span class="n">${hm(tsum(v))}</span>${s==='_'?'':`<span class="cap">📖 講義 ${hm(v.r)}・✏️ 練習 ${hm(v.p)}</span>`}</div>`).join('')}
+function strengthCards(subjs,linkFn,doc=ME){return`<div class="grid4">${subjs.map(k=>{const s=SUBJECTS[k];const M=mastery(k,doc);const weak=M.topics.filter(g=>g.ok/g.n<.6);
+ return`<div class="card sw" style="--sc:${s.color}"><div class="swh">${miniRing(M.p,s.color)}<div><h3 style="color:${s.color};margin:0">${s.name}</h3><span class="cap">${M.n?`答對率 ${M.p}%・${M.n} 題`:'還沒有練習紀錄'}</span></div></div>
+ ${M.topics.length?`<div class="tlist">${M.topics.slice(0,5).map(g=>{const p=Math.round(g.ok/g.n*100);const[c]=band(p);return`<div class="tl"><span title="${esc(g.k)}">${esc(g.k)}</span><span class="tr"><i class="bg-${c}" style="width:${Math.max(p,4)}%"></i></span><b class="${c}">${p}</b></div>`}).join('')}</div>
+ <p class="cap" style="margin:8px 0 0">${weak.length?`<b class="b">要加強：</b>${weak.slice(0,2).map(g=>esc(g.k)).join('、')}`:'<b class="g">目前沒有明顯弱點</b>'}</p>`:''}${linkFn?linkFn(k):''}</div>`}).join('')}</div>`}
+
+/* ================= home ================= */
+function addHint(){const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa||!matchMedia('(max-width: 720px)').matches)return'';try{if(localStorage.getItem('cap-hint-off'))return''}catch(e){}
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);return`<div class="hint" id="hint"><span>📲 把網站加到手機主畫面，用起來就像 App：${ios?'Safari 按下方「分享」→「加入主畫面」':'瀏覽器選單 →「加到主畫面」'}</span><button aria-label="關閉" onclick="try{localStorage.setItem('cap-hint-off',1)}catch(e){};this.parentNode.remove()">✕</button></div>`}
+async function showHome(){CTX=null;const wr=Object.values(ME.wrong||{});const tot=timeTotals(),wk=timeTotals(7);const all=Object.values(tot).reduce((a,v)=>a+tsum(v),0),week=Object.values(wk).reduce((a,v)=>a+tsum(v),0);
+ const done=Object.keys(ME.latest||{}).length;const used=Object.keys(SUBJECTS).filter(k=>mastery(k).n||tsum(tot[k]));
+ main.innerHTML=`<h1>${esc(ME.name)}，歡迎回來！</h1><p class="lede">你的學習儀表板：錯題、學習時間、各科強弱。</p>
+ <div class="kpis"><div class="kpi"><b>累積學習</b><span>${hm(all)}</span></div><div class="kpi"><b>最近 7 天</b><span>${hm(week)}</span></div><div class="kpi"><b>完成題組</b><span>${done} 份</span></div><div class="kpi ${wr.length?'warn':''}"><b>待訂正錯題</b><span>${wr.length} 題</span></div></div>
+ <section><div class="dh"><h2>❌ 之前錯的題目</h2>${ME.fixed?`<span class="cap">已經訂正 ${ME.fixed} 題 👏</span>`:''}</div>
+ ${wr.length?`<div class="card"><div class="wrongbar">${Object.keys(SUBJECTS).map(s=>{const n=wr.filter(w=>w.subject===s).length;return n?`<div style="flex:${n};background:${SUBJECTS[s].color}" title="${SUBJECTS[s].name} ${n} 題">${SUBJECTS[s].name} ${n}</div>`:''}).join('')}</div>
+  <div class="row" style="margin:14px 0 6px">${Object.keys(SUBJECTS).map(s=>{const n=wr.filter(w=>w.subject===s).length;return n?`<a class="btn main sbtn" style="--sc:${SUBJECTS[s].color}" href="#/wrong/${s}">✏️ ${SUBJECTS[s].name}錯題（${Math.min(n,20)}）</a>`:''}).join('')}</div>
+  <h3 style="margin-top:12px">最常錯的題目</h3><ul class="wl" id="wl">${wr.sort((a,b)=>b.n-a.n||b.t-a.t).slice(0,6).map((w,i)=>`<li${i>=3?' class="more"':''}><span class="dotc" style="background:${SUBJECTS[w.subject].color}"></span><span><b>${esc(w.q)}</b><br><span class="cap">${SUBJECTS[w.subject].name}・${esc(w.topic)}・${esc(w.title)}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul>${wr.length>3?`<button class="btn small wlmore" onclick="document.getElementById('wl').classList.add('all');this.remove()">顯示更多</button>`:''}</div>`
+ :`<div class="card"><p style="margin:0">${done?'🎉 目前沒有待訂正的錯題！':'做完練習後，答錯的題目會自動收進這裡，方便你之後重做。'}</p></div>`}</section>
+ <section><div class="dh"><h2>⏱ 每一科的學習時間</h2><span class="cap">登入後自動計時，放著不動超過 3 分鐘不算</span></div>
+ <div class="two"><div class="card"><h3>最近 7 天（分鐘）</h3>${weekChart(ME.daily)}<div class="legend">${Object.entries(SUBJECTS).map(([k,s])=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}<span><i style="background:var(--line)"></i>其他</span></div></div>
+ <div class="card"><h3>累積時間</h3><div class="tt">${donut(tot)}<div class="ttl">${timeTable(tot)}</div></div></div></div></section>
+ <section><div class="dh"><h2>💪 各科強弱</h2><span class="cap">依每份題組最近一次的作答計算</span></div>
+ ${used.length?strengthCards(used,k=>`<div class="row" style="margin-top:10px"><a class="btn small" href="#/handout/${k}">📖 講義</a><a class="btn small" href="#/practice/${k}">✏️ 練習</a></div>`):'<div class="card"><p style="margin:0">還沒有練習紀錄。先去看講義或做一份練習吧！</p></div>'}
+ <h2>開始學習</h2>${addHint()}<div class="sgrid">${Object.entries(SUBJECTS).map(([k,s])=>`<div class="stile" style="--sc:${s.color}"><b>${s.name}</b><a href="#/handout/${k}">📖 講義</a><a href="#/practice/${k}">✏️ 練習</a></div>`).join('')}</div></section>`}
+
+/* ================= handouts ================= */
+function mdHTML(t){const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');let h='',list=false;t.split(/\r?\n/).forEach(l=>{const L=e(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/!\[([^\]]*)\]\(([^)]+)\)/g,'<img alt="$1" src="講義/$2" style="max-width:100%">').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank">$1</a>');
+ if(/^\s*[-*]\s+/.test(l)){if(!list){h+='<ul>';list=true}h+='<li>'+L.replace(/^\s*[-*]\s+/,'')+'</li>';return}if(list){h+='</ul>';list=false}
+ const m=l.match(/^(#{1,4})\s+(.*)/);if(m){h+=`<h${m[1].length+1}>${e(m[2])}</h${m[1].length+1}>`;return}if(l.trim())h+='<p>'+L+'</p>'});return h+(list?'</ul>':'')}
+function subjectTiles(base,counter){return`<div class="grid">${Object.entries(SUBJECTS).map(([k,s])=>`<a class="card subj tile" style="--sc:${s.color}" href="#/${base}/${k}"><h3>${s.name}</h3><p>${counter(k)}</p><span class="go">${ONLY_REVIEW.has(k)?'進入 →':'選年級 →'}</span></a>`).join('')}</div>`}
+function gradeChips(base,subj,cur,count,unit){return`<div class="grades">${GRADES.map(g=>{const n=count(g);return`<a class="gchip${g===cur?' on':''}${n?'':' empty'}" style="--sc:${SUBJECTS[subj].color}" href="#/${base}/${subj}/${encodeURIComponent(g)}">${g}<small>${n?n+unit:'尚無'}</small></a>`}).join('')}</div>`}
+const crumbs=list=>`<div class="crumbs">${list.map(([t,h])=>h?`<a href="${h}">${t}</a>`:`<b>${t}</b>`).join('<span>›</span>')}</div>`;
+function setsFor(h,sets){return sets.filter(x=>{const hs=[].concat(x.handout||[]).filter(Boolean);return hs.length?hs.includes(h.id):subjKey(x.subject)===h.subject&&(h.grades||[]).includes(x.grade)})}
+async function showHandoutList(s,g){const I=await getIndex();const H=allHandouts(I);const of=(k,gg)=>H.filter(h=>h.subject===k&&(!gg||(h.grades||[]).includes(gg)));
+ if(!SUBJECTS[s]){main.innerHTML=`<h1>講義</h1><p class="lede">先選科目，再選年級學期。</p>${subjectTiles('handout',k=>`<b>${of(k).length}</b> 個單元`)}`;return}
+ const one=ONLY_REVIEW.has(s);const cnt=gg=>of(s,gg).length;g=one?'總複習':GRADES.includes(g)?g:(GRADES.find(cnt)||GRADES[0]);const S=SUBJECTS[s];const L=one?of(s):of(s,g);const sets=pubSets(I);
+ main.innerHTML=`${crumbs([['講義','#/handout'],[S.name,'']])}<h1 style="color:${S.color}">${S.name}講義</h1>${one?'':gradeChips('handout',s,g,cnt,' 個單元')}
+ <h2>${g}</h2>${L.length?`<div class="grid">${L.map(h=>{const n=setsFor(h,sets).length;return`<a class="card subj hcard" style="--sc:${S.color}" href="#/read/${encodeURIComponent(h.id)}"><span class="chip c">${h.builtin?'互動講義':'講義'}</span><h3>${esc(h.title)}</h3><p>${esc(h.desc)}</p><div class="row"><span class="btn small main sbtn" style="--sc:${S.color}">📖 開始上課</span>${n?`<span class="cap">✏️ 有 ${n} 份練習</span>`:''}</div></a>`}).join('')}</div>`:`<div class="card"><p style="margin:0">${g}的${S.name}講義還在製作中。</p></div>`}`}
+let curReader=null;
+async function showReader(id){const I=await getIndex();const h=allHandouts(I).find(x=>x.id===id);if(!h){location.hash='#/handout';return}const S=SUBJECTS[h.subject];
+ document.documentElement.style.setProperty('--top',document.querySelector('.bar').offsetHeight+'px');main.innerHTML='';
+ CTX={subj:h.subject,kind:'read'};sessionStorage.setItem('fromHandout',h.id);const g=ONLY_REVIEW.has(h.subject)?'總複習':(h.grades||[])[0]||'';
+ $('rhead').innerHTML=`<a class="btn small" href="#/handout/${h.subject}/${encodeURIComponent(g)}">← ${S.name}${g?'・'+g:''}</a><b class="rt" style="color:${S.color}">${esc(h.title)}</b>${h.type==='pdf'?`<a class="btn small" href="${encodeURI(h.path)}" target="_blank">↗ 開新視窗</a>`:''}<button class="btn small main sbtn" style="--sc:${S.color}" id="ptoggle">✏️ 練習</button>`;
+ const f=$('rframe'),docv=$('rdoc');
+ if(curReader!==id){curReader=id;
+  if(h.builtin&&h.type==='md'){f.hidden=true;docv.hidden=false;docv.innerHTML='<p class="cap">讀取講義中…</p>';try{const t=await (await fetch(encodeURI(h.path),{cache:'no-cache'})).text();docv.innerHTML=`<article class="doc" style="--sc:${S.color}"><span class="chip c">${S.name}・${esc(g)}</span><h1>${esc(h.title)}</h1>${mdHTML(t)}</article>`;docv.scrollTop=0}catch(e){docv.innerHTML=`<p class="err">讀不到講義檔案</p>`}}
+  else if(h.builtin){docv.hidden=true;f.hidden=false;f.removeAttribute('srcdoc');f.src=encodeURI(h.path);f.onload=()=>{try{['pointerdown','keydown','scroll','touchstart','wheel'].forEach(e=>f.contentWindow.addEventListener(e,bump,{passive:true,capture:true}))}catch(e){}}}
+  else{f.hidden=true;docv.hidden=false;docv.innerHTML='<p class="cap">讀取講義中…</p>';try{const full=await STORE.getHandout(id);docv.innerHTML=`<article class="doc" style="--sc:${S.color}"><span class="chip c">${S.name}・${esc(g)}</span><h1>${esc(full.title)}</h1>${full.desc?`<p class="lede">${esc(full.desc)}</p>`:''}${sanitize(full.html)}</article>`;docv.scrollTop=0}catch(e){docv.innerHTML=`<p class="err">${esc(e.message)}</p>`}}}
+ const side=$('rside');const rd=$('reader');rd.classList.toggle('open',matchMedia('(min-width: 1000px)').matches);const tog=()=>rd.classList.toggle('open');$('ptoggle').onclick=tog;$('pfab').onclick=tog;$('scrim').onclick=()=>rd.classList.remove('open');
+ const mine=setsFor(h,pubSets(I));const wn=Object.values(ME.wrong||{}).filter(w=>w.subject===h.subject).length;
+ side.innerHTML=`<div class="grab"></div><div class="sh"><h3>✏️ 這個單元的練習</h3><button class="btn small" id="pclose" aria-label="收起">✕</button></div><p class="cap" style="margin:0 0 10px">講義看完，直接做題目檢查自己懂了沒。</p>
+ ${mine.length?mine.slice().reverse().map(x=>{const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;return`<a class="pset" href="#/set/${encodeURIComponent(x.id)}"><b>${esc(x.title)}</b><span class="cap">${x.count} 題${p!==null?`・上次 <b class="${band(p)[0]}">${p} 分</b>`:''}</span><span class="go">${p!==null?'再做一次':'開始'} →</span></a>`}).join(''):'<div class="card" style="padding:12px 14px"><p style="margin:0" class="cap">老師還沒有出這個單元的練習。</p></div>'}
+ ${wn?`<a class="pset" href="#/wrong/${h.subject}" style="border-color:var(--bad)"><b>❌ ${S.name}錯題本</b><span class="cap">${wn} 題待訂正</span><span class="go">練習 →</span></a>`:''}
+ ${g?`<a class="btn small" href="#/practice/${h.subject}/${encodeURIComponent(g)}" style="margin-top:10px">看${S.name}${g}全部練習</a>`:''}`;
+ $('pfab').hidden=false;$('pfab').innerHTML=`✏️ 練習${mine.length?`<b>${mine.length}</b>`:''}`;$('pclose').onclick=()=>$('reader').classList.remove('open')}
+addEventListener('resize',()=>document.documentElement.style.setProperty('--top',document.querySelector('.bar').offsetHeight+'px'));
+
+/* ================= practice list ================= */
+function setRow(x){const k=subjKey(x.subject),s=SUBJECTS[k];const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;const prog=(ME.progress||{})[x.id];
+ return`<div class="card set subj" style="--sc:${s.color}" onclick="if(!event.target.closest('a'))location.hash='#/set/${encodeURIComponent(x.id)}'"><div><span class="chip c">${s.name}</span>${x.grade?` <span class="chip">${esc(x.grade)}</span>`:''}${x.date?` <span class="cap">${esc(x.date)}</span>`:''}<h3>${esc(x.title)}</h3><div class="meta">${x.count} 題${x.description?'　'+esc(x.description):''}</div>${p!==null?`<div class="done ${band(p)[0]}">上次 ${p} 分</div>`:prog?'<div class="done m">做到一半，可以繼續</div>':''}</div><a class="btn main" href="#/set/${encodeURIComponent(x.id)}">${p!==null?'再做一次':prog?'繼續':'開始'}</a></div>`}
+async function showPractice(s,g){const I=await getIndex();const sets=pubSets(I);
+ if(!SUBJECTS[s]){main.innerHTML=`<h1>練習</h1><p class="lede">先選科目，再選年級學期。做完會有分析，告訴你哪個單元要加強。</p>${subjectTiles('practice',k=>{const n=sets.filter(x=>subjKey(x.subject)===k).length;const w=Object.values(ME.wrong||{}).filter(x=>x.subject===k).length;return`<b>${n}</b> 份題組${w?`<br><span class="b">${w} 題錯題待訂正</span>`:''}`})}`;return}
+ const mine=sets.filter(x=>subjKey(x.subject)===s);const cnt=gg=>mine.filter(x=>x.grade===gg).length;
+ const one=ONLY_REVIEW.has(s);const ung=one?[]:mine.filter(x=>!GRADES.includes(x.grade));g=one?'總複習':GRADES.includes(g)?g:(GRADES.find(cnt)||GRADES[0]);const S=SUBJECTS[s];const L=one?mine:mine.filter(x=>x.grade===g);const w=Object.values(ME.wrong||{}).filter(x=>x.subject===s).length;
+ main.innerHTML=`${crumbs([['練習','#/practice'],[S.name,'']])}<h1 style="color:${S.color}">${S.name}練習</h1>${one?'':gradeChips('practice',s,g,cnt,' 份')}
+ ${w?`<a class="card set subj" style="--sc:var(--bad);text-decoration:none;color:inherit" href="#/wrong/${s}"><div><h3 style="color:var(--bad)">❌ ${S.name}錯題本</h3><div class="meta">${w} 題待訂正，答對一次就會從錯題本移除</div></div><span class="btn main">練習錯題</span></a>`:''}
+ <h2>${g}</h2>${L.length?L.slice().reverse().map(setRow).join(''):`<div class="card"><p style="margin:0">${g}還沒有${S.name}題組。</p></div>`}${ung.length?`<h2>其他</h2>${ung.map(setRow).join('')}`:''}`}
+
+/* ================= runner ================= */
+function prepare(set,onlyIdx){const qs=(set.questions||[]).map((q,i)=>({...q,_i:i,type:q.type||'choice'}));let list=onlyIdx?qs.filter(q=>onlyIdx.includes(q._i)):qs;
+ if(set.shuffleQuestions)list=shuffle(list);
+ list.forEach(q=>{if(q.type==='choice'){const n=q.options.length;q._ord=(set.shuffleOptions===false||q.fixed)?[...Array(n).keys()]:shuffle([...Array(n).keys()]);q._ans=ansIndex(q.answer)}});return list}
+async function startSet(id,opts={}){main.innerHTML='<p class="cap">讀取題目中…</p>';let set;
+ try{set=opts.set||await getSetAny(id)}catch(e){main.innerHTML=`<div class="card"><h3>讀不到這個題組</h3><p>${esc(e.message||'')}</p><a class="btn" href="#/practice">回練習</a></div>`;return}
+ const errs=validateSet(set);if(errs.length){main.innerHTML=`<div class="card"><h3>題目有問題，請告訴老師</h3><ul>${errs.map(x=>`<li class="err">${esc(x)}</li>`).join('')}</ul></div>`;return}
+ const live=!opts.preview&&!opts.retry&&!opts.wrongbook;let saved=live&&ME&&(ME.progress||{})[set.id];
+ if(saved&&saved.n!==set.questions.length)saved=null;
+ if(saved){const r=await modal(`<h3>要繼續上次的進度嗎？</h3><p class="cap">上次做到第 ${saved.idx+1} 題，已作答 ${saved.ans.filter(a=>a!==null&&a!=='').length} 題。</p>`,[{t:'重新開始'},{t:'繼續',main:1}]);if(r.i===0)saved=null}
+ let list;
+ if(saved){list=saved.order.map(o=>{const q=set.questions[o.i];return{...q,_i:o.i,type:q.type||'choice',_ord:o.ord,_ans:ansIndex(q.answer)}})}else list=prepare(set,opts.retry);
+ if(!opts.preview)CTX={subj:subjKey(set.subject),kind:'practice'};
+ RUN={active:true,set,list,ans:saved?saved.ans:list.map(()=>null),locked:saved?(saved.locked||list.map(()=>false)):list.map(()=>false),idx:saved?saved.idx:0,start:Date.now()-(saved?saved.elapsed||0:0),preview:!!opts.preview,retry:opts.retry||null,wrongbook:!!opts.wrongbook,each:set.feedback==='each',sc:SUBJECTS[subjKey(set.subject)].color,live};
+ drawQ()}
+let persistT=null;
+function persist(){if(!RUN||!RUN.live)return;clearTimeout(persistT);const R=RUN;persistT=setTimeout(()=>{patchMe([[['progress',R.set.id],{n:R.set.questions.length,order:R.list.map(q=>({i:q._i,ord:q._ord||null})),ans:R.ans,locked:R.locked,idx:R.idx,elapsed:Date.now()-R.start}]])},2500)}
+function isRight(q,a){if(a===null||a===''||a===undefined)return false;return q.type==='choice'?a===q._ans:checkInput(q,a)}
+function drawQ(){document.body.classList.add('inquiz');const R=RUN,q=R.list[R.idx],a=R.ans[R.idx],n=R.list.length,lock=R.locked[R.idx];const answered=R.ans.filter(x=>x!==null&&x!=='').length;
+ let body='';
+ if(q.type==='choice')body=`<div class="opts">${q._ord.map((o,j)=>{let cls=a===o?' sel':'';if(lock){if(o===q._ans)cls=' ok';else if(a===o)cls=' no'}return`<button class="opt${cls}" data-o="${o}" ${lock?'disabled':''}><b>(${'ABCDEFGH'[j]})</b><span>${fmt(q.options[o])}</span></button>`}).join('')}</div>`;
+ else body=`<div class="row"><input class="inp" id="qin" value="${esc(a??'')}" placeholder="${esc(q.placeholder||'在這裡輸入答案')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled':''}>${R.each&&!lock?'<button class="btn main" id="chk">確認</button>':''}</div>${q.unit?`<p class="cap">單位：${esc(q.unit)}（只要填數字）</p>`:''}`;
+ let fb='';if(lock){const ok=isRight(q,a);fb=`<div class="fb"><div class="t ${ok?'ok':'no'}">${ok?'✔ 答對了！':'✘ 答錯了'}</div><div>正確答案：<span class="key">${q.type==='choice'?'('+'ABCDEFGH'[q._ord.indexOf(q._ans)]+') '+fmt(q.options[q._ans]):esc([].concat(q.answer)[0])}</span></div>${q.explain?`<div style="margin-top:4px">${fmt(q.explain)}</div>`:''}</div>`}
+ main.innerHTML=`<div style="--sc:${R.sc}"><div class="qtop"><div><span class="chip c">${SUBJECTS[subjKey(R.set.subject)].name}</span> <b>${esc(R.set.title)}</b>${R.preview?' <span class="chip">預覽模式（不存紀錄）</span>':''}${R.retry?' <span class="chip">錯題再練</span>':''}</div><span class="cap n">已作答 ${answered} ／ ${n}</span></div>
+ <div class="prog"><i style="width:${answered/n*100}%"></i></div>
+ <div class="card qcard"><div class="row" style="gap:8px"><b class="n" style="font-size:20px">第 ${R.idx+1} 題</b>${q.level?`<span class="pill lv${q.level}">${LV[q.level]||''}</span>`:''}<span class="chip">${esc(q.topic)}</span></div>
+ <div class="qtext">${fmt(q.q)}</div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="題目圖片">`:''}${body}${fb}
+ <div class="qnav"><button class="btn" id="prev" ${R.idx?'':'disabled'}>← 上一題</button>${R.idx<n-1?'<button class="btn main" id="next">下一題 →</button>':'<button class="btn main" id="submit">交卷，看分析</button>'}</div></div>
+ <div class="dots" id="dots">${R.list.map((qq,j)=>{const aa=R.ans[j];let c=(aa!==null&&aa!=='')?' a':'';if(R.locked[j])c=isRight(qq,aa)?' ok':' no';return`<button class="dot${c}${j===R.idx?' cur':''}" data-j="${j}">${j+1}</button>`}).join('')}</div>
+ ${R.idx<n-1?'<div style="margin-top:16px"><button class="btn small" id="submit2">交卷</button></div>':''}</div>`;
+ const go=j=>{saveInput();R.idx=j;persist();drawQ()};
+ main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{R.ans[R.idx]=+b.dataset.o;if(R.each)R.locked[R.idx]=true;persist();drawQ()});
+ const inp=$('qin');if(inp){inp.oninput=()=>{R.ans[R.idx]=inp.value;persist()};inp.onkeydown=e=>{if(e.key==='Enter'){if($('chk'))$('chk').click();else if($('next'))$('next').click()}}}
+ if($('chk'))$('chk').onclick=()=>{if(!inp.value.trim())return inp.focus();R.ans[R.idx]=inp.value;R.locked[R.idx]=true;persist();drawQ()};
+ if($('prev'))$('prev').onclick=()=>go(R.idx-1);if($('next'))$('next').onclick=()=>go(R.idx+1);
+ main.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go(+b.dataset.j));const cd=main.querySelector('.dot.cur');if(cd&&cd.scrollIntoView)cd.scrollIntoView({block:'nearest',inline:'center'});[$('submit'),$('submit2')].forEach(b=>b&&(b.onclick=submit))}
+function saveInput(){const inp=$('qin');if(inp&&RUN&&!RUN.locked[RUN.idx])RUN.ans[RUN.idx]=inp.value}
+async function submit(){saveInput();const R=RUN;const left=R.ans.filter(x=>x===null||x==='').length;
+ if(left){const r=await modal(`<h3>還有 ${left} 題沒寫</h3><p class="cap">沒寫的題目會算錯。確定要交卷嗎？</p>`,[{t:'回去寫'},{t:'確定交卷',main:1}]);if(r.i===0)return}
+ clearTimeout(persistT);const dur=Math.round((Date.now()-R.start)/1000);const subj=subjKey(R.set.subject);
+ const items=R.list.map((q,j)=>({i:q._i,topic:q.topic,level:q.level||0,ok:isRight(q,R.ans[j]),a:R.ans[j]??null,key:q._key||`${R.set.id}#${q._i}`}));
+ const att={setId:R.set.id,title:R.set.title,subject:subj,date:Date.now(),score:items.filter(x=>x.ok).length,total:items.length,dur,items,retry:!!R.retry,wrongbook:R.wrongbook,fixed:0};
+ R.active=false;
+ if(!R.preview&&ME){const ch=[];let fx=0;
+  R.list.forEach((q,j)=>{const it=items[j];const w=(ME.wrong||{})[it.key];if(it.ok){if(w){ch.push([['wrong',it.key],undefined]);fx++}}else ch.push([['wrong',it.key],{key:it.key,subject:subj,topic:q.topic,title:q._title||R.set.title,q:plain(q.q).slice(0,70),n:(w?w.n:0)+1,t:Date.now()}])});
+  att.fixed=fx;if(fx)ch.push([['fixed'],{__inc:fx}]);
+  if(R.live){const topics={};const qm={};items.forEach(x=>{topics[x.topic]=topics[x.topic]||[0,0];topics[x.topic][1]++;if(x.ok)topics[x.topic][0]++;qm[x.i]=x.ok?1:0});
+   ch.push([['latest',R.set.id],{subject:subj,title:R.set.title,score:att.score,total:att.total,date:att.date,dur,topics,q:qm}]);ch.push([['progress',R.set.id],undefined])}
+  main.innerHTML='<p class="cap">儲存成績中…</p>';
+  try{await STORE.saveAttempt(att);await patchMe(ch)}catch(e){toast('成績儲存失敗：'+(e.message||''))}
+  await flushTime()}
+ document.body.classList.remove('inquiz');showResult(R,att)}
+async function startWrong(s){s=SUBJECTS[s]?s:null;const W=Object.values(ME.wrong||{}).filter(w=>!s||w.subject===s).sort((a,b)=>b.n-a.n||b.t-a.t).slice(0,20);
+ if(!W.length){main.innerHTML=`<div class="card"><h3>沒有待訂正的錯題 🎉</h3><a class="btn" href="#/">回首頁</a></div>`;return}
+ main.innerHTML='<p class="cap">整理錯題中…</p>';const qs=[];const cache={};
+ for(const w of W){const p=w.key.lastIndexOf('#');const sid=w.key.slice(0,p),qi=+w.key.slice(p+1);try{cache[sid]=cache[sid]||await getSetAny(sid);const q=cache[sid].questions[qi];if(q)qs.push({...q,_key:w.key,_title:cache[sid].title})}catch(e){}}
+ if(!qs.length){main.innerHTML=`<div class="card"><h3>讀不到錯題的題目</h3><p class="cap">可能老師已經刪掉那份題組。</p><a class="btn" href="#/">回首頁</a></div>`;return}
+ const set={id:'wrong-'+(s||'all'),subject:s||'math',title:`${s?SUBJECTS[s].name:''}錯題本`,feedback:'each',questions:qs,topics:Object.assign({},...Object.values(cache).map(c=>c.topics||{}))};
+ startSet(set.id,{set,wrongbook:true})}
+
+/* ================= result ================= */
+function showResult(R,att){CTX=null;const set=R.set,k=subjKey(set.subject),p=Math.round(att.score/att.total*100);const fromH=sessionStorage.getItem('fromHandout');
+ const topics=groupBy(att.items,'topic').sort((a,b)=>a.ok/a.n-b.ok/b.n);const levels=groupBy(att.items.filter(x=>x.level),'level').sort((a,b)=>a.k-b.k);
+ const weak=topics.filter(g=>g.ok/g.n<.6),mid=topics.filter(g=>g.ok/g.n>=.6&&g.ok/g.n<.8),strong=topics.filter(g=>g.ok/g.n>=.8);const tips=set.topics||{};
+ const wrongIdx=att.items.filter(x=>!x.ok).map(x=>x.i);
+ const lvMsg=(()=>{const L=Object.fromEntries(levels.map(g=>[g.k,g.ok/g.n]));if(L[1]!==undefined&&L[1]<.8)return'基礎題還有失分，先把講義的基本觀念弄熟，再挑戰難題。';if(L[2]!==undefined&&L[2]<.6)return'基礎沒問題！進階題要多練「把觀念用在新情境」的題目。';if(L[3]!==undefined&&L[3]<.6)return'基礎、進階都穩，困難題是拿滿分的關鍵，可以多看解析的思考步驟。';return'各難度都表現不錯，繼續保持！'})();
+ const tip=t=>tips[t]&&tips[t].tip?fmt(esc(tips[t].tip)):'';
+ main.innerHTML=`<div style="--sc:${SUBJECTS[k].color}"><span class="chip c">${SUBJECTS[k].name}</span>${R.preview?' <span class="chip">預覽模式（不存紀錄）</span>':''}<h1>${esc(set.title)}：練習分析</h1>${att.fixed?`<p class="okmsg" style="margin:0 0 10px">👏 訂正了 ${att.fixed} 題之前錯的題目，已從錯題本移除。</p>`:''}
+ <div class="card score">${ring(p)}<div><div class="big ${band(p)[0]}">${att.score} / ${att.total} 題</div><div class="stats"><div class="stat"><b>分數</b><span>${p}</span></div><div class="stat"><b>用時</b><span>${mmss(att.dur)}</span></div><div class="stat"><b>平均每題</b><span>${Math.round(att.dur/att.total)} 秒</span></div></div>${R.preview?'':'<p class="cap" style="margin:8px 0 0">✔ 成績已自動傳給老師</p>'}</div></div>
+ ${weak.length||mid.length?`<div class="card weak" style="margin-top:14px"><h3>🔎 哪裡要加強？</h3><ul>${weak.map(g=>`<li><b class="b">${esc(g.k)}</b>：答對 ${g.ok}/${g.n}，<b>需要加強</b>。${tip(g.k)||'建議回講義複習這個觀念，再把錯題重做一次。'}</li>`).join('')}${mid.map(g=>`<li><b class="m">${esc(g.k)}</b>：答對 ${g.ok}/${g.n}，<b>再熟練一點</b>。${tip(g.k)||'觀念大致懂了，多做幾題同類型的題目就能穩定拿分。'}</li>`).join('')}</ul><p style="margin:6px 0 0">${lvMsg}</p><div class="row" style="margin-top:10px">${wrongIdx.length?'<button class="btn main" id="retry">✏️ 錯題再練一次</button>':''}${R.preview?'':`<a class="btn" href="${fromH?'#/read/'+encodeURIComponent(fromH):'#/handout/'+k}">📖 回講義複習</a>`}</div></div>`:`<div class="card" style="margin-top:14px;border-left:5px solid var(--good)"><h3>🎉 每個單元都熟練了！</h3><p style="margin:0">${lvMsg}</p></div>`}
+ <h2>各單元答對率</h2><div class="card">${bars(topics)}</div>
+ ${levels.length?`<h2>各難度答對率</h2><div class="card">${bars(levels,x=>LV[x]+'題')}</div>`:''}
+ ${strong.length?`<p class="cap">✔ 熟練的單元：${strong.map(g=>esc(g.k)).join('、')}</p>`:''}
+ <h2>逐題檢討</h2><div class="card">${R.list.map((q,j)=>{const a=R.ans[j],ok=isRight(q,a);const yours=a===null||a===''||a===undefined?'<i>（沒作答）</i>':q.type==='choice'?fmt(q.options[a]):esc(a);const right=q.type==='choice'?fmt(q.options[q._ans]):esc([].concat(q.answer)[0]);
+  return`<div class="rv"><div class="row" style="gap:8px"><b class="${ok?'g':'b'}">${ok?'✔':'✘'} 第 ${j+1} 題</b><span class="chip">${esc(q.topic)}</span>${q.level?`<span class="pill lv${q.level}">${LV[q.level]}</span>`:''}</div><div class="q">${fmt(q.q)}</div><div class="a">你的答案：<span class="${ok?'ok':'no'}">${yours}</span>${ok?'':`　正確答案：<span class="key">${right}</span>`}</div>${q.explain?`<div class="ex">💡 ${fmt(q.explain)}</div>`:''}</div>`}).join('')}</div>
+ <div class="row" style="margin-top:20px">${R.preview?'<a class="btn" href="#/admin/sets">回後台</a>':`${fromH?`<a class="btn main" href="#/read/${encodeURIComponent(fromH)}">📖 回講義</a>`:''}<a class="btn" href="#/practice/${k}">回${SUBJECTS[k].name}練習</a><a class="btn" href="#/">回首頁</a>`}</div></div>`;
+ if($('retry'))$('retry').onclick=()=>startSet(set.id,{set,retry:wrongIdx,preview:R.preview,wrongbook:R.wrongbook})}
+
+/* ================= record ================= */
+async function showRecord(){main.innerHTML='<p class="cap">讀取紀錄中…</p>';let A=[];try{A=await STORE.myAttempts(80)}catch(e){}
+ const subs=Object.keys(SUBJECTS).filter(k=>mastery(k).n);
+ main.innerHTML=`<h1>我的學習紀錄</h1><p class="lede">每一次練習的成績和各科熟練度。老師也看得到這些紀錄。</p>
+ ${subs.length?subs.map(k=>{const M=mastery(k);return`<div style="--sc:${SUBJECTS[k].color}"><h2><span class="chip c" style="font-size:16px">${SUBJECTS[k].name}</span>　答對率 <span class="${band(M.p)[0]}">${M.p}%</span>　<span class="cap">（${M.sets} 份題組、${M.n} 題）</span></h2><div class="card">${bars(M.topics)}</div></div>`}).join(''):'<div class="card"><p style="margin:0">還沒有練習紀錄。</p></div>'}
+ ${A.length?`<h2>練習歷程</h2><div class="card">${A.map(a=>{const pp=Math.round(a.score/a.total*100);return`<div class="tbar"><span class="nm">${esc(a.title)}${a.retry?' <span class="chip">錯題再練</span>':''}<br><span class="cap">${SUBJECTS[a.subject]?SUBJECTS[a.subject].name:''}・${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span></span><span class="tr"><i class="bg-${band(pp)[0]}" style="width:${Math.max(pp,3)}%"></i></span><span class="pc ${band(pp)[0]}">${pp} 分</span></div>`}).join('')}</div>`:''}`}
+
+/* ================= ADMIN ================= */
+const ADM={students:null};
+function adminNav(cur){const L=[['','👥 學生'],['analysis','📊 題組分析'],['sets','✏️ 題目管理'],['handouts','📖 講義管理'],['settings','⚙️ 設定']];
+ return`<div class="anav">${L.map(([k,t])=>`<a class="${k===cur?'on':''}" href="#/admin/${k}">${t}</a>`).join('')}<a href="#/" class="back">← 回學生畫面</a></div>${STORE.mode==='local'?'<div class="demo">示範模式：資料只存在這台裝置。依 README 設定 Firebase 後，才會變成全班共用的後台。</div>':''}`}
+async function showAdmin(a,b){window.scrollTo(0,0);
+ if(STORE.mode==='firebase'&&!STORE.isAdmin()){main.innerHTML=`<div class="login card"><h1>老師後台</h1><p class="lede">請用你在 config.js 裡設定的 Google 帳號登入。</p><button class="btn main" id="glog" style="width:100%">用 Google 帳號登入</button><p class="cap" style="margin-top:12px"><a href="#/">← 回學生畫面</a></p></div>`;
+  $('glog').onclick=async()=>{try{await STORE.adminLogin();ADM.students=null;route()}catch(e){toast(e.message||'登入失敗')}};return}
+ try{
+ if(a==='student')return admStudent(b);if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
+ if(a==='handouts')return admHandouts();if(a==='handout')return admHandoutEditor(b);if(a==='settings')return admSettings();return admOverview()}
+ catch(e){main.innerHTML=adminNav('')+`<div class="card"><h3 class="err">發生錯誤</h3><p>${esc(e.message||e)}</p><p class="cap">如果是「Missing or insufficient permissions」，請確認 Firestore 規則裡的老師 email 是否正確。</p></div>`}}
+async function students(force){if(!ADM.students||force)ADM.students=await STORE.listStudents();return ADM.students}
+function sStats(s){const t=timeTotals(0,s),w=timeTotals(7,s);const all=Object.values(t).reduce((a,v)=>a+tsum(v),0),wk=Object.values(w).reduce((a,v)=>a+tsum(v),0);const L=Object.values(s.latest||{});const avg=L.length?Math.round(L.reduce((a,x)=>a+x.score/x.total,0)/L.length*100):null;const M=mastery(null,s);
+ return{all,wk,sets:L.length,avg,wrong:Object.keys(s.wrong||{}).length,weak:M.topics.filter(g=>g.ok/g.n<.6).slice(0,2).map(g=>g.k),today:s.lastSeen&&dkey(new Date(s.lastSeen))===today()}}
+function sumDaily(list){const D={};list.forEach(s=>Object.entries(s.daily||{}).forEach(([d,o])=>Object.entries(o).forEach(([k,v])=>{D[d]=D[d]||{};D[d][k]=D[d][k]||{r:0,p:0};D[d][k].r+=v.r||0;D[d][k].p+=v.p||0})));return D}
+async function admOverview(){main.innerHTML=adminNav('')+'<p class="cap">讀取學生資料中…</p>';const S=await students(true);const st=S.map(s=>({s,...sStats(s)}));
+ const wkAll=st.reduce((a,x)=>a+x.wk,0),avgs=st.filter(x=>x.avg!==null);const classAvg=avgs.length?Math.round(avgs.reduce((a,x)=>a+x.avg,0)/avgs.length):null;
+ const D=sumDaily(S);const agg={daily:{},latest:{}};let n=0;S.forEach(s=>Object.values(s.latest||{}).forEach(x=>{agg.latest['x'+(n++)]=x}));
+ const used=Object.keys(SUBJECTS).filter(k=>mastery(k,agg).n);
+ let sort=ADM.sort||'wk',q='';
+ const draw=()=>{const rows=st.filter(x=>!q||x.s.name.includes(q)).sort((a,b)=>sort==='name'?a.s.name.localeCompare(b.s.name,'zh-Hant'):sort==='seen'?(b.s.lastSeen||0)-(a.s.lastSeen||0):sort==='avg'?((a.avg??999)-(b.avg??999)):sort==='wrong'?b.wrong-a.wrong:(b[sort]||0)-(a[sort]||0));
+  $('stbl').innerHTML=`<thead><tr>${[['name','名字'],['seen','最後上線'],['wk','7 天時間'],['all','累積時間'],['sets','完成題組'],['avg','平均分數'],['wrong','錯題'],['','最弱單元']].map(([k,t])=>`<th>${k?`<button class="th${sort===k?' on':''}" data-s="${k}">${t}${sort===k?' ▾':''}</button>`:t}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr data-sid="${esc(x.s.sid)}"><td><b>${esc(x.s.name)}</b>${x.today?' <span class="live">今天上線</span>':''}</td><td>${ago(x.s.lastSeen)}</td><td>${hm(x.wk)}</td><td>${hm(x.all)}</td><td>${x.sets}</td><td>${x.avg===null?'—':`<b class="${band(x.avg)[0]}">${x.avg}</b>`}</td><td>${x.wrong?`<b class="b">${x.wrong}</b>`:'0'}</td><td>${x.weak.map(esc).join('、')||'—'}</td></tr>`).join('')||'<tr><td colspan="8" class="cap">還沒有學生登入。</td></tr>'}</tbody>`;
+  $('stbl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sort=ADM.sort=b.dataset.s;draw()});$('stbl').querySelectorAll('[data-sid]').forEach(r=>r.onclick=()=>location.hash='#/admin/student/'+encodeURIComponent(r.dataset.sid))};
+ main.innerHTML=adminNav('')+`<h1>學生總覽</h1>
+ <div class="kpis"><div class="kpi"><b>學生數</b><span>${S.length} 人</span></div><div class="kpi"><b>今天上線</b><span>${st.filter(x=>x.today).length} 人</span></div><div class="kpi"><b>全班 7 天學習</b><span>${hm(wkAll)}</span></div><div class="kpi"><b>平均分數</b><span>${classAvg===null?'—':classAvg}</span></div></div>
+ <div class="two"><div class="card"><h3>全班最近 14 天學習時間（分鐘）</h3>${weekChart(D,14)}<div class="legend">${Object.entries(SUBJECTS).map(([k,s])=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div></div>
+ <div class="card"><h3>全班累積時間</h3><div class="tt">${donut(timeTotals(0,{daily:D}))}<div class="ttl">${timeTable(timeTotals(0,{daily:D}))}</div></div></div></div>
+ <h2>全班各科強弱</h2>${used.length?strengthCards(used,null,agg):'<div class="card"><p class="cap" style="margin:0">還沒有學生完成練習。</p></div>'}
+ <h2>每位學生</h2><div class="row" style="margin-bottom:10px"><input class="inp" id="sq" placeholder="搜尋名字" style="max-width:260px"><span class="cap">點一列看詳細資料；點欄位名稱可以排序。</span></div>
+ <div class="tblwrap"><table class="tbl" id="stbl"></table></div>`;
+ $('sq').oninput=e=>{q=e.target.value.trim();draw()};draw()}
+async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀取中…</p>';const S=await students();let s=S.find(x=>x.sid===sid);if(!s){ADM.students=null;const S2=await students();s=S2.find(x=>x.sid===sid)}if(!s){main.innerHTML=adminNav('')+'<p>找不到這位學生。</p>';return}
+ const A=await STORE.studentAttempts(sid,100);const x=sStats(s);const tot=timeTotals(0,s);const wr=Object.values(s.wrong||{});const used=Object.keys(SUBJECTS).filter(k=>mastery(k,s).n);
+ main.innerHTML=adminNav('')+`${crumbs([['學生總覽','#/admin'],[esc(s.name),'']])}<div class="row" style="justify-content:space-between"><h1>${esc(s.name)}</h1><div class="row"><button class="btn small" id="ren">改名</button><button class="btn small" id="rst">重設紀錄</button><button class="btn small danger" id="del">刪除學生</button></div></div>
+ <p class="cap">第一次登入：${s.created?new Date(s.created).toLocaleDateString('zh-TW'):'—'}・最後上線：${ago(s.lastSeen)}</p>
+ <div class="kpis"><div class="kpi"><b>累積學習</b><span>${hm(x.all)}</span></div><div class="kpi"><b>最近 7 天</b><span>${hm(x.wk)}</span></div><div class="kpi"><b>完成題組</b><span>${x.sets} 份</span></div><div class="kpi"><b>平均分數</b><span>${x.avg??'—'}</span></div><div class="kpi ${wr.length?'warn':''}"><b>待訂正錯題</b><span>${wr.length} 題</span></div></div>
+ <div class="two"><div class="card"><h3>最近 14 天學習時間（分鐘）</h3>${weekChart(s.daily,14)}</div><div class="card"><h3>累積時間</h3><div class="tt">${donut(tot)}<div class="ttl">${timeTable(tot)}</div></div></div></div>
+ <h2>各科強弱</h2>${used.length?strengthCards(used,null,s):'<div class="card"><p class="cap" style="margin:0">還沒有練習紀錄。</p></div>'}
+ ${wr.length?`<h2>待訂正錯題（${wr.length}）</h2><div class="card"><ul class="wl">${wr.sort((a,b)=>b.n-a.n).map(w=>`<li><span class="dotc" style="background:${SUBJECTS[w.subject].color}"></span><span><b>${esc(w.q)}</b><br><span class="cap">${SUBJECTS[w.subject].name}・${esc(w.topic)}・${esc(w.title)}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></div>`:''}
+ <h2>練習歷程</h2><div class="card">${A.length?A.map((a,i)=>{const pp=Math.round(a.score/a.total*100);return`<details class="att"><summary><span><b>${esc(a.title)}</b>${a.retry?' <span class="chip">錯題再練</span>':''}${a.wrongbook?' <span class="chip">錯題本</span>':''}<br><span class="cap">${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・用時 ${mmss(a.dur)}</span></span><b class="${band(pp)[0]}">${a.score}/${a.total}（${pp}）</b></summary><div class="atd">${(a.items||[]).map((it,j)=>`<span class="ai ${it.ok?'ok':'no'}" title="${esc(it.topic)}">${j+1}. ${it.ok?'✔':'✘'} ${esc(it.topic)}${it.ok?'':` <small>（答：${it.a===null?'未作答':esc(typeof it.a==='number'?'選項'+'ABCDEFGH'[it.a]+'（原順序）':it.a)}）</small>`}</span>`).join('')}</div></details>`}).join(''):'<p class="cap" style="margin:0">還沒有練習。</p>'}</div>`;
+ $('ren').onclick=async()=>{const r=await modal(`<h3>改名</h3><input class="inp" style="width:100%" value="${esc(s.name)}">`,[{t:'取消'},{t:'儲存',main:1}]);if(r.i===1&&r.v.trim()){await STORE.renameStudent(sid,r.v.trim());ADM.students=null;admStudent(sid)}};
+ $('rst').onclick=async()=>{if(await confirmBox(`重設 ${esc(s.name)} 的所有紀錄？`,'學習時間、成績、錯題都會清空，名字保留。無法復原。','重設',true)){await STORE.resetStudent(sid);ADM.students=null;toast('已重設');admStudent(sid)}};
+ $('del').onclick=async()=>{if(await confirmBox(`刪除 ${esc(s.name)}？`,'這位學生和所有紀錄都會刪除，無法復原。','刪除',true)){await STORE.deleteStudent(sid);ADM.students=null;location.hash='#/admin'}}}
+/* ----- set analytics ----- */
+async function admAnalysisList(){main.innerHTML=adminNav('analysis')+'<p class="cap">讀取中…</p>';const[I,S]=await Promise.all([getIndex(true),students(true)]);
+ const rows=I.sets.map(m=>{const L=S.map(s=>(s.latest||{})[m.id]).filter(Boolean);return{m,n:L.length,avg:L.length?Math.round(L.reduce((a,x)=>a+x.score/x.total,0)/L.length*100):null}}).sort((a,b)=>b.n-a.n);
+ main.innerHTML=adminNav('analysis')+`<h1>題組分析</h1><p class="lede">看全班每份題組的成績、哪幾題最多人錯、哪個單元最弱。</p><div class="card">${rows.length?rows.map(r=>`<a class="arow" href="#/admin/analysis/${encodeURIComponent(r.m.id)}"><span><span class="chip c" style="--sc:${SUBJECTS[subjKey(r.m.subject)].color}">${SUBJECTS[subjKey(r.m.subject)].name}</span> <b>${esc(r.m.title)}</b><br><span class="cap">${esc(r.m.grade||'')}・${r.m.count} 題</span></span><span class="cap">${r.n} / ${S.length} 人完成</span><b class="${r.avg===null?'':band(r.avg)[0]}">${r.avg===null?'—':'平均 '+r.avg}</b></a>`).join(''):'<p class="cap" style="margin:0">還沒有題組。</p>'}</div>`}
+async function admSetAnalysis(id){main.innerHTML=adminNav('analysis')+'<p class="cap">讀取中…</p>';const[set,S]=await Promise.all([getSetAny(id),students()]);
+ const done=S.filter(s=>(s.latest||{})[id]).map(s=>({s,L:s.latest[id]}));const notDone=S.filter(s=>!(s.latest||{})[id]);
+ const avg=done.length?Math.round(done.reduce((a,x)=>a+x.L.score/x.L.total,0)/done.length*100):null;
+ const hist=[0,0,0,0,0];done.forEach(x=>{const p=x.L.score/x.L.total*100;hist[Math.min(4,Math.floor(p/20))]++});const hm2=Math.max(1,...hist);
+ const qr=set.questions.map((q,i)=>{const v=done.map(x=>x.L.q&&x.L.q[i]).filter(v=>v!==undefined);return{q,i,n:v.length,ok:v.filter(Boolean).length}});
+ const tp={};done.forEach(x=>Object.entries(x.L.topics||{}).forEach(([t,[a,b]])=>{tp[t]=tp[t]||{k:t,ok:0,n:0};tp[t].ok+=a;tp[t].n+=b}));
+ main.innerHTML=adminNav('analysis')+`${crumbs([['題組分析','#/admin/analysis'],[esc(set.title),'']])}<h1>${esc(set.title)}</h1>
+ <div class="kpis"><div class="kpi"><b>完成人數</b><span>${done.length} / ${S.length}</span></div><div class="kpi"><b>全班平均</b><span>${avg??'—'}</span></div><div class="kpi"><b>最高分</b><span>${done.length?Math.max(...done.map(x=>Math.round(x.L.score/x.L.total*100))):'—'}</span></div><div class="kpi"><b>最低分</b><span>${done.length?Math.min(...done.map(x=>Math.round(x.L.score/x.L.total*100))):'—'}</span></div></div>
+ <div class="two"><div class="card"><h3>分數分布</h3><div class="histo">${hist.map((h,i)=>`<div><span style="height:${h/hm2*100}%" class="bg-${i>=4?'g':i>=3?'m':'b'}"></span><b>${h}</b><small>${i*20}${i===4?'–100':'–'+(i*20+19)}</small></div>`).join('')}</div></div>
+ <div class="card"><h3>各單元答對率（全班）</h3>${Object.keys(tp).length?bars(Object.values(tp).sort((a,b)=>a.ok/a.n-b.ok/b.n)):'<p class="cap">還沒有資料。</p>'}</div></div>
+ <h2>每一題的答對率</h2><p class="cap">從最多人錯的排到最少；答對率低的題目值得在課堂上講解。</p><div class="card">${qr.slice().sort((a,b)=>(a.n?a.ok/a.n:2)-(b.n?b.ok/b.n:2)).map(r=>{const p=r.n?Math.round(r.ok/r.n*100):null;const[c]=p===null?['']:band(p);return`<div class="qrow"><span class="qi">第 ${r.i+1} 題</span><span><span class="chip">${esc(r.q.topic)}</span> ${fmt(r.q.q)}</span><span class="tr"><i class="bg-${c}" style="width:${p===null?0:Math.max(p,3)}%"></i></span><b class="${c}">${p===null?'—':p+'%'}</b></div>`}).join('')}</div>
+ <h2>學生成績</h2><div class="card">${done.sort((a,b)=>b.L.score/b.L.total-a.L.score/a.L.total).map(x=>{const p=Math.round(x.L.score/x.L.total*100);return`<a class="arow" href="#/admin/student/${encodeURIComponent(x.s.sid)}"><b>${esc(x.s.name)}</b><span class="cap">${new Date(x.L.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・${mmss(x.L.dur||0)}</span><b class="${band(p)[0]}">${x.L.score}/${x.L.total}（${p}）</b></a>`}).join('')||'<p class="cap" style="margin:0">還沒有人完成。</p>'}
+ ${notDone.length?`<p class="cap" style="margin:12px 0 0">還沒做：${notDone.map(s=>esc(s.name)).join('、')}</p>`:''}</div>`}
+/* ----- sets manager ----- */
+async function admSets(){main.innerHTML=adminNav('sets')+'<p class="cap">讀取中…</p>';const I=await getIndex(true);const f=ADM.setFilter||'all';
+ const L=I.sets.filter(x=>f==='all'||subjKey(x.subject)===f).sort((a,b)=>(a.subject+a.grade+a.title).localeCompare(b.subject+b.grade+b.title,'zh-Hant'));
+ main.innerHTML=adminNav('sets')+`<div class="row" style="justify-content:space-between"><h1>題目管理</h1><div class="row"><a class="btn main" href="#/admin/set/new">＋ 新增題組</a><button class="btn" id="imp">匯入 JSON</button></div></div>
+ <p class="lede">兩種出題方式：① 把練習檔放進 GitHub 的「練習」資料夾（標示 📁）；② 直接在這裡新增、修改或匯入 JSON（存在 Firebase）。</p>
+ <div class="filters">${[['all','全部'],...Object.entries(SUBJECTS).map(([k,s])=>[k,s.name])].map(([k,n])=>`<button class="btn${k===f?' on':''}" data-f="${k}">${n}</button>`).join('')}</div>
+ <div class="card">${L.length?L.map(m=>`<div class="arow"><span><span class="chip c" style="--sc:${SUBJECTS[subjKey(m.subject)].color}">${SUBJECTS[subjKey(m.subject)].name}</span> <span class="chip">${esc(m.grade||'未分學期')}</span> ${m.published===false?'<span class="chip warnc">未公開</span>':''}${m.fromFile?'<span class="chip">📁 GitHub 檔案</span>':''}<br><b>${esc(m.title)}</b> <span class="cap">${m.count} 題・${esc(m.id)}</span></span><span class="row">${m.fromFile?'':`<a class="btn small" href="#/admin/set/${encodeURIComponent(m.id)}">編輯</a>`}<button class="btn small" data-pv="${esc(m.id)}">預覽</button><a class="btn small" href="#/admin/analysis/${encodeURIComponent(m.id)}">分析</a></span></div>`).join(''):'<p class="cap" style="margin:0">還沒有題組。</p>'}</div>`;
+ main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ADM.setFilter=b.dataset.f;admSets()});
+ main.querySelectorAll('[data-pv]').forEach(b=>b.onclick=async()=>{const s=await getSetAny(b.dataset.pv);startSet(s.id,{set:s,preview:true})});
+ $('imp').onclick=()=>importJSON()}
+async function importJSON(){const r=await modal(`<h3>匯入題組 JSON</h3><p class="cap">把 Claude 給你的題組內容整段貼進來。如果代號（id）和現有題組一樣，會覆蓋舊的。</p><textarea style="min-height:240px" spellcheck="false"></textarea>`,[{t:'取消'},{t:'檢查並匯入',main:1}]);if(r.i!==1)return;
+ let s;try{s=JSON.parse(r.v)}catch(e){return modal(`<h3 class="err">JSON 格式錯誤</h3><p>${esc(e.message)}</p><p class="cap">常見原因：少了逗號、多了最後一個逗號、引號用了全形「」。</p>`,[{t:'好',main:1}])}
+ const many=Array.isArray(s)?s:[s];for(const x of many){x.subject=SUBJECTS[x.subject]?SUBJECTS[x.subject].name:x.subject;const e=validateSet(x);if(e.length)return modal(`<h3 class="err">「${esc(x.title||x.id||'')}」有問題</h3><ul>${e.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`,[{t:'好',main:1}])}
+ const I=await getIndex(true);const dup=many.filter(x=>I.sets.some(y=>y.id===x.id));if(dup.length&&!await confirmBox('覆蓋舊題組？',`${dup.map(x=>esc(x.id)).join('、')} 已經存在，匯入會覆蓋。`,'覆蓋'))return;
+ for(const x of many){if(x.published===undefined)x.published=true;await STORE.saveSet(x)}INDEX=null;toast(`已匯入 ${many.length} 份題組`);admSets()}
+const blankQ=()=>({type:'choice',topic:'',level:1,q:'',options:['','','',''],answer:'A',explain:''});
+async function admSetEditor(id){let set;if(id==='new'||!id){set={id:'',subject:'數學',grade:'國二上',handout:'',title:'',date:today(),description:'',feedback:'end',published:true,topics:{},questions:[blankQ()]};}
+ else{main.innerHTML=adminNav('sets')+'<p class="cap">讀取中…</p>';set=await getSetAny(id)}
+ if(set&&set.fromFile){main.innerHTML=adminNav('sets')+`<div class="card"><h3>📁 ${esc(set.title)}</h3><p>這份練習來自 GitHub 的「練習」資料夾（<code>${esc(set.file)}</code>）。</p><p class="cap">要修改或刪除，請到 GitHub 編輯或刪除這個檔案；儲存後約 1～2 分鐘網站就會更新。</p><a class="btn" href="#/admin/sets">← 回題目管理</a></div>`;return}
+ const isNew=!id||id==='new';set.subject=SUBJECTS[set.subject]?SUBJECTS[set.subject].name:set.subject;const I=await getIndex();const HOs=allHandoutsAdmin(I);
+ const draw=()=>{const S=set;
+  main.innerHTML=adminNav('sets')+`${crumbs([['題目管理','#/admin/sets'],[isNew?'新增題組':esc(S.title),'']])}<h1>${isNew?'新增題組':'編輯題組'}</h1>
+  <div class="card form"><div class="fgrid">
+   <label>題組名稱<input class="inp" data-k="title" value="${esc(S.title)}" placeholder="例如：配方法小考"></label>
+   <label>代號（英文，網址會用到）<input class="inp" data-k="id" value="${esc(S.id)}" placeholder="例如 math-003" ${isNew?'':'disabled'}></label>
+   <label>科目<select class="inp" data-k="subject">${Object.values(SUBJECTS).map(x=>`<option ${x.name===S.subject?'selected':''}>${x.name}</option>`).join('')}</select></label>
+   <label>學期<select class="inp" data-k="grade">${GRADES.map(g=>`<option ${g===S.grade?'selected':''}>${g}</option>`).join('')}</select></label>
+   <label>對應講義（會出現在講義旁的練習欄）<select class="inp" data-k="handout"><option value="">（依科目和學期自動對應）</option>${HOs.filter(h=>h.subject===subjKey(S.subject)).map(h=>`<option value="${esc(h.id)}" ${[].concat(S.handout||[]).includes(h.id)?'selected':''}>${esc(h.title)}（${(h.grades||[]).join('、')}）</option>`).join('')}</select></label>
+   <label>作答方式<select class="inp" data-k="feedback"><option value="end" ${S.feedback!=='each'?'selected':''}>小考：全部做完才看答案</option><option value="each" ${S.feedback==='each'?'selected':''}>練習：每題作答後馬上看答案</option></select></label>
+   <label>日期<input class="inp" data-k="date" value="${esc(S.date||'')}"></label>
+   <label>說明<input class="inp" data-k="description" value="${esc(S.description||'')}" placeholder="選填"></label>
+  </div><label class="chk"><input type="checkbox" data-k="published" ${S.published!==false?'checked':''}> 公開給學生（取消勾選就先藏起來）</label>
+  <label style="display:block;margin-top:10px">各單元的加強建議（選填，一行一個，格式「單元：建議」）<textarea data-k="topicsText" style="min-height:90px">${esc(Object.entries(S.topics||{}).map(([k,v])=>`${k}：${v.tip||''}`).join('\n'))}</textarea></label></div>
+  <h2>題目（${S.questions.length} 題）</h2>
+  ${S.questions.map((q,i)=>`<div class="card qed" data-i="${i}"><div class="row" style="justify-content:space-between"><b>第 ${i+1} 題</b><span class="row"><button class="btn small" data-a="up" ${i?'':'disabled'}>↑</button><button class="btn small" data-a="down" ${i<S.questions.length-1?'':'disabled'}>↓</button><button class="btn small" data-a="dup">複製</button><button class="btn small danger" data-a="del">刪除</button></span></div>
+   <div class="fgrid"><label>題型<select class="inp" data-q="type"><option value="choice" ${q.type!=='input'?'selected':''}>選擇題</option><option value="input" ${q.type==='input'?'selected':''}>填充題</option></select></label>
+   <label>單元／觀念（分析用，同單元名稱要一樣）<input class="inp" data-q="topic" value="${esc(q.topic)}" list="topiclist"></label>
+   <label>難度<select class="inp" data-q="level">${[1,2,3].map(l=>`<option value="${l}" ${+q.level===l?'selected':''}>${LV[l]}</option>`).join('')}</select></label></div>
+   <label>題目（x^2 會顯示成上標）<textarea data-q="q" style="min-height:70px">${esc(q.q)}</textarea></label>
+   ${q.type==='input'?`<label>正確答案（可以接受好幾種寫法時，用 | 隔開，例如 3|x=3）<input class="inp" data-q="answerText" value="${esc([].concat(q.answer??'').join('|'))}"></label>`
+   :`<div class="opts-ed">${(q.options||[]).map((o,j)=>`<div class="oe"><label class="radio"><input type="radio" name="ans${i}" data-o="${j}" ${ansIndex(q.answer)===j?'checked':''}> ${'ABCDEFGH'[j]}</label><input class="inp" data-opt="${j}" value="${esc(o)}" placeholder="選項 ${'ABCDEFGH'[j]}"></div>`).join('')}<div class="row"><button class="btn small" data-a="addopt">＋ 選項</button>${(q.options||[]).length>2?'<button class="btn small" data-a="delopt">－ 選項</button>':''}<span class="cap">圈選的是正確答案；學生作答時選項順序會自動打亂。</span></div></div>`}
+   <label>解析<textarea data-q="explain" style="min-height:56px">${esc(q.explain||'')}</textarea></label>
+   <label>圖片網址（選填）<input class="inp" data-q="img" value="${esc(q.img||'')}" placeholder="https://..."></label></div>`).join('')}
+  <datalist id="topiclist">${[...new Set(S.questions.map(q=>q.topic).filter(Boolean))].map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+  <div class="row"><button class="btn" id="addq">＋ 新增一題</button></div>
+  <div class="savebar"><button class="btn main" id="save">💾 儲存</button><button class="btn" id="pv">▶ 預覽作答</button><button class="btn" id="exp">匯出 JSON</button>${isNew?'':'<button class="btn danger" id="delset">刪除題組</button>'}<span id="msg" class="cap"></span></div>`;
+  main.querySelectorAll('[data-k]').forEach(el=>el.oninput=el.onchange=()=>{const k=el.dataset.k;if(k==='published')S.published=el.checked;else if(k==='topicsText'){S.topics={};el.value.split('\n').forEach(l=>{const m=l.match(/^\s*([^：:]+)[：:]\s*(.*)$/);if(m)S.topics[m[1].trim()]={tip:m[2].trim()}})}else S[k]=el.value;if(k==='subject')draw()});
+  main.querySelectorAll('.qed').forEach(card=>{const i=+card.dataset.i,q=S.questions[i];
+   card.querySelectorAll('[data-q]').forEach(el=>el.oninput=el.onchange=()=>{const k=el.dataset.q;if(k==='type'){q.type=el.value;if(q.type==='input'){q.answer=[''];delete q.options}else{q.options=['','','',''];q.answer='A'}draw()}else if(k==='level')q.level=+el.value;else if(k==='answerText')q.answer=el.value.split('|').map(x=>x.trim()).filter(Boolean);else if(k==='img'){if(el.value.trim())q.img=el.value.trim();else delete q.img}else q[k]=el.value});
+   card.querySelectorAll('[data-opt]').forEach(el=>el.oninput=()=>{q.options[+el.dataset.opt]=el.value});
+   card.querySelectorAll('[data-o]').forEach(el=>el.onchange=()=>{q.answer='ABCDEFGH'[+el.dataset.o]});
+   card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,Q=S.questions;if(a==='up'){[Q[i-1],Q[i]]=[Q[i],Q[i-1]]}else if(a==='down'){[Q[i+1],Q[i]]=[Q[i],Q[i+1]]}else if(a==='dup')Q.splice(i+1,0,JSON.parse(JSON.stringify(q)));else if(a==='del'){if(Q.length>1)Q.splice(i,1)}else if(a==='addopt'){if(q.options.length<8)q.options.push('')}else if(a==='delopt'){q.options.pop();if(ansIndex(q.answer)>=q.options.length)q.answer='A'}draw()})});
+  $('addq').onclick=()=>{const last=S.questions[S.questions.length-1];const n=blankQ();if(last){n.topic=last.topic;n.level=last.level}S.questions.push(n);draw();window.scrollTo(0,document.body.scrollHeight)};
+  const clean=()=>{const c=JSON.parse(JSON.stringify(S));c.questions.forEach(q=>{if(q.type==='choice')q.options=q.options.map(o=>String(o));if(q.type==='input')delete q.options;if(!q.explain)delete q.explain});if(!c.handout)delete c.handout;return c};
+  $('save').onclick=async()=>{const c=clean();const e=validateSet(c);if(e.length){$('msg').innerHTML=`<span class="err">${e.slice(0,3).map(esc).join('；')}${e.length>3?'…':''}</span>`;return}
+   if(isNew){const I2=await getIndex(true);if(I2.sets.some(x=>x.id===c.id)&&!await confirmBox('代號重複','已經有同代號的題組，要覆蓋嗎？','覆蓋'))return}
+   $('save').disabled=true;try{await STORE.saveSet(c);INDEX=null;toast('已儲存');location.hash='#/admin/set/'+encodeURIComponent(c.id);if(!isNew)admSetEditor(c.id)}catch(err){$('msg').innerHTML=`<span class="err">${esc(err.message)}</span>`;$('save').disabled=false}};
+  $('pv').onclick=()=>{const c=clean();const e=validateSet({...c,id:c.id||'preview'});if(e.length){$('msg').innerHTML=`<span class="err">${e.slice(0,3).map(esc).join('；')}</span>`;return}startSet(c.id||'preview',{set:{...c,id:c.id||'preview'},preview:true})};
+  $('exp').onclick=()=>modal(`<h3>題組 JSON</h3><textarea style="min-height:300px" readonly>${esc(JSON.stringify(clean(),null,2))}</textarea>`,[{t:'關閉',main:1}]);
+  if($('delset'))$('delset').onclick=async()=>{if(await confirmBox(`刪除「${esc(S.title)}」？`,'學生的成績紀錄會保留，但題組會消失。','刪除',true)){await STORE.deleteSet(S.id);INDEX=null;location.hash='#/admin/sets'}}};
+ draw()}
+/* ----- handouts manager ----- */
+function allHandoutsAdmin(I){const ov=I.overrides||{};return[...BUILTIN.map(h=>({...h,...(ov[h.id]||{}),builtin:true})),...I.handouts]}
+async function admHandouts(){main.innerHTML=adminNav('handouts')+'<p class="cap">讀取中…</p>';const I=await getIndex(true);const ov=JSON.parse(JSON.stringify(I.overrides||{}));
+ main.innerHTML=adminNav('handouts')+`<div class="row" style="justify-content:space-between"><h1>講義管理</h1><a class="btn main" href="#/admin/handout/new">＋ 新增講義</a></div>
+ <p class="lede">「自己寫的講義」可以在這裡直接打字、貼圖、修改；「互動講義」的內容由 Claude 製作，這裡可以改名稱、學期或先藏起來。</p>
+ <h2>自己寫的講義</h2><div class="card">${I.handouts.length?I.handouts.map(h=>`<div class="arow"><span><span class="chip c" style="--sc:${SUBJECTS[h.subject].color}">${SUBJECTS[h.subject].name}</span> <span class="chip">${(h.grades||[]).join('、')}</span> ${h.published===false?'<span class="chip warnc">未公開</span>':''}<br><b>${esc(h.title)}</b> <span class="cap">${esc(h.id)}</span></span><span class="row"><a class="btn small" href="#/admin/handout/${encodeURIComponent(h.id)}">編輯</a><a class="btn small" href="#/read/${encodeURIComponent(h.id)}">預覽</a></span></div>`).join(''):'<p class="cap" style="margin:0">還沒有。按「新增講義」開始寫第一份。</p>'}</div>
+ <h2>互動講義</h2><div class="card">${BUILTIN.map(b=>{const o={...b,...(ov[b.id]||{})};return`<div class="bho" data-id="${b.id}"><div class="row" style="justify-content:space-between"><span><span class="chip c" style="--sc:${SUBJECTS[b.subject].color}">${SUBJECTS[b.subject].name}</span> <span class="cap">${b.id}</span></span><label class="chk"><input type="checkbox" data-h="hidden" ${o.hidden?'':'checked'}> 顯示給學生</label></div>
+  <div class="fgrid"><label>名稱<input class="inp" data-h="title" value="${esc(o.title)}"></label><label>說明<input class="inp" data-h="desc" value="${esc(o.desc)}"></label></div>
+  <div class="gpick">${GRADES.map(g=>`<label class="gp"><input type="checkbox" data-g="${g}" ${(o.grades||[]).includes(g)?'checked':''}>${g}</label>`).join('')}</div></div>`}).join('')}
+ <div class="savebar"><button class="btn main" id="saveov">💾 儲存互動講義設定</button></div></div>`;
+ $('saveov').onclick=async()=>{const O={};main.querySelectorAll('.bho').forEach(el=>{const id=el.dataset.id;const b=BUILTIN.find(x=>x.id===id);const o={};const t=el.querySelector('[data-h=title]').value.trim(),d=el.querySelector('[data-h=desc]').value.trim();if(t&&t!==b.title)o.title=t;if(d!==b.desc)o.desc=d;if(!el.querySelector('[data-h=hidden]').checked)o.hidden=true;const gs=[...el.querySelectorAll('[data-g]:checked')].map(x=>x.dataset.g);if(gs.join()!==b.grades.join())o.grades=gs.length?gs:b.grades;if(Object.keys(o).length)O[id]=o});
+  await STORE.saveOverrides(O);INDEX=null;toast('已儲存')}}
+async function admHandoutEditor(id){let h;const isNew=!id||id==='new';if(isNew)h={id:'',subject:'chi',grades:['國一上'],title:'',desc:'',html:'<h2>一、重點整理</h2><p>在這裡打字…</p>',published:true};else{main.innerHTML=adminNav('handouts')+'<p class="cap">讀取中…</p>';h=await STORE.getHandout(id)}
+ let src=false;
+ main.innerHTML=adminNav('handouts')+`${crumbs([['講義管理','#/admin/handouts'],[isNew?'新增講義':esc(h.title),'']])}<h1>${isNew?'新增講義':'編輯講義'}</h1>
+ <div class="card form"><div class="fgrid"><label>講義名稱<input class="inp" id="ht" value="${esc(h.title)}" placeholder="例如：修辭——譬喻法"></label><label>代號（英文）<input class="inp" id="hid" value="${esc(h.id)}" placeholder="例如 chi-metaphor" ${isNew?'':'disabled'}></label>
+ <label>科目<select class="inp" id="hs">${Object.entries(SUBJECTS).map(([k,s])=>`<option value="${k}" ${k===h.subject?'selected':''}>${s.name}</option>`).join('')}</select></label><label>一句話說明<input class="inp" id="hd" value="${esc(h.desc||'')}"></label></div>
+ <div class="gpick">${GRADES.map(g=>`<label class="gp"><input type="checkbox" data-g="${g}" ${(h.grades||[]).includes(g)?'checked':''}>${g}</label>`).join('')}</div>
+ <label class="chk"><input type="checkbox" id="hp" ${h.published!==false?'checked':''}> 公開給學生</label></div>
+ <div class="tb" id="tb">${[['h2','大標題'],['h3','小標題'],['p','內文'],['b','<b>粗體</b>'],['mark','<mark>螢光筆</mark>'],['ul','• 項目'],['ol','1. 編號'],['box','重點框'],['table','表格'],['img','圖片'],['hr','分隔線'],['clear','清除格式'],['src','HTML 原始碼']].map(([k,t])=>`<button class="btn small" data-c="${k}" type="button">${t}</button>`).join('')}</div>
+ <div class="editor doc" id="ed" contenteditable="true">${sanitize(h.html)}</div><textarea id="edsrc" hidden style="min-height:420px" spellcheck="false"></textarea>
+ <div class="savebar"><button class="btn main" id="hsave">💾 儲存</button>${isNew?'':`<a class="btn" href="#/read/${encodeURIComponent(h.id)}">看學生畫面</a><button class="btn danger" id="hdel">刪除講義</button>`}<span id="hmsg" class="cap"></span></div>`;
+ const ed=$('ed'),es=$('edsrc');const exec=(c,v)=>{ed.focus();document.execCommand(c,false,v)};
+ $('tb').querySelectorAll('[data-c]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=async()=>{const c=b.dataset.c;
+  if(c==='src'){src=!src;if(src){es.value=ed.innerHTML;es.hidden=false;ed.hidden=true}else{ed.innerHTML=sanitize(es.value);es.hidden=true;ed.hidden=false}return}if(src)return;
+  if(['h2','h3','p'].includes(c))exec('formatBlock',c);else if(c==='b')exec('bold');else if(c==='ul')exec('insertUnorderedList');else if(c==='ol')exec('insertOrderedList');else if(c==='hr')exec('insertHTML','<hr>');else if(c==='clear')exec('removeFormat');
+  else if(c==='mark'){const t=String(getSelection());exec('insertHTML',`<mark>${esc(t||'重點')}</mark>`)}
+  else if(c==='box'){const t=String(getSelection());exec('insertHTML',`<div class="box"><b>重點</b><p>${esc(t||'在這裡寫重點')}</p></div><p></p>`)}
+  else if(c==='table')exec('insertHTML','<table><tr><th>項目</th><th>說明</th><th>例子</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table><p></p>');
+  else if(c==='img'){const r=await modal('<h3>插入圖片</h3><p class="cap">貼上圖片網址（例如放在 GitHub 的圖片網址）。</p><input class="inp" style="width:100%" placeholder="https://...">',[{t:'取消'},{t:'插入',main:1}]);if(r.i===1&&r.v.trim()){ed.focus();exec('insertHTML',`<img src="${esc(r.v.trim())}" alt="">`)}}}});
+ $('hsave').onclick=async()=>{const H={id:isNew?$('hid').value.trim():h.id,subject:$('hs').value,grades:[...main.querySelectorAll('[data-g]:checked')].map(x=>x.dataset.g),title:$('ht').value.trim(),desc:$('hd').value.trim(),html:sanitize(src?es.value:ed.innerHTML),published:$('hp').checked};
+  const err=[];if(!/^[A-Za-z0-9_-]+$/.test(H.id))err.push('代號只能用英文、數字、- 和 _');if(BUILTIN.some(b=>b.id===H.id))err.push('代號和互動講義重複');if(!H.title)err.push('缺少講義名稱');if(!H.grades.length)err.push('至少選一個學期');
+  if(err.length){$('hmsg').innerHTML=`<span class="err">${err.join('；')}</span>`;return}
+  $('hsave').disabled=true;try{await STORE.saveHandout(H);INDEX=null;curReader=null;toast('已儲存');if(isNew)location.hash='#/admin/handout/'+encodeURIComponent(H.id);else $('hsave').disabled=false}catch(e){$('hmsg').innerHTML=`<span class="err">${esc(e.message)}</span>`;$('hsave').disabled=false}};
+ if($('hdel'))$('hdel').onclick=async()=>{if(await confirmBox(`刪除「${esc(h.title)}」？`,'無法復原。','刪除',true)){await STORE.deleteHandout(h.id);INDEX=null;location.hash='#/admin/handouts'}}}
+/* ----- settings ----- */
+async function admSettings(){const fb=STORE.mode==='firebase';
+ main.innerHTML=adminNav('settings')+`<h1>設定</h1>
+ <div class="card"><h3>目前模式：${fb?'✅ Firebase（全班共用）':'⚠️ 示範模式（只存在這台裝置）'}</h3>${fb?`<p>老師帳號：${(CFG.teachers||[]).map(esc).join('、')}</p><button class="btn small" id="alo">登出老師帳號</button>`:'<p>依照 README 的步驟建立 Firebase 專案、把設定貼到 <code>config.js</code> 後，學生的資料就會集中到你的後台。</p>'}</div>
+ <div class="card" style="margin-top:14px"><h3>📁 GitHub 內容</h3><p class="cap">講義 ${BUILTIN.length} 份、練習 ${FILESETMETA.length} 份${CONTENT_TIME?'・最後更新 '+new Date(CONTENT_TIME).toLocaleString('zh-TW'):''}</p>${CONTENT_WARN.length?`<p style="color:var(--bad);font-weight:700">⚠ 有 ${CONTENT_WARN.length} 個檔案需要修正：</p><ul>${CONTENT_WARN.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'<p>✔ 所有檔案格式都正確。</p>'}</div>
+ <div class="card" style="margin-top:14px"><h3>學生網址</h3><p><code>${esc(location.origin+location.pathname)}</code></p><p class="cap">直接開某份題組：<code>${esc(location.origin+location.pathname)}#/set/題組代號</code></p><p class="cap">老師後台：<code>${esc(location.origin+location.pathname)}#/admin</code></p></div>
+ ${fb?'':'<div class="card" style="margin-top:14px"><h3>清除示範資料</h3><p class="cap">把這台裝置上的示範資料（學生、成績、題目）全部清掉，回到初始狀態。</p><button class="btn danger" id="rdemo">清除示範資料</button></div>'}`;
+ if($('alo'))$('alo').onclick=async()=>{await STORE.adminLogout();location.hash='#/'};
+ /* 範例匯入已移除 */
+ if($('rdemo'))$('rdemo').onclick=async()=>{if(await confirmBox('清除所有示範資料？','無法復原。','清除',true)){await STORE.resetDemo();location.hash='#/';location.reload()}}}
+
+/* ================= boot ================= */
+(async()=>{main.innerHTML='<p class="cap">載入中…</p>';
+ await loadContent();
+ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});try{if(CFG.firebase&&CFG.firebase.apiKey){if(!window.FB)throw new Error('讀不到 firebase.js，請確認它有上傳到 GitHub。');STORE=new FirebaseStore(CFG)}else STORE=new LocalStore(SEED);await STORE.init()}
+ catch(e){main.innerHTML=`<div class="card"><h3 class="err">無法連線到資料庫</h3><p>${esc(e.message||e)}</p><p class="cap">請檢查 config.js 的設定，以及 Firebase 是否已啟用「匿名登入」。</p></div>`;return}
+ if(STORE.mode==='local')$('demoTag').hidden=false;
+ if(STORE.sid){try{ME=await STORE.loadMe()}catch(e){ME=null}if(!ME)STORE.logout()}
+ renderWho();route()})();
+
+/* ===== 安裝成 App 的提示 ===== */
+(()=>{const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;let dismissed=false;try{dismissed=localStorage.getItem('installHint')==='no'}catch(e){}if(dismissed)return;
+ let deferred=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const show=html=>{if(document.getElementById('inst'))return;const d=document.createElement('div');d.id='inst';d.className='inst';d.innerHTML=html+'<button class="ib x" aria-label="關閉">✕</button>';document.body.appendChild(d);d.querySelector('.x').onclick=()=>{d.remove();try{localStorage.setItem('installHint','no')}catch(e){}};const b=d.querySelector('[data-inst]');if(b)b.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;d.remove()}};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show('<div><b>📲 把會考複習站裝到主畫面</b><span>像 App 一樣，一點就開</span></div><button class="btn main small" data-inst>安裝</button>')});
+ if(ios&&location.protocol==='https:')setTimeout(()=>show('<div><b>📲 加到主畫面，像 App 一樣使用</b><span>點下方 <b>分享</b> 按鈕 <span class="shr">⬆︎</span>，再選「<b>加入主畫面</b>」</span></div>'),1500);})();
+
+
+}
+</script>
+</body>
+</html>
