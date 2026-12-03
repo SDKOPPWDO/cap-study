@@ -124,16 +124,7 @@ for (const f of listFiles('練習')) {
   if (h) s.handout = h.id;
   delete s.handoutName;
   // 分段（【基礎】【進階】【困難】）：每段是一份小練習，學生可以自己選先做哪段
-  const secs = [...new Set(s.questions.map(q => q._sec))];
-  if (secs.length > 1 || secs[0]) {
-    secs.forEach((name, k) => {
-      const qs = s.questions.filter(q => q._sec === name).map(q => { const c = { ...q }; delete c._sec; return c; });
-      const lv = SECLVG(name);
-      sets.push({ ...s, id: s.id + '-' + (k + 1), title: s.title + '・' + (name || '其他'), group: s.id, groupTitle: s.title, part: name || '其他', partNo: k + 1, partLevel: lv, questions: qs, count: qs.length,
-        description: `${name || '其他'} ${qs.length} 題`, topics: Object.fromEntries(Object.entries(s.topics).filter(([t]) => qs.some(q => q.topic === t))) });
-    });
-    continue;
-  }
+  // 【基礎】【進階】【困難】只決定每題的難度（題號方格的顏色），整份還是一份試卷
   s.questions.forEach(q => delete q._sec);
   s.count = s.questions.length;
   s.description = s.description || `共 ${s.count} 題`;
