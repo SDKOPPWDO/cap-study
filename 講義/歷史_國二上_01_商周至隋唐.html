@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta name="description" content="封建與郡縣、選才制度、民族融合與文化交流"><script>try{localStorage.setItem("hist2-tab","0")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>會考歷史互動教室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* (history: 中國與東亞史) VOICE everyday learning: calm, exact, encouraging
+   IDEA a history notebook: maps you can replay, a timeline you can scrub, cards you can sort
+   PICTURE animated voyage map; Taiwan map that changes with the year; alliance board; lane timelines with a year cursor
+   COLOUR paper white, graphite ink; one colour per power (Portugal green, Spain crimson, Netherlands orange, Zheng violet, Qing blue); highlighter yellow for answers
+   TYPE Noto Sans TC for words, Inter Tight for years
+   LAYOUT laptop: controls + large picture side by side, then detail cards, then games and practice; phone: picture first, wide timelines scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#121417);--paper:light-dark(#ffffff,#1b1e22);--ink:light-dark(#1b1d21,#eeece6);--soft:light-dark(#62666d,#a7abb2);--grid:light-dark(#e6ebf0,#262c33);--line:light-dark(#dcdcd4,#30353c);--hl:light-dark(#ffe14a,#6f5c00);--ok:light-dark(#18864a,#4fd18a);--no:light-dark(#d7261e,#ff6b61);--tint:light-dark(#f7f7f2,#22262b);--sea:light-dark(#eaf1f7,#18222c);--land:light-dark(#e9e4d6,#3a3a34);--landL:light-dark(#b9b09a,#5d5b52);
+--pt:light-dark(#21874b,#5fd18e);--es:light-dark(#c0283c,#ff7d8c);--nl:light-dark(#d86a00,#ffab4d);--zh:light-dark(#7446b0,#b994ee);--qg:light-dark(#1f56d8,#86a8ff);--jp:light-dark(#b3245e,#ff86b4);--en:light-dark(#2458c9,#8aaeff);--ce:light-dark(#c62d1f,#ff7c70);--neu:light-dark(#9a9da3,#6e737a);--new:light-dark(#178a7a,#5fd3c1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.n{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:26px 0 0}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:900}
+.lede{color:var(--soft);margin:6px 0 18px;font-size:15px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:700;font-size:15px;padding:9px 16px;min-height:46px;border:0;border-radius:12px 12px 0 0;background:transparent;color:var(--soft);cursor:pointer;line-height:1.25;text-align:left}
+.tab small{display:block;font:600 11px "Inter Tight",sans-serif;opacity:.8}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--qg);outline-offset:2px}
+.sheet{background:var(--paper);border-radius:0 16px 16px 16px;padding:clamp(16px,2.4vw,28px);margin-bottom:40px}
+.panel[hidden]{display:none}
+.sec{margin-top:30px;padding-top:22px;border-top:2px solid var(--ink)}
+.sec:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:clamp(21px,2.4vw,26px);margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 6px}
+.intro{color:var(--soft);margin:0 0 14px;font-size:15px}
+.top{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:22px;align-items:start}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.fig{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--sea)}
+.fig svg{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.scroll svg{display:block;width:100%;min-width:780px;height:auto}
+svg text{font-family:"Inter Tight","Noto Sans TC",sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text:not([fill]){fill:var(--ink)}
+.sea text{stroke:var(--sea)}
+.btn{font:inherit;font-weight:700;font-size:15px;padding:7px 15px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.3}
+.btn:hover{border-color:var(--ink)}
+.btn.on,.btn.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips .btn{font-size:14px;padding:6px 13px}
+.cap{font-size:13px;color:var(--soft);margin:8px 0 0}
+.card{border-radius:12px;background:var(--tint);padding:12px 16px;margin-top:12px}
+.card .yr{font:800 30px/1.1 "Inter Tight";margin:2px 0 6px}
+.card dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 10px;margin:6px 0 0;font-size:15px}
+.card dt{color:var(--soft);font-weight:700}
+.card dd{margin:0}
+.key{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:800}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;--c:var(--ink);--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--grid) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--grid) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper);border:4px solid var(--c);margin-top:-8px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--c)}
+.slab{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.slab .n{font-size:26px;font-weight:800}
+/* routes */
+.route{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s ease-in-out,opacity .3s}
+.route.hide{stroke-dashoffset:1;transition:none}
+.dim{opacity:.18}
+.flow{stroke-dasharray:7 7;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+/* lanes table */
+.lanecard{display:grid;gap:8px;margin-top:12px}
+.lc{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:8px 12px;border-radius:10px;background:var(--tint);font-size:15px}
+.lc b{font-size:14px}
+.lc .n{font-weight:800}
+.lc.now{box-shadow:inset 4px 0 0 var(--ink)}
+/* matrix */
+.mx{width:100%;border-collapse:collapse;font-size:15px}
+.mx th,.mx td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.mx thead th{background:var(--tint);font-size:14px}
+.mx tbody th{width:6.5em;background:var(--tint);font-size:14px}
+.mx td.cov{cursor:pointer;background:repeating-linear-gradient(135deg,var(--tint) 0 8px,var(--paper) 8px 16px);color:transparent;user-select:none}
+.mx td.cov::after{content:"點我看";color:var(--soft);font-size:13px}
+.mx td.cov *{visibility:hidden}
+.mx .em{font-weight:800;background:linear-gradient(transparent 58%,var(--hl) 58%)}
+.mxwrap{overflow-x:auto}
+.mxwrap .mx{min-width:640px}
+/* spectrum */
+.spec{position:relative;height:112px;margin-left:50px!important;margin-right:50px!important;margin:10px 0 0}
+.spec .axis{position:absolute;left:0;right:0;top:56px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--grid),var(--qg))}
+.spec .pt{position:absolute;top:0;transform:translateX(-50%);text-align:center;font:inherit;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:0;min-width:88px}
+.spec .pt b{display:block;font-size:15px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper)}
+.spec .pt.on b{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.spec .pt i{display:block;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);margin:10px auto 0}
+.spec .ends{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:c}
+.ch{font:inherit;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:10px 12px;cursor:pointer;position:relative}
+.ch b{display:block;font-size:13px;color:var(--soft)}
+.ch span{font-weight:800;font-size:16px;line-height:1.4}
+.ch.on{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--ce)}
+.ch:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-weight:900;color:var(--soft)}
+/* sorter */
+.sitem{font-size:22px;font-weight:900;padding:18px 16px;border-radius:12px;background:var(--tint);text-align:center;margin:10px 0}
+.bins{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr))!important}
+.bin{border:1.5px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:70px}
+.bin h4{margin:0 0 6px;font-size:14px}
+.bin .pc{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0;background:var(--tint)}
+.bin .pc.ok{box-shadow:inset 0 0 0 1.5px var(--ok)}
+.bin .pc.no{box-shadow:inset 0 0 0 1.5px var(--no);text-decoration:line-through}
+.fb{font-weight:800;font-size:16px;margin:8px 0 2px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+/* order game */
+.ord{display:grid;gap:8px;margin-top:10px}
+.oi{font:inherit;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:52px}
+.oi .num{width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);font:800 15px/26px "Inter Tight";text-align:center}
+.oi.set .num{border:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+.oi .y{font:800 15px "Inter Tight";color:var(--soft)}
+.oi.ok{border-color:var(--ok)}.oi.no{border-color:var(--no)}
+/* quiz */
+.lv{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;color:#fff;margin-right:8px;vertical-align:2px}
+.lv1{background:#3f8f2f}.lv2{background:#c47f00}.lv3{background:#c0245a}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.score{font-size:14px;color:var(--soft)}
+.score .n{font-size:18px;color:var(--ink);font-weight:800}
+.qline{font-size:18px;font-weight:700;margin:14px 0 8px;line-height:1.75}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:48px;display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline}
+.opt b{font-family:"Inter Tight"}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 8%,var(--paper))}
+.qbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sol{border-left:4px solid var(--hl);padding:4px 0 4px 14px;margin-top:8px}
+.tip{margin-top:8px;padding:10px 14px;border-radius:10px;background:var(--tint);font-size:15px}
+.tip b{color:var(--no)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+@media(max-width:880px){.top,.two{grid-template-columns:minmax(0,1fr)}.top .figcol{order:-1}.chain{grid-template-columns:minmax(0,1fr)}.ch:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px;transform:none}.chain{gap:22px}}
+@media(max-width:600px){.sheet{border-radius:0 0 16px 16px}.qline{font-size:17px}.tab{font-size:14px;padding:8px 11px}.card dl{grid-template-columns:4.5em minmax(0,1fr)}.lc{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>會考歷史互動教室</h1>
+<p class="lede">中國與東亞史三大段：看制度圖、拉年代、排順序、分類線索，每題練習都附解析。</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t0" aria-controls="p0">商周至隋唐<small>封建 → 中央集權 → 民族融合</small></button>
+<button class="tab" role="tab" id="t1" aria-controls="p1">宋元變革<small>近世社會・多國並立</small></button>
+<button class="tab" role="tab" id="t2" aria-controls="p2">明清與晚清<small>帝國統治・經貿・外力衝擊</small></button>
+<button class="tab" role="tab" id="t3" aria-controls="p3">總年表<small>商 → 清一次看</small></button>
+</div>
+</header>
+<div class="sheet">
+
+<!-- ========== 0 商周至隋唐 ========== -->
+<section class="panel" id="p0" role="tabpanel" aria-labelledby="t0">
+<div class="sec">
+<h2>從封建到郡縣：權力怎麼分？</h2>
+<p class="intro">切換三個時期，看權力從「層層分封、世代相傳」變成「皇帝任命、隨時調動」。</p>
+<div class="top">
+<div>
+<div class="chips" id="fjBtns"></div>
+<div class="card" id="fjCard"></div>
+</div>
+<div class="figcol"><div class="fig" style="background:var(--paper)"><svg id="fj" viewBox="0 0 700 400" role="img" aria-label="封建與郡縣制度圖"></svg></div>
+<div class="legend"><span><i style="background:var(--nl)"></i>世襲（依血緣）</span><span><i style="background:var(--qg)"></i>由皇帝任命（不世襲）</span></div></div>
+</div>
+<div class="mxwrap" style="margin-top:16px"><table class="mx" id="fjMx"></table></div>
+</div>
+<div class="sec">
+<h2>年代軸：從商到唐</h2>
+<p class="intro">拉動年代，看那個時代的制度和民族、文化交流。點圓點可以直接跳到那一年。</p>
+<div class="slab"><span>年代</span><span class="n" id="aY"></span></div>
+<input type="range" id="aR" min="-1600" max="910" step="1" aria-label="年代">
+<div class="scroll"><svg id="aL" viewBox="0 0 1000 240"></svg></div>
+<div class="card" id="aDyn"></div>
+<div class="lanecard" id="aC"></div>
+</div>
+<div class="sec">
+<h2>文化交流網</h2>
+<p class="intro">切換漢代和唐代，看東西往來的路線和交換的東西。</p>
+<div class="chips" id="exBtns"></div>
+<div class="two" style="margin-top:12px">
+<div class="fig" style="background:var(--paper)"><svg id="ex" viewBox="0 0 640 380" role="img" aria-label="文化交流示意圖"></svg></div>
+<div class="card" id="exCard" style="margin-top:0"></div>
+</div>
+</div>
+<div class="sec">
+<h2>哪一個朝代？</h2>
+<p class="intro">看到制度或事件，判斷它屬於哪一個時期。</p>
+<div class="box" id="sortA"></div>
+</div>
+<div class="sec"><h2>年代排序挑戰</h2><p class="intro">依發生先後，依序點四個事件。</p><div class="box" id="ordA"></div></div>
+<div class="sec"><div class="box" id="quizA"></div></div>
+</section>
+
+<!-- ========== 1 宋元 ========== -->
+<section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+<div class="sec">
+<h2>唐的城市 vs. 宋的城市</h2>
+<p class="intro">宋代被稱為「近世」的開端，城市最看得出來。切換朝代和白天、夜晚比較。</p>
+<div class="top">
+<div>
+<div class="chips" id="cityBtns"></div>
+<div class="chips" id="dayBtns" style="margin-top:8px"></div>
+<div class="card" id="cityCard"></div>
+</div>
+<div class="figcol"><div class="fig" style="background:var(--paper)"><svg id="city" viewBox="0 0 640 420" role="img" aria-label="唐宋城市比較示意圖"></svg></div>
+<p class="cap">示意圖：只表現城市結構，不是實際地圖。</p></div>
+</div>
+</div>
+<div class="sec">
+<h2>經濟重心南移：三波北人南遷</h2>
+<p class="intro">每一次北方大亂，都有大批人口帶著技術往南走。按步驟看經濟重心怎麼移動。</p>
+<div class="top">
+<div><div class="chips" id="sBtns"></div><div class="card" id="sCard"></div></div>
+<div class="figcol"><div class="fig" style="background:var(--paper)"><svg id="south" viewBox="0 0 640 380" role="img" aria-label="經濟重心南移示意圖"></svg></div></div>
+</div>
+<div class="card"><h3>宋代經濟亮點</h3><div class="chips" id="sgChips"></div><p id="sgTxt" style="margin:8px 0 0"></p></div>
+</div>
+<div class="sec">
+<h2>多國並立：拉動年代看誰同時存在</h2>
+<p class="intro">宋朝從來不是唯一的政權。拉動年代，看遼、西夏、金、蒙古和宋的關係。</p>
+<div class="top">
+<div>
+<div class="slab"><span>年代</span><span class="n" id="bY"></span></div>
+<input type="range" id="bR" min="960" max="1370" step="1" aria-label="年代">
+<div class="chips" id="bJump"></div>
+</div>
+<div class="figcol"><div class="fig" style="background:var(--paper)"><svg id="board" viewBox="0 0 640 440" role="img" aria-label="宋元多國並立示意圖"></svg></div>
+<p class="cap">示意圖：方塊位置只表示大致方位。箭頭表示歲幣、進攻等關係。</p></div>
+</div>
+<div class="card" id="bCard"></div>
+</div>
+<div class="sec">
+<h2>是哪一個政權？</h2>
+<p class="intro">遼、西夏、金、元常常被混在一起考。看到線索，分分看。</p>
+<div class="box" id="sortB"></div>
+</div>
+<div class="sec"><h2>年代排序挑戰</h2><p class="intro">依發生先後，依序點四個事件。</p><div class="box" id="ordB"></div></div>
+<div class="sec"><div class="box" id="quizB"></div></div>
+</section>
+
+<!-- ========== 2 明清與晚清 ========== -->
+<section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<div class="sec">
+<h2>皇權越來越集中：中央制度比一比</h2>
+<p class="intro">切換唐、明、清，看皇帝和六部之間隔了誰。</p>
+<div class="top">
+<div><div class="chips" id="orgBtns"></div><div class="card" id="orgCard"></div></div>
+<div class="figcol"><div class="fig" style="background:var(--paper)"><svg id="org" viewBox="0 0 640 400" role="img" aria-label="中央制度示意圖"></svg></div></div>
+</div>
+</div>
+<div class="sec">
+<h2>朝貢體系：以中國為中心的天下秩序</h2>
+<p class="intro">點圈圈裡的國家，看它和明清的關係。</p>
+<div class="two">
+<div><div class="fig" style="background:var(--paper)"><svg id="trib" viewBox="0 0 600 430" role="img" aria-label="朝貢體系示意圖"></svg></div><p class="cap">深色內圈：中國　淺色圈：朝貢國　虛線：時有往來（日本）　圈外：限定地點互市（西洋）</p></div>
+<div class="card" id="tribCard" style="margin-top:0"></div>
+</div>
+</div>
+<div class="sec">
+<h2>明清年代軸：統治、經貿、中西交流</h2>
+<p class="intro">拉動年代，看三條線同時發生的事。</p>
+<div class="slab"><span>年代</span><span class="n" id="mY"></span></div>
+<input type="range" id="mR" min="1360" max="1850" step="1" aria-label="年代">
+<div class="scroll"><svg id="mL" viewBox="0 0 1000 240"></svg></div>
+<div class="lanecard" id="mC"></div>
+</div>
+<div class="sec">
+<h2>晚清：外力衝擊與變遷</h2>
+<p class="intro">外國打進來，清朝怎麼回應？社會和文化又怎麼變？</p>
+<div class="slab"><span>年代</span><span class="n" id="qY"></span></div>
+<input type="range" id="qR" min="1838" max="1914" step="1" aria-label="年代">
+<div class="scroll"><svg id="qL" viewBox="0 0 1000 240"></svg></div>
+<div class="lanecard" id="qC"></div>
+</div>
+<div class="sec">
+<h2>改革光譜：從學技術到推翻帝制</h2>
+<p class="intro">晚清學西方，一步一步往深處走。點每一個點看內容與結果。</p>
+<div class="spec" id="spec"></div>
+<div class="card" id="specCard"></div>
+</div>
+<div class="sec">
+<h2>四大條約比一比</h2>
+<p class="intro">先按「遮住答案」自己回想，再點格子對答案。<span class="em">黃底</span>是會考最常考的內容。</p>
+<div class="chips"><button class="btn" id="mxHide">遮住答案</button><button class="btn" id="mxShow">全部顯示</button></div>
+<div class="mxwrap" style="margin-top:12px"><table class="mx" id="mx"></table></div>
+</div>
+<div class="sec">
+<h2>明朝、清前期，還是晚清？</h2>
+<p class="intro">看到線索，判斷是哪一個時期。</p>
+<div class="box" id="sortC"></div>
+</div>
+<div class="sec"><h2>年代排序挑戰</h2><p class="intro">依發生先後，依序點四個事件。</p><div class="box" id="ordC"></div></div>
+<div class="sec"><div class="box" id="quizC"></div></div>
+</section>
+
+<!-- ========== 3 總年表 ========== -->
+<section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+<div class="sec">
+<h2>總年表：商到清</h2>
+<p class="intro">三千多年放在同一條軸上，看制度怎麼演變、對外交流怎麼變化。</p>
+<div class="slab"><span>年代</span><span class="n" id="zY"></span></div>
+<input type="range" id="zR" min="-1600" max="1912" step="1" aria-label="年代">
+<div class="scroll"><svg id="zL" viewBox="0 0 1000 240"></svg></div>
+<div class="card" id="zDyn"></div>
+<div class="lanecard" id="zC"></div>
+</div>
+<div class="sec"><h2>綜合排序挑戰</h2><p class="intro">三大段的事件混在一起，依先後順序點四個。</p><div class="box" id="ordZ"></div></div>
+</section>
+
+</div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickLv=()=>{const r=Math.random();return r<.6?1:r<.85?2:3};
+const setRange=r=>r.style.setProperty('--p',((+r.value-+r.min)/(+r.max-+r.min)*100)+'%');
+const fy=y=>y<0?'前'+(-y):''+y;
+const LV=['','基礎','進階','困難'];
+const SVGNS='http://www.w3.org/2000/svg';
+function cr(P,closed){/* catmull-rom → bezier */const n=P.length;if(n<2)return'';const g=i=>closed?P[(i+n)%n]:P[Math.max(0,Math.min(n-1,i))];let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;const m=closed?n:n-1;for(let i=0;i<m;i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d+(closed?'Z':'')}
+const arrowDefs=(cols)=>`<defs>${cols.map(c=>`<marker id="ar-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--${c})"/></marker>`).join('')}</defs>`;
+
+/* ---------- quiz engine (choices from handout) ---------- */
+function Quiz(box,title,Q){let sc=0,tot=0,lvSel='r';const pool={1:[],2:[],3:[]};
+ const refill=l=>pool[l]=shuffle(Q[l]);
+ box.innerHTML=`<div class="qhead"><div><h2>${title}</h2><p class="cap" style="margin-top:0">「隨機」依 60% 基礎、25% 進階、15% 困難出題，同一級題目做完一輪才會重複。作答後顯示解析。</p></div><div class="score">答對 <span class="n" data-sc>0</span> ／ 作答 <span class="n" data-tot>0</span></div></div>
+ <div class="chips"><button class="btn on" data-l="r">隨機</button><button class="btn" data-l="1">基礎</button><button class="btn" data-l="2">進階</button><button class="btn" data-l="3">困難</button></div><div data-body></div>`;
+ const body=box.querySelector('[data-body]');
+ box.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lvSel=b.dataset.l;box.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b));next()}));
+ function next(){const lv=lvSel==='r'?pickLv():+lvSel;if(!pool[lv].length)refill(lv);const[q,ch,ex]=pool[lv].pop();
+  const order=shuffle([0,1,2,3]);let done=false;
+  body.innerHTML=`<p class="qline"><span class="lv lv${lv}">${LV[lv]}</span>${q}</p><div class="opts">${order.map((k,i)=>`<button class="opt" data-k="${k}"><b>(${'ABCD'[i]})</b><span>${ch[k]}</span></button>`).join('')}</div><div class="qbar"><button class="btn" data-sh>直接看解析</button><button class="btn main" data-nx>下一題 →</button></div><div data-out aria-live="polite"></div>`;
+  const reveal=(k)=>{if(done)return;done=true;tot++;const ok=k===0;if(ok)sc++;box.querySelector('[data-sc]').textContent=sc;box.querySelector('[data-tot]').textContent=tot;
+   body.querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;if(kk===0)b.classList.add('ok');else if(kk===k)b.classList.add('no')});
+   const letter='ABCD'[order.indexOf(0)];
+   body.querySelector('[data-out]').innerHTML=`${k<0?'':`<p class="fb ${ok?'ok':'no'}">${ok?'答對了！':'還差一點，看看解析：'}</p>`}<div class="sol"><p style="margin:4px 0"><b>答案：</b><span class="key">(${letter}) ${ch[0]}</span></p><p style="margin:4px 0">${ex}</p></div>`};
+  body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>reveal(+b.dataset.k));
+  body.querySelector('[data-sh]').onclick=()=>{if(done)return;done=true;body.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===0)b.classList.add('ok')});const letter='ABCD'[order.indexOf(0)];body.querySelector('[data-out]').innerHTML=`<div class="sol"><p style="margin:4px 0"><b>答案：</b><span class="key">(${letter}) ${ch[0]}</span></p><p style="margin:4px 0">${ex}</p></div>`};
+  body.querySelector('[data-nx]').onclick=next}
+ next()}
+
+/* ---------- sorter ---------- */
+function Sorter(box,bins,items){let q=[],i=0,ok=0;const placed=bins.map(()=>[]);
+ function start(){q=shuffle(items);i=0;ok=0;placed.forEach(p=>p.length=0);render()}
+ function render(){const done=i>=q.length;const it=q[i];
+  box.innerHTML=`<div class="qhead"><p class="cap" style="margin:0">第 <span class="n">${Math.min(i+1,q.length)}</span> ／ ${q.length} 個</p><div class="score">答對 <span class="n">${ok}</span></div></div>
+  ${done?`<p class="fb ok">全部分完了！答對 ${ok} ／ ${q.length}。</p><button class="btn main" data-re>再玩一次</button>`:`<div class="sitem">${it[0]}</div><div class="chips">${bins.map((b,k)=>`<button class="btn" data-b="${k}">${b}</button>`).join('')}</div><div data-fb aria-live="polite"></div>`}
+  <div class="bins" >${bins.map((b,k)=>`<div class="bin"><h4>${b}</h4>${placed[k].map(([t,g])=>`<span class="pc ${g?'ok':'no'}">${t}</span>`).join('')}</div>`).join('')}</div>`;
+  if(done){box.querySelector('[data-re]').onclick=start;return}
+  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b,good=k===it[1];if(good)ok++;placed[it[1]].push([it[0],good]);
+   box.querySelectorAll('[data-b]').forEach(x=>{x.disabled=true;if(+x.dataset.b===it[1])x.classList.add('on')});
+   box.querySelector('[data-fb]').innerHTML=`<p class="fb ${good?'ok':'no'}">${good?'對！':'不對，應該是「'+bins[it[1]]+'」。'}</p><p style="margin:2px 0 8px">${it[2]}</p><button class="btn main" data-nx>${i+1<q.length?'下一個 →':'看結果'}</button>`;
+   box.querySelector('[data-nx]').onclick=()=>{i++;render()};
+   /* update bins live */const binsEl=box.querySelectorAll('.bin');binsEl[it[1]].insertAdjacentHTML('beforeend',`<span class="pc ${good?'ok':'no'}">${it[0]}</span>`)})}
+ start()}
+
+/* ---------- order game ---------- */
+function Order(box,pool){let set=[],picked=[];
+ function deal(){let tries=0;do{set=shuffle(pool).reduce((a,e)=>{if(a.length<4&&a.every(x=>Math.abs(x[0]-e[0])>=1&&x[0]!==e[0]))a.push(e);return a},[]);tries++}while(set.length<4&&tries<20);picked=[];render()}
+ function render(){const done=picked.length===set.length;const sorted=set.slice().sort((a,b)=>a[0]-b[0]);
+  box.innerHTML=`<div class="ord">${set.map((e,k)=>{const p=picked.indexOf(k);const st=done?(sorted.indexOf(e)===p?' ok':' no'):'';return`<button class="oi${p>=0?' set':''}${st}" data-k="${k}" ${done?'disabled':''}><span class="num">${p>=0?p+1:''}</span><span>${e[1]}</span><span class="y">${done?fy(e[0]):''}</span></button>`}).join('')}</div>
+  <div data-out aria-live="polite"></div><div class="qbar"><button class="btn" data-rs>重排</button><button class="btn main" data-nw>換一組</button></div>`;
+  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,p=picked.indexOf(k);if(p>=0)picked.splice(p,1);else picked.push(k);render()});
+  box.querySelector('[data-rs]').onclick=()=>{picked=[];render()};box.querySelector('[data-nw]').onclick=deal;
+  if(done){const right=picked.every((k,p)=>sorted.indexOf(set[k])===p);box.querySelector('[data-out]').innerHTML=`<p class="fb ${right?'ok':'no'}">${right?'順序完全正確！':'順序有誤，正確是：'}</p>${right?'':`<p style="margin:2px 0">${sorted.map(e=>`<span class="n" style="font-weight:800">${fy(e[0])}</span> ${e[1]}`).join('　→　')}</p>`}`}}
+ deal()}
+
+/* ---------- lane timeline ---------- */
+function Lanes(svg,cfg){/* cfg: from,to,step,lanes:[name],ev:[[y,lane,label,desc,col?,y2?]],bands:[[a,b,lane,label,col]],onPick */
+ const W=1000,L=118,R=20,T=30,LH=cfg.lh||70,H=T+cfg.lanes.length*LH+8;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const x=y=>L+(y-cfg.from)/(cfg.to-cfg.from)*(W-L-R);
+ return function draw(cur){let g='';
+  for(let y=Math.ceil(cfg.from/cfg.step)*cfg.step;y<=cfg.to;y+=cfg.step){g+=`<line x1="${x(y)}" x2="${x(y)}" y1="${T-4}" y2="${H-8}" stroke="var(--grid)"/><text x="${x(y)}" y="${T-10}" text-anchor="middle" font-size="12" fill="var(--soft)">${fy(y)}</text>`}
+  cfg.lanes.forEach((n,i)=>{const y0=T+i*LH;g+=`<rect x="0" y="${y0}" width="${W}" height="${LH}" fill="${i%2?'transparent':'var(--tint)'}" opacity=".7"/><text x="10" y="${y0+LH/2+5}" font-size="14" font-weight="800">${n}</text>`});
+  (cfg.bands||[]).forEach(([a,b,li,lab,col])=>{const y0=T+li*LH+8;g+=`<rect x="${x(a)}" y="${y0}" width="${x(b)-x(a)}" height="${LH-16}" rx="6" fill="${col}" opacity="${cur>=a&&cur<b?.9:.35}"/>${(x(b)-x(a))>lab.length*13.5+6?`<text x="${(x(a)+x(b))/2}" y="${y0+(LH-16)/2+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" style="stroke:none">${lab}</text>`:''}`});
+  /* label rows per lane */
+  const rows=cfg.lanes.map(()=>[[-1e9],[-1e9]]);
+  cfg.ev.slice().sort((a,b)=>a[0]-b[0]).forEach(e=>{const[y,li,lab,,col,y2]=e;const cx=x(y),y0=T+li*LH,mid=y0+LH/2,c=col||'var(--ink)';const past=y<=cur;
+   if(y2){g+=`<rect x="${cx}" y="${mid-4}" width="${Math.max(4,x(y2)-cx)}" height="8" rx="4" fill="${c}" opacity="${past?1:.35}"/>`}
+   g+=`<circle cx="${cx}" cy="${mid}" r="${past?6:5}" fill="${past?c:'var(--paper)'}" stroke="${c}" stroke-width="2.5" data-y="${y}" style="cursor:pointer"><title>${fy(y)} ${lab}</title></circle>`;
+   const w=lab.length*12.5+8;const r=rows[li];let k=-1;for(let j=0;j<2;j++){if(r[j][0]+4<cx-w/2){k=j;break}}
+   if(k>=0){r[k][0]=cx+w/2;const ty=k===0?mid-12:mid+22;g+=`<text x="${cx}" y="${ty}" text-anchor="middle" font-size="12.5" font-weight="${past?700:500}" fill="${past?'var(--ink)':'var(--soft)'}" data-y="${y}" style="cursor:pointer">${lab}</text>`}});
+  g+=`<line x1="${x(cur)}" x2="${x(cur)}" y1="${T-2}" y2="${H-6}" stroke="var(--ink)" stroke-width="2"/><rect x="${x(cur)-30}" y="${H-22}" width="60" height="18" rx="9" fill="var(--ink)"/><text x="${x(cur)}" y="${H-9}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--paper)" style="stroke:none">${fy(cur)}</text>`;
+  svg.innerHTML=g;svg.querySelectorAll('[data-y]').forEach(el=>el.addEventListener('click',()=>cfg.onPick(+el.dataset.y)))}}
+function laneCards(el,lanes,ev,cur){el.innerHTML=lanes.map((n,li)=>{const es=ev.filter(e=>e[1]===li&&e[0]<=cur).sort((a,b)=>a[0]-b[0]);const e=es[es.length-1];
+ if(!e)return`<div class="lc"><b>${n}</b><span style="color:var(--soft)">（這之前還沒有本表列出的事件）</span></div>`;
+ const ongoing=e[5]&&cur<=e[5];const recent=cur-e[0]<=3||ongoing;
+ return`<div class="lc${recent?' now':''}"><b>${n}</b><span><span class="n">${fy(e[0])}${e[5]?'–'+fy(e[5]):''}</span>　<b style="font-size:15px">${e[2]}</b>${e[3]?'：'+e[3]:''}${recent?'':` <span style="color:var(--soft);font-size:13px">（最近一件，已過 ${cur-e[0]} 年）</span>`}</span></div>`}).join('')}
+function slider(rid,yid,init,fn){const r=$(rid);const f=()=>{setRange(r);$(yid).textContent=fy(+r.value);fn(+r.value)};r.addEventListener('input',f);r.value=init;f();return v=>{r.value=v;f()}}
+
+/* ---------- tabs ---------- */
+const TABS=[0,1,2,3];
+function show(i){TABS.forEach(j=>{$('t'+j).setAttribute('aria-selected',i===j);$('p'+j).hidden=i!==j});try{localStorage.setItem('hist2-tab',i)}catch(e){}}
+TABS.forEach(i=>$('t'+i).addEventListener('click',()=>show(i)));
+const btnRow=(el,list,cur,fn)=>{el.innerHTML=list.map((t,i)=>`<button class="btn${i===cur?' on':''}" data-i="${i}">${t}</button>`).join('');el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fn(+b.dataset.i))};
+const box=(x,y,w,h,t,fill,txt,sub)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="10" fill="${fill}"/><text x="${x}" y="${y+(sub?-2:5)}" text-anchor="middle" font-size="15" font-weight="800" fill="${txt||'#fff'}" style="stroke:none">${t}</text>${sub?`<text x="${x}" y="${y+15}" text-anchor="middle" font-size="11.5" fill="${txt||'#fff'}" style="stroke:none;opacity:.9">${sub}</text>`:''}`;
+const ln=(x1,y1,x2,y2,c,dash,mk)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'var(--soft)'}" stroke-width="2.5" ${dash?'stroke-dasharray="6 5"':''} ${mk?`marker-end="url(#${mk})"`:''}/>`;
+const mkDef=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${c}"/></marker>`;
+
+/* ================= A: 商周至隋唐 ================= */
+const FJ=[
+ {n:'周：封建制度',draw(){const H='var(--nl)';let g='';
+   g+=box(350,45,150,46,'周天子',H,0,'天下共主');
+   [[140,'諸侯（魯）'],[350,'諸侯（齊）'],[560,'諸侯（晉）']].forEach(([x,t])=>{g+=ln(350,68,x,118);g+=box(x,140,140,44,t,H)});
+   [[80,'卿大夫'],[200,'卿大夫']].forEach(([x,t])=>{g+=ln(140,162,x,210);g+=box(x,230,100,40,t,H)});
+   [[80,'士'],[200,'士']].forEach(([x,t])=>{g+=ln(x,250,x,292);g+=box(x,310,70,36,t,H)});
+   g+=`<text x="420" y="230" font-size="14" font-weight="700">諸侯在封國內：</text><text x="420" y="252" font-size="14">・擁有土地、人民、軍隊</text><text x="420" y="274" font-size="14">・爵位由<tspan font-weight="800">嫡長子</tspan>繼承（宗法）</text><text x="420" y="296" font-size="14">・對天子：朝貢、出兵</text>`;
+   g+=`<rect x="20" y="350" width="660" height="36" rx="8" fill="var(--tint)"/><text x="350" y="373" text-anchor="middle" font-size="14" font-weight="700">東周後王室衰微 → 春秋諸侯爭霸、戰國互相兼併</text>`;return g},
+  card:'<h3>周：封建（分封）＋ 宗法</h3><dl><dt>怎麼分</dt><dd>天子把土地和人民分給宗室、功臣，層層分封</dd><dt>誰來當</dt><dd>依<span class="key">血緣</span>，嫡長子繼承（宗法制度）</dd><dt>弱點</dt><dd>諸侯世襲又有軍隊，王室衰弱後就無法控制</dd></dl>'},
+ {n:'秦：郡縣制度',draw(){const B='var(--qg)';let g='';
+   g+=box(350,45,170,46,'皇帝',B,0,'始皇帝，獨攬大權');
+   [[150,'丞相','行政'],[350,'太尉','軍事'],[550,'御史大夫','監察']].forEach(([x,t,s])=>{g+=ln(350,68,x,112);g+=box(x,132,120,42,t,B,0,s)});
+   g+=`<text x="40" y="190" font-size="13" fill="var(--soft)">地方</text>`;g+=ln(350,68,350,112,'transparent');
+   [[130,'郡（郡守）'],[350,'郡（郡守）'],[570,'郡（郡守）']].forEach(([x,t])=>{g+=`<path d="M350,70 C350,170 ${x},170 ${x},208" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4"/>`;g+=box(x,228,130,40,t,B)});
+   [[80,'縣'],[180,'縣'],[300,'縣'],[400,'縣'],[520,'縣'],[620,'縣']].forEach(([x,t],i)=>{const px=[130,130,350,350,570,570][i];g+=ln(px,248,x,288);g+=box(x,304,80,32,t+'（縣令）',B)});
+   g+=`<rect x="20" y="342" width="660" height="46" rx="8" fill="var(--tint)"/><text x="350" y="362" text-anchor="middle" font-size="14" font-weight="700">統一措施：書同文、車同軌、統一度量衡、統一貨幣</text><text x="350" y="381" text-anchor="middle" font-size="13" fill="var(--soft)">郡守、縣令由皇帝任免，不能世襲，可以隨時調動</text>`;return g},
+  card:'<h3>秦：皇帝制＋郡縣制</h3><dl><dt>怎麼分</dt><dd>全國分郡、郡下設縣，中央直接管理</dd><dt>誰來當</dt><dd>由<span class="key">皇帝任免</span>，不世襲</dd><dt>意義</dt><dd>建立中央集權的大一統國家，影響後代兩千年</dd></dl>'},
+ {n:'漢：郡國並行 → 推恩令',draw(){let g='';const B='var(--qg)',H='var(--nl)';
+   g+=box(350,45,170,46,'皇帝','var(--ink)','var(--paper)');
+   g+=`<text x="175" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="var(--qg)">中央直轄：郡縣</text><text x="525" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="var(--nl)">分封宗室：王國</text>`;
+   g+=ln(350,68,175,140);g+=ln(350,68,525,140);
+   g+=box(115,160,100,38,'郡',B);g+=box(235,160,100,38,'郡',B);
+   const step=this.step||0;
+   if(step===0){g+=box(525,165,220,60,'吳王、楚王…','var(--nl)',0,'封地廣大，有兵有錢')}
+   else{[[440,'侯國'],[500,'侯國'],[560,'侯國'],[620,'侯國']].forEach(([x,t])=>g+=box(x,165,54,40,t,H));g+=`<text x="530" y="208" text-anchor="middle" font-size="12" fill="var(--soft)">王國被兒子們分掉，越分越小</text>`}
+   g+=`<rect x="20" y="250" width="660" height="130" rx="10" fill="var(--tint)"/>`;
+   const tl=[['漢初','郡國並行'],['前154','七國之亂'],['前127','推恩令'],['結果','郡縣成主流']];
+   tl.forEach(([y,t],i)=>{const x=105+i*163;g+=`<circle cx="${x}" cy="300" r="10" fill="${i<=step*3?'var(--ink)':'var(--paper)'}" stroke="var(--ink)" stroke-width="2.5"/>${i<3?`<line x1="${x+12}" x2="${x+151}" y1="300" y2="300" stroke="var(--soft)" stroke-width="2"/>`:''}<text x="${x}" y="282" text-anchor="middle" font-size="12" class="n" fill="var(--soft)">${y}</text><text x="${x}" y="330" text-anchor="middle" font-size="14" font-weight="800">${t}</text>`});
+   g+=`<text x="350" y="364" text-anchor="middle" font-size="13" fill="var(--soft)">${step?'推恩令：諸侯王可把封地分給所有兒子 → 削弱王國，加強中央集權':'按下方「推恩令之後」看變化'}</text>`;return g},
+  card:'<h3>漢：郡國並行 → 推恩令</h3><dl><dt>漢初</dt><dd>記取秦朝快速滅亡的教訓，郡縣與封國並行</dd><dt>問題</dt><dd>諸侯王勢力太大，發生<span class="key">七國之亂</span></dd><dt>解決</dt><dd>漢武帝<span class="key">推恩令</span>，王國越分越小，郡縣制成為主流</dd><dt>思想</dt><dd>獨尊儒術；以<b>察舉</b>選官（地方推薦孝廉）</dd></dl><div class="chips" id="fjStep" style="margin-top:8px"></div>'}];
+let fjI=0,fjStep=0;
+function drawFj(){btnRow($('fjBtns'),FJ.map(f=>f.n),fjI,i=>{fjI=i;fjStep=0;drawFj()});const f=FJ[fjI];
+ $('fj').innerHTML=f.draw.call({step:fjStep});$('fjCard').innerHTML=f.card;
+ if(fjI===2)btnRow($('fjStep'),['漢初：郡國並行','推恩令之後'],fjStep,i=>{fjStep=i;drawFj()})}
+drawFj();
+$('fjMx').innerHTML=`<thead><tr><th></th><th>封建制度（周）</th><th>郡縣制度（秦）</th></tr></thead><tbody>
+<tr><th>地方首長</th><td>諸侯、卿大夫</td><td>郡守、縣令</td></tr>
+<tr><th>怎麼產生</th><td><span class="em">依血緣分封、世襲</span></td><td><span class="em">皇帝任免、不世襲</span></td></tr>
+<tr><th>地方權力</th><td>大：有土地、人民、軍隊</td><td>小：聽命中央，可隨時調動</td></tr>
+<tr><th>中央控制</th><td>弱，王室衰微後諸侯爭霸</td><td>強，形成中央集權</td></tr></tbody>`;
+
+const DYN=[[-1600,-1046,'商','var(--neu)','神權政治，用<b>甲骨文</b>占卜記事，青銅器發達。'],
+ [-1046,-771,'西周','var(--nl)','實行<span class="key">封建與宗法</span>，天子分封諸侯。'],
+ [-770,-221,'春秋戰國','var(--es)','周室衰微，諸侯爭霸、兼併；<b>百家爭鳴</b>（孔子、孟子、老子、韓非）；各國變法圖強（商鞅變法）。'],
+ [-221,-206,'秦','var(--qg)','<span class="key">皇帝制、郡縣制</span>；書同文、車同軌、統一度量衡；嚴刑峻法，二世而亡。'],
+ [-206,220,'漢','var(--jp)','郡國並行 → 推恩令；<span class="key">獨尊儒術</span>、察舉選官；張騫通西域、絲路往來；東漢時佛教傳入。'],
+ [220,589,'魏晉南北朝','var(--pt)','長期分裂；<b>九品官人法</b>、門第社會；北方民族進入中原，北魏孝文帝漢化，<span class="key">民族融合</span>；佛教盛行。'],
+ [589,618,'隋','var(--zh)','統一南北；開創<span class="key">科舉</span>；開鑿大運河；二世而亡。'],
+ [618,907,'唐','var(--ce)','三省六部、科舉；<span class="key">文化開放</span>：遣唐使、玄奘、鑑真、文成公主，長安匯集各國商人與宗教；安史之亂後由盛轉衰。']];
+const dynOf=(L,y)=>L.find(d=>y>=d[0]&&y<d[1])||L[L.length-1];
+const A_L=['朝代','政治制度','民族與交流'];
+const AEV=[[-1046,1,'封建與宗法','周武王滅商後分封諸侯'],[-356,1,'商鞅變法','秦國變法圖強，奠定統一基礎'],[-221,1,'皇帝制・郡縣制','秦統一六國'],[-134,1,'獨尊儒術','漢武帝採董仲舒建議；以察舉選官'],[-127,1,'推恩令','削弱諸侯王'],[220,1,'九品官人法','依門第評等，形成士族社會'],[605,1,'科舉','隋代以考試取才，煬帝設進士科'],[618,1,'三省六部','唐代中央制度完備'],
+ [-1300,2,'甲骨文','商代占卜文字'],[-139,2,'張騫出使西域','開啟絲路'],[67,2,'佛教傳入','東漢時由西域傳入'],[311,2,'永嘉之禍','北方民族攻陷洛陽，漢人大量南遷'],[494,2,'孝文帝遷都洛陽','說漢語、改漢姓，推動漢化'],[629,2,'玄奘西行','赴天竺取經'],[630,2,'遣唐使','日本派使學習唐制',,894],[641,2,'文成公主入吐蕃','和親，促進漢藏交流'],[753,2,'鑑真東渡','到日本傳佛教與文化'],[755,1,'安史之亂','唐朝由盛轉衰',,763]];
+const aDraw=Lanes($('aL'),{from:-1600,to:910,step:250,lanes:A_L,ev:AEV,bands:DYN.map(d=>[d[0],d[1],0,d[2],d[3]]),lh:66,onPick:y=>aSet(y)});
+const dynCard=(el,L,y)=>{const d=dynOf(L,y);el.innerHTML=`<span class="tag" style="background:${d[3]}">${fy(d[0])}–${fy(d[1])}</span><h3 style="margin:6px 0 2px;font-size:20px">${d[2]}</h3><p style="margin:0">${d[4]}</p>`};
+const aSet=slider('aR','aY',-221,y=>{aDraw(y);dynCard($('aDyn'),DYN,y);laneCards($('aC'),A_L.slice(1),AEV.map(e=>[e[0],e[1]-1,...e.slice(2)]),y)});
+
+function drawNet(svg,N,F,col){const id='nm'+svg.id;let g=`<defs>${mkDef(id,col)}</defs>`;
+ F.forEach(([a,b,t,o])=>{const A=N[a],B=N[b];const dx=B[1]-A[1],dy=B[2]-A[2],len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,off=o??14;
+  const sx=A[1]+dx*.2+nx*off,sy=A[2]+dy*.2+ny*off,ex=A[1]+dx*.8+nx*off,ey=A[2]+dy*.8+ny*off;
+  g+=`<path d="M${sx},${sy} L${ex},${ey}" stroke="${col}" stroke-width="3" class="flow" fill="none" marker-end="url(#${id})"/><text x="${(sx+ex)/2+nx*15}" y="${(sy+ey)/2+ny*15+4}" text-anchor="middle" font-size="13" font-weight="700">${t}</text>`});
+ N.forEach(([t,x,y],i)=>{const w=t.length*15+26;g+=`<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="18" fill="${i===0?col:'var(--tint)'}" stroke="${i===0?'none':'var(--line)'}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" ${i===0?'fill="#fff" style="stroke:none"':''}>${t}</text>`});
+ svg.innerHTML=g}
+const EX=[{n:'漢代：絲路',col:'var(--jp)',N:[['長安',540,190],['河西走廊',400,140],['西域',270,190],['安息（波斯）',140,110],['大秦（羅馬）',90,260],['天竺（印度）',330,320]],
+  F:[[0,1,'絲綢'],[1,2,'絲綢'],[2,3,'絲綢'],[3,4,'絲綢'],[2,0,'葡萄、苜蓿、良馬',-16],[5,0,'佛教（東漢傳入）']],
+  c:'<h3>漢代：絲路開通</h3><dl><dt>起因</dt><dd>漢武帝派<span class="key">張騫</span>出使西域，原本要聯合大月氏夾擊匈奴</dd><dt>往西</dt><dd>絲綢經河西走廊、西域運往波斯、羅馬</dd><dt>往東</dt><dd>葡萄、苜蓿、良馬等傳入；東漢時<span class="key">佛教傳入</span></dd></dl>'},
+ {n:'唐代：開放的長安',col:'var(--ce)',N:[['長安',330,190],['日本',560,110],['新羅',520,40],['吐蕃',140,290],['天竺',220,350],['波斯、大食',100,110]],
+  F:[[0,1,'律令、漢字、佛教'],[1,0,'遣唐使、留學生'],[0,2,'制度、文化'],[0,3,'文成公主和親'],[0,4,'玄奘取經'],[5,0,'商人、景教、祆教']],
+  c:'<h3>唐代：文化開放、東亞文化圈</h3><dl><dt>日本</dt><dd>派<span class="key">遣唐使</span>學律令、漢字、佛教，都城仿長安；鑑真東渡傳法</dd><dt>吐蕃</dt><dd>文成公主和親，促進交流</dd><dt>天竺</dt><dd><span class="key">玄奘</span>西行取經，寫《大唐西域記》</dd><dt>西亞</dt><dd>波斯、大食商人來華，帶來景教、祆教、摩尼教</dd></dl>'}];
+let exI=0;function drawEx(){btnRow($('exBtns'),EX.map(e=>e.n),exI,i=>{exI=i;drawEx()});const e=EX[exI];drawNet($('ex'),e.N,e.F,e.col);$('exCard').innerHTML=e.c}
+drawEx();
+Sorter($('sortA'),['周','秦','漢','魏晉南北朝','隋唐'],[
+ ['分封制度',0,'周天子分封宗室與功臣為諸侯。'],['宗法制度（嫡長子繼承）',0,'與封建制度相配合。'],
+ ['郡縣制推行全國',1,'秦始皇把郡縣制推行到全國。'],['書同文、車同軌',1,'秦統一文字和車軌寬度。'],['焚書坑儒',1,'秦始皇控制思想的手段。'],
+ ['推恩令',2,'漢武帝削弱諸侯王。'],['獨尊儒術',2,'漢武帝採董仲舒建議。'],['察舉制度',2,'漢代由地方推薦孝廉等人才。'],['張騫通西域',2,'漢武帝時開啟絲路。'],
+ ['九品官人法',3,'魏晉南北朝選官制度，形成門第社會。'],['北魏孝文帝漢化',3,'遷都洛陽、改漢姓，促進民族融合。'],['永嘉之禍',3,'西晉末年，北方民族攻陷洛陽，漢人南遷。'],
+ ['科舉制度',4,'隋代開創，唐代延續發展。'],['大運河',4,'隋煬帝開鑿，連接南北。'],['遣唐使',4,'日本派往唐朝學習的使節。'],['玄奘西行',4,'唐太宗時赴天竺取經。']]);
+const OA=[[-1046,'周武王滅商，實行封建'],[-770,'周平王東遷，東周開始'],[-221,'秦統一六國'],[-139,'張騫出使西域'],[-127,'漢武帝推恩令'],[220,'東漢滅亡'],[311,'永嘉之禍'],[494,'北魏孝文帝遷都洛陽'],[589,'隋統一南北'],[629,'玄奘西行'],[755,'安史之亂'],[907,'唐朝滅亡']];
+Order($('ordA'),OA);
+
+/* ================= B: 宋元 ================= */
+let cityK=0,night=0;
+function drawCity(){btnRow($('cityBtns'),['唐・長安','宋・汴京（開封）'],cityK,i=>{cityK=i;drawCity()});btnRow($('dayBtns'),['☀ 白天','☾ 夜晚'],night,i=>{night=i;drawCity()});
+ const song=cityK===1;let g='';const X0=60,Y0=40,W=520,Hh=320,cols=8,rows=6,gap=14,bw=(W-gap*(cols+1))/cols,bh=(Hh-gap*(rows+1))/rows;
+ g+=`<rect x="0" y="0" width="640" height="420" fill="${night?'color-mix(in srgb,#0b1530 70%,var(--paper))':'var(--paper)'}"/>`;
+ g+=`<rect x="${X0}" y="${Y0}" width="${W}" height="${Hh}" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
+ let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ const mk={'2,2':'西市','5,2':'東市'};
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=X0+gap+c*(bw+gap),y=Y0+gap+r*(bh+gap);if(c===4&&!song){}
+  const isM=!song&&mk[c+','+r];
+  g+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="${isM?'color-mix(in srgb,var(--nl) 30%,var(--paper))':'var(--tint)'}" stroke="${song?'var(--line)':'var(--ink)'}" stroke-width="${song?1:2.2}" ${song?'stroke-dasharray="3 3"':''}/>`;
+  if(isM){for(let k=0;k<6;k++)g+=`<rect x="${x+6+(k%3)*16}" y="${y+8+Math.floor(k/3)*18}" width="10" height="10" fill="var(--nl)"/>`;g+=`<text x="${x+bw/2}" y="${y+bh-6}" text-anchor="middle" font-size="12" font-weight="800">${isM}</text>`}
+  if(song){/* shops along edges */for(let k=0;k<5;k++){if(rnd()<.75){const sx=x+3+k*(bw-12)/4;g+=`<rect x="${sx}" y="${y+bh-9}" width="8" height="7" fill="var(--nl)"/>`;if(night)g+=`<circle cx="${sx+4}" cy="${y+bh-12}" r="3.5" fill="#ffd24a"/>`}}}
+  if(!song&&night&&!isM)g+=`<rect x="${x+bw/2-5}" y="${y+bh-4}" width="10" height="5" fill="var(--ink)"/>`}
+ if(song){g+=`<text x="${X0+gap+3*(bw+gap)+bw/2}" y="${Y0+gap+2*(bh+gap)+bh/2+5}" text-anchor="middle" font-size="13" font-weight="800">瓦舍</text><text x="${X0+gap+6*(bw+gap)+bw/2}" y="${Y0+gap+4*(bh+gap)+bh/2+5}" text-anchor="middle" font-size="13" font-weight="800">${night?'夜市':'商店街'}</text>`;
+  [[20,120],[620,260],[30,330]].forEach(([x,y])=>{for(let k=0;k<4;k++)g+=`<rect x="${x-12+(k%2)*14}" y="${y+Math.floor(k/2)*12}" width="9" height="8" fill="var(--nl)"/>`;g+=`<text x="${x}" y="${y-6}" text-anchor="middle" font-size="12" font-weight="800">草市</text>`})}
+ g+=`<text x="320" y="400" text-anchor="middle" font-size="14" font-weight="800">${song?(night?'夜市燈火通明，營業到深夜':'坊牆消失，商店沿街開設'):(night?'宵禁：坊門關閉，街上不能走動':'住宅區「坊」與商業區「市」分開，有坊牆圍住')}</text>`;
+ g+=`<text x="${X0}" y="${Y0-12}" font-size="12" fill="var(--soft)">${song?'虛線：坊牆已不存在':'粗框：坊牆'}　橘色小方塊：商店</text>`;
+ $('city').innerHTML=g;
+ $('cityCard').innerHTML=song?'<h3>宋：坊市界線被打破</h3><dl><dt>空間</dt><dd>商店<span class="key">沿街開設</span>，不限在「市」裡</dd><dt>時間</dt><dd>取消宵禁，出現<span class="key">夜市</span></dd><dt>城外</dt><dd>出現草市、鎮市等新商業聚落</dd><dt>娛樂</dt><dd>瓦舍裡有說書、戲曲，庶民文化興盛</dd></dl>':'<h3>唐：坊市制度</h3><dl><dt>空間</dt><dd>住宅區「坊」和商業區「市」分開，長安只有<span class="key">東市、西市</span></dd><dt>時間</dt><dd>夜間<span class="key">宵禁</span>，坊門關閉</dd><dt>管理</dt><dd>政府嚴格控管商業活動</dd></dl>'}
+drawCity();
+const SOUTH=[{t:'秦漢',star:85,arrows:0,c:'<h3>秦漢：北方是中心</h3><p style="margin:0">黃河流域開發最早，人口和經濟都集中在北方；南方地廣人稀，還有大片未開發土地。</p>'},
+ {t:'永嘉之禍 311',star:150,arrows:1,c:'<h3>第一波：永嘉之禍（311）</h3><p style="margin:0">西晉末年北方民族進入中原，大批漢人南遷到長江流域，帶去人力和技術，南方<span class="key">開始開發</span>。</p>'},
+ {t:'安史之亂 755',star:215,arrows:2,c:'<h3>第二波：安史之亂（755）</h3><p style="margin:0">北方再度戰亂，人口又一次南移。唐朝後期財政越來越依賴南方，南方經濟<span class="key">逐漸趕上北方</span>。</p>'},
+ {t:'靖康之難 1127',star:300,arrows:3,c:'<h3>第三波：靖康之難（1127）</h3><p style="margin:0">金滅北宋，宋室南遷建立南宋，大量人口隨之南下。到南宋時<span class="key">經濟重心南移完成</span>，有「蘇湖熟，天下足」之說。</p>'}];
+let sI=0;function drawSouth(){btnRow($('sBtns'),SOUTH.map(s=>s.t),sI,i=>{sI=i;drawSouth()});const s=SOUTH[sI];let g=`<defs>${mkDef('sa','var(--nl)')}</defs>`;
+ g+=`<rect x="0" y="0" width="640" height="175" fill="var(--tint)"/><text x="20" y="30" font-size="15" font-weight="800">北方・黃河流域</text><text x="20" y="360" font-size="15" font-weight="800">南方・長江流域</text>`;
+ g+=`<path d="M40,120 C140,90 220,150 320,115 S500,90 600,130" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round"/><text x="600" y="155" text-anchor="end" font-size="13" fill="var(--soft)">黃河</text>`;
+ g+=`<path d="M40,270 C150,250 230,300 330,265 S500,250 600,285" fill="none" stroke="var(--qg)" stroke-width="7" stroke-linecap="round"/><text x="600" y="310" text-anchor="end" font-size="13" fill="var(--soft)">長江</text>`;
+ const ax=[[180,100],[320,110],[460,100]];for(let k=0;k<s.arrows;k++){const[x]=ax[k];g+=`<path d="M${x},70 C${x+20},150 ${x-10},220 ${x+15},300" fill="none" stroke="var(--nl)" stroke-width="5" marker-end="url(#sa)" class="flow"/><text x="${x+26}" y="190" font-size="12" font-weight="800">${['永嘉','安史','靖康'][k]}</text>`}
+ g+=`<g style="transition:transform .5s;transform:translate(0px,${s.star-85}px)"><circle cx="560" cy="85" r="24" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"/><text x="560" y="91" text-anchor="middle" font-size="16" font-weight="900" style="stroke:none">重心</text></g>`;
+ $('south').innerHTML=g;$('sCard').innerHTML=s.c}
+drawSouth();
+const SG=[['交子','北宋四川出現<span class="key">世界最早的紙幣</span>；南宋又有會子。貨幣經濟發達。'],['市舶司','在泉州、廣州等港口管理<span class="key">海外貿易</span>，徵收關稅；海上絲路興盛，輸出瓷器、絲綢。'],['活字印刷','畢昇發明膠泥活字，書籍更普及，有利知識傳播與科舉。'],['指南針','用於航海，配合造船技術，推動海外貿易。'],['科舉擴大','錄取名額增加，平民也能當官；<span class="key">士大夫</span>成為社會領導階層，門第觀念淡化。'],['理學','融合儒釋道，朱熹集大成，後來成為明清科舉標準。']];
+let sgI=0;function drawSg(){btnRow($('sgChips'),SG.map(s=>s[0]),sgI,i=>{sgI=i;drawSg()});$('sgTxt').innerHTML=SG[sgI][1]}drawSg();
+
+const BN={mg:['蒙古諸部',320,48,'蒙古'],liao:['遼',520,80,'契丹'],jin:['金',480,170,'女真'],xia:['西夏',150,150,'党項'],ns:['北宋',330,240,'漢'],ss:['南宋',360,330,'漢'],dali:['大理',140,350,'段氏'],mgE:['蒙古帝國',320,60,'蒙古'],yuan:['元',330,220,'蒙古'],ming:['明',330,240,'漢']};
+const BL={mg:[960,1206],liao:[960,1125],jin:[1115,1234],xia:[1038,1227],ns:[960,1127],ss:[1127,1279],dali:[960,1253],mgE:[1206,1271],yuan:[1271,1368],ming:[1368,1371]};
+const BCOL={liao:'var(--pt)',jin:'var(--zh)',xia:'var(--nl)',ns:'var(--ce)',ss:'var(--ce)',dali:'var(--neu)',mg:'var(--neu)',mgE:'var(--qg)',yuan:'var(--qg)',ming:'var(--es)'};
+const BEV=[[960,'宋朝建立','趙匡胤建宋，結束五代十國；北方已有契丹人建立的遼。'],[1005,'澶淵之盟','宋遼和議：<span class="key">宋每年給遼歲幣</span>，維持百年和平。'],[1038,'西夏建國','党項族李元昊建西夏，仿漢字造西夏文字。'],[1044,'慶曆和議','宋夏和議：宋每年給西夏「歲賜」。'],[1115,'金建國','女真族完顏阿骨打建金。'],[1125,'金滅遼','宋金曾聯合攻遼，遼亡於金。'],[1127,'靖康之難','金軍攻破汴京，<span class="key">北宋滅亡</span>，宋室南遷建立南宋。'],[1142,'紹興和議','南宋向金稱臣、納歲幣，以淮河為界。'],[1206,'成吉思汗','鐵木真統一蒙古各部，稱成吉思汗，展開西征。'],[1227,'西夏亡','蒙古滅西夏。'],[1234,'金亡','<span class="key">蒙古與南宋聯合滅金</span>。'],[1253,'大理亡','蒙古滅大理，從西南包圍南宋。'],[1271,'國號元','忽必烈定國號為元，建都大都（今北京）；設<span class="key">行省</span>、行四等人制。'],[1279,'南宋亡','元滅南宋，統一中國。'],[1368,'元亡','明朝建立，元退回北方草原。']];
+const BREL=[[1005,1122,'ns','liao','歲幣'],[1044,1127,'ns','xia','歲賜'],[1142,1233,'ss','jin','歲幣、稱臣'],[1125,1125,'jin','liao','滅'],[1126,1127,'jin','ns','攻破汴京'],[1233,1234,'ss','jin','聯合滅金'],[1233,1234,'mgE','jin','聯合滅金'],[1227,1227,'mgE','xia','滅'],[1253,1253,'mgE','dali','滅'],[1268,1279,'yuan','ss','進攻']];
+function drawBoard(y){let g=`<defs>${mkDef('ba','var(--ink)')}</defs>`;
+ const END=['liao','xia','ns','ss','jin','dali','yuan'];const ex=Object.keys(BN).filter(k=>y>=BL[k][0]&&(k==='ming'?true:END.includes(k)?y<=BL[k][1]:y<BL[k][1]));const ending=k=>END.includes(k)&&y===BL[k][1];
+ if(ex.includes('yuan'))g+=`<rect x="60" y="20" width="520" height="400" rx="30" fill="color-mix(in srgb,var(--qg) 12%,var(--paper))" stroke="var(--qg)" stroke-dasharray="8 6"/><text x="80" y="408" font-size="13" fill="var(--soft)">元朝疆域（示意）：驛站連通歐亞</text>`;
+ BREL.filter(r=>y>=r[0]&&y<=r[1]&&ex.includes(r[2])&&ex.includes(r[3])).forEach(([,,a,b,t])=>{const A=BN[a],B=BN[b];const mx=(A[1]+B[1])/2,my=(A[2]+B[2])/2;const dx=B[1]-A[1],dy=B[2]-A[2],L=Math.hypot(dx,dy);const sx=A[1]+dx/L*45,sy=A[2]+dy/L*30,ex2=B[1]-dx/L*45,ey=B[2]-dy/L*30;
+  g+=`<path d="M${sx},${sy} L${ex2},${ey}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 5" class="flow" marker-end="url(#ba)" fill="none"/><text x="${mx+12}" y="${my-6}" font-size="13" font-weight="800">${t}</text>`});
+ ex.forEach(k=>{const[n,x,yy,eth]=BN[k];const w=Math.max(96,n.length*20+30);g+=box(x,yy,w,50,n,ending(k)?'var(--neu)':BCOL[k],0,ending(k)?'滅亡':eth)});
+ g+=`<text x="620" y="30" text-anchor="end" font-size="34" font-weight="900" class="n">${y}</text>`;
+ $('board').innerHTML=g;
+ const ev=BEV.filter(e=>e[0]<=y).pop();
+ const names=ex.filter(k=>!ending(k)).map(k=>`<span class="tag" style="background:${BCOL[k]}">${BN[k][0]}</span>`).join('');
+ $('bCard').innerHTML=`<p style="margin:0 0 6px"><b>這一年同時存在：</b>${names}</p><p style="margin:0"><span class="n" style="font-weight:800">${ev[0]}</span>　<b>${ev[1]}</b>：${ev[2]}</p>`+(y>=1271&&y<1368?'<div class="tip"><b>元朝的對外互動　</b>驛站遍布歐亞；泉州是國際大港；威尼斯人<b>馬可波羅</b>來華；色目人（中亞、西亞人）參與政事，伊斯蘭天文曆法傳入。</div>':'');
+ $('bJump').querySelectorAll('[data-y]').forEach(b=>b.classList.toggle('on',+b.dataset.y===y))}
+$('bJump').innerHTML=BEV.map(([y,t])=>`<button class="btn" data-y="${y}"><span class="n">${y}</span> ${t}</button>`).join('');$('bJump').style.marginTop='6px';
+const bSet=slider('bR','bY',1005,drawBoard);
+$('bJump').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>bSet(+b.dataset.y));
+Sorter($('sortB'),['遼','西夏','金','元'],[
+ ['契丹族',0,'契丹人耶律阿保機建遼。'],['北面官、南面官',0,'遼因俗而治：契丹人用契丹制，漢人用漢制。'],['澶淵之盟',0,'1005 年宋遼和議，宋給遼歲幣。'],
+ ['党項族',1,'党項人李元昊建西夏。'],['仿漢字造本國文字（李元昊時）',1,'西夏文字仿漢字結構創造。'],['慶曆和議',1,'1044 年宋夏和議，宋給西夏歲賜。'],
+ ['女真族',2,'完顏阿骨打建金。'],['靖康之難',2,'金攻破汴京，北宋滅亡。'],['猛安謀克',2,'金的軍政合一組織。'],['紹興和議',2,'1142 年南宋向金稱臣、納歲幣。'],
+ ['行省制度',3,'元以行中書省管理地方，影響明清。'],['四等人制',3,'蒙古人、色目人、漢人、南人。'],['馬可波羅來華',3,'元世祖忽必烈時來到中國。'],['驛站連通歐亞',3,'蒙古帝國橫跨歐亞，交通暢通。']]);
+Order($('ordB'),[[960,'宋太祖建立宋朝'],[1005,'澶淵之盟'],[1023,'官府發行交子'],[1038,'西夏建國'],[1115,'金朝建立'],[1127,'靖康之難'],[1142,'宋金紹興和議'],[1206,'成吉思汗統一蒙古'],[1234,'蒙宋聯合滅金'],[1271,'忽必烈定國號為元'],[1279,'元滅南宋'],[1368,'明朝建立']]);
+
+/* ================= C: 明清與晚清 ================= */
+const ORG=[{n:'唐：三省六部',meter:40,draw(){let g=`<defs>${mkDef('oa','var(--soft)')}</defs>`;g+=box(320,45,140,46,'皇帝','var(--ink)','var(--paper)');
+  [[120,'中書省','起草命令'],[320,'門下省','審核（可退回）'],[520,'尚書省','執行']].forEach(([x,t,s],i)=>{g+=box(x,160,150,52,t,'var(--ce)',0,s);if(i<2)g+=ln(x+78,160,x+120,160,0,0,'oa')});
+  g+=ln(320,68,120,132,0,0,'oa');
+  ['吏','戶','禮','兵','刑','工'].forEach((t,i)=>{const x=95+i*90;g+=ln(520,186,x,268);g+=box(x,290,70,40,t+'部','var(--qg)')});
+  g+=`<text x="320" y="370" text-anchor="middle" font-size="14" font-weight="700">宰相分散在三省，互相制衡；門下省可封還詔令</text>`;return g},
+  c:'<h3>唐：三省六部</h3><p style="margin:0">中書省起草、門下省審核、尚書省執行，下轄六部。宰相權力分給三省，彼此牽制。</p>'},
+ {n:'明：廢宰相',meter:75,draw(){let g=`<defs>${mkDef('oa','var(--soft)')}</defs>`;g+=box(320,45,140,46,'皇帝','var(--ink)','var(--paper)');
+  g+=`<rect x="70" y="120" width="160" height="56" rx="10" fill="none" stroke="var(--soft)" stroke-dasharray="6 5" stroke-width="2"/><text x="150" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="var(--soft)" text-decoration="line-through">宰相（中書省）</text><text x="150" y="166" text-anchor="middle" font-size="12" fill="var(--no)">1380 胡惟庸案後廢除</text>`;
+  g+=box(480,148,150,52,'內閣大學士','var(--neu)',0,'顧問，替皇帝擬意見');g+=ln(390,58,450,120,0,1);
+  ['吏','戶','禮','兵','刑','工'].forEach((t,i)=>{const x=95+i*90;g+=ln(320,68,x,268,0,0,'oa');g+=box(x,290,70,40,t+'部','var(--qg)')});
+  g+=box(560,45,120,40,'廠衛','var(--zh)',0,'錦衣衛、東廠');
+  g+=`<text x="320" y="370" text-anchor="middle" font-size="14" font-weight="700">皇帝直接指揮六部；另以廠衛特務監控官員</text>`;return g},
+  c:'<h3>明：廢除宰相</h3><p style="margin:0">明太祖藉胡惟庸案<span class="key">廢宰相</span>，皇帝直接統領六部。後來設內閣大學士當顧問，但沒有正式的宰相權力；又以錦衣衛、東廠監視臣民。</p>'},
+ {n:'清：軍機處',meter:95,draw(){let g=`<defs>${mkDef('oa','var(--soft)')}</defs>`;g+=box(320,45,140,46,'皇帝','var(--ink)','var(--paper)');
+  g+=box(320,150,200,56,'軍機處','var(--ce)',0,'雍正設立；跪受筆錄、傳達旨意');g+=ln(320,68,320,120,0,0,'oa');
+  g+=box(560,150,120,44,'內閣','var(--neu)',0,'處理例行公文');
+  ['吏','戶','禮','兵','刑','工'].forEach((t,i)=>{const x=95+i*90;g+=ln(320,178,x,268,0,0,'oa');g+=box(x,290,70,40,t+'部','var(--qg)')});
+  g+=box(100,150,130,44,'理藩院','var(--pt)',0,'管理蒙古、西藏');
+  g+=`<text x="320" y="370" text-anchor="middle" font-size="14" font-weight="700">軍機大臣只執行、不決策 → 皇權達到頂峰</text>`;return g},
+  c:'<h3>清：設軍機處</h3><p style="margin:0">雍正時設<span class="key">軍機處</span>處理軍政機密，軍機大臣只負責記錄、傳達皇帝旨意，沒有決策權。另設理藩院管理蒙古、西藏等地，以「因俗而治」統治多民族帝國。</p>'}];
+let orgI=0;function drawOrg(){btnRow($('orgBtns'),ORG.map(o=>o.n),orgI,i=>{orgI=i;drawOrg()});const o=ORG[orgI];$('org').innerHTML=o.draw();
+ $('orgCard').innerHTML=o.c+`<p style="margin:12px 0 2px;font-weight:700;font-size:14px">皇權集中程度</p><div style="height:14px;border-radius:7px;background:var(--grid)"><div style="height:14px;border-radius:7px;width:${o.meter}%;background:var(--ce);transition:width .4s"></div></div><p class="cap">趨勢：唐 → 明 → 清，皇權越來越集中。</p>`}
+drawOrg();
+const TRIB=[['中國皇帝',300,215,0,'<h3>中心：中國皇帝（天子）</h3><p style="margin:0">自認「天朝上國」，外國來朝貢、接受<b>冊封</b>，中國以豐厚賞賜回報（<span class="key">厚往薄來</span>）。重點是政治上的尊卑秩序，而不是賺錢。</p>'],
+ ['朝鮮',420,120,1,'<h3>朝鮮</h3><p style="margin:0">最典型的朝貢國，定期遣使朝貢、國王接受明清冊封，深受儒家文化影響。</p>'],['琉球',440,270,1,'<h3>琉球</h3><p style="margin:0">接受明清冊封，同時和日本往來；靠轉口貿易在東亞海域活躍。</p>'],['越南（安南）',200,320,1,'<h3>越南（安南）</h3><p style="margin:0">接受冊封、定期朝貢，使用漢字，是東亞文化圈的一員。</p>'],['東南亞諸國',165,150,1,'<h3>東南亞諸國</h3><p style="margin:0">鄭和下西洋（1405–1433）時，許多國家遣使來朝，擴大了明朝的朝貢體系。</p>'],
+ ['日本',455,75,2,'<h3>日本</h3><p style="margin:0">室町時代曾以「勘合」接受明朝冊封進行貿易；後來中斷，沿海出現<span class="key">倭寇</span>。明代的海禁和倭寇問題有密切關係。</p>'],['西洋各國',75,395,3,'<h3>西洋各國</h3><p style="margin:0">不屬於朝貢國，只能在限定地點<b>互市</b>：明代葡萄牙人居住澳門；清代 1757 年起<span class="key">只准廣州一口通商</span>。1793 年英國馬戛爾尼來華要求平等通商，遭乾隆拒絕。</p>']];
+let tribI=0;function drawTrib(){let g='';[[210,'transparent','6 5'],[165,'color-mix(in srgb,var(--hl) 14%,var(--paper))',''],[75,'color-mix(in srgb,var(--hl) 40%,var(--paper))','']].forEach(([r,f,da])=>g+=`<circle cx="300" cy="215" r="${r}" fill="${f}" stroke="var(--line)" stroke-width="2" stroke-dasharray="${da}"/>`);
+ TRIB.forEach(([t,x,y,r],i)=>{const w=t.length*15+28;g+=`<g data-i="${i}" style="cursor:pointer"><rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="18" fill="${i===0?'var(--ce)':i===tribI?'var(--ink)':'var(--paper)'}" stroke="${i===tribI?'var(--ink)':'var(--line)'}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" ${i===0||i===tribI?'fill="var(--paper)" style="stroke:none"':''}>${t}</text></g>`});
+ $('trib').innerHTML=g;$('trib').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{tribI=+el.dataset.i;drawTrib()});$('tribCard').innerHTML=TRIB[tribI][4]}
+drawTrib();
+const M_L=['統治','經貿','中西文化交流'];
+const MEV=[[1368,0,'明朝建立','朱元璋建明'],[1380,0,'廢宰相','胡惟庸案後皇帝直接管六部'],[1644,0,'清軍入關','明亡，清入主中原'],[1645,0,'薙髮令','強迫漢人剃髮留辮'],[1729,0,'軍機處','雍正設立，皇權頂峰'],[1773,0,'四庫全書','乾隆編纂；同時大興文字獄',,1782],
+ [1371,1,'海禁','明初禁止民間出海'],[1405,1,'鄭和下西洋','七次，最遠到非洲東岸',,1433],[1552,1,'倭寇猖獗','東南沿海受害，戚繼光平倭',,1565],[1567,1,'隆慶開關','開放月港，白銀大量流入'],[1581,1,'一條鞭法','張居正推行，賦役折銀'],[1661,1,'遷界令','清朝要切斷鄭氏補給'],[1684,1,'開放海禁','臺灣納入版圖後開海'],[1757,1,'廣州一口通商','十三行負責對外貿易'],[1793,1,'馬戛爾尼使華','要求平等通商，被拒'],[1840,1,'鴉片戰爭','西方以武力打開中國大門'],
+ [1582,2,'利瑪竇來華','以西學結交士大夫'],[1607,2,'幾何原本','利瑪竇與徐光啟合譯'],[1645,2,'湯若望修曆','傳教士在清廷修訂曆法'],[1715,2,'禮儀之爭','教廷禁止中國教徒祭祖祭孔'],[1724,2,'雍正禁教','中西文化交流中斷']];
+const mDraw=Lanes($('mL'),{from:1360,to:1850,step:50,lanes:M_L,ev:MEV,lh:68,onPick:y=>mSet(y)});
+const mSet=slider('mR','mY',1405,y=>{mDraw(y);laneCards($('mC'),M_L,MEV,y)});
+const Q_L=['外力衝擊','政治改革','社會與文化'];
+const QEV=[[1840,0,'鴉片戰爭','南京條約、五口通商',,1842],[1856,0,'英法聯軍','天津、北京條約',,1860],[1884,0,'中法戰爭','越南脫離清朝藩屬',,1885],[1894,0,'甲午戰爭','馬關條約割臺澎',,1895],[1900,0,'八國聯軍','辛丑和約'],
+ [1861,1,'自強運動','學西方器物：兵工廠、海軍',,1894],[1898,1,'戊戌變法','改制度，百日而敗'],[1901,1,'清末新政','練新軍、辦學堂'],[1906,1,'預備立憲','宣布仿行憲政'],[1911,1,'辛亥革命','推翻帝制，隔年民國成立'],
+ [1851,2,'太平天國','以拜上帝會起事，衝擊傳統社會',,1864],[1862,2,'同文館','培養外語人才'],[1872,2,'留美幼童','首批官派留學生；《申報》創刊'],[1900,2,'義和團','「扶清滅洋」，排斥洋人洋教'],[1905,2,'廢除科舉','改設新式學堂、留學日本盛行']];
+const qDraw=Lanes($('qL'),{from:1838,to:1914,step:10,lanes:Q_L,ev:QEV,lh:68,onPick:y=>qSet(y)});
+const qSet=slider('qR','qY',1861,y=>{qDraw(y);laneCards($('qC'),Q_L,QEV,y)});
+const SPEC=[{n:'自強運動',y:'1861–1894',p:12,lv:'器物（技術）',who:'曾國藩、李鴻章、左宗棠',slo:'「師夷長技以制夷」「中體西用」',do:'設江南製造局、福州船政局、同文館；建北洋海軍',res:'只學技術、不改制度，<span class="key">甲午戰爭敗給日本</span>'},
+ {n:'戊戌變法',y:'1898',p:38,lv:'制度（政治）',who:'康有為、梁啟超、光緒帝',slo:'仿效日本明治維新',do:'改官制、開學堂、廢八股',res:'約一百天（百日維新），<span class="key">慈禧太后發動政變</span>而失敗'},
+ {n:'清末新政與立憲',y:'1901–1911',p:64,lv:'制度（憲政）',who:'清廷',slo:'「預備立憲」',do:'練新軍、廢科舉（1905）、設新式學堂、宣布預備立憲（1906）',res:'1911 年成立「皇族內閣」，立憲派失望，人心轉向革命'},
+ {n:'辛亥革命',y:'1911',p:90,lv:'推翻帝制',who:'孫中山等革命黨人',slo:'推翻清朝，建立民國',do:'武昌起義，各省響應',res:'<span class="key">清帝退位</span>，1912 年中華民國成立，結束兩千多年帝制'}];
+let specSel=0;
+function drawSpec(){$('spec').innerHTML=`<div class="axis"></div>${SPEC.map((s,i)=>`<button class="pt${i===specSel?' on':''}" style="left:${s.p}%" data-i="${i}"><b>${s.n}</b><i></i></button>`).join('')}<div class="ends"><span>← 學技術</span><span>改制度</span><span>推翻帝制 →</span></div>`;
+ $('spec').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{specSel=+b.dataset.i;drawSpec()});const s=SPEC[specSel];
+ $('specCard').innerHTML=`<div class="yr">${s.n} <span class="n" style="font-size:18px;color:var(--soft)">${s.y}</span></div><dl><dt>學到哪裡</dt><dd><b>${s.lv}</b></dd><dt>人物</dt><dd>${s.who}</dd><dt>口號</dt><dd>${s.slo}</dd><dt>做法</dt><dd>${s.do}</dd><dt>結果</dt><dd>${s.res}</dd></dl>${specSel===0?'<div class="tip"><b>會考愛比較　</b>日本明治維新（1868）由中央推動政治、教育、社會全面改革；清朝自強運動只學器物，甲午一戰見高下。</div>':''}`}
+drawSpec();
+const MXC=['南京條約<br><small class="n">1842　鴉片戰爭</small>','天津、北京條約<br><small class="n">1858／1860　英法聯軍</small>','馬關條約<br><small class="n">1895　甲午戰爭</small>','辛丑和約<br><small class="n">1901　八國聯軍</small>'];
+const MXR=[['割地',['<span class="em">香港島</span>','九龍半島南端（北京條約）','<span class="em">臺灣、澎湖</span>；遼東半島（後因三國干涉歸還）','—']],
+ ['開港',['<span class="em">五口通商</span>（廣州、廈門、福州、寧波、上海）','增開多處口岸，<span class="em">臺灣開港</span>（淡水、安平等）','開放沙市、重慶、蘇州、杭州','—']],
+ ['賠款',['有','有','有（約二億兩）','<span class="em">鉅額賠款</span>（約四億五千萬兩）']],
+ ['外國人權利',['協定關稅（隔年虎門條約再加領事裁判權、片面最惠國待遇）','<span class="em">公使駐北京</span>、傳教自由、外國人可到內地遊歷','日本可在通商口岸設工廠','北京使館區由外國駐兵、拆大沽砲台']],
+ ['其他',['—','—','<span class="em">朝鮮自主</span>（脫離清朝藩屬）','清朝須禁止人民組織反外國的團體']]];
+let mxHidden=false;
+function drawMx(){$('mx').innerHTML=`<thead><tr><th></th>${MXC.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${MXR.map(([r,cs])=>`<tr><th>${r}</th>${cs.map(c=>`<td class="${mxHidden&&c!=='—'?'cov':''}"><span>${c}</span></td>`).join('')}</tr>`).join('')}</tbody>`;
+ $('mx').querySelectorAll('td.cov').forEach(td=>td.onclick=()=>td.classList.remove('cov'));$('mxHide').classList.toggle('on',mxHidden)}
+$('mxHide').onclick=()=>{mxHidden=true;drawMx()};$('mxShow').onclick=()=>{mxHidden=false;drawMx()};drawMx();
+Sorter($('sortC'),['明朝','清朝前期','晚清'],[
+ ['廢除宰相',0,'明太祖藉胡惟庸案廢宰相。'],['鄭和下西洋',0,'明成祖時，1405–1433 年。'],['倭寇',0,'明代中期東南沿海的海盜問題。'],['一條鞭法',0,'明代張居正推行，賦役折銀。'],['利瑪竇來華',0,'明末來華的耶穌會士。'],
+ ['軍機處',1,'雍正設立。'],['薙髮令',1,'清初強迫漢人剃髮留辮。'],['文字獄',1,'康熙、雍正、乾隆時期以文字定罪。'],['四庫全書',1,'乾隆時期編纂。'],['廣州一口通商',1,'1757 年乾隆限定廣州通商。'],
+ ['自強運動',2,'1861 年起，學西方器物。'],['太平天國',2,'1851–1864 年。'],['戊戌變法',2,'1898 年，百日維新。'],['廢除科舉',2,'1905 年。'],['預備立憲',2,'1906 年宣布。']]);
+const OC=[[1380,'明太祖廢宰相'],[1405,'鄭和首次下西洋'],[1567,'隆慶開關'],[1581,'一條鞭法推行全國'],[1601,'利瑪竇到北京'],[1644,'清軍入關'],[1729,'雍正設軍機處'],[1757,'限廣州一口通商'],[1793,'馬戛爾尼使華'],[1842,'南京條約'],[1861,'自強運動開始'],[1898,'戊戌變法'],[1905,'廢除科舉'],[1911,'辛亥革命']];
+Order($('ordC'),OC);
+
+/* ================= Z: 總年表 ================= */
+const ZDYN=[...DYN.slice(0,7),[618,907,'唐','var(--ce)',DYN[7][4]],[907,960,'五代十國','var(--neu)','唐亡後短暫分裂，北方有遼興起。'],[960,1127,'北宋','var(--es)','重文輕武、科舉擴大；交子、市舶司；與遼、西夏並立。'],[1127,1279,'南宋','var(--es)','與金並立；經濟重心南移完成；海外貿易興盛。'],[1279,1368,'元','var(--qg)','行省制度、四等人制；橫跨歐亞，馬可波羅來華。'],[1368,1644,'明','var(--nl)','廢宰相、海禁與倭寇、鄭和下西洋、一條鞭法、利瑪竇來華。'],[1644,1912,'清','var(--zh)','軍機處、文字獄、一口通商；晚清面臨外力衝擊，1911 年辛亥革命。']];
+ZDYN[6]=[589,618,'隋','var(--zh)',DYN[6][4]];
+const Z_L=['朝代','制度','對外交流'];
+const ZEV=[[-1046,1,'封建','周'],[-221,1,'郡縣制','秦統一'],[-134,1,'獨尊儒術','漢武帝'],[220,1,'九品官人法','門第社會'],[605,1,'科舉','隋'],[1271,1,'行省','元'],[1380,1,'廢宰相','明'],[1729,1,'軍機處','清'],[1905,1,'廢科舉','清末'],
+ [-139,2,'張騫通西域','絲路'],[494,2,'孝文帝漢化','民族融合'],[630,2,'遣唐使','東亞文化圈',,894],[1005,2,'澶淵之盟','宋遼並立'],[1275,2,'馬可波羅','元'],[1405,2,'鄭和下西洋','明',,1433],[1582,2,'利瑪竇','西學東漸'],[1757,2,'一口通商','清'],[1842,2,'南京條約','外力衝擊']];
+const zDraw=Lanes($('zL'),{from:-1600,to:1912,step:250,lanes:Z_L,ev:ZEV,bands:ZDYN.map(d=>[d[0],d[1],0,d[2],d[3]]),lh:66,onPick:y=>zSet(y)});
+const zSet=slider('zR','zY',-221,y=>{zDraw(y);dynCard($('zDyn'),ZDYN,y);laneCards($('zC'),Z_L.slice(1),ZEV.map(e=>[e[0],e[1]-1,...e.slice(2)]),y)});
+Order($('ordZ'),[...OA,[1005,'澶淵之盟'],[1127,'靖康之難'],[1271,'忽必烈定國號為元'],...OC]);
+
+/* ---------- quizzes ---------- */
+const QD=[{"title": "商周至隋唐", "qb": [["周朝依血緣親疏分封宗室，並由嫡長子繼承，與封建相配合的這套制度稱為什麼？", ["宗法制度", "郡縣制度", "科舉制度", "九品官人法"], "宗法制度以血緣親疏決定繼承與地位，和封建制度相輔相成。"], ["秦始皇統一天下後，在地方推行哪一種制度，由皇帝直接任免地方官？", ["郡縣制", "封建制", "郡國並行制", "行省制"], "郡縣制的郡守、縣令由中央任免，不能世襲；行省制是元朝的制度。"], ["下列何者<u>不是</u>秦朝統一後推行的措施？", ["推恩令", "書同文", "統一度量衡", "車同軌"], "推恩令是漢武帝為削弱諸侯王而推行的政策。"], ["漢初地方實行「郡國並行」，漢武帝為削弱諸侯王勢力，推行了什麼政策？", ["推恩令", "焚書坑儒", "均田制", "薙髮令"], "推恩令讓諸侯王把封地分給所有兒子，王國越分越小。"], ["漢武帝接受董仲舒的建議，確立哪一家學說為官方正統思想？", ["儒家", "法家", "道家", "墨家"], "「罷黜百家，獨尊儒術」，儒家從此成為歷代的正統思想。"], ["漢武帝派遣誰出使西域，開啟了後來的絲路交流？", ["張騫", "玄奘", "鄭和", "班超"], "張騫原本要聯合大月氏夾擊匈奴，出使後打通了往西域的道路。班超是東漢人。"], ["魏晉南北朝選官重視家世，造成「上品無寒門，下品無士族」，這是哪一種制度？", ["九品官人法", "科舉制度", "察舉制度", "郡縣制度"], "九品官人法由中正官評定人才等級，後來只看門第，形成士族壟斷官位。"], ["北魏孝文帝推行漢化政策，下列何者是其內容？", ["遷都洛陽、改漢姓、說漢語", "廢除科舉、恢復封建", "推行郡縣、統一文字", "實施海禁、限制通商"], "孝文帝遷都洛陽，要鮮卑人說漢語、穿漢服、改漢姓、與漢人通婚，促進民族融合。"], ["隋朝開創以考試選拔人才的制度，影響後世一千多年，這是什麼制度？", ["科舉制度", "九品官人法", "察舉制度", "分封制度"], "科舉以考試取才，打破門第限制，一直實行到清末 1905 年才廢除。"], ["隋煬帝開鑿大運河，主要的作用是什麼？", ["連接南北，便利把南方物資運到北方", "抵禦北方游牧民族入侵", "方便與日本直接往來", "灌溉西北的農田"], "大運河以洛陽為中心連接南北，讓南方的糧食物資能運到北方。"], ["唐代日本派使者和留學生到中國學習制度與文化，這些使者稱為什麼？", ["遣唐使", "朝貢使", "傳教士", "市舶使"], "日本多次派遣遣唐使，學習唐朝的律令、文字、佛教與都城規劃。"], ["唐太宗時前往天竺取經，回國後撰寫《大唐西域記》的僧人是誰？", ["玄奘", "鑑真", "法顯", "張騫"], "玄奘西行到天竺取經；鑑真則是東渡日本傳播佛教與文化。"]], "qa": [["某段描述：「天子分封諸侯，諸侯再分封卿大夫，卿大夫之下有士，各自世代相傳。」這最符合哪一種制度？", ["封建制度", "郡縣制度", "科舉制度", "行省制度"], "由天子、諸侯、卿大夫到士層層分封、世襲，是周代的封建制度。"], ["比較周代封建與秦代郡縣，下列敘述何者正確？", ["郡縣的官員由皇帝任免且不世襲，中央集權程度較高", "封建制度下諸侯由考試選拔", "郡縣制使地方貴族的世襲權力擴大", "兩者都以血緣關係決定官員任用"], "封建依血緣世襲，地方權力大；郡縣由中央任免官員，皇帝控制地方較強。"], ["某位君主下令：諸侯王可以把封地分給所有兒子，使王國越分越小。這項措施的目的最可能是什麼？", ["削弱諸侯王勢力，加強中央集權", "增加國家的稅收來源", "推動胡漢民族融合", "擴大對外貿易"], "這是漢武帝的推恩令，目的是削弱諸侯王，讓郡縣制成為主流。"], ["魏晉南北朝時期，北方民族大量進入中原，北魏孝文帝又推行漢化。這段歷史最主要的影響是什麼？", ["促進胡漢民族融合", "使郡縣制度被廢除", "使科舉制度開始實施", "使中國與歐洲直接通商"], "戰亂與漢化政策讓胡、漢文化互相影響，為隋唐的統一與開放打下基礎。"], ["唐代長安城中有來自波斯、大食的商人，也有景教、祆教、摩尼教的寺院。這反映唐代什麼特色？", ["文化開放，對外交流頻繁", "實施海禁，限制外國人入境", "獨尊儒術，排斥外來宗教", "只與朝鮮、日本往來"], "唐朝國力強盛、態度開放，各地的商人、宗教和文化在長安匯集。"]], "qh": [["甲說：「這個制度下，官員由君主任命，可以隨時調動。」乙說：「這個制度下，貴族在封地內世代統治。」兩種制度依出現的先後排列，何者正確？", ["乙→甲（先封建，後郡縣）", "甲→乙（先郡縣，後封建）", "兩者都在唐代才出現", "兩者都在秦朝同時出現"], "乙是周代的封建制度，甲是秦朝推行全國的郡縣制度，所以乙在前、甲在後。"], ["中國選才方式的演變：「地方推薦孝廉 → 依門第家世評等級 → 以考試成績取才」，依序對應哪三種制度？", ["察舉 → 九品官人法 → 科舉", "科舉 → 察舉 → 九品官人法", "九品官人法 → 科舉 → 察舉", "察舉 → 科舉 → 九品官人法"], "漢代察舉、魏晉南北朝九品官人法、隋唐以後科舉。"], ["某國「仿照唐朝制定律令、用漢字書寫，都城平城京的格局模仿長安」。這個國家及它學習唐朝的主要管道是什麼？", ["日本，透過遣唐使", "吐蕃，透過文成公主和親", "新羅，透過鄭和下西洋", "天竺，透過玄奘取經"], "平城京是日本奈良時代的都城；日本透過遣唐使全面學習唐朝制度。鄭和是明朝人。"]]}, {"title": "宋元變革", "qb": [["北宋時四川地區出現世界最早的紙幣，稱為什麼？", ["交子", "五銖錢", "開元通寶", "銀元"], "四川使用鐵錢，攜帶不便，商人發行交子，後來由官府接手發行。"], ["唐代城市「坊」「市」分開，夜間有宵禁；到了宋代，城市出現什麼變化？", ["商店可沿街開設，並出現夜市", "恢復更嚴格的宵禁", "商業只能在東市、西市進行", "城市人口大量減少"], "宋代打破坊市界限與時間限制，商店臨街開設，夜市興盛。"], ["宋代在泉州、廣州等港口設置哪一個機構管理海外貿易？", ["市舶司", "軍機處", "理藩院", "十三行"], "市舶司負責管理海外貿易、徵收關稅；軍機處、理藩院、十三行都是清朝的。"], ["宋代發明活字印刷術的人是誰？", ["畢昇", "蔡倫", "朱熹", "郭守敬"], "畢昇發明膠泥活字；蔡倫改良造紙，朱熹集理學大成，郭守敬是元代天文學家。"], ["宋代興起，融合儒、釋、道思想，強調「理」的新儒學，集大成者是朱熹，稱為什麼？", ["理學", "法家", "考證學", "玄學"], "理學是宋代的新儒學，朱熹注解四書，後來成為明清科舉的標準。"], ["遼國是由哪一個民族建立的？", ["契丹", "女真", "党項", "蒙古"], "契丹建遼，党項建西夏，女真建金，蒙古建元。"], ["北宋與遼簽訂澶淵之盟，主要內容是什麼？", ["宋每年給遼歲幣，雙方維持和平", "遼把燕雲十六州還給宋", "宋割讓黃河以北給遼", "雙方約定共同開放海上貿易"], "澶淵之盟（1005）宋每年給遼絹、銀，換得百年和平。"], ["1127 年金軍攻破汴京，俘虜徽宗、欽宗，北宋滅亡，史稱什麼？", ["靖康之難", "安史之亂", "永嘉之禍", "土木堡之變"], "靖康之難後宋室南遷，建立南宋；大批北方人隨之南下。"], ["西夏是由哪一個民族建立的？", ["党項", "契丹", "女真", "鮮卑"], "党項族的李元昊建立西夏，並仿漢字創造西夏文字。"], ["元朝在地方設立哪一種制度，對明清的地方行政影響深遠？", ["行省制度", "郡國並行制", "封建制度", "九品官人法"], "元朝以行中書省管理地方，今日「省」的名稱即源於此。"], ["元朝把人民分為蒙古人、色目人、漢人、南人，這種制度稱為什麼？", ["四等人制", "宗法制度", "保甲制度", "八旗制度"], "四等人制在任官、法律上有差別待遇；南人指原南宋統治下的人民，地位最低。"], ["元朝時來到中國，後來口述遊記介紹東方繁華的威尼斯人是誰？", ["馬可波羅", "利瑪竇", "哥倫布", "湯若望"], "馬可波羅的遊記讓歐洲人對中國充滿嚮往；利瑪竇、湯若望是明清的傳教士。"]], "qa": [["中國的經濟重心由北方移到南方，在哪一個時期大致完成？", ["南宋", "西周", "秦朝", "東漢"], "經過永嘉之禍、安史之亂、靖康之難三波北人南遷，到南宋時經濟重心南移完成，有「蘇湖熟，天下足」之說。"], ["有記載說宋代汴京的夜市要到三更才結束，五更天又重新開張。這最能說明宋代的什麼現象？", ["城市商業繁榮，打破時間限制", "政府實施嚴格的宵禁", "商業只在固定的市集進行", "農村人口大量投入軍隊"], "夜市幾乎通宵，表示唐代的宵禁已被打破，城市商業非常繁榮。"], ["宋代科舉錄取名額增加，出身平民的人比例提高。這對社會有什麼影響？", ["士大夫成為社會領導階層，門第觀念淡化", "貴族世襲官職更加穩固", "科舉被廢除，改用察舉", "武人地位高於文人"], "宋代重文輕武，透過科舉出身的士大夫取代門第貴族，成為社會領導階層。"], ["遼國對契丹人用契丹舊制、對漢人用漢制，分設「北面官」「南面官」治理。這反映什麼統治方式？", ["因俗而治（二元統治）", "全面漢化", "四等人制", "郡縣與封建並行"], "遼依不同民族的習俗分別治理，稱為因俗而治或二元統治。"], ["元朝驛站遍布歐亞，海上貿易興盛，泉州被稱為世界大港之一。這說明元朝什麼特色？", ["東西交通暢通，中外交流頻繁", "實施海禁，閉關自守", "只與朝鮮往來", "對外交流完全中斷"], "蒙古帝國橫跨歐亞，陸路、海路都暢通，東西方的商人、宗教、科技往來頻繁。"]], "qh": [["將下列事件依時間先後排列：甲、澶淵之盟；乙、靖康之難；丙、元滅南宋；丁、宋與西夏慶曆和議。", ["甲→丁→乙→丙", "丁→甲→乙→丙", "甲→乙→丁→丙", "乙→甲→丁→丙"], "澶淵之盟 1005、慶曆和議 1044、靖康之難 1127、元滅南宋 1279。"], ["某政權「曾與南宋聯合滅金，之後又滅南宋，統治時採用四等人制」。下列哪一件事發生在這個政權統治時期？", ["馬可波羅來到中國", "宋遼簽訂澶淵之盟", "金軍攻破汴京", "四川出現交子"], "這個政權是蒙古（元）；馬可波羅在元朝時來華，其他三件都在元朝之前。"], ["有學者認為宋代是中國「近世」的開端。下列哪一組證據最能支持這個說法？", ["城市商業發達、紙幣出現、平民透過科舉參政", "分封宗室、嫡長子繼承、井田制度", "九品官人法、門第社會、士族壟斷官位", "郡國並行、推恩令、獨尊儒術"], "近世社會的特徵是商業與城市發達、貨幣經濟興起、門第衰落而平民可以透過科舉向上流動。"]]}, {"title": "明清與晚清", "qb": [["明太祖藉胡惟庸案做了什麼重大改變，使皇帝直接統領六部？", ["廢除宰相", "設立軍機處", "開創科舉", "推行郡縣制"], "明太祖廢宰相，皇帝直接管六部，皇權大幅提高；軍機處是清朝的。"], ["清朝雍正皇帝設立哪一個機構處理軍政機密，使皇權更加集中？", ["軍機處", "內閣", "市舶司", "理藩院"], "軍機大臣只負責傳達、執行皇帝旨意，沒有決策權，皇權達到頂峰。"], ["明成祖派遣誰率領船隊下西洋，最遠到達非洲東岸？", ["鄭和", "張騫", "施琅", "林則徐"], "鄭和七次下西洋（1405–1433），宣揚國威、推動朝貢。"], ["明代中期東南沿海常受海盜騷擾，這些海盜被稱為什麼？", ["倭寇", "義和團", "太平軍", "捻軍"], "倭寇包括日本浪人與中國沿海走私商人，和明朝的海禁政策有關。"], ["明代張居正把各種賦稅和勞役合併、折成白銀繳納，這種稅制稱為什麼？", ["一條鞭法", "均田制", "推恩令", "屯田制"], "一條鞭法以銀繳稅，反映白銀大量流入中國、貨幣經濟發達。"], ["明末來華，和徐光啟合譯《幾何原本》的耶穌會傳教士是誰？", ["利瑪竇", "馬可波羅", "鑑真", "馬戛爾尼"], "利瑪竇尊重中國禮俗，以西方科學知識結交士大夫來傳教。"], ["清乾隆時期，西方商人只能在哪一個港口通商？", ["廣州", "上海", "天津", "泉州"], "1757 年起限定廣州一口通商，由十三行負責對外貿易。"], ["清乾隆時期編纂、收錄大量典籍的大型叢書是什麼？", ["四庫全書", "永樂大典", "大唐西域記", "天工開物"], "四庫全書分經、史、子、集四部；永樂大典是明朝編的。"], ["清初為壓制漢人的反清思想，以文字定罪的事件稱為什麼？", ["文字獄", "焚書坑儒", "黨錮之禍", "靖康之難"], "文字獄使讀書人不敢議論時政，轉向考證古籍。"], ["晚清以「師夷長技以制夷」為口號，設立兵工廠、建立新式海軍的改革是什麼？", ["自強運動", "戊戌變法", "明治維新", "辛亥革命"], "自強運動學西方的技術（器物），代表人物有曾國藩、李鴻章。"], ["1905 年清朝廢除了實行約一千三百年的哪一個制度？", ["科舉制度", "軍機處", "郡縣制度", "八旗制度"], "清末推行新政，改設新式學堂，廢除科舉。"], ["1911 年推翻清朝、結束兩千多年帝制的革命是什麼？", ["辛亥革命", "戊戌變法", "太平天國", "義和團"], "辛亥革命後，1912 年中華民國成立，清帝退位。"]], "qa": [["唐代三省分工、明代廢宰相、清代設軍機處，這一連串變化反映什麼趨勢？", ["皇帝的權力越來越集中", "地方的權力越來越大", "宰相的權力越來越大", "中央逐漸改採封建制度"], "宰相被廢、軍機處只負責執行，決策權越來越集中在皇帝一人身上。"], ["明代外國使節來朝貢，中國常給予比貢品更豐厚的賞賜（厚往薄來）。這種做法的主要目的是什麼？", ["維持以中國為中心的天下秩序", "從朝貢中賺取大量利潤", "學習外國的科學技術", "招募外國人擔任官員"], "朝貢體系重在政治上的尊卑秩序，不在經濟獲利。"], ["明穆宗開放福建月港，准許民間商人出海貿易（隆慶開關）。此後大量什麼經由貿易流入中國？", ["美洲與日本的白銀", "歐洲的工業機器", "印度的鴉片", "非洲的黃金"], "中國的生絲、瓷器換來大量白銀，促成以銀納稅的一條鞭法。"], ["甲午戰爭失敗後，康有為、梁啟超主張改革政治制度，卻因慈禧太后發動政變而失敗。這是哪一個事件？", ["戊戌變法", "自強運動", "預備立憲", "辛亥革命"], "戊戌變法只進行約一百天，又稱百日維新。"], ["康熙晚年起，清朝和羅馬教廷因中國教徒能否祭祖、祭孔發生爭執，雍正時全面禁教。這場爭執稱為什麼？", ["禮儀之爭", "文字獄", "一口通商", "自強運動"], "禮儀之爭使中西文化交流中斷，傳教士多只能留在宮廷服務。"]], "qh": [["將晚清的改革依時間先後排列：甲、預備立憲；乙、戊戌變法；丙、自強運動；丁、廢除科舉。", ["丙→乙→丁→甲", "乙→丙→甲→丁", "丙→乙→甲→丁", "丙→甲→乙→丁"], "自強運動 1861 起、戊戌變法 1898、廢科舉 1905、宣布預備立憲 1906。"], ["從自強運動到辛亥革命，晚清知識分子學習西方的重點有什麼變化？", ["由學習器物技術，到改革政治制度，再到推翻帝制建立共和", "由推翻帝制，到改革制度，再到學習技術", "一直都只學習軍事技術", "由學習日本轉為完全排斥西方"], "自強運動學器物，戊戌變法與立憲改制度，辛亥革命推翻帝制。"], ["1793 年英國使節馬戛爾尼來華，要求增開口岸、互派使節，乾隆皇帝以「天朝物產豐盈，無所不有」拒絕。由此最能推論什麼？", ["清朝仍以朝貢體系看待西方，不願平等通商", "清朝已全面接受西方的外交制度", "英國願意成為清朝的朝貢國", "清朝當時已經開放五口通商"], "清朝自認天朝上國、不需外國貨物，把英國當作朝貢國，拒絕平等往來。五口通商是 1842 年以後的事。"]]}];
+[['quizA',0],['quizB',1],['quizC',2]].forEach(([id,d])=>Quiz($(id),'隨機練習：'+QD[d].title,{1:QD[d].qb,2:QD[d].qa,3:QD[d].qh}));
+let st=0;try{st=+(localStorage.getItem('hist2-tab')||0)}catch(e){}show(st>=0&&st<4?st:0);
+
+}
+</script>
+<!--MEMINJ--><style>.memm{margin-bottom:8px}
+.memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
+.chip.sm{min-height:32px;padding:3px 11px;font-size:13px}
+.mcard{display:flex;flex-direction:column;gap:8px;width:100%;min-height:200px;border:2px solid var(--line);border-radius:20px;background:var(--paper);padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s}
+.mcard:active{transform:scale(.98)}.mcard.flip{border-color:var(--C);background:color-mix(in srgb,var(--C) 6%,var(--paper))}
+.mtag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--A);margin-right:6px;display:inline-block}
+.t-w{background:var(--D)}.t-c{background:var(--B)}.t-j{background:var(--C)}.t-t{background:var(--R)}.t-f{background:var(--A)}
+.msub{font-size:12px;color:var(--soft);font-weight:700}
+.mf{font-size:21px;font-weight:800;line-height:1.5}.mb{font-size:17px;line-height:1.7;border-top:1.5px dashed var(--line);padding-top:10px}
+.mhint{color:var(--soft);font-size:13px;margin-top:auto}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbtn{border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:16px;cursor:pointer}
+.mbtn.show{grid-column:1/-1;background:var(--ink);color:var(--paper)}.mbtn.again{background:color-mix(in srgb,var(--B) 22%,var(--paper));color:var(--ink)}.mbtn.ok{background:var(--C);color:#fff}
+.clz2{padding-left:22px}.clz2 li{padding:9px 0;border-bottom:1px dashed var(--line)}.clz2 .f{font-weight:700;font-size:16px;line-height:1.9}.clz2 .mx{color:var(--soft);font-size:14px;margin-top:3px;line-height:1.9}
+.blk2{border:0;border-bottom:2.5px solid var(--A);background:color-mix(in srgb,var(--A) 12%,transparent);border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer;font:inherit;font-weight:800;color:var(--A)}
+.blk2 span{visibility:hidden}.blk2.rev span{visibility:visible}.blk2.rev{background:var(--hl);color:var(--ink);border-color:var(--B)}
+details.why2{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+details.why2 summary{font-weight:800;cursor:pointer;line-height:1.6;list-style:none}details.why2 summary::-webkit-details-marker{display:none}
+details.why2 summary::after{content:' ▾ 看解答';color:var(--A);font-size:13px}details.why2[open] summary::after{content:' ▴'}
+details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
+.mn{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.6}
+.msub{display:block}
+.mo{display:flex;flex-wrap:wrap;gap:6px}.mo i{font-style:normal;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--paper)}
+.mo i.ok{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 0 0 3px color-mix(in srgb,var(--C) 35%,transparent);animation:pop .35s}
+.mo i.dim{opacity:.45}
+.mb mark,.mcard.flip mark{background:var(--C);color:#fff;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 30%,transparent)}
+.pz{margin:34px -12px 0;padding:0 12px 22px;background:color-mix(in srgb,var(--C) 8%,var(--bg,var(--paper)));border-top:5px solid var(--C);border-radius:0 0 18px 18px}
+.pzb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;margin-bottom:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--C) 45%,transparent)}
+.pzt{background:var(--C);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
+.pzs{color:var(--soft);font-size:13px;font-weight:700}
+.pz h3{margin-top:12px}
+.hotag{display:inline-block;font-size:12px;font-weight:800;color:var(--A);border:1.5px solid var(--A);border-radius:999px;padding:1px 9px}
+.memwrap{margin-top:10px}
+.memwrap h3{font-size:19px;margin:0 0 4px}
+.memwrap .note{font-size:13px;color:var(--soft)}
+.memwrap .ib{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.memwrap .tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.memwrap .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.memwrap .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.memwrap .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.memwrap .pb{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;display:block}.memwrap .pb i{display:block;height:100%;background:var(--C);border-radius:3px}
+.memwrap .card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+.memwrap .res{text-align:center}.memwrap .big{font-size:40px;font-weight:800}
+.memwrap mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800}
+.memwrap{--A:light-dark(#2f6fde,#6ea0ff);--B:light-dark(#d97f06,#f3a541);--C:light-dark(#178a52,#4cc98a);--D:light-dark(#7c4ad6,#a98af0);--R:light-dark(#d23b4e,#ff7d8c);--hl:light-dark(#ffe15a,#7a6510);--line:light-dark(#e1ded6,#30343b);--soft:light-dark(#62666e,#a3a8b1);--grid:light-dark(#eeece6,#262a30)}</style><script>(()=>{const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const mk=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};function beep(){}
+/* ========== 記憶練習模組（翻卡自評、重點填空、為什麼卡） ========== */
+/* 需要外部提供：esc、mk、shuffle、beep（mk 支援 [[重點]]） */
+const MEM_T={k:'重點',w:'為什麼',c:'比較',j:'判斷',t:'年代',f:'公式'};
+const strip=s=>String(s).replace(/^小遊戲[：:]\s*/,'').replace(/^翻卡[：:]\s*/,'').replace(/^翻卡複習[：:]\s*/,'');
+function buildDeck(u){const d=[];const add=(f,b,t,sub,n,o,a)=>d.push({f,b,t,sub,n,o,a});
+ (u.cards||[]).forEach(([f,b,t])=>add(f,b,t||'w'));
+ (u.blocks||[]).forEach(bl=>{
+  if(bl.k==='cards')bl.items.forEach(([f,b])=>add(f,b,'k'));
+  if(bl.k==='sort'){const hq=strip(bl.h);bl.items.forEach(([w,ci,why])=>{const cat=bl.cats[ci];
+   const front=bl.ask?bl.ask(w):/[？?]$/.test(hq)?`「${w}」── ${hq}`:`「${w}」屬於哪一個？（${bl.cats.join('／')}）`;
+   const full=bl.full?bl.full(w,ci,cat):'';
+   if(full)add(front,full,'j',bl.note?strip(bl.note):'',`${cat}${why?'：'+why:''}`);else add(front,`[[${cat}]]${why?'　'+why:''}`,'j',bl.note?strip(bl.note):'')})}
+  if(bl.k==='tl')bl.items.forEach(([y,t,dd])=>add(`「${t}」是哪一年？`,`[[${y}]]　${dd||''}`,'t'));
+ });
+ (u.quiz||[]).forEach(([q,ch,ai,why])=>{if(/下列|何者|不包括|不是|錯誤|正確|Which/.test(q))return;const a=ch[ai];
+  if(q.includes('___'))add(q.replace('___','＿＿＿'),q.replace('___','[['+a+']]'),'k','選出正確的答案填入空格',why||'',ch,a);
+  else add(q,`[[${a}]]${why?'　'+why:''}`,'k')});
+ return d}
+function MEMORY(host,u,key){const deck=buildDeck(u);const SK='mem:'+key;let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}st.known=st.known||{};
+ const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};let mode=0;
+ const has=t=>deck.some(c=>c.t===t);
+ const modes=[['🃏 翻卡自評',1],['✍️ 重點填空',(u.must||[]).some(m=>/\[\[/.test(m[0]+(m[1]||'')))],['💡 想一想為什麼',has('w')||has('c')]].map((m,i)=>[...m,i]).filter(m=>m[1]);
+ host.innerHTML=`<div class="chips memm">${modes.map(([l,_,i])=>`<button class="chip${i===mode?' on':''}" data-m="${i}">${l}</button>`).join('')}</div><div class="memb"></div>`;
+ const body=host.querySelector('.memb');host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ const knownN=()=>deck.filter((c,i)=>st.known[i]).length;
+ /* ---- 翻卡 ---- */
+ let filt='all',queue=null,cur=null,flipped=false,round={ok:0,again:0};
+ const pool=()=>deck.map((c,i)=>i).filter(i=>filt==='all'||deck[i].t===filt||(filt==='w'&&deck[i].t==='c'));
+ const startQ=(onlyNew)=>{let p=pool();if(onlyNew){const left=p.filter(i=>!st.known[i]);if(left.length)p=left}queue=shuffle(p);round={ok:0,again:0};next()};
+ const next=()=>{cur=queue.shift();flipped=false;drawFlash()};
+ function drawFlash(){const types=[...new Set(deck.map(c=>c.t==='c'?'w':c.t))];const tot=deck.length,kn=knownN();
+  let h=`<div class="memtop"><div class="memprog"><span>已記住 <b>${kn}</b> / ${tot}</span><span class="pb"><i style="width:${tot?kn/tot*100:0}%"></i></span></div>
+  <div class="chips">${[['all','全部'],...types.map(t=>[t,MEM_T[t]])].map(([k,l])=>`<button class="chip sm${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>`;
+  if(cur===undefined){const all=pool().every(i=>st.known[i]);h+=`<div class="card res"><div class="big">${all?'🎉':'👍'}</div><p>${all?'這一組全部記住了！隔幾天再來複習一次，記得更牢。':`這一輪看完了：記住 ${round.ok} 張，要再看的 ${round.again} 次。`}</p><div class="tools" style="justify-content:center"><button class="ib" data-q="new">只練還沒記住的</button><button class="ib" data-q="all">全部重來</button><button class="ib" data-q="reset">清除記錄</button></div></div>`}
+  else{const c=deck[cur];h+=`<button class="mcard${flipped?' flip':''}" data-flip><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${c.sub?`<span class="msub">${esc(c.sub)}</span>`:''}<span class="mf">${mk(c.f)}</span>${c.o?`<span class="mo">${c.o.map(x=>`<i class="${flipped&&x===c.a?'ok':flipped?'dim':''}">${flipped&&x===c.a?'✓ ':''}${esc(x)}</i>`).join('')}</span>`:''}${flipped?`<span class="mb">${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</span>`:'<span class="mhint">先在心裡想答案，再點卡片翻面</span>'}</button>
+   <div class="mbtns">${flipped?`<button class="mbtn again" data-r="0">😅 再看一次</button><button class="mbtn ok" data-r="1">✅ 記住了</button>`:`<button class="mbtn show" data-flip>翻面看答案</button>`}</div><p class="note" style="text-align:center">這一輪還剩 ${queue.length+1} 張・按「再看一次」的卡等一下會再出現</p>`}
+  body.innerHTML=h;
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;startQ(true)});
+  body.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{if(!flipped){flipped=true;drawFlash()}});
+  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';if(ok){st.known[cur]=1;round.ok++;beep(true)}else{delete st.known[cur];round.again++;queue.splice(Math.min(3,queue.length),0,cur)}save();next()});
+  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='reset'){st.known={};save()}startQ(q==='new')})}
+ /* ---- 填空 ---- */
+ function drawCloze(){let k=0;const blank=s=>mk(s).replace(/<mark>(.*?)<\/mark>/g,(_,x)=>`<button class="blk2" data-b="${k++}"><span>${x}</span></button>`);
+  body.innerHTML=`<div class="tools"><button class="ib" data-all="1">全部揭曉</button><button class="ib" data-all="0">全部遮住</button><button class="ib" data-all="h">隨機遮一半</button></div><p class="note">先說出空格裡的內容，再點一下確認。</p><ol class="clz2">${u.must.map(([a,b])=>`<li><div class="f">${blank(a)}</div>${b?`<div class="mx">${blank(b)}</div>`:''}</li>`).join('')}</ol>`;
+  const bs=[...body.querySelectorAll('.blk2')];bs.forEach(x=>x.onclick=()=>x.classList.toggle('rev'));
+  body.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const v=b.dataset.all;bs.forEach(x=>x.classList.toggle('rev',v==='1'||(v==='h'&&Math.random()<.5)))})}
+ /* ---- 為什麼 ---- */
+ function drawWhy(){const list=deck.filter(c=>c.t==='w'||c.t==='c');
+  body.innerHTML=`<p class="note">每一題先自己想、說說看，再打開解答比對。</p>${list.map(c=>`<details class="why2"><summary><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${mk(c.f)}</summary><div>${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</div></details>`).join('')}`}
+ function draw(){[drawFlash,drawCloze,drawWhy][mode]()}
+ queue=shuffle(pool().filter(i=>!st.known[i]));if(!queue.length)queue=shuffle(pool());cur=queue.shift();draw()}
+
+function PZ(inner,sub){return`<div class="pz"><div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">${sub||'講義內容到這裡結束，下面是練習'}</span></div>${inner}</div>`}
+
+const OLD={
+sci:{hide:['quizA','quizH'],panels:{
+'p-h':{must:[['熱量 H = [[M × S × ΔT]]','M 質量（g）、S 比熱（cal/g·°C）、ΔT 溫度變化'],['水的比熱 = [[1 cal/g·°C]]','比熱越大，溫度越不容易改變'],['熱平衡：高溫放出的熱 = [[低溫吸收的熱]]','最後溫度相同'],['熱的傳播：[[傳導]]（固體）、[[對流]]（液體氣體）、[[輻射]]（不需介質）',''],['華氏 = [[攝氏 × 9/5 + 32]]','水的冰點 0 °C = 32 °F，沸點 100 °C = 212 °F']],
+ cards:[['熱量公式？','[[H = M × S × ΔT]]','f'],['溫度和熱量有什麼不同？','溫度是冷熱的[[程度]]；熱量是傳遞的[[能量]]。一大鍋溫水的熱量可能比一小杯熱水多。','c'],['為什麼海邊白天吹海風？','水的比熱大，白天陸地升溫快、空氣上升，海上較冷的空氣[[流向陸地]]。','w'],['為什麼用水當汽車冷卻液？','水的[[比熱大]]，吸收很多熱溫度也不會升太快。','w'],['熱平衡時，熱量怎麼流？','由[[高溫]]流向低溫，直到兩邊溫度相同。','k'],['冷氣裝在高處、暖氣放在低處，原因？','利用[[對流]]：冷空氣下沉、熱空氣上升。','w'],['太陽的熱怎麼傳到地球？','[[輻射]]，不需要介質，可以穿過太空真空。','w'],['為什麼鍋子的把手用木頭或塑膠？','它們是[[熱的不良導體]]，不容易燙手。','w'],['保溫瓶怎麼同時防止三種傳熱？','真空層防傳導和對流，鍍銀內壁[[反射]]輻射。','w'],['37 °C 等於多少 °F？','37 × 9/5 + 32 = [[98.6 °F]]','f'],['同質量的水和沙，吸收相同熱量，誰升溫快？','[[沙]]，因為沙的比熱比水小。','c']]},
+'p-a':{must:[['原子由[[原子核]]（質子 + 中子）和核外[[電子]]組成',''],['原子序 = [[質子數]] = 電子數（中性原子）',''],['質量數 = [[質子數 + 中子數]]','電子質量很小，可忽略'],['元素：[[只含一種原子]]；化合物：兩種以上元素以固定比例結合',''],['週期表：同一族（直行）[[化學性質相似]]；同一週期（橫列）電子層數相同','']],
+ cards:[['質子、中子、電子的帶電？','質子[[正電]]、中子[[不帶電]]、電子[[負電]]。','k'],['原子為什麼是電中性？','質子數 = [[電子數]]，正負電量抵消。','w'],['原子序由什麼決定？','[[質子數]]。質子數不同就是不同元素。','k'],['質量數怎麼算？','[[質子數 + 中子數]]','f'],['為什麼原子的質量幾乎集中在原子核？','電子的質量只有質子的約 [[1/1840]]，非常小。','w'],['元素和化合物怎麼分？','元素只含[[一種原子]]（O₂、Fe）；化合物由兩種以上元素組成（H₂O、CO₂）。','c'],['化合物和混合物怎麼分？','化合物組成[[固定]]、要用化學方法分解；混合物組成不固定、可以用物理方法分離。','c'],['週期表同一族的元素有什麼共同點？','最外層電子數相同，[[化學性質相似]]。','k'],['惰性氣體（第 18 族）為什麼不容易反應？','最外層電子[[已經填滿]]，結構穩定。','w'],['氧原子（原子序 8、質量數 16）有幾個中子？','16 − 8 = [[8]] 個','f'],['1～20 號元素的前五個？','[[H、He、Li、Be、B]]（氫、氦、鋰、鈹、硼）','k']]}}},
+hist:{hide:['quizA','quizB','quizC','sortA','sortB','sortC'],panels:{
+'p0':{must:[['周朝：[[封建]]（分封諸侯）＋[[宗法]]（嫡長子繼承）',''],['秦朝：皇帝制、[[郡縣制]]（中央派官治理）；統一文字、度量衡、貨幣',''],['漢朝：郡國並行 → 漢武帝[[推恩令]]削弱諸侯；選才用[[察舉]]',''],['魏晉南北朝：[[九品官人法]] → 門第社會；北魏孝文帝[[漢化]]','民族融合'],['隋唐：[[科舉]]考試選才；唐朝文化開放，形成[[東亞文化圈]]','']],
+ cards:[['封建和郡縣最大的差別？','封建：土地和權力[[分給諸侯]]世襲；郡縣：中央[[派官]]治理，官員不世襲。','c'],['秦朝為什麼要統一文字和度量衡？','方便[[中央統治]]、政令推行和各地交流貿易。','w'],['漢武帝的推恩令怎麼削弱諸侯？','讓諸侯把封地[[分給所有兒子]]，封國越分越小，無力對抗中央。','w'],['察舉、九品官人法、科舉怎麼選人？','察舉：地方[[推薦]]；九品官人法：[[品評]]人才（後被門第壟斷）；科舉：[[考試]]。','c'],['為什麼科舉比九品官人法公平？','以[[考試成績]]選才，平民也有機會做官，打破門第壟斷。','w'],['北魏孝文帝漢化做了什麼？','遷都洛陽、改漢姓、穿漢服、說漢語、與漢人通婚，促進[[民族融合]]。','k'],['絲路是哪個朝代開通的？','[[漢朝]]（張騫出使西域）。','k'],['東亞文化圈的共同元素？','[[漢字、儒學、佛教、律令制度]]','k'],['唐朝為什麼被稱為文化開放？','胡漢交流頻繁，外國人可以在唐朝[[做官、經商、留學]]。','w']]},
+'p1':{must:[['宋代都市：[[坊市制度]]被打破，可以隨處開店、有夜市',''],['經濟重心南移：[[永嘉之禍]]、[[安史之亂]]、[[靖康之難]]三波北人南遷','南宋時經濟重心完全移到南方'],['宋代經濟：發行紙幣[[交子]]；海外貿易發達，設[[市舶司]]',''],['多國並立：宋與[[遼、西夏、金]]並存','宋以歲幣換取和平'],['元朝：統治者為蒙古人，將人民分為[[四等]]；地方設[[行省]]','']],
+ cards:[['唐和宋的城市差在哪？','唐：[[坊市分開]]、夜晚宵禁；宋：坊市界線打破，商店到處開、有夜市。','c'],['經濟重心為什麼南移？','北方戰亂，人口大量南遷，帶去[[勞力與技術]]，開發南方。','w'],['三波北人南遷是哪三次？','[[永嘉之禍]]（西晉）、[[安史之亂]]（唐）、[[靖康之難]]（北宋）。','k'],['世界最早的紙幣？','北宋的[[交子]]（四川）。','k'],['宋朝為什麼要給遼、西夏歲幣？','軍事較弱，用[[錢財換取和平]]。','w'],['元朝的四等人制？','蒙古人、色目人、漢人、南人，[[民族不平等]]。','k'],['行省制度影響到今天的什麼？','中國的「[[省]]」就是從元朝行省而來。','w'],['宋代海外貿易為什麼興盛？','經濟重心南移、造船和[[指南針]]技術進步，設市舶司管理。','w']]},
+'p2':{must:[['明太祖[[廢宰相]]，皇帝直接管六部；清朝設[[軍機處]]','皇權越來越集中'],['朝貢體系：以[[中國皇帝]]為中心，各國朝貢、中國冊封賞賜',''],['明朝鄭和[[下西洋]]；但長期實施[[海禁]]',''],['明末清初傳教士[[利瑪竇]]等傳入西方科學','中西交流'],['晚清：鴉片戰爭→[[南京條約]]（五口通商、割香港）；英法聯軍；[[自強運動]]','']],
+ cards:[['明太祖為什麼廢宰相？','怕宰相權力太大威脅皇帝，[[集中皇權]]。','w'],['軍機處的特色？','由皇帝親信組成，[[直接聽命皇帝]]、處理機密，皇權達到頂點。','k'],['朝貢體系是怎麼運作的？','外國派使節[[朝貢]]，中國皇帝[[冊封]]並給予更多賞賜，建立以中國為中心的天下秩序。','w'],['鄭和下西洋的目的？','宣揚國威、建立[[朝貢關係]]（不是為了殖民或貿易擴張）。','w'],['南京條約的內容？','[[五口通商]]、割讓香港、賠款、協定關稅。','k'],['自強運動的口號？為什麼失敗？','「[[中學為體，西學為用]]」；只學技術不改制度，甲午戰敗證明不足。','w'],['利瑪竇帶來了什麼？','西方的[[天文、數學、地理]]知識（如世界地圖）。','k'],['海禁政策的影響？','限制民間海外貿易，[[走私與海盜]]問題變多，也錯失海上發展機會。','w']]}}},
+eng:{hide:['quizG','quizT','quizV','sortG'],panels:{
+'p0':{must:[['want / hope / plan / decide / need + [[to V]]',''],['enjoy / finish / mind / practice / keep + [[V-ing]]',''],['助動詞（can / will / must / should）+ [[原形]]',''],['使役 make / let / have + 受詞 + [[原形]]',''],['介系詞後面 + [[V-ing]]','I\'m good at swimming.']],
+ cards:[['want 後面接什麼？','[[to V]]：I want to go.','k'],['enjoy 後面接什麼？','[[V-ing]]：I enjoy reading.','k'],['can 後面接什麼？','[[原形]]：She can swim.','k'],['Let me ___ (help) you.','[[help]]（let + 受詞 + 原形）','k'],['Thank you for ___ (come).','[[coming]]（介系詞 for + V-ing）','k'],['to V 和 V-ing 的大方向？','to V 多半是[[還沒做、要去做]]；V-ing 多半是[[正在做、已經做、習慣]]。','w'],['stop to talk 和 stop talking？','stop to talk：停下來[[去說話]]；stop talking：[[不再說話]]。','c'],['like / love / start 後面接什麼？','[[to V 或 V-ing 都可以]]，意思差不多。','k']]},
+'p1':{must:[['現在簡單式：主詞 + [[V / V(s)]]，表示習慣、事實',''],['現在進行式：[[be + V-ing]]，表示正在進行',''],['過去簡單式：[[V-ed]] / 不規則過去式',''],['未來式：[[will + 原形]] / be going to + 原形',''],['現在完成式：[[have / has + p.p.]]','']],
+ cards:[['every day 用什麼時態？','[[現在簡單式]]','k'],['now / Look! 用什麼時態？','[[現在進行式]]','k'],['yesterday / ago 用什麼時態？','[[過去簡單式]]','k'],['tomorrow / next week 用什麼時態？','[[未來式]]','k'],['since / for / already / yet 常用什麼時態？','[[現在完成式]]','k'],['過去進行式什麼時候用？','過去某個時間點[[正在]]做的事：I was sleeping at ten last night.','k'],['判斷時態的第一步？','先看句子裡的[[時間線索]]（yesterday、now、tomorrow…）。','w'],['過去式和現在完成式差在哪？','過去式只說那時候；完成式和[[現在]]有關。','c']]},
+'p2':{must:[['第三人稱單數：一般 + s；s, x, sh, ch, o + [[es]]；子音 + y → [[ies]]',''],['V-ing：不發音 e 去 e；[[短母音 + 單子音]]重複字尾；ie → ying',''],['規則過去式：+ ed；e 結尾 + d；子音 + y → ied；短母音 + 單子音重複字尾','']],
+ cards:[['watch 的第三人稱單數？','[[watches]]（ch 結尾加 es）','k'],['study 的第三人稱單數？過去式？','[[studies]]／[[studied]]','k'],['make 的 V-ing？','[[making]]（去 e）','k'],['run 的 V-ing？','[[running]]（短母音 + 單子音，重複 n）','k'],['lie 的 V-ing？','[[lying]]（ie → y）','k'],['stop 的過去式？','[[stopped]]','k'],['visit 為什麼是 visited 不是 visitted？','重音在[[第一音節]]（VIS-it），最後音節不重讀就不重複字尾。','w'],['go / eat / see 的過去式？','[[went / ate / saw]]','k'],['不規則動詞的四種類型？','AAA 三態同形（cut）；ABB 過去式＝過去分詞（buy-bought-bought）；ABA（come-came-come）；ABC 全不同（go-went-gone）。','k']]}}},
+math:{hide:[],panels:{
+'p-q':{must:[['一元二次方程式標準式：[[ax² + bx + c = 0]]（a ≠ 0）',''],['解法：[[因式分解法]]、[[配方法]]、[[公式解]]',''],['公式解：x = [[(−b ± √(b² − 4ac)) ÷ 2a]]',''],['判別式 D = b² − 4ac：D > 0 [[兩相異根]]；D = 0 [[重根]]；D < 0 [[無解]]','']],
+ cards:[['公式解？','[[x = (−b ± √(b² − 4ac)) ÷ 2a]]','f'],['判別式是什麼？用來做什麼？','D = [[b² − 4ac]]，判斷有幾個解。','f'],['D > 0、D = 0、D < 0 分別是？','兩相異實根、[[重根]]、[[沒有實數解]]。','k'],['因式分解法的原理？','若 AB = 0，則 [[A = 0 或 B = 0]]。','w'],['配方法的關鍵步驟？','把 x² + bx 加上 [[(b/2)²]]，湊成完全平方。','f'],['x² = 9 的解？','[[x = ±3]]（別忘了負的）','w'],['什麼時候用哪種解法？','能分解就用[[因式分解]]（最快）；不好分解再用公式解。','w'],['x² − 5x + 6 = 0 的解？','(x − 2)(x − 3) = 0 → [[x = 2 或 3]]','f']]},
+'p-s':{must:[['平均數 = [[資料總和 ÷ 資料個數]]',''],['中位數：資料排序後[[最中間]]的數（偶數個取中間兩數平均）',''],['眾數：出現[[次數最多]]的數',''],['全距 = [[最大值 − 最小值]]；四分位距 = Q₃ − Q₁','']],
+ cards:[['平均數、中位數、眾數哪個容易受極端值影響？','[[平均數]]','c'],['為什麼薪水常看中位數？','少數高薪會把平均數拉高，[[中位數]]比較能代表一般人。','w'],['中位數怎麼找？','先[[排序]]，奇數個取正中間；偶數個取中間兩數的平均。','k'],['全距的意義？','資料的[[分散程度]]：最大值 − 最小值。','k'],['四分位距是什麼？','[[Q₃ − Q₁]]，中間 50% 資料的範圍，不受極端值影響。','f'],['長條圖、折線圖、圓形圖各適合什麼？','長條：比較[[多少]]；折線：看[[變化趨勢]]；圓形：看[[比例]]。','c'],['累積次數分配表怎麼看中位數？','找累積次數達到[[一半]]的那一組。','k']]}}}};
+
+const C=OLD['hist'];C.hide.forEach(id=>{const e=document.getElementById(id);if(!e)return;let box=e.closest('.sec');if(!box||box.matches('[role=tabpanel]'))box=e;box.style.display='none'});
+Object.entries(C.panels).forEach(([pid,d])=>{const p=document.getElementById(pid);if(!p)return;const s=document.createElement('section');s.className='memwrap';s.innerHTML=PZ('<div class="qslot"></div><h3>🧠 記憶練習</h3><p class="note">翻卡自評、重點填空、想一想為什麼，把這個單元的重點記起來。</p><div class="mh2"></div>');p.querySelectorAll('.box.quiz').forEach(q=>{const h=document.createElement('h3');h.textContent='🔢 計算練習';s.querySelector('.qslot').append(h,q)});p.appendChild(s);MEMORY(s.querySelector('.mh2'),{must:d.must,cards:d.cards,blocks:[],quiz:[]},'old-hist:'+pid)});})();</script><!--/MEMINJ--><script>(function(){var t=document.querySelectorAll("[role=tab]")[0];if(t)t.click();})()</script></body>
+</html>
