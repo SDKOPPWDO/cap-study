@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta name="description" content="直轄市與縣市、地方自治、均權制度"><script>try{localStorage.setItem("civ8a-tab","2")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>國二上公民互動講義</title><style>:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#15171b);--paper:light-dark(#fff,#1e2126);--ink:light-dark(#1b1d21,#eceef1);--soft:light-dark(#62666e,#a3a8b1);--line:light-dark(#e1ded6,#30343b);--grid:light-dark(#eeece6,#262a30);--A:light-dark(#2f6fde,#6ea0ff);--B:light-dark(#d97f06,#f3a541);--C:light-dark(#178a52,#4cc98a);--D:light-dark(#7c4ad6,#a98af0);--R:light-dark(#d23b4e,#ff7d8c);--hl:light-dark(#ffe15a,#7a6510)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;padding:0 0 60px}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 0}
+header h1{font-size:24px;margin:8px 0 2px;letter-spacing:-.01em}
+header .lede{color:var(--soft);margin:0 0 10px;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:8px 0}
+.bar .ttl{font-weight:800;font-size:18px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;min-width:40px;padding:0 12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.ib.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat small{color:var(--soft);font-size:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.qbtn{border:0;border-radius:16px;padding:14px 12px;text-align:left;cursor:pointer;background:var(--A);color:#fff;font-weight:800;line-height:1.3}
+.qbtn small{display:block;font-weight:500;opacity:.9;font-size:12px;margin-top:2px}
+.qbtn.b{background:var(--D)}.qbtn.c{background:var(--C)}.qbtn.d{background:var(--B)}
+h2{font-size:17px;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tc{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:108px}
+.tc .em{font-size:26px;line-height:1}
+.tc b{font-size:15px;line-height:1.3}
+.tc small{color:var(--soft);font-size:12px}
+.pb{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;margin-top:auto}
+.pb i{display:block;height:100%;background:var(--C);border-radius:3px}
+.modes{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:56px;z-index:4;background:var(--bg)}
+.modes::-webkit-scrollbar{display:none}
+.mode{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.mode.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.sent{display:flex;gap:10px;align-items:flex-start}
+.sent .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hl);color:#1b1d21;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.sent .body{flex:1;min-width:0}
+.en{font-size:18px;line-height:1.75;font-weight:500}
+.en.playing{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--A) 22%,transparent) 60%)}
+.zh{color:var(--soft);font-size:14px;margin-top:2px}
+.hidezh .zh{filter:blur(5px);cursor:pointer}
+.tw{border:0;background:color-mix(in srgb,var(--A) 14%,transparent);color:var(--A);font-weight:800;border-radius:6px;padding:0 3px;cursor:pointer;font-size:inherit;line-height:inherit}
+.tw.m{background:color-mix(in srgb,var(--C) 16%,transparent);color:var(--C)}
+.blank .tw{color:transparent;background:var(--grid);min-width:3em;border-bottom:2px solid var(--A);border-radius:6px 6px 0 0}
+.blank .tw.rev{color:var(--A);background:color-mix(in srgb,var(--A) 14%,transparent)}
+.say{flex:none;display:flex;flex-direction:column;gap:6px}
+.sb{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center}
+.sb:active{transform:scale(.94)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:75vh;overflow:auto;transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.sheet.open{transform:none;visibility:visible;transition:transform .25s}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:19;display:none}
+.scrim.open{display:block}
+.wd{font-size:30px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pos{display:inline-block;font-size:12px;font-weight:700;color:var(--D);border:1.5px solid var(--D);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.ex{border-top:1px dashed var(--line);padding:8px 0;font-size:15px}
+.ex .zh{font-size:13px}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:13px;font-weight:700}
+.combo{color:var(--B)}
+.prompt{text-align:center;padding:14px 0 6px}
+.big{font-size:30px;font-weight:800}
+.bigplay{width:84px;height:84px;border-radius:50%;border:0;background:var(--A);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--A) 40%,transparent)}
+.bigplay:active{transform:scale(.95)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;text-align:left;font-size:17px;font-weight:600;cursor:pointer;min-height:52px}
+.opt.ok{border-color:var(--C);background:color-mix(in srgb,var(--C) 15%,var(--paper))}
+.opt.no{border-color:var(--R);background:color-mix(in srgb,var(--R) 13%,var(--paper))}
+.fb{margin-top:10px;padding:12px;border-radius:14px;background:var(--grid);font-size:15px}
+.fb b.k{color:var(--C)}.fb b.x{color:var(--R)}
+.next{width:100%;margin-top:10px;border:0;border-radius:14px;min-height:50px;background:var(--ink);color:var(--paper);font-weight:800;font-size:16px;cursor:pointer}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:54px;padding:8px;border-radius:14px;background:var(--grid);margin:8px 0}
+.tiles.ans{background:var(--paper);border:1.5px dashed var(--line)}
+.tile{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 11px;font-size:17px;font-weight:600;cursor:pointer}
+.tile.used{visibility:hidden}
+.tiles.ans .tile{border-color:var(--A);color:var(--A)}
+.clz{font-size:19px;line-height:1.8;font-weight:500}
+.gap{display:inline-block;min-width:4.5em;border-bottom:2.5px solid var(--A);text-align:center;color:var(--A);font-weight:800}
+.spell{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px 0}
+.slot{width:34px;height:44px;border-bottom:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.slot.f{border-color:var(--A)}
+.slot.sp{border:0;width:14px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lt{width:44px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:21px;font-weight:800;cursor:pointer}
+.lt.used{opacity:.2;pointer-events:none}
+.timer{height:10px;border-radius:5px;background:var(--grid);overflow:hidden;margin:6px 0}
+.timer i{display:block;height:100%;background:var(--B);transition:width 1s linear}
+.res{text-align:center;padding:10px 0}
+.res .big{font-size:44px}
+.stars{font-size:30px;letter-spacing:4px}
+table.wl{width:100%;border-collapse:collapse;font-size:15px}
+table.wl td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:middle}
+table.wl td:first-child{font-weight:800}
+table.wl .lv{font-size:12px;letter-spacing:1px;color:var(--C)}
+.note{font-size:13px;color:var(--soft)}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-weight:700;z-index:30;transition:transform .25s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:6px -12px 0;padding:0 12px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:transparent;color:var(--soft);font-weight:800;font-size:14px;padding:10px 12px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+.tab.on{background:var(--paper);color:var(--ink)}
+.panel{background:var(--paper);border-radius:0 0 18px 18px;padding:14px 12px 24px;margin-bottom:20px}
+.hd{display:flex;align-items:flex-start;gap:8px}.hd>div{flex:1}
+.uh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.uh h2{margin:4px 0;font-size:21px}
+.stg{font-size:12px;font-weight:800;color:var(--D);border:1.5px solid var(--D);border-radius:999px;padding:1px 9px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800;padding:0 1px}
+.must{border:2px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0}
+.must .mh{display:flex;justify-content:space-between;align-items:center}
+.must ol{margin:8px 0 0;padding-left:22px}
+.must li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.must li:last-child{border:0}
+.must .f{font-weight:700;font-size:16px}
+.must .mx{color:var(--soft);font-size:14px;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.must.hide .f mark{filter:blur(6px);cursor:pointer}
+.must.hide .f.peek mark{filter:none}
+.sb.sm{width:32px;height:32px;font-size:14px;flex:none}
+.blk{margin-top:18px}.blk h3{font-size:17px;margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lbl{font-size:12px;color:var(--soft);font-weight:700;margin-top:6px}
+.out{background:var(--grid);border-radius:16px;padding:14px;margin-top:8px;position:relative}
+.out .en{font-size:21px;font-weight:600;line-height:1.5}
+.out .say{display:flex;flex-direction:row;gap:6px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .tx{flex:1;min-width:0}.row .en{font-size:17px;line-height:1.5;font-weight:500}
+.tblw{overflow-x:auto;margin:6px 0}
+.tbl{border-collapse:collapse;width:100%;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+.tbl th{background:var(--grid)}
+.wbtn{border:0;background:none;color:var(--A);font-weight:800;cursor:pointer;padding:0;font-size:inherit}
+.sortw{font-size:24px;font-weight:800;text-align:center;padding:14px 0;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.cats .opt{text-align:center}
+.qq{font-size:19px;font-weight:600;margin:10px 0;line-height:1.6}
+.gap{display:inline-block;min-width:3.5em;border-bottom:2.5px solid var(--A);text-align:center;color:var(--A);font-weight:800}
+:root{--sea:light-dark(#dcebf7,#1b2b3a);--land:light-dark(#e6e2d8,#3a3d42);--hlc:light-dark(#f6d38a,#7a5c1c)}
+.lede2{color:var(--soft);font-size:15px;margin:4px 0 0}
+.swi{font-size:16px;line-height:1.7;padding:4px 0}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fc{position:relative;min-height:104px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);cursor:pointer;padding:12px;text-align:left;font-size:15px;line-height:1.5}
+.fc .ff{font-weight:800;font-size:17px;display:block}.fc .fb2{display:none;color:var(--ink)}
+.fc.flip{background:color-mix(in srgb,var(--C) 12%,var(--paper));border-color:var(--C)}.fc.flip .ff{font-size:13px;color:var(--C)}.fc.flip .fb2{display:block;margin-top:4px}
+.stp{padding-left:22px;margin:4px 0 10px}.stp li{padding:8px 0;border-bottom:1px dashed var(--line)}.stp li div{color:var(--soft);font-size:15px}
+.tl{position:relative;padding-left:18px;border-left:3px solid var(--line);margin:8px 0 12px 8px}
+.tli{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 0 8px 6px;cursor:pointer;position:relative}
+.tli::before{content:'';position:absolute;left:-27px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--D)}
+.tli .ty{display:block;font-size:13px;font-weight:800;color:var(--D)}.tli .tt{display:block;font-weight:800;font-size:16px}
+.tli .td{display:none;color:var(--soft);font-size:15px;margin-top:2px}.tli.open .td{display:block}.tli.open::before{background:var(--D)}
+.oans{min-height:30px;padding-left:22px;font-weight:700}.opool{display:grid;gap:6px}.opool .opt{font-size:15px}
+svg.map{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mapw{position:relative}.zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.zb .ib{min-width:40px;padding:0;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.cty{fill:var(--land);stroke:var(--paper);stroke-width:.8}.cty.hl{fill:var(--hlc)}.cty.tap{cursor:pointer}.cty.tap:hover{fill:color-mix(in srgb,var(--B) 60%,var(--hlc))}
+.cty.sel{fill:var(--B)}.cty.ok{fill:color-mix(in srgb,var(--C) 70%,transparent)}.cty.bad{fill:color-mix(in srgb,var(--R) 60%,transparent)}
+.ml{paint-order:stroke;stroke:var(--paper);stroke-width:2.5px;pointer-events:none}
+svg.chart{width:100%;height:auto;display:block;background:var(--paper);border-radius:14px;border:1.5px solid var(--line);margin-top:6px}
+.cA{color:var(--A)}.cR{color:var(--R)}.cC{color:var(--C)}.cB{color:var(--B)}.cD{color:var(--D)}
+.sim svg{width:100%;height:auto;display:block;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.sl input{width:100%;height:28px}.sll{font-size:14px;white-space:nowrap}.slv{min-width:4.5em;text-align:right;font-size:15px}
+.simo{margin-top:8px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;margin:10px 0;font-size:20px;font-weight:800}
+.term{display:flex;align-items:center;gap:2px}.stp2{display:flex;flex-direction:column;align-items:center}
+.stp2 button{width:34px;height:28px;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;font-weight:800;cursor:pointer}
+.stp2 b{color:var(--A);font-size:20px;line-height:1.3}.fm{font-size:20px}.arr,.pl{color:var(--soft)}
+.ctls .chips{margin:4px 0}
+.qhead .quit{min-height:34px;font-size:13px;padding:0 12px}
+.memm{margin-bottom:8px}
+.memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
+.chip.sm{min-height:32px;padding:3px 11px;font-size:13px}
+.mcard{display:flex;flex-direction:column;gap:8px;width:100%;min-height:200px;border:2px solid var(--line);border-radius:20px;background:var(--paper);padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s}
+.mcard:active{transform:scale(.98)}.mcard.flip{border-color:var(--C);background:color-mix(in srgb,var(--C) 6%,var(--paper))}
+.mtag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--A);margin-right:6px;display:inline-block}
+.t-w{background:var(--D)}.t-c{background:var(--B)}.t-j{background:var(--C)}.t-t{background:var(--R)}.t-f{background:var(--A)}
+.msub{font-size:12px;color:var(--soft);font-weight:700}
+.mf{font-size:21px;font-weight:800;line-height:1.5}.mb{font-size:17px;line-height:1.7;border-top:1.5px dashed var(--line);padding-top:10px}
+.mhint{color:var(--soft);font-size:13px;margin-top:auto}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbtn{border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:16px;cursor:pointer}
+.mbtn.show{grid-column:1/-1;background:var(--ink);color:var(--paper)}.mbtn.again{background:color-mix(in srgb,var(--B) 22%,var(--paper));color:var(--ink)}.mbtn.ok{background:var(--C);color:#fff}
+.clz2{padding-left:22px}.clz2 li{padding:9px 0;border-bottom:1px dashed var(--line)}.clz2 .f{font-weight:700;font-size:16px;line-height:1.9}.clz2 .mx{color:var(--soft);font-size:14px;margin-top:3px;line-height:1.9}
+.blk2{border:0;border-bottom:2.5px solid var(--A);background:color-mix(in srgb,var(--A) 12%,transparent);border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer;font:inherit;font-weight:800;color:var(--A)}
+.blk2 span{visibility:hidden}.blk2.rev span{visibility:visible}.blk2.rev{background:var(--hl);color:var(--ink);border-color:var(--B)}
+details.why2{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+details.why2 summary{font-weight:800;cursor:pointer;line-height:1.6;list-style:none}details.why2 summary::-webkit-details-marker{display:none}
+details.why2 summary::after{content:' ▾ 看解答';color:var(--A);font-size:13px}details.why2[open] summary::after{content:' ▴'}
+details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
+.mn{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.6}
+.msub{display:block}
+.mo{display:flex;flex-wrap:wrap;gap:6px}.mo i{font-style:normal;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--paper)}
+.mo i.ok{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 0 0 3px color-mix(in srgb,var(--C) 35%,transparent);animation:pop .35s}
+.mo i.dim{opacity:.45}
+.mb mark,.mcard.flip mark{background:var(--C);color:#fff;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 30%,transparent)}
+.pz{margin:34px -12px 0;padding:0 12px 22px;background:color-mix(in srgb,var(--C) 8%,var(--bg,var(--paper)));border-top:5px solid var(--C);border-radius:0 0 18px 18px}
+.pzb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;margin-bottom:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--C) 45%,transparent)}
+.pzt{background:var(--C);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
+.pzs{color:var(--soft);font-size:13px;font-weight:700}
+.pz h3{margin-top:12px}
+.hotag{display:inline-block;font-size:12px;font-weight:800;color:var(--A);border:1.5px solid var(--A);border-radius:999px;padding:1px 9px}
+</style></head><body><div class="wrap"><header><h1>國二上公民互動講義</h1><p class="lede">國家與民主政治、中央政府、地方政府與均權。</p><nav class="tabs" id="tabs" role="tablist"></nav></header><main id="panels"></main></div><div class="toast" id="toast"></div><script>const UNITS=[];function UNIT(u){UNITS.push(u)}
+const PAGE={key:'civ8a-tab'};
+const MAPS={};
+function ADDC(i,a){UNITS[i].cards=(UNITS[i].cards||[]).concat(a)}
+UNIT({t:'國家與民主政治',short:'國家與民主',stage:'國二上',
+intro:'國家怎麼組成？民主政治和專制政治差在哪？人民又如何參與政治？',
+must:[
+['國家的組成要素：[[人民、領土、主權、政府]]','主權：對內最高、對外獨立'],
+['國家的目的：保障安全、維持秩序、增進人民福祉','政府要依法行政'],
+['民主政治 vs 專制政治：民主重視[[人民主權]]、權力分立、法治；專制權力集中、缺乏監督',''],
+['民主政治的原則：國民主權、[[多數決但尊重少數]]、法治、權力分立、[[責任政治]]','政府要對人民負責'],
+['選舉四原則：[[普通、平等、直接、無記名]]','公職人員選舉：年滿 [[20 歲]]有選舉權；公民投票：年滿 [[18 歲]]有投票權'],
+['人民的參政權：[[選舉、罷免、創制、複決]]','創制與複決主要透過[[公民投票]]行使'],
+['政治參與管道：投票、參加政黨或利益團體、連署、陳情、集會遊行、投書媒體','媒體被稱為「第四權」，監督政府']],
+blocks:[
+{k:'sw',h:'民主 vs 專制',chips:['權力來源','權力運作','人民權利','政權更替'],items:[['民主：權力來自[[人民]]　｜　專制：權力來自少數統治者'],['民主：權力分立、互相制衡　｜　專制：權力集中、缺乏監督'],['民主：保障言論、集會等自由　｜　專制：限制人民的自由'],['民主：定期選舉、和平轉移政權　｜　專制：長期掌權，常靠武力奪權']]},
+{k:'tbl',h:'選舉四原則',head:['原則','意思','反例'],rows:[['普通','達到年齡的公民都有投票權，不因性別、財富、宗教等受限','只有男性或有錢人才能投票'],['平等','[[一人一票、每票等值]]','某些人可以投兩票'],['直接','選民親自選出當選人','先選代表再由代表選'],['無記名','不必在選票上寫名字，保障[[祕密投票]]','選票上要寫投票人姓名']]},
+{k:'sort',h:'小遊戲：違反哪個選舉原則？',cats:['普通','平等','直接','無記名'],items:[['規定只有大學畢業的人可以投票',0,''],['某些人的一票算兩票',1,''],['選票上要簽名',3,''],['由議員代替人民選出總統',2,''],['女性不能投票',0,''],['在投票所拍下圈好的選票公開',3,'破壞祕密投票']]},
+{k:'cards',h:'翻卡：參政權',items:[['參政權中的「選舉權」是什麼？','選出代表或官員'],['參政權中的「罷免權」是什麼？','在任期中讓不適任的民選人員下台'],['參政權中的「創制權」是什麼？','人民提出法律或政策'],['參政權中的「複決權」是什麼？','人民對法律或政策投票決定要不要']]}
+],
+quiz:[
+['國家的構成要素不包括？',['宗教','人民','領土','主權'],0,'四要素：人民、領土、主權、政府'],
+['「對內最高、對外獨立」指的是？',['主權','政府','領土','人民'],0,''],
+['民主政治中，權力的來源是？',['人民','君王','軍隊','宗教領袖'],0,'國民主權'],
+['「一人一票，每票等值」是哪個選舉原則？',['平等','普通','直接','無記名'],0,''],
+['讓不適任的民選官員在任期中下台的權利是？',['罷免權','選舉權','創制權','複決權'],0,''],
+['人民透過投票決定某項政策是否通過，稱為？',['公民投票','罷免','彈劾','覆議'],0,''],
+['媒體被稱為「第四權」是因為？',['可以監督政府','可以制定法律','可以審判案件','可以徵稅'],0,''],
+['民主政治中「多數決」還要注意？',['尊重少數','少數服從所有命令','不需要討論','只聽專家的'],0,''],
+['無記名投票的目的？',['保障選民自由意志，不受威脅','加快開票','節省選票','方便統計'],0,''],
+['下列何者屬於專制政治的特色？',['權力集中、缺乏監督','定期選舉','言論自由','權力分立'],0,''],
+['政府施政不當要負責下台，是哪個原則？',['責任政治','法治','普通選舉','直接選舉'],0,''],
+['下列哪個不是合法的政治參與方式？',['賄選','投票','連署','集會遊行'],0,'']]
+});
+
+UNIT({t:'中央政府',short:'中央政府',stage:'國二上',
+intro:'我國中央政府有總統和五院；權力分立、互相制衡，避免權力濫用。',
+must:[
+['[[總統]]：國家元首，由人民直接選舉，任期[[4 年]]，連選得連任一次','任命行政院長（不需立法院同意）；統率三軍'],
+['[[行政院]]：最高行政機關，院長由總統任命，對立法院負責','各部會：內政部、外交部、教育部…'],
+['[[立法院]]：最高立法機關，立委 [[113]] 席，任期 4 年','議決法律案、預算案；可對行政院長提出[[不信任案]]'],
+['[[司法院]]：最高司法機關，大法官組成[[憲法法庭]]，負責解釋憲法、審理總統副總統彈劾案、政黨違憲解散案','法院負責民事、刑事、行政訴訟審判'],
+['[[考試院]]：掌理考試（公務員考試）、公務員的任用與考績','國家考試：高考、普考、特考'],
+['[[監察院]]：彈劾、糾舉、糾正、[[審計]]','監察委員由總統提名、立法院同意'],
+['制衡：行政院可提出[[覆議]]；立法院可對行政院長提不信任案；不信任案通過後總統可[[解散立法院]]','立法院可提出總統副總統彈劾案，交憲法法庭審理']],
+blocks:[
+{k:'sw',h:'五院職權一覽',chips:['行政院','立法院','司法院','考試院','監察院'],items:[['國家最高行政機關：執行政策、提出法律案與[[預算案]]；院長由總統任命'],['國家最高立法機關：議決法律案、預算案、[[條約案]]；提出不信任案；立委 113 席，單一選區兩票制'],['國家最高司法機關：大法官組成憲法法庭，[[解釋憲法]]、統一解釋法令'],['國家最高考試機關：舉辦公務人員考試、專門職業及技術人員考試；管理公務員銓敘'],['國家最高監察機關：[[彈劾]]（失職的公務員）、糾舉、糾正（行政機關）、[[審計]]（預算執行）']]},
+{k:'steps',h:'法案在立法院：三讀程序',items:[['提案','行政院、司法院、考試院、監察院或立委可以提出法律案'],['一讀','朗讀標題，交付委員會審查'],['二讀','逐條討論，可以修正'],['三讀','只能做文字修正，全案表決'],['公布','送總統公布（行政院院長副署），法律生效']]},
+{k:'sort',h:'小遊戲：這是哪個機關的職權？',cats:['總統','行政院','立法院','司法院','考試院','監察院'],items:[['任命行政院長',0,''],['議決預算案',2,''],['解釋憲法',3,'憲法法庭'],['舉辦高普考',4,''],['彈劾失職官員',5,''],['提出預算案',1,''],['統率三軍',0,''],['審計政府花費',5,''],['提出不信任案',2,''],['執行國家政策',1,''],['審理總統彈劾案',3,'憲法法庭']]}
+],
+quiz:[
+['我國總統的任期是？',['4 年','5 年','6 年','3 年'],0,'連選得連任一次'],
+['行政院院長由誰任命？',['總統','立法院','人民直選','司法院'],0,'不需立法院同意'],
+['議決法律案和預算案的是？',['立法院','行政院','司法院','監察院'],0,''],
+['解釋憲法的機關是？',['司法院大法官（憲法法庭）','立法院','行政院','總統'],0,''],
+['彈劾失職公務員的是？',['監察院','考試院','立法院','行政院'],0,'總統、副總統的彈劾案由立法院提出'],
+['舉辦公務員考試的是？',['考試院','教育部','行政院','監察院'],0,''],
+['立法委員共有幾席？',['113','225','100','76'],0,''],
+['立法院對行政院長提出不信任案通過後，總統可以？',['解散立法院','解散行政院','罷免立委','解散監察院'],0,''],
+['法律案在立法院要經過幾讀？',['三讀','一讀','兩讀','四讀'],0,''],
+['審計政府預算執行的是？',['監察院','行政院','立法院','考試院'],0,'審計部隸屬監察院'],
+['提出預算案的機關是？',['行政院','立法院','監察院','總統府'],0,'立法院負責「議決」'],
+['五院互相制衡的目的？',['避免權力濫用','加快行政效率','減少選舉','集中權力'],0,'']]
+});
+
+UNIT({t:'地方政府與均權',short:'地方政府',stage:'國二上',
+intro:'地方事務由地方自己處理：地方有行政機關和議會，也透過選舉決定首長和民意代表。',
+must:[
+['[[地方自治]]：地方人民依法自行處理地方事務','我國地方：[[直轄市]]、縣（市）、鄉（鎮、市）'],
+['六個直轄市：[[臺北、新北、桃園、臺中、臺南、高雄]]','直轄市下設「區」，區長是官派的'],
+['地方行政機關：直轄市政府（市長）、縣市政府（縣市長）、鄉鎮市公所','地方立法機關：直轄市議會、縣市議會、鄉鎮市民代表會'],
+['地方首長與議員任期 [[4 年]]，由人民選舉；地方選舉合併舉行（俗稱九合一）',''],
+['[[均權制度]]：中央與地方權限依[[事務性質]]劃分','全國一致的歸中央（國防、外交）；因地制宜的歸地方（地方交通、垃圾清運）'],
+['自治事項：地方自行負責（社區營造、地方觀光）；委辦事項：中央委託地方辦理（戶籍、兵役）',''],
+['地方財政：地方稅（如房屋稅、地價稅、牌照稅）＋中央統籌分配款、補助款','財政不足會影響建設']],
+blocks:[
+{k:'tbl',h:'地方政府架構',head:['層級','行政機關（首長）','立法機關'],rows:[['直轄市','直轄市政府（市長）','直轄市議會（議員）'],['縣（市）','縣（市）政府（縣市長）','縣（市）議會（議員）'],['鄉（鎮、市）','鄉鎮市公所（鄉鎮市長）','鄉鎮市民代表會（代表）'],['村（里）','村（里）辦公處（村里長）','—']]},
+{k:'sort',h:'小遊戲：中央的事還是地方的事？',note:'依均權制度：全國一致的歸中央，因地制宜的歸地方。',cats:['中央','地方'],items:[['國防',0,''],['外交',0,''],['發行貨幣',0,''],['社區公園維護',1,''],['垃圾清運',1,''],['地方觀光節慶',1,''],['司法審判',0,''],['市區公車路線',1,''],['國道高速公路',0,'跨縣市、全國一致']]},
+{k:'cards',h:'翻卡：常見名詞',items:[['「九合一選舉」是什麼？','直轄市長、市議員、縣市長、縣市議員、鄉鎮市長、鄉鎮市民代表、村里長、直轄市山地原住民區長與代表，合併舉行'],['地方政府的「委辦事項」是什麼？舉例。','中央委託地方執行的事務，例如戶籍登記、兵役'],['中央的「統籌分配款」是什麼？','中央把部分稅收分配給地方使用'],['直轄市的區長是怎麼產生的？','直轄市的區長是市長派任，不是選出來的']]}
+],
+quiz:[
+['我國目前有幾個直轄市？',['6','5','7','4'],0,''],
+['縣議員的任期是？',['4 年','2 年','6 年','3 年'],0,''],
+['地方的立法機關是？',['議會','政府','公所','法院'],0,''],
+['依均權制度，國防事務屬於？',['中央','地方','鄉鎮','村里'],0,'全國一致'],
+['依均權制度劃分權限的標準是？',['事務的性質','人口多寡','面積大小','政黨意見'],0,''],
+['直轄市的「區長」如何產生？',['市長派任','人民選舉','議會選舉','總統任命'],0,''],
+['下列何者屬於地方自治事項？',['社區營造','國防','外交','發行貨幣'],0,''],
+['中央委託地方辦理的事務稱為？',['委辦事項','自治事項','行政救濟','覆議'],0,''],
+['鄉鎮市的立法機關是？',['鄉鎮市民代表會','鄉鎮市公所','縣議會','立法院'],0,''],
+['下列哪一個不是直轄市？',['新竹市','桃園市','臺南市','新北市'],0,''],
+['地方稅不包括？',['所得稅','房屋稅','地價稅','使用牌照稅'],0,'所得稅是國稅'],
+['地方自治的意義是？',['地方人民依法自行處理地方事務','地方可以不遵守憲法','中央完全不管地方','地方可以自行宣布獨立'],0,'']]
+});
+ADDC(0,[
+['為什麼說主權「對內最高、對外獨立」？','對內：國家權力在領土內[[最高]]，人民和團體都要服從；對外：不受其他國家[[干涉]]。','w'],
+['民主政治為什麼要「多數決，尊重少數」？','多數決才能做決定；但少數的意見也可能是對的，要保障他們[[表達意見的權利]]。','w'],
+['為什麼要定期選舉？','讓人民可以[[和平地更換]]不適任的執政者，執政者也必須對人民負責。','w'],
+['無記名投票保護了什麼？','讓選民不怕被威脅或報復，能依自己的[[自由意志]]投票。','w'],
+['選舉權和罷免權有什麼不同？','選舉權：[[選出]]代表；罷免權：在任期中讓不適任的人[[下台]]。','c'],
+['創制權和複決權有什麼不同？','創制：人民[[提出]]法律或政策；複決：人民對法律或政策[[投票決定]]要不要。','c'],
+['媒體為什麼被稱為「第四權」？','在行政、立法、司法之外，媒體可以[[監督政府]]，揭露問題。','w'],
+['為什麼賄選是違法的？','用錢買票破壞了[[自由、公平]]的選舉，選出的人不是真正的民意。','w'],
+['公職選舉和公民投票的年齡？','公職人員選舉：年滿 [[20 歲]]；公民投票：年滿 [[18 歲]]。','k'],
+['利益團體和政黨有什麼不同？','政黨想[[取得政權]]、推出候選人；利益團體只想影響政策，保障特定成員的利益。','c']]);
+ADDC(1,[
+['為什麼要把政府權力分給五院？','權力分立、[[互相制衡]]，避免權力集中在少數人手上而被濫用。','w'],
+['行政院長為什麼要對立法院負責？','立法院代表民意，可以質詢、[[審查預算]]、提出不信任案來監督行政院。','w'],
+['「提出」預算和「議決」預算分別是誰？','行政院[[提出]]預算案；立法院[[議決]]（審查、通過）。','c'],
+['不信任案通過後會怎樣？','行政院長要辭職，同時可以呈請總統[[解散立法院]]，重新選舉立委。','w'],
+['覆議是什麼？','行政院認為立法院通過的法案窒礙難行，可以請立法院[[重新表決]]。','k'],
+['法律為什麼要經過三讀？','反覆討論、逐條審查，讓法律[[更周延]]，避免草率通過。','w'],
+['監察院的彈劾、糾正有什麼不同？','彈劾、糾舉針對[[公務員個人]]；糾正針對[[行政機關]]。','c'],
+['為什麼大法官要解釋憲法？','憲法是根本大法，有爭議時要由[[憲法法庭]]做出統一、最終的判斷。','w'],
+['總統、立委的任期？','總統 [[4 年]]（連選得連任一次）；立委 [[4 年]]，共 113 席。','k'],
+['考試院負責什麼？','[[公務人員考試]]、專技人員考試，以及公務員的任用、考績。','k']]);
+ADDC(2,[
+['為什麼需要地方自治？','各地情況不同，由[[當地人民]]處理自己的事務，更能符合在地需要。','w'],
+['均權制度怎麼決定事情歸中央或地方？','看[[事務性質]]：全國一致的歸中央（國防、外交）；因地制宜的歸地方（垃圾清運）。','w'],
+['自治事項和委辦事項有什麼不同？','自治事項：地方[[自己決定]]、負責；委辦事項：中央委託地方[[代為執行]]（戶籍、兵役）。','c'],
+['直轄市的區長和鄉鎮市長有什麼不同？','區長是[[市長派任]]；鄉鎮市長由人民選舉。','c'],
+['地方的行政機關和立法機關？','行政：直轄市政府、縣市政府、鄉鎮市公所；立法：[[議會]]、鄉鎮市民代表會。','k'],
+['六都是哪六個？','[[臺北、新北、桃園、臺中、臺南、高雄]]','k'],
+['為什麼地方財政不足會影響生活？','地方建設（道路、公園、學校設施）都需要經費，錢不夠就[[建設落後]]。','w'],
+['「九合一選舉」的意義？','把多種地方選舉[[合併舉行]]，節省成本、提高投票率。','k'],
+['里長是怎麼產生的？','由里民[[選舉]]產生，任期 4 年。','k']]);
+/* ========== 記憶練習模組（翻卡自評、重點填空、為什麼卡） ========== */
+/* 需要外部提供：esc、mk、shuffle、beep（mk 支援 [[重點]]） */
+const MEM_T={k:'重點',w:'為什麼',c:'比較',j:'判斷',t:'年代',f:'公式'};
+const strip=s=>String(s).replace(/^小遊戲[：:]\s*/,'').replace(/^翻卡[：:]\s*/,'').replace(/^翻卡複習[：:]\s*/,'');
+function buildDeck(u){const d=[];const add=(f,b,t,sub,n,o,a)=>d.push({f,b,t,sub,n,o,a});
+ (u.cards||[]).forEach(([f,b,t])=>add(f,b,t||'w'));
+ (u.blocks||[]).forEach(bl=>{
+  if(bl.k==='cards')bl.items.forEach(([f,b])=>add(f,b,'k'));
+  if(bl.k==='sort'){const hq=strip(bl.h);bl.items.forEach(([w,ci,why])=>{const cat=bl.cats[ci];
+   const front=bl.ask?bl.ask(w):/[？?]$/.test(hq)?`「${w}」── ${hq}`:`「${w}」屬於哪一個？（${bl.cats.join('／')}）`;
+   const full=bl.full?bl.full(w,ci,cat):'';
+   if(full)add(front,full,'j',bl.note?strip(bl.note):'',`${cat}${why?'：'+why:''}`);else add(front,`[[${cat}]]${why?'　'+why:''}`,'j',bl.note?strip(bl.note):'')})}
+  if(bl.k==='tl')bl.items.forEach(([y,t,dd])=>add(`「${t}」是哪一年？`,`[[${y}]]　${dd||''}`,'t'));
+ });
+ (u.quiz||[]).forEach(([q,ch,ai,why])=>{if(/下列|何者|不包括|不是|錯誤|正確|Which/.test(q))return;const a=ch[ai];
+  if(q.includes('___'))add(q.replace('___','＿＿＿'),q.replace('___','[['+a+']]'),'k','選出正確的答案填入空格',why||'',ch,a);
+  else add(q,`[[${a}]]${why?'　'+why:''}`,'k')});
+ return d}
+function MEMORY(host,u,key){const deck=buildDeck(u);const SK='mem:'+key;let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}st.known=st.known||{};
+ const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};let mode=0;
+ const has=t=>deck.some(c=>c.t===t);
+ const modes=[['🃏 翻卡自評',1],['✍️ 重點填空',(u.must||[]).some(m=>/\[\[/.test(m[0]+(m[1]||'')))],['💡 想一想為什麼',has('w')||has('c')]].map((m,i)=>[...m,i]).filter(m=>m[1]);
+ host.innerHTML=`<div class="chips memm">${modes.map(([l,_,i])=>`<button class="chip${i===mode?' on':''}" data-m="${i}">${l}</button>`).join('')}</div><div class="memb"></div>`;
+ const body=host.querySelector('.memb');host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ const knownN=()=>deck.filter((c,i)=>st.known[i]).length;
+ /* ---- 翻卡 ---- */
+ let filt='all',queue=null,cur=null,flipped=false,round={ok:0,again:0};
+ const pool=()=>deck.map((c,i)=>i).filter(i=>filt==='all'||deck[i].t===filt||(filt==='w'&&deck[i].t==='c'));
+ const startQ=(onlyNew)=>{let p=pool();if(onlyNew){const left=p.filter(i=>!st.known[i]);if(left.length)p=left}queue=shuffle(p);round={ok:0,again:0};next()};
+ const next=()=>{cur=queue.shift();flipped=false;drawFlash()};
+ function drawFlash(){const types=[...new Set(deck.map(c=>c.t==='c'?'w':c.t))];const tot=deck.length,kn=knownN();
+  let h=`<div class="memtop"><div class="memprog"><span>已記住 <b>${kn}</b> / ${tot}</span><span class="pb"><i style="width:${tot?kn/tot*100:0}%"></i></span></div>
+  <div class="chips">${[['all','全部'],...types.map(t=>[t,MEM_T[t]])].map(([k,l])=>`<button class="chip sm${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>`;
+  if(cur===undefined){const all=pool().every(i=>st.known[i]);h+=`<div class="card res"><div class="big">${all?'🎉':'👍'}</div><p>${all?'這一組全部記住了！隔幾天再來複習一次，記得更牢。':`這一輪看完了：記住 ${round.ok} 張，要再看的 ${round.again} 次。`}</p><div class="tools" style="justify-content:center"><button class="ib" data-q="new">只練還沒記住的</button><button class="ib" data-q="all">全部重來</button><button class="ib" data-q="reset">清除記錄</button></div></div>`}
+  else{const c=deck[cur];h+=`<button class="mcard${flipped?' flip':''}" data-flip><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${c.sub?`<span class="msub">${esc(c.sub)}</span>`:''}<span class="mf">${mk(c.f)}</span>${c.o?`<span class="mo">${c.o.map(x=>`<i class="${flipped&&x===c.a?'ok':flipped?'dim':''}">${flipped&&x===c.a?'✓ ':''}${esc(x)}</i>`).join('')}</span>`:''}${flipped?`<span class="mb">${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</span>`:'<span class="mhint">先在心裡想答案，再點卡片翻面</span>'}</button>
+   <div class="mbtns">${flipped?`<button class="mbtn again" data-r="0">😅 再看一次</button><button class="mbtn ok" data-r="1">✅ 記住了</button>`:`<button class="mbtn show" data-flip>翻面看答案</button>`}</div><p class="note" style="text-align:center">這一輪還剩 ${queue.length+1} 張・按「再看一次」的卡等一下會再出現</p>`}
+  body.innerHTML=h;
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;startQ(true)});
+  body.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{if(!flipped){flipped=true;drawFlash()}});
+  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';if(ok){st.known[cur]=1;round.ok++;beep(true)}else{delete st.known[cur];round.again++;queue.splice(Math.min(3,queue.length),0,cur)}save();next()});
+  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='reset'){st.known={};save()}startQ(q==='new')})}
+ /* ---- 填空 ---- */
+ function drawCloze(){let k=0;const blank=s=>mk(s).replace(/<mark>(.*?)<\/mark>/g,(_,x)=>`<button class="blk2" data-b="${k++}"><span>${x}</span></button>`);
+  body.innerHTML=`<div class="tools"><button class="ib" data-all="1">全部揭曉</button><button class="ib" data-all="0">全部遮住</button><button class="ib" data-all="h">隨機遮一半</button></div><p class="note">先說出空格裡的內容，再點一下確認。</p><ol class="clz2">${u.must.map(([a,b])=>`<li><div class="f">${blank(a)}</div>${b?`<div class="mx">${blank(b)}</div>`:''}</li>`).join('')}</ol>`;
+  const bs=[...body.querySelectorAll('.blk2')];bs.forEach(x=>x.onclick=()=>x.classList.toggle('rev'));
+  body.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const v=b.dataset.all;bs.forEach(x=>x.classList.toggle('rev',v==='1'||(v==='h'&&Math.random()<.5)))})}
+ /* ---- 為什麼 ---- */
+ function drawWhy(){const list=deck.filter(c=>c.t==='w'||c.t==='c');
+  body.innerHTML=`<p class="note">每一題先自己想、說說看，再打開解答比對。</p>${list.map(c=>`<details class="why2"><summary><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${mk(c.f)}</summary><div>${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</div></details>`).join('')}`}
+ function draw(){[drawFlash,drawCloze,drawWhy][mode]()}
+ queue=shuffle(pool().filter(i=>!st.known[i]));if(!queue.length)queue=shuffle(pool());cur=queue.shift();draw()}
+
+function PZ(inner,sub){return`<div class="pz"><div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">${sub||'講義內容到這裡結束，下面是練習'}</span></div>${inner}</div>`}
+/* ========== 共用講義引擎 ========== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>').replace(/\^\{(.+?)\}/g,'<sup>$1</sup>').replace(/_\{(.+?)\}/g,'<sub>$1</sub>');
+let actx;function beep(ok){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);const t=actx.currentTime;o.type=ok?'triangle':'sawtooth';o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(990,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.2:.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)}
+const stars3=r=>r>=.9?3:r>=.7?2:r>=.4?1:0;
+const starHTML=n=>`<div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div>`;
+function chips(list,cur,cls='chip'){return`<div class="chips">${list.map((c,k)=>`<button class="${cls}${k===cur?' on':''}" data-k="${k}">${esc(c)}</button>`).join('')}</div>`}
+/* slider helper for sims */
+function Slider(host,{label,min,max,step=1,value,fmt=v=>v,fn,color='var(--A)'}){const w=document.createElement('label');w.className='sl';w.innerHTML=`<span class="sll">${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${value}" style="accent-color:${color}"><b class="slv" style="color:${color}"></b>`;host.appendChild(w);const inp=w.querySelector('input'),out=w.querySelector('b');const upd=()=>{out.textContent=fmt(+inp.value)};inp.addEventListener('input',()=>{upd();fn&&fn(+inp.value)});upd();return{get:()=>+inp.value,set:v=>{inp.value=v;upd()},el:w}}
+const SVGT=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||13}" font-weight="${o.w||700}" fill="${o.c||'var(--ink)'}"${o.x||''}>${t}</text>`;
+const SVGL=(x1,y1,x2,y2,c='var(--ink)',w=2,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+/* ---------- blocks ---------- */
+const B={};
+B.tbl=(host,b)=>{host.innerHTML=`<div class="tblw"><table class="tbl">${b.head?`<tr>${b.head.map(x=>`<th>${mk(x)}</th>`).join('')}</tr>`:''}${b.rows.map(r=>`<tr>${r.map(x=>`<td>${mk(x)}</td>`).join('')}</tr>`).join('')}</table></div>`};
+B.sw=(host,b)=>{let c=0;const draw=()=>{host.innerHTML=chips(b.chips,c)+`<div class="out pop">${(Array.isArray(b.items[c])?b.items[c]:[b.items[c]]).map(x=>`<div class="swi">${mk(x)}</div>`).join('')}</div>`;host.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{c=+x.dataset.k;draw()})};draw()};
+B.ex=(host,b)=>{host.innerHTML=b.items.map(([a,z])=>`<div class="row"><div class="tx"><div class="en">${mk(a)}</div>${z?`<div class="zh">${mk(z)}</div>`:''}</div></div>`).join('')};
+B.cards=(host,b)=>{host.innerHTML=`<div class="tools"><button class="ib" data-all>全部翻開</button></div><div class="fcs">${b.items.map(([f,k])=>`<button class="fc"><span class="ff">${mk(f)}</span><span class="fb2">${mk(k)}</span></button>`).join('')}</div><p class="note">先想想答案，再點卡片翻面。</p>`;
+ host.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));let all=false;host.querySelector('[data-all]').onclick=e=>{all=!all;host.querySelectorAll('.fc').forEach(c=>c.classList.toggle('flip',all));e.target.textContent=all?'全部蓋上':'全部翻開'}};
+B.steps=(host,b)=>{let n=1;const draw=()=>{host.innerHTML=`<ol class="stp">${b.items.slice(0,n).map(([t,d])=>`<li class="pop"><b>${mk(t)}</b><div>${mk(d)}</div></li>`).join('')}</ol>${n<b.items.length?`<button class="ib" data-n>下一步 ▶（${n}/${b.items.length}）</button>`:`<button class="ib" data-r>↺ 從頭</button>`}`;
+ const nb=host.querySelector('[data-n]');if(nb)nb.onclick=()=>{n++;draw()};const rb=host.querySelector('[data-r]');if(rb)rb.onclick=()=>{n=1;draw()}};draw()};
+B.sort=(host,b)=>{let order=shuffle(b.items).slice(0,b.n||99),i=0,ok=0;const draw=()=>{if(i>=order.length){const sn=stars3(ok/order.length);host.innerHTML=`<div class="card res">${starHTML(sn)}<div class="big">${ok} / ${order.length}</div><button class="next">🔁 再玩一次</button></div>`;beep(sn>=2);host.querySelector('.next').onclick=()=>{order=shuffle(b.items).slice(0,b.n||99);i=0;ok=0;draw()};return}
+ const[w,ci,why]=order[i];host.innerHTML=`<div class="card"><div class="qhead"><span>${i+1} / ${order.length}</span><span>答對 ${ok}</span></div><div class="sortw">${mk(w)}</div><div class="cats">${b.cats.map((c,k)=>`<button class="opt" data-k="${k}">${esc(c)}</button>`).join('')}</div><div class="fbx"></div></div>`;
+ host.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(host.querySelector('.opt.ok'))return;const good=+x.dataset.k===ci;beep(good);if(good)ok++;host.querySelectorAll('.opt')[ci].classList.add('ok');if(!good)x.classList.add('no','shake');
+  host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對！':'答錯了'}</b>　${esc(b.cats[ci])}${why?'：'+mk(why):''}</div><button class="next">下一個 →</button>`;host.querySelector('.fbx .next').onclick=()=>{i++;draw()}})};draw()};
+/* timeline + order game */
+B.tl=(host,b)=>{const view=()=>{host.innerHTML=`<div class="tl">${b.items.map(([y,t,d],k)=>`<button class="tli" data-k="${k}"><span class="ty">${esc(y)}</span><span class="tt">${mk(t)}</span><span class="td">${mk(d||'')}</span></button>`).join('')}</div><button class="next" data-g>🧩 排序挑戰：把事件排回正確順序</button>`;
+ host.querySelectorAll('.tli').forEach(x=>x.onclick=()=>x.classList.toggle('open'));host.querySelector('[data-g]').onclick=game};
+ const game=()=>{const n=Math.min(5,b.items.length);const pickI=shuffle(b.items.map((_,k)=>k)).slice(0,n).sort((a,c)=>a-c);let pool=shuffle(pickI);const ans=[];
+  const draw=()=>{host.innerHTML=`<div class="card"><div class="qhead"><span>排序挑戰</span><button class="ib quit" data-quit>✕ 結束</button></div><p class="note">依照時間先後，點選事件（最早的先點）。</p><ol class="oans">${ans.map(k=>`<li>${mk(b.items[k][1])}</li>`).join('')}</ol><div class="opool">${pool.filter(k=>!ans.includes(k)).map(k=>`<button class="opt" data-k="${k}">${mk(b.items[k][1])}</button>`).join('')}</div><div class="fbx"></div></div>`;
+   host.querySelector('[data-quit]').onclick=view;
+   host.querySelectorAll('.opool .opt').forEach(x=>x.onclick=()=>{ans.push(+x.dataset.k);if(ans.length<n)return draw();const good=ans.every((k,j)=>k===pickI[j]);beep(good);draw();
+    host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'順序完全正確！':'順序不對'}</b><ol>${pickI.map(k=>`<li><b>${esc(b.items[k][0])}</b>　${mk(b.items[k][1])}</li>`).join('')}</ol></div><div class="tools"><button class="ib" data-a>🔁 再一題</button><button class="ib" data-v>回時間軸</button></div>`;
+    host.querySelector('[data-a]').onclick=game;host.querySelector('[data-v]').onclick=view})};draw()};view()};
+/* map：全部國家可點、遊戲時隱藏文字、可縮放拖曳 */
+B.map=(host,b)=>{const M=MAPS[b.m];const info=b.info||{};const names=Object.keys(info);let vb={x:0,y:0,w:M.W,h:M.H};
+ const svg=(o={})=>{const hide=o.game;const lab=hide?'':`${M.shapes.filter(s=>s.hl&&s.c&&s.n&&!b.nolabel&&s.a>=(b.minA||450)).map(s=>SVGT(s.c[0],s.c[1]+4,s.n,{s:9,x:' class="ml" data-fs="9"'})).join('')}
+  ${(M.pts||[]).map(([n,x,y,t])=>t==='c'?`<circle cx="${x}" cy="${y}" r="3" data-r="3" fill="var(--R)" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/>${SVGT(x+5,y-4,n,{s:9,a:'start',c:'var(--R)',x:' class="ml" data-fs="9"'})}`:SVGT(x,y,n,{s:9,c:'var(--D)',w:800,x:' class="ml" data-fs="9" font-style="italic"'})).join('')}
+  ${(M.lines||[]).map(([n,c,pts])=>SVGT(pts[Math.floor(pts.length/2)][0]+4,pts[Math.floor(pts.length/2)][1]-5,n,{s:9,a:'start',c,x:' class="ml" data-fs="9"'})).join('')}`;
+  return`<div class="mapw"><svg viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" class="map"><rect x="-2000" y="-2000" width="5000" height="5000" fill="var(--sea)"/>${M.shapes.map((s,k)=>`<path d="${s.d}" data-s="${k}" vector-effect="non-scaling-stroke" class="cty tap${s.hl?' hl':''}${s.n===o.hi?' sel':''}${o.picked&&o.picked[s.n]?' '+o.picked[s.n]:''}"/>`).join('')}
+  ${(M.lines||[]).map(([n,c,pts])=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" opacity=".9"/>`).join('')}${lab}</svg>
+  <div class="zb"><button class="ib" data-z="1.6" aria-label="放大">＋</button><button class="ib" data-z="0.625" aria-label="縮小">－</button><button class="ib" data-z="0" aria-label="重置">⟲</button></div></div><p class="note" style="margin:4px 0 0">兩指縮放或按＋／－，按住拖曳可以移動地圖。</p>`};
+ /* zoom & pan */
+ let onTap=null;
+ function bind(){const el=host.querySelector('svg.map');if(!el)return;const apply=()=>{el.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const z=vb.w/M.W;el.querySelectorAll('[data-fs]').forEach(t=>t.setAttribute('font-size',(+t.dataset.fs*z).toFixed(2)));el.querySelectorAll('[data-r]').forEach(c=>c.setAttribute('r',(+c.dataset.r*z).toFixed(2)));el.querySelectorAll('.ml').forEach(t=>t.style.strokeWidth=(2.5*z)+'px')};
+  const clamp=()=>{vb.w=Math.min(M.W,Math.max(M.W/8,vb.w));vb.h=vb.w*M.H/M.W;vb.x=Math.min(M.W-vb.w,Math.max(0,vb.x));vb.y=Math.min(M.H-vb.h,Math.max(0,vb.y))};
+  const zoomAt=(k,cx,cy)=>{const nw=vb.w/k;const nh=nw*M.H/M.W;vb.x=cx-(cx-vb.x)*nw/vb.w;vb.y=cy-(cy-vb.y)*nh/vb.h;vb.w=nw;vb.h=nh;clamp();apply()};
+  const toSvg=(px,py)=>{const r=el.getBoundingClientRect();return[vb.x+(px-r.left)/r.width*vb.w,vb.y+(py-r.top)/r.height*vb.h]};
+  host.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{const k=+x.dataset.z;if(!k){vb={x:0,y:0,w:M.W,h:M.H};apply();return}zoomAt(k,vb.x+vb.w/2,vb.y+vb.h/2)});
+  el.addEventListener('wheel',e=>{e.preventDefault();const[cx,cy]=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY<0?1.25:0.8,cx,cy)},{passive:false});
+  const P=new Map();let moved=0,start=null,pinch=null;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;start={x:e.clientX,y:e.clientY,vb:{...vb},t:e.target};if(P.size===2){const[a,c]=[...P.values()];pinch={d:Math.hypot(a[0]-c[0],a[1]-c[1]),vb:{...vb},mid:toSvg((a[0]+c[0])/2,(a[1]+c[1])/2)}}});
+  el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);const r=el.getBoundingClientRect();
+   if(P.size===2&&pinch){const[a,c]=[...P.values()];const d=Math.hypot(a[0]-c[0],a[1]-c[1]);vb={...pinch.vb};zoomAt(d/pinch.d,pinch.mid[0],pinch.mid[1]);moved=99;return}
+   if(P.size===1&&start){const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>6){vb.x=start.vb.x-dx/r.width*vb.w;vb.y=start.vb.y-dy/r.height*vb.h;clamp();apply()}}});
+  const up=e=>{const was=P.has(e.pointerId);P.delete(e.pointerId);if(P.size<2)pinch=null;if(!was)return;if(P.size===0&&moved<=6&&start&&e.type==='pointerup'){const t=document.elementFromPoint(e.clientX,e.clientY);const p=t&&t.closest&&t.closest('path[data-s]');if(p&&onTap)onTap(M.shapes[+p.dataset.s].n,p)}if(P.size===0)start=null};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);apply()}
+ const view=(hi)=>{host.innerHTML=`${svg({hi})}<div class="out" id="mi">${hi?`<b>${esc(hi)}</b>${info[hi]?'：'+mk(info[hi]):'<span class="note">（本單元沒有特別介紹這個國家）</span>'}`:'<span class="note">點地圖上任何國家看名稱；有顏色的國家有重點說明。</span>'}</div>${names.length>=4?'<button class="next" data-g>🎯 找找看：點出指定的國家（地圖文字會隱藏）</button>':''}`;
+  onTap=n=>view(n);bind();const g=host.querySelector('[data-g]');if(g)g.onclick=game};
+ const game=()=>{vb={x:0,y:0,w:M.W,h:M.H};const qs=shuffle(names).slice(0,Math.min(8,names.length));let i=0,ok=0;const picked={};
+  const ask=()=>{if(i>=qs.length){const sn=stars3(ok/qs.length);host.innerHTML=`${svg({picked})}<div class="card res">${starHTML(sn)}<div class="big">${ok} / ${qs.length}</div><div class="tools" style="justify-content:center"><button class="ib" data-a>🔁 再玩</button><button class="ib" data-v>回地圖</button></div></div>`;onTap=n=>{const m=host.querySelector('#mi2');if(m)m.innerHTML=esc(n)};bind();beep(sn>=2);host.querySelector('[data-a]').onclick=game;host.querySelector('[data-v]').onclick=()=>view();return}
+   const q=qs[i];let done=false;host.innerHTML=`<div class="qhead"><span>${i+1} / ${qs.length}・答對 ${ok}</span><button class="ib quit" data-quit>✕ 結束遊戲</button></div><div class="qq" style="text-align:center">請點出：<b class="cA">${esc(q)}</b></div>${svg({game:1,picked})}<div id="mi"></div>`;host.querySelector('[data-quit]').onclick=()=>{vb={x:0,y:0,w:M.W,h:M.H};view()};
+   onTap=(n,p)=>{if(done)return;done=true;const good=n===q;beep(good);if(good){ok++;picked[q]='ok'}else{picked[q]='bad';p.classList.add('bad')}
+    const sel=[...host.querySelectorAll('path[data-s]')].find(x=>M.shapes[+x.dataset.s].n===q);if(sel)sel.classList.add('sel');
+    host.querySelector('#mi').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對！':`你點的是「${esc(n)}」`}</b>　${good?'':'正確位置已用橘色標出。'}<br>${esc(q)}：${mk(info[q])}</div><button class="next">下一題 →</button>`;
+    host.querySelector('#mi .next').onclick=()=>{i++;ask()}};bind()};ask()};view()};
+/* climate chart */
+B.chart=(host,b)=>{let c=0;const draw=()=>{const C=b.cities[c];const W=320,H=210,l=36,r=36,t=14,bt=180,bw=(W-l-r)/12;const rmax=Math.max(400,...C.r),tmin=Math.min(-30,...C.t),tmax=40;
+ const ry=v=>bt-(v/rmax)*(bt-t),ty=v=>bt-(v-tmin)/(tmax-tmin)*(bt-t);let g='';
+ for(let v=tmin;v<=tmax;v+=10)g+=SVGL(l,ty(v),W-r,ty(v),'var(--grid)',1)+SVGT(l-4,ty(v)+4,v+'°',{s:9,a:'end',c:'var(--R)',w:600});
+ for(let v=0;v<=rmax;v+=100)g+=SVGT(W-r+4,ry(v)+4,v,{s:9,a:'start',c:'var(--A)',w:600});
+ C.r.forEach((v,k)=>g+=`<rect x="${l+k*bw+2}" y="${ry(v)}" width="${bw-4}" height="${bt-ry(v)}" fill="color-mix(in srgb,var(--A) 55%,transparent)"/>`+SVGT(l+k*bw+bw/2,bt+14,k+1,{s:9,c:'var(--soft)',w:600}));
+ g+=`<polyline points="${C.t.map((v,k)=>`${l+k*bw+bw/2},${ty(v)}`).join(' ')}" fill="none" stroke="var(--R)" stroke-width="2.5"/>`+C.t.map((v,k)=>`<circle cx="${l+k*bw+bw/2}" cy="${ty(v)}" r="2.5" fill="var(--R)"/>`).join('');
+ g+=SVGT(l,10,'氣溫 °C',{s:9,a:'start',c:'var(--R)'})+SVGT(W-r,10,'雨量 mm',{s:9,a:'end',c:'var(--A)'})+SVGT(W/2,H-2,'月',{s:9,c:'var(--soft)'});
+ const sum=C.r.reduce((a,v)=>a+v,0),hi=Math.max(...C.t),lo=Math.min(...C.t);
+ host.innerHTML=chips(b.cities.map(x=>x.n),c)+`<svg viewBox="0 0 ${W} ${H}" class="chart">${g}</svg><div class="out"><b>${esc(C.n)}｜${esc(C.k)}</b><div class="note">年雨量約 ${sum} mm，最熱月 ${hi}°C，最冷月 ${lo}°C</div>${mk(C.d)}</div>`;
+ host.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{c=+x.dataset.k;draw()})};draw()};
+B.sim=(host,b)=>{if(!SIMS[b.f]){host.textContent='（缺少模擬：'+b.f+'）';return}SIMS[b.f](host,b)};
+/* quiz */
+function QUIZ(host,u){let qs,i,ok,wrong;const start=()=>{qs=shuffle(u.quiz).slice(0,10);i=0;ok=0;wrong=[];ask()};
+ const ask=()=>{if(i>=qs.length){const sn=ok>=9?3:ok>=7?2:ok>=4?1:0;host.innerHTML=`<div class="res">${starHTML(sn)}<div class="big">${ok} / ${qs.length}</div>${wrong.length?`<p class="note">要再看一次的：</p>${wrong.map(([q,a,w])=>`<div class="row"><div class="tx"><div class="en">${mk(q)}</div><div class="zh">答案：<b>${mk(a)}</b>　${mk(w)}</div></div></div>`).join('')}`:'<p>全對！太厲害了 🎉</p>'}<button class="next">🔁 再練一輪</button></div>`;host.querySelector('.next').onclick=start;beep(sn>=2);return}
+  const[q,ch,ai,why]=qs[i];const ans=ch[ai];const opts=shuffle(ch);
+  host.innerHTML=`<div class="qhead"><span>第 ${i+1} / ${qs.length} 題</span><span>答對 ${ok}</span></div><div class="qq">${mk(q)}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${mk(o)}</button>`).join('')}</div><div class="fbx"></div>`;
+  host.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(host.querySelector('.opt.ok'))return;const good=opts[+x.dataset.k]===ans;beep(good);if(good)ok++;else wrong.push([q,ans,why]);
+   host.querySelectorAll('.opt').forEach((y,k)=>{if(opts[k]===ans)y.classList.add('ok')});if(!good)x.classList.add('no','shake');
+   host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對了！':'答錯了'}</b>　${mk(why)}</div><button class="next">${i+1<qs.length?'下一題 →':'看結果'}</button>`;
+   host.querySelector('.fbx .next').onclick=()=>{i++;ask();host.scrollIntoView({block:'start',behavior:'smooth'})}})};start()}
+/* ---------- page ---------- */
+const built={};
+function buildUnit(i){const u=UNITS[i],p=$('p'+i);if(built[i])return;built[i]=1;let h='';
+ h+=`<div class="uh"><span class="hotag">📘 講義</span>${u.stage?`<span class="stg">${esc(u.stage)}</span>`:''}<h2>${i+1}. ${esc(u.t)}</h2></div>${u.intro?`<p class="lede2">${mk(u.intro)}</p>`:''}`;
+ h+=`<div class="must"><div class="mh"><b>📌 必背重點</b><button class="ib" data-recite>背誦模式</button></div><ol>${u.must.map(([a,b])=>`<li><div class="f">${mk(a)}</div>${b?`<div class="mx">${mk(b)}</div>`:''}</li>`).join('')}</ol><p class="note">背誦模式會遮住標色的重點，點一下可以偷看。</p></div>`;
+ const SHOW=b=>!['sort','cards'].includes(b.k);
+ u.blocks.forEach((b,k)=>{if(SHOW(b))h+=`<section class="blk" id="b${i}_${k}"><h3>${esc(b.h)}</h3>${b.note?`<p class="note">${mk(b.note)}</p>`:''}<div class="bb"></div></section>`});
+ h+=PZ(`<section class="blk mem"><h3>🧠 記憶練習</h3><p class="note">把這個單元的重點記起來：翻卡自評、重點填空、想一想為什麼。</p><div id="m${i}"></div></section>`);p.innerHTML=h;
+ u.blocks.forEach((b,k)=>{if(!SHOW(b))return;const host=$(`b${i}_${k}`).querySelector('.bb');try{B[b.k](host,b)}catch(e){host.textContent='（此區塊載入失敗）';console.error(e)}});MEMORY($('m'+i),u,PAGE.key+':'+i)}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-recite]');if(r){const box=r.closest('.must');box.classList.toggle('hide');r.textContent=box.classList.contains('hide')?'顯示全部':'背誦模式';return}
+ const f=e.target.closest('.must.hide .f');if(f)f.classList.toggle('peek')});
+function show(i){document.querySelectorAll('[role=tab]').forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.classList.toggle('on',k===i)});document.querySelectorAll('[role=tabpanel]').forEach((p,k)=>p.hidden=k!==i);buildUnit(i);try{localStorage.setItem(PAGE.key,i)}catch(e){}}
+(()=>{$('tabs').innerHTML=UNITS.map((u,i)=>`<button role="tab" id="t${i}" aria-controls="p${i}" class="tab">${i+1}. ${esc(u.short||u.t)}</button>`).join('');
+ $('panels').innerHTML=UNITS.map((u,i)=>`<div role="tabpanel" id="p${i}" class="panel" hidden></div>`).join('');
+ document.querySelectorAll('[role=tab]').forEach((t,i)=>t.onclick=()=>{show(i);t.scrollIntoView({inline:'center',block:'nearest'})});
+ let s=0;try{s=+localStorage.getItem(PAGE.key)||0}catch(e){}if(!(s>=0&&s<UNITS.length))s=0;show(s)})();
+</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[2];if(t)t.click();})()</script></body></html>

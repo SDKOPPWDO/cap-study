@@ -1,0 +1,622 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta name="description" content="四分位數與盒狀圖模擬、極端值的影響、擲硬幣骰子機率實驗"><script>try{localStorage.setItem("stat-tab","1")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>統計與機率互動講義</title><style>:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#15171b);--paper:light-dark(#fff,#1e2126);--ink:light-dark(#1b1d21,#eceef1);--soft:light-dark(#62666e,#a3a8b1);--line:light-dark(#e1ded6,#30343b);--grid:light-dark(#eeece6,#262a30);--A:light-dark(#2f6fde,#6ea0ff);--B:light-dark(#d97f06,#f3a541);--C:light-dark(#178a52,#4cc98a);--D:light-dark(#7c4ad6,#a98af0);--R:light-dark(#d23b4e,#ff7d8c);--hl:light-dark(#ffe15a,#7a6510)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;padding:0 0 60px}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 0}
+header h1{font-size:24px;margin:8px 0 2px;letter-spacing:-.01em}
+header .lede{color:var(--soft);margin:0 0 10px;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:8px 0}
+.bar .ttl{font-weight:800;font-size:18px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;min-width:40px;padding:0 12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.ib.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat small{color:var(--soft);font-size:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.qbtn{border:0;border-radius:16px;padding:14px 12px;text-align:left;cursor:pointer;background:var(--A);color:#fff;font-weight:800;line-height:1.3}
+.qbtn small{display:block;font-weight:500;opacity:.9;font-size:12px;margin-top:2px}
+.qbtn.b{background:var(--D)}.qbtn.c{background:var(--C)}.qbtn.d{background:var(--B)}
+h2{font-size:17px;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tc{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:108px}
+.tc .em{font-size:26px;line-height:1}
+.tc b{font-size:15px;line-height:1.3}
+.tc small{color:var(--soft);font-size:12px}
+.pb{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;margin-top:auto}
+.pb i{display:block;height:100%;background:var(--C);border-radius:3px}
+.modes{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:56px;z-index:4;background:var(--bg)}
+.modes::-webkit-scrollbar{display:none}
+.mode{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.mode.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.sent{display:flex;gap:10px;align-items:flex-start}
+.sent .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hl);color:#1b1d21;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.sent .body{flex:1;min-width:0}
+.en{font-size:18px;line-height:1.75;font-weight:500}
+.en.playing{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--A) 22%,transparent) 60%)}
+.zh{color:var(--soft);font-size:14px;margin-top:2px}
+.hidezh .zh{filter:blur(5px);cursor:pointer}
+.tw{border:0;background:color-mix(in srgb,var(--A) 14%,transparent);color:var(--A);font-weight:800;border-radius:6px;padding:0 3px;cursor:pointer;font-size:inherit;line-height:inherit}
+.tw.m{background:color-mix(in srgb,var(--C) 16%,transparent);color:var(--C)}
+.blank .tw{color:transparent;background:var(--grid);min-width:3em;border-bottom:2px solid var(--A);border-radius:6px 6px 0 0}
+.blank .tw.rev{color:var(--A);background:color-mix(in srgb,var(--A) 14%,transparent)}
+.say{flex:none;display:flex;flex-direction:column;gap:6px}
+.sb{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center}
+.sb:active{transform:scale(.94)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:75vh;overflow:auto;transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.sheet.open{transform:none;visibility:visible;transition:transform .25s}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:19;display:none}
+.scrim.open{display:block}
+.wd{font-size:30px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pos{display:inline-block;font-size:12px;font-weight:700;color:var(--D);border:1.5px solid var(--D);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.ex{border-top:1px dashed var(--line);padding:8px 0;font-size:15px}
+.ex .zh{font-size:13px}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:13px;font-weight:700}
+.combo{color:var(--B)}
+.prompt{text-align:center;padding:14px 0 6px}
+.big{font-size:30px;font-weight:800}
+.bigplay{width:84px;height:84px;border-radius:50%;border:0;background:var(--A);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--A) 40%,transparent)}
+.bigplay:active{transform:scale(.95)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;text-align:left;font-size:17px;font-weight:600;cursor:pointer;min-height:52px}
+.opt.ok{border-color:var(--C);background:color-mix(in srgb,var(--C) 15%,var(--paper))}
+.opt.no{border-color:var(--R);background:color-mix(in srgb,var(--R) 13%,var(--paper))}
+.fb{margin-top:10px;padding:12px;border-radius:14px;background:var(--grid);font-size:15px}
+.fb b.k{color:var(--C)}.fb b.x{color:var(--R)}
+.next{width:100%;margin-top:10px;border:0;border-radius:14px;min-height:50px;background:var(--ink);color:var(--paper);font-weight:800;font-size:16px;cursor:pointer}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:54px;padding:8px;border-radius:14px;background:var(--grid);margin:8px 0}
+.tiles.ans{background:var(--paper);border:1.5px dashed var(--line)}
+.tile{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 11px;font-size:17px;font-weight:600;cursor:pointer}
+.tile.used{visibility:hidden}
+.tiles.ans .tile{border-color:var(--A);color:var(--A)}
+.clz{font-size:19px;line-height:1.8;font-weight:500}
+.gap{display:inline-block;min-width:4.5em;border-bottom:2.5px solid var(--A);text-align:center;color:var(--A);font-weight:800}
+.spell{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px 0}
+.slot{width:34px;height:44px;border-bottom:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.slot.f{border-color:var(--A)}
+.slot.sp{border:0;width:14px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lt{width:44px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:21px;font-weight:800;cursor:pointer}
+.lt.used{opacity:.2;pointer-events:none}
+.timer{height:10px;border-radius:5px;background:var(--grid);overflow:hidden;margin:6px 0}
+.timer i{display:block;height:100%;background:var(--B);transition:width 1s linear}
+.res{text-align:center;padding:10px 0}
+.res .big{font-size:44px}
+.stars{font-size:30px;letter-spacing:4px}
+table.wl{width:100%;border-collapse:collapse;font-size:15px}
+table.wl td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:middle}
+table.wl td:first-child{font-weight:800}
+table.wl .lv{font-size:12px;letter-spacing:1px;color:var(--C)}
+.note{font-size:13px;color:var(--soft)}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-weight:700;z-index:30;transition:transform .25s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:6px -12px 0;padding:0 12px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:transparent;color:var(--soft);font-weight:800;font-size:14px;padding:10px 12px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+.tab.on{background:var(--paper);color:var(--ink)}
+.panel{background:var(--paper);border-radius:0 0 18px 18px;padding:14px 12px 24px;margin-bottom:20px}
+.hd{display:flex;align-items:flex-start;gap:8px}.hd>div{flex:1}
+.uh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.uh h2{margin:4px 0;font-size:21px}
+.stg{font-size:12px;font-weight:800;color:var(--D);border:1.5px solid var(--D);border-radius:999px;padding:1px 9px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800;padding:0 1px}
+.must{border:2px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0}
+.must .mh{display:flex;justify-content:space-between;align-items:center}
+.must ol{margin:8px 0 0;padding-left:22px}
+.must li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.must li:last-child{border:0}
+.must .f{font-weight:700;font-size:16px}
+.must .mx{color:var(--soft);font-size:14px;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.must.hide .f mark{filter:blur(6px);cursor:pointer}
+.must.hide .f.peek mark{filter:none}
+.sb.sm{width:32px;height:32px;font-size:14px;flex:none}
+.blk{margin-top:18px}.blk h3{font-size:17px;margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lbl{font-size:12px;color:var(--soft);font-weight:700;margin-top:6px}
+.out{background:var(--grid);border-radius:16px;padding:14px;margin-top:8px;position:relative}
+.out .en{font-size:21px;font-weight:600;line-height:1.5}
+.out .say{display:flex;flex-direction:row;gap:6px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .tx{flex:1;min-width:0}.row .en{font-size:17px;line-height:1.5;font-weight:500}
+.tblw{overflow-x:auto;margin:6px 0}
+.tbl{border-collapse:collapse;width:100%;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+.tbl th{background:var(--grid)}
+.wbtn{border:0;background:none;color:var(--A);font-weight:800;cursor:pointer;padding:0;font-size:inherit}
+.sortw{font-size:24px;font-weight:800;text-align:center;padding:14px 0;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.cats .opt{text-align:center}
+.qq{font-size:19px;font-weight:600;margin:10px 0;line-height:1.6}
+.gap{display:inline-block;min-width:3.5em;border-bottom:2.5px solid var(--A);text-align:center;color:var(--A);font-weight:800}
+:root{--sea:light-dark(#dcebf7,#1b2b3a);--land:light-dark(#e6e2d8,#3a3d42);--hlc:light-dark(#f6d38a,#7a5c1c)}
+.lede2{color:var(--soft);font-size:15px;margin:4px 0 0}
+.swi{font-size:16px;line-height:1.7;padding:4px 0}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fc{position:relative;min-height:104px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);cursor:pointer;padding:12px;text-align:left;font-size:15px;line-height:1.5}
+.fc .ff{font-weight:800;font-size:17px;display:block}.fc .fb2{display:none;color:var(--ink)}
+.fc.flip{background:color-mix(in srgb,var(--C) 12%,var(--paper));border-color:var(--C)}.fc.flip .ff{font-size:13px;color:var(--C)}.fc.flip .fb2{display:block;margin-top:4px}
+.stp{padding-left:22px;margin:4px 0 10px}.stp li{padding:8px 0;border-bottom:1px dashed var(--line)}.stp li div{color:var(--soft);font-size:15px}
+.tl{position:relative;padding-left:18px;border-left:3px solid var(--line);margin:8px 0 12px 8px}
+.tli{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 0 8px 6px;cursor:pointer;position:relative}
+.tli::before{content:'';position:absolute;left:-27px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--D)}
+.tli .ty{display:block;font-size:13px;font-weight:800;color:var(--D)}.tli .tt{display:block;font-weight:800;font-size:16px}
+.tli .td{display:none;color:var(--soft);font-size:15px;margin-top:2px}.tli.open .td{display:block}.tli.open::before{background:var(--D)}
+.oans{min-height:30px;padding-left:22px;font-weight:700}.opool{display:grid;gap:6px}.opool .opt{font-size:15px}
+svg.map{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mapw{position:relative}.zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.zb .ib{min-width:40px;padding:0;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.cty{fill:var(--land);stroke:var(--paper);stroke-width:.8}.cty.hl{fill:var(--hlc)}.cty.tap{cursor:pointer}.cty.tap:hover{fill:color-mix(in srgb,var(--B) 60%,var(--hlc))}
+.cty.sel{fill:var(--B)}.cty.ok{fill:color-mix(in srgb,var(--C) 70%,transparent)}.cty.bad{fill:color-mix(in srgb,var(--R) 60%,transparent)}
+.ml{paint-order:stroke;stroke:var(--paper);stroke-width:2.5px;pointer-events:none}
+svg.chart{width:100%;height:auto;display:block;background:var(--paper);border-radius:14px;border:1.5px solid var(--line);margin-top:6px}
+.cA{color:var(--A)}.cR{color:var(--R)}.cC{color:var(--C)}.cB{color:var(--B)}.cD{color:var(--D)}
+.sim svg{width:100%;height:auto;display:block;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.sl input{width:100%;height:28px}.sll{font-size:14px;white-space:nowrap}.slv{min-width:4.5em;text-align:right;font-size:15px}
+.simo{margin-top:8px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;margin:10px 0;font-size:20px;font-weight:800}
+.term{display:flex;align-items:center;gap:2px}.stp2{display:flex;flex-direction:column;align-items:center}
+.stp2 button{width:34px;height:28px;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;font-weight:800;cursor:pointer}
+.stp2 b{color:var(--A);font-size:20px;line-height:1.3}.fm{font-size:20px}.arr,.pl{color:var(--soft)}
+.ctls .chips{margin:4px 0}
+.qhead .quit{min-height:34px;font-size:13px;padding:0 12px}
+.memm{margin-bottom:8px}
+.memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
+.chip.sm{min-height:32px;padding:3px 11px;font-size:13px}
+.mcard{display:flex;flex-direction:column;gap:8px;width:100%;min-height:200px;border:2px solid var(--line);border-radius:20px;background:var(--paper);padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s}
+.mcard:active{transform:scale(.98)}.mcard.flip{border-color:var(--C);background:color-mix(in srgb,var(--C) 6%,var(--paper))}
+.mtag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--A);margin-right:6px;display:inline-block}
+.t-w{background:var(--D)}.t-c{background:var(--B)}.t-j{background:var(--C)}.t-t{background:var(--R)}.t-f{background:var(--A)}
+.msub{font-size:12px;color:var(--soft);font-weight:700}
+.mf{font-size:21px;font-weight:800;line-height:1.5}.mb{font-size:17px;line-height:1.7;border-top:1.5px dashed var(--line);padding-top:10px}
+.mhint{color:var(--soft);font-size:13px;margin-top:auto}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbtn{border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:16px;cursor:pointer}
+.mbtn.show{grid-column:1/-1;background:var(--ink);color:var(--paper)}.mbtn.again{background:color-mix(in srgb,var(--B) 22%,var(--paper));color:var(--ink)}.mbtn.ok{background:var(--C);color:#fff}
+.clz2{padding-left:22px}.clz2 li{padding:9px 0;border-bottom:1px dashed var(--line)}.clz2 .f{font-weight:700;font-size:16px;line-height:1.9}.clz2 .mx{color:var(--soft);font-size:14px;margin-top:3px;line-height:1.9}
+.blk2{border:0;border-bottom:2.5px solid var(--A);background:color-mix(in srgb,var(--A) 12%,transparent);border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer;font:inherit;font-weight:800;color:var(--A)}
+.blk2 span{visibility:hidden}.blk2.rev span{visibility:visible}.blk2.rev{background:var(--hl);color:var(--ink);border-color:var(--B)}
+details.why2{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+details.why2 summary{font-weight:800;cursor:pointer;line-height:1.6;list-style:none}details.why2 summary::-webkit-details-marker{display:none}
+details.why2 summary::after{content:' ▾ 看解答';color:var(--A);font-size:13px}details.why2[open] summary::after{content:' ▴'}
+details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
+.mn{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.6}
+.msub{display:block}
+.mo{display:flex;flex-wrap:wrap;gap:6px}.mo i{font-style:normal;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--paper)}
+.mo i.ok{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 0 0 3px color-mix(in srgb,var(--C) 35%,transparent);animation:pop .35s}
+.mo i.dim{opacity:.45}
+.mb mark,.mcard.flip mark{background:var(--C);color:#fff;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 30%,transparent)}
+.pz{margin:34px -12px 0;padding:0 12px 22px;background:color-mix(in srgb,var(--C) 8%,var(--bg,var(--paper)));border-top:5px solid var(--C);border-radius:0 0 18px 18px}
+.pzb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;margin-bottom:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--C) 45%,transparent)}
+.pzt{background:var(--C);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
+.pzs{color:var(--soft);font-size:13px;font-weight:700}
+.pz h3{margin-top:12px}
+.hotag{display:inline-block;font-size:12px;font-weight:800;color:var(--A);border:1.5px solid var(--A);border-radius:999px;padding:1px 9px}
+</style></head><body><div class="wrap"><header><h1>統計與機率互動講義</h1><p class="lede">國二上：統計圖表與資料處理；國三下：四分位數、盒狀圖與機率。</p><nav class="tabs" id="tabs" role="tablist"></nav></header><main id="panels"></main></div><div class="toast" id="toast"></div><script>const UNITS=[];function UNIT(u){UNITS.push(u)}
+const PAGE={key:'stat-tab'};
+const MAPS={};
+function ADDC(i,a){UNITS[i].cards=(UNITS[i].cards||[]).concat(a)}
+const SIMS={};
+const svgBox=(host,vb)=>{host.classList.add('sim');host.insertAdjacentHTML('beforeend',`<svg viewBox="${vb}"></svg><div class="ctls"></div><div class="out simo"></div>`);return[host.querySelector('svg'),host.querySelector('.ctls'),host.querySelector('.simo')]};
+const fx=(v,d=1)=>(+v.toFixed(d)).toString();
+/* ===== 測量：尺的讀數與估計值 ===== */
+SIMS.ruler=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 120');let unit=1;
+ const L=Slider(c,{label:'物體長度',min:20,max:280,step:1,value:137,fmt:v=>'',fn:draw});
+ const ch=document.createElement('div');ch.innerHTML=chips(['最小刻度 1 cm','最小刻度 0.1 cm（mm）'],0);c.prepend(ch);ch.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{unit=+x.dataset.k;ch.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y===x));draw()});
+ function draw(){const len=L.get()/28;/* 0~10 cm */const x0=20,sc=30;let g=`<rect x="${x0}" y="22" width="${len*sc}" height="28" rx="4" fill="color-mix(in srgb,var(--B) 55%,transparent)" stroke="var(--B)"/>`;
+  g+=`<rect x="${x0-6}" y="58" width="${10*sc+12}" height="44" fill="color-mix(in srgb,var(--A) 10%,var(--paper))" stroke="var(--line)"/>`;
+  for(let i=0;i<=100;i++){const x=x0+i*sc/10;const big=i%10===0,mid=i%5===0;if(unit===0&&!big)continue;g+=SVGL(x,58,x,58+(big?18:mid?12:8),'var(--ink)',big?1.6:1);if(big)g+=SVGT(x,92,i/10,{s:11})}
+  g+=SVGL(x0+len*sc,18,x0+len*sc,60,'var(--R)',1.5,'stroke-dasharray="3 2"');s.innerHTML=g;
+  const step=unit===0?1:0.1;const acc=Math.floor(len/step+1e-9)*step;const est=unit===0?fx(len,1):fx(len,2);const dig=unit===0?1:2;
+  o.innerHTML=`讀數：<b class="cA">${est} cm</b><br>準確值 <b>${fx(acc,dig-1)}</b> cm ＋ 估計值 <b class="cR">${est.slice(-1)}</b>（最後一位是估計的）<small class="note" style="display:block">規則：讀到「最小刻度的下一位」。最小刻度 ${unit===0?'1 cm → 記到 0.1 cm':'0.1 cm → 記到 0.01 cm'}。</small>`}draw()};
+/* ===== 密度：沉或浮 ===== */
+SIMS.density=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 200');
+ const m=Slider(c,{label:'質量 M',min:10,max:300,step:10,value:120,fmt:v=>v+' g',fn:draw,color:'var(--B)'}),v=Slider(c,{label:'體積 V',min:20,max:250,step:10,value:100,fmt:v=>v+' cm³',fn:draw,color:'var(--C)'});
+ function draw(){const M=m.get(),V=v.get(),D=M/V;const side=Math.cbrt(V)*9;const wl=80;let top;
+  if(D>1)top=180-side;else{const sub=side*D;top=wl-(side-sub)}
+  let g=`<rect x="40" y="${wl}" width="260" height="${190-wl}" fill="color-mix(in srgb,var(--A) 22%,transparent)"/>${SVGL(40,wl,300,wl,'var(--A)',2)}<rect x="40" y="190" width="260" height="4" fill="var(--ink)"/>`;
+  g+=`<rect x="${170-side/2}" y="${top}" width="${side}" height="${side}" rx="4" fill="${D>1?'var(--R)':D<1?'var(--C)':'var(--B)'}" opacity=".85"/>`+SVGT(170,top+side/2+5,fx(D,2),{s:12,c:'#fff'});
+  s.innerHTML=g+SVGT(300,wl-6,'水（D = 1 g/cm³）',{s:11,a:'end',c:'var(--A)'});
+  o.innerHTML=`D = M ÷ V = ${M} ÷ ${V} = <b class="cA">${fx(D,2)} g/cm³</b><br>${D>1?'比水大 → <b class="cR">沉下去</b>':D<1?`比水小 → <b class="cC">浮起來</b>，大約有 ${Math.round(D*100)}% 泡在水裡`:'和水一樣 → 懸浮'}`}draw()};
+/* ===== 三態粒子 ===== */
+SIMS.phase=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 200');const N=36;const P=Array.from({length:N},(_,i)=>({hx:110+(i%6)*24,hy:50+Math.floor(i/6)*24,x:0,y:0,vx:Math.random()-.5,vy:Math.random()-.5}));P.forEach(p=>{p.x=p.hx;p.y=p.hy});
+ const T=Slider(c,{label:'溫度',min:-20,max:150,value:-10,fmt:v=>v+' °C',color:'var(--R)'});let raf;
+ function step(){const t=T.get();const st=t<0?0:t<100?1:2;let g=`<rect x="20" y="10" width="300" height="180" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  P.forEach((p,i)=>{if(st===0){p.x=p.hx+(Math.random()-.5)*2.5;p.y=p.hy+(Math.random()-.5)*2.5}else{const sp=st===1?1.2:3.6;p.x+=p.vx*sp;p.y+=p.vy*sp;if(st===1){p.vy+=.06;if(p.y>182){p.y=182;p.vy=-Math.abs(p.vy)*.9-.3}if(p.y<100&&p.vy<0)p.vy+=.12}else{if(p.y>182){p.y=182;p.vy=-Math.abs(p.vy)}if(p.y<18){p.y=18;p.vy=Math.abs(p.vy)}}if(p.x<28){p.x=28;p.vx=Math.abs(p.vx)}if(p.x>312){p.x=312;p.vx=-Math.abs(p.vx)}if(Math.hypot(p.vx,p.vy)<.6){p.vx+=(Math.random()-.5)*.5;p.vy+=(Math.random()-.5)*.5}}
+   g+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="var(--A)" opacity=".85"/>`});
+  s.innerHTML=g;o.innerHTML=`<b>${['固態（冰）','液態（水）','氣態（水蒸氣）'][st]}</b>：${['粒子排列整齊，只在原地振動 → 有一定形狀和體積','粒子可以互相滑動 → 有一定體積，沒有一定形狀','粒子快速、自由地到處跑 → 沒有一定形狀和體積，會充滿容器'][st]}<small class="note" style="display:block">溫度越高，粒子運動越劇烈。0 °C 熔化、100 °C 沸騰（1 大氣壓下的水）。</small>`;
+  if(host.isConnected)raf=requestAnimationFrame(step)}step()};
+/* ===== 濃度 ===== */
+SIMS.conc=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 170');
+ const a=Slider(c,{label:'溶質（糖）',min:5,max:80,step:5,value:20,fmt:v=>v+' g',fn:draw,color:'var(--B)'}),w=Slider(c,{label:'溶劑（水）',min:20,max:200,step:10,value:80,fmt:v=>v+' g',fn:draw,color:'var(--A)'});
+ function draw(){const A=a.get(),W=w.get(),P=A/(A+W)*100;const h=(A+W)/280*130;let g=`<path d="M110,20 L110,150 Q110,160 120,160 L220,160 Q230,160 230,150 L230,20" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  g+=`<rect x="112" y="${158-h}" width="116" height="${h}" fill="color-mix(in srgb,var(--A) ${15+P*1.4}%,transparent)"/>`;for(let k=0;k<Math.round(A/5);k++)g+=`<circle cx="${120+(k*37)%100}" cy="${156-((k*23)%Math.max(8,h-8))}" r="2.5" fill="var(--B)"/>`;
+  s.innerHTML=g+SVGT(170,14,`溶液 ${A+W} g`,{s:12});o.innerHTML=`重量百分濃度 = 溶質 ÷ 溶液 × 100%<br>= ${A} ÷ (${A} + ${W}) × 100% = <b class="cA">${fx(P,1)}%</b><small class="note" style="display:block">注意分母是「溶液」= 溶質 + 溶劑，不是只有水。</small>`}draw()};
+/* ===== 波 ===== */
+SIMS.wave=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 170');let t0=performance.now();
+ const A=Slider(c,{label:'振幅',min:10,max:60,value:35,fmt:v=>(v/10).toFixed(1)+' cm',color:'var(--R)'}),L=Slider(c,{label:'波長 λ',min:40,max:200,step:10,value:100,fmt:v=>(v/10)+' cm',color:'var(--A)'}),F=Slider(c,{label:'頻率 f',min:.5,max:3,step:.5,value:1,fmt:v=>v+' Hz',color:'var(--C)'});
+ function step(now){const t=(now-t0)/1000,a=A.get(),l=L.get(),f=F.get();let d='';for(let x=0;x<=320;x+=4){const y=85-a*Math.sin(2*Math.PI*(x/l-f*t));d+=(x?'L':'M')+(x+10)+','+y.toFixed(1)}
+  let g=SVGL(10,85,330,85,'var(--line)',1,'stroke-dasharray="4 3"')+`<path d="${d}" fill="none" stroke="var(--A)" stroke-width="3"/>`;
+  g+=SVGL(10,85-a,10+l/4,85-a,'var(--R)',1,'stroke-dasharray="3 3"')+SVGT(14,85-a-5,'振幅',{s:10,a:'start',c:'var(--R)'});
+  g+=`<path d="M10,160 h${l}" stroke="var(--A)" stroke-width="2"/>`+SVGL(10,154,10,166,'var(--A)',2)+SVGL(10+l,154,10+l,166,'var(--A)',2)+SVGT(10+l/2,152,'λ',{s:12,c:'var(--A)'});
+  const px=170;const py=85-a*Math.sin(2*Math.PI*((px-10)/l-f*t));g+=`<circle cx="${px}" cy="${py}" r="6" fill="var(--B)"/>`+SVGT(px+10,py+4,'介質只上下振動',{s:10,a:'start',c:'var(--B)'});
+  s.innerHTML=g;if(host.isConnected)requestAnimationFrame(step)}
+ const upd=()=>{o.innerHTML=`波速 v = f × λ = ${F.get()} Hz × ${L.get()/10} cm = <b class="cA">${fx(F.get()*L.get()/10,1)} cm/s</b><small class="note" style="display:block">這是「橫波」：介質振動方向和波前進方向垂直。橘點只上下動，不會跟著波往右跑——波傳遞的是能量，不是介質。</small>`};
+ c.addEventListener('input',upd);upd();requestAnimationFrame(step)};
+/* ===== 聲音三要素 ===== */
+SIMS.sound=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 150');let tim=0;
+ const ch=document.createElement('div');ch.innerHTML=chips(['音叉（純音）','笛子','小提琴','噪音'],0);
+ const A=Slider(c,{label:'響度（振幅）',min:10,max:55,value:30,fmt:v=>Math.round(v*1.6)+' dB',fn:draw,color:'var(--R)'}),F=Slider(c,{label:'音調（頻率）',min:1,max:6,value:2,fmt:v=>v*220+' Hz',fn:draw,color:'var(--C)'});c.appendChild(ch);
+ ch.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{tim=+x.dataset.k;ch.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y===x));draw()});
+ const btn=document.createElement('button');btn.className='ib';btn.textContent='🔊 播放聲音';c.appendChild(btn);
+ btn.onclick=()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;const g=actx.createGain();g.connect(actx.destination);const vol=A.get()/55*.25;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);
+  if(tim===3){const buf=actx.createBuffer(1,actx.sampleRate*1.2,actx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=actx.createBufferSource();src.buffer=buf;src.connect(g);src.start(t)}
+  else{const o1=actx.createOscillator();o1.type=['sine','triangle','sawtooth'][tim];o1.frequency.value=F.get()*220;o1.connect(g);o1.start(t);o1.stop(t+1.25)}}catch(e){}};
+ function wf(x){const f=F.get();const p=2*Math.PI*f*x/320*2;if(tim===0)return Math.sin(p);if(tim===1)return Math.asin(Math.sin(p))*2/Math.PI;if(tim===2)return((p/(2*Math.PI))%1)*2-1;return Math.sin(x*1.7)*Math.cos(x*.73)*Math.sin(x*.31+1)}
+ function draw(){const a=A.get();let d='';for(let x=0;x<=320;x+=2)d+=(x?'L':'M')+(x+10)+','+(75-a*wf(x)).toFixed(1);s.innerHTML=SVGL(10,75,330,75,'var(--line)',1)+`<path d="${d}" fill="none" stroke="var(--D)" stroke-width="2.5"/>`;
+  o.innerHTML=`<b class="cR">響度</b>看振幅（越大越大聲）・<b class="cC">音調</b>看頻率（越高越尖）・<b class="cD">音色</b>看波形（不同樂器波形不同）<small class="note" style="display:block">人耳聽得到約 20～20000 Hz；高於 20000 Hz 是超聲波，低於 20 Hz 是次聲波。</small>`}draw()};
+/* ===== 凸透鏡成像 ===== */
+SIMS.lens=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 200');const f=50,cx=170,ay=110;
+ const U=Slider(c,{label:'物距 p',min:20,max:160,step:5,value:120,fmt:v=>(v/f).toFixed(1)+' f',fn:draw,color:'var(--B)'});
+ function draw(){const p=U.get(),h=36;const q=p===f?Infinity:1/(1/f-1/p);const m=-q/p;let g=SVGL(0,ay,340,ay,'var(--line)',1.2);
+  g+=`<ellipse cx="${cx}" cy="${ay}" rx="7" ry="80" fill="color-mix(in srgb,var(--A) 18%,transparent)" stroke="var(--A)" stroke-width="2"/>`;[-2,-1,1,2].forEach(k=>g+=`<circle cx="${cx+k*f}" cy="${ay}" r="3" fill="var(--ink)"/>`+SVGT(cx+k*f,ay+16,(Math.abs(k)===2?'2F':'F'),{s:10,c:'var(--soft)'}));
+  const ox=cx-p;g+=SVGL(ox,ay,ox,ay-h,'var(--B)',4,'marker-end="url(#ah)"')+`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>`;
+  const ray=(x1,y1,x2,y2,dash)=>SVGL(x1,y1,x2,y2,'var(--R)',1.4,dash?'stroke-dasharray="4 3" opacity=".7"':'');
+  g+=ray(ox,ay-h,cx,ay-h);
+  if(isFinite(q)&&q>0){const ix=cx+q,iy=ay-h*m;g+=ray(cx,ay-h,Math.min(340,ix+(ix-cx)*.2),iy+(iy-(ay-h))*.2)+ray(ox,ay-h,ix,iy)+SVGL(ix,ay,ix,iy,'var(--C)',4,'marker-end="url(#ah)"')+SVGT(ix,iy+(iy>ay?14:-6),'實像',{s:11,c:'var(--C)'})}
+  else if(isFinite(q)){const ix=cx+q,iy=ay-h*m;const sl=h/p;/* center ray slope */
+   g+=ray(cx,ay-h,340,ay-h+(340-cx)*h/f)+ray(ox,ay-h,340,ay-h+(340-ox)*sl)+ray(cx,ay-h,ix,iy,1)+ray(ox,ay-h,ix,iy,1);
+   g+=SVGL(ix,ay,ix,iy,'var(--D)',3,'stroke-dasharray="5 3" marker-end="url(#ah)"')+SVGT(ix,iy-6,'虛像',{s:11,c:'var(--D)'})}
+  else g+=ray(cx,ay-h,340,ay-h+(340-cx)*h/f);
+  s.innerHTML=g;const r=p/f;let t;
+  if(r>2)t='物在 2F 外 → 像在 F～2F 之間：<b>倒立、縮小、實像</b>（照相機、眼睛）';else if(r===2)t='物在 2F 上 → 像在另一側 2F：<b>倒立、等大、實像</b>';else if(r>1)t='物在 F～2F 之間 → 像在 2F 外：<b>倒立、放大、實像</b>（投影機）';else if(r===1)t='物在焦點上 → 折射光平行，<b>不成像</b>';else t='物在焦點內 → 同側：<b>正立、放大、虛像</b>（放大鏡）';
+  o.innerHTML=t+'<small class="note" style="display:block">兩條特殊光線：平行主軸的光 → 折射後通過焦點；通過鏡心的光 → 直線前進。</small>'}draw()};
+/* ===== 色光與色料 ===== */
+SIMS.color=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 180');const on=[1,1,0];let obj=0;
+ const ch=document.createElement('div');ch.innerHTML=`<div class="lbl">色光開關</div><div class="chips">${['紅光','綠光','藍光'].map((n,k)=>`<button class="chip lgt${on[k]?' on':''}" data-k="${k}">${n}</button>`).join('')}</div><div class="lbl">照在什麼物體上</div>${chips(['白紙','紅色蘋果','綠色葉子','藍色布'],0,'chip ob')}`;c.appendChild(ch);
+ ch.querySelectorAll('.lgt').forEach(x=>x.onclick=()=>{on[+x.dataset.k]^=1;x.classList.toggle('on');draw()});ch.querySelectorAll('.ob').forEach(x=>x.onclick=()=>{obj=+x.dataset.k;ch.querySelectorAll('.ob').forEach(y=>y.classList.toggle('on',y===x));draw()});
+ function draw(){const rgb=on.map(v=>v?255:0);const ref=[[1,1,1],[1,0,0],[0,1,0],[0,0,1]][obj];const seen=rgb.map((v,k)=>v*ref[k]);
+  let g=`<g style="isolation:isolate">${[[90,70,`rgb(${on[0]*255},0,0)`],[130,70,`rgb(0,${on[1]*255},0)`],[110,105,`rgb(0,0,${on[2]*255})`]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="48" fill="${f}" style="mix-blend-mode:screen"/>`).join('')}</g>`;
+  g=`<rect x="20" y="10" width="180" height="160" rx="12" fill="#000"/>`+g;g+=`<rect x="220" y="40" width="100" height="100" rx="14" fill="rgb(${seen.join(',')})" stroke="var(--line)" stroke-width="2"/>`+SVGT(270,160,['白紙','紅蘋果','綠葉子','藍布'][obj]+'看起來',{s:11});
+  s.innerHTML=g;const nm=c=>({'255,0,0':'紅','0,255,0':'綠','0,0,255':'藍','255,255,0':'黃','0,255,255':'青','255,0,255':'洋紅','255,255,255':'白','0,0,0':'黑'})[c.join(',')]||'';
+  o.innerHTML=`照射的光：<b>${nm(rgb)||'無'}光</b>　物體看起來：<b>${nm(seen)}色</b><small class="note" style="display:block">色光三原色：紅、綠、藍，混合越多越亮（紅＋綠＝黃、全部＝白）。不透明物體的顏色＝它「反射」的色光；其他色光被吸收。</small>`}draw()};
+/* ===== 平衡方程式 ===== */
+SIMS.balance=(host)=>{host.classList.add('sim');const EQ=[{r:[['H',{H:2}],['O',{O:2}]],p:[['H₂O',{H:2,O:1}]],rn:['H₂','O₂'],a:[2,1,2]},{r:[['C',{C:1}],['O',{O:2}]],p:[['CO₂',{C:1,O:2}]],rn:['C','O₂'],a:[1,1,1]},{r:[['Mg',{Mg:1}],['O',{O:2}]],p:[['MgO',{Mg:1,O:1}]],rn:['Mg','O₂'],a:[2,1,2]},{r:[['CH₄',{C:1,H:4}],['O₂',{O:2}]],p:[['CO₂',{C:1,O:2}],['H₂O',{H:2,O:1}]],rn:['CH₄','O₂'],a:[1,2,1,2]},{r:[['N₂',{N:2}],['H₂',{H:2}]],p:[['NH₃',{N:1,H:3}]],rn:['N₂','H₂'],a:[1,3,2]},{r:[['H₂O₂',{H:2,O:2}]],p:[['H₂O',{H:2,O:1}],['O₂',{O:2}]],rn:['H₂O₂'],a:[2,2,1]}];
+ let e=0,co;const reset=()=>{co=EQ[e].a.map(()=>1)};reset();
+ const draw=()=>{const E=EQ[e];const terms=[...E.r.map((x,k)=>[E.rn[k],x[1]]),...E.p.map(x=>[x[0],x[1]])];const nr=E.r.length;const cnt=side=>{const m={};terms.forEach(([n,at],k)=>{if((k<nr)===side)for(const a in at)m[a]=(m[a]||0)+at[a]*co[k]});return m};const L=cnt(true),R=cnt(false);const atoms=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=atoms.every(a=>L[a]===R[a]);
+  host.innerHTML=chips(EQ.map((x,k)=>'第 '+(k+1)+' 題'),e)+`<div class="eq">${terms.map(([n],k)=>`${k===nr?'<span class="arr">→</span>':k?'<span class="pl">＋</span>':''}<span class="term"><span class="stp2"><button data-d="1" data-k="${k}">＋</button><b>${co[k]}</b><button data-d="-1" data-k="${k}">−</button></span><span class="fm">${n}</span></span>`).join('')}</div>
+  <div class="tblw"><table class="tbl"><tr><th>原子</th><th>左邊</th><th>右邊</th></tr>${atoms.map(a=>`<tr><td><b>${a}</b></td><td>${L[a]||0}</td><td style="color:${L[a]===R[a]?'var(--C)':'var(--R)'};font-weight:800">${R[a]||0} ${L[a]===R[a]?'✓':''}</td></tr>`).join('')}</table></div><div class="out">${ok&&co.every((v,k)=>v===E.a[k])?'<b class="cC">平衡了！</b>係數是最簡整數比。反應前後原子的種類和數目都不變 → 質量守恆。':ok?'<b class="cB">原子數相等了</b>，但係數還能再約分，請化成最簡整數比。':'調整係數，讓左右每種原子數目都一樣。<small class="note" style="display:block">只能改「係數」（前面的數字），不能改化學式的小數字。</small>'}</div>`;
+  host.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{e=+x.dataset.k;reset();draw()});host.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const k=+x.dataset.k;co[k]=Math.max(1,Math.min(9,co[k]+ +x.dataset.d));draw();if(EQ[e].a.every((v,j)=>v===co[j]))beep(true)})};draw()};
+/* ===== pH ===== */
+SIMS.ph=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 120');const SUB=[['胃酸',1.5],['檸檬汁',2.3],['醋',3],['可樂',3],['雨水（酸雨 <5）',5.6],['純水',7],['血液',7.4],['海水',8],['小蘇打水',8.5],['肥皂水',10],['氨水',11],['漂白水',12.5]];
+ const P=Slider(c,{label:'pH 值',min:0,max:14,step:.5,value:7,fmt:v=>v,fn:draw,color:'var(--D)'});
+ const col=v=>`hsl(${Math.round(v<7?v/7*120:120+(v-7)/7*150)},75%,52%)`;
+ function draw(){const v=P.get();let g='';for(let k=0;k<14;k++)g+=`<rect x="${15+k*22.1}" y="30" width="22.1" height="30" fill="${col(k+.5)}"/>`;for(let k=0;k<=14;k+=1)g+=SVGT(15+k*22.1,75,k,{s:10,c:'var(--soft)',w:600});
+  const x=15+v*22.1;g+=`<path d="M${x},28 l-7,-12 h14z" fill="var(--ink)"/>`+SVGT(15,18,'← 酸性',{s:11,a:'start',c:'var(--R)'})+SVGT(325,18,'鹼性 →',{s:11,a:'end',c:'var(--D)'})+SVGT(170,18,'中性 7',{s:11,c:'var(--C)'});
+  const near=SUB.filter(([n,p])=>Math.abs(p-v)<=.75).map(x=>x[0]);g+=SVGT(170,105,near.length?'例：'+near.join('、'):'',{s:12,c:'var(--ink)'});s.innerHTML=g;
+  const lit=v<7?'藍 → <b class="cR">紅</b>':v>7?'紅 → <b class="cA">藍</b>':'不變';const phe=v>=8.2?'<b style="color:#d6338a">粉紅色</b>':'無色';
+  o.innerHTML=`<b>${v<7?'酸性':v>7?'鹼性':'中性'}</b>　[H⁺] ${v<7?'＞':v>7?'＜':'＝'} [OH⁻]<br>石蕊試紙：${lit}　酚酞：${phe}<small class="note" style="display:block">pH 每差 1，[H⁺] 差 10 倍。酸 + 鹼 → 鹽 + 水（酸鹼中和，會放熱）。</small>`}draw()};
+/* ===== 反應速率：碰撞 ===== */
+SIMS.rate=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 190');let P=[],hits=0,t0=performance.now();
+ const T=Slider(c,{label:'溫度',min:1,max:5,value:2,fmt:v=>['','低','偏低','中','偏高','高'][v],color:'var(--R)'}),N=Slider(c,{label:'濃度（粒子數）',min:6,max:30,step:2,value:12,fmt:v=>v+' 個',color:'var(--A)',fn:init});
+ const ch=document.createElement('div');ch.innerHTML=chips(['無催化劑','加入催化劑'],0);c.appendChild(ch);let cat=0;ch.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{cat=+x.dataset.k;ch.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y===x));hits=0;t0=performance.now()});
+ function init(){const n=N.get();P=Array.from({length:n},(_,i)=>({x:30+Math.random()*280,y:20+Math.random()*150,a:Math.random()*6.28,k:i%2,f:0}));hits=0;t0=performance.now()}init();
+ function step(now){const sp=T.get()*.9;P.forEach(p=>{p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;if(p.x<16||p.x>324)p.a=Math.PI-p.a;if(p.y<16||p.y>174)p.a=-p.a;p.x=Math.max(16,Math.min(324,p.x));p.y=Math.max(16,Math.min(174,p.y));p.f=Math.max(0,p.f-1)});
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];if(a.k!==b.k&&Math.hypot(a.x-b.x,a.y-b.y)<16&&!a.f&&!b.f){const need=cat?1:3;if(T.get()+Math.random()*2>=need+1){hits++;a.f=b.f=25}a.a+=Math.PI;b.a+=Math.PI}}
+  s.innerHTML=`<rect x="6" y="6" width="328" height="178" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>`+P.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.f?11:8}" fill="${p.f?'var(--B)':p.k?'var(--A)':'var(--R)'}"/>`).join('');
+  const sec=Math.max(1,(now-t0)/1000);o.innerHTML=`有效碰撞（橘色閃光）：<b class="cB">${(hits/sec).toFixed(1)} 次／秒</b><small class="note" style="display:block">溫度↑ 粒子跑得快、能量高；濃度↑ 碰撞機會多；催化劑降低反應所需能量 → 反應速率都變快。催化劑本身反應前後不變。</small>`;
+  if(host.isConnected)requestAnimationFrame(step)}requestAnimationFrame(step)};
+/* ===== 烷類結構 ===== */
+SIMS.alkane=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 140');const NM=['','甲烷','乙烷','丙烷','丁烷','戊烷','己烷'];
+ const n=Slider(c,{label:'碳數 n',min:1,max:6,value:2,fmt:v=>v,fn:draw,color:'var(--D)'});
+ function draw(){const N=n.get(),gap=48,x0=170-(N-1)*gap/2;let g='';for(let k=0;k<N;k++){const x=x0+k*gap;if(k)g+=SVGL(x-gap+12,70,x-12,70,'var(--ink)',2);g+=SVGL(x,58,x,36,'var(--ink)',2)+SVGL(x,82,x,104,'var(--ink)',2)+SVGT(x,32,'H',{s:15,c:'var(--A)'})+SVGT(x,120,'H',{s:15,c:'var(--A)'})+SVGT(x,76,'C',{s:17,c:'var(--ink)'})}
+  g+=SVGL(x0-12,70,x0-28,70,'var(--ink)',2)+SVGT(x0-36,76,'H',{s:15,c:'var(--A)'})+SVGL(x0+(N-1)*gap+12,70,x0+(N-1)*gap+28,70,'var(--ink)',2)+SVGT(x0+(N-1)*gap+36,76,'H',{s:15,c:'var(--A)'});
+  s.innerHTML=g;o.innerHTML=`<b>${NM[N]}</b>　C${N>1?`<sub>${N}</sub>`:''}H<sub>${2*N+2}</sub>（C<sub>n</sub>H<sub>2n+2</sub>）<small class="note" style="display:block">每個碳都接 4 條鍵；烷類只有單鍵。甲烷是天然氣主成分，丙烷、丁烷是液化石油氣主成分。</small>`}draw()};
+/* ===== 彈簧：虎克定律 ===== */
+SIMS.spring=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 220');
+ const W=Slider(c,{label:'掛的砝碼',min:0,max:5,value:2,fmt:v=>v*20+' gw',fn:draw,color:'var(--B)'}),K=Slider(c,{label:'彈簧（軟→硬）',min:1,max:3,value:2,fmt:v=>['','軟','中','硬'][v],fn:draw,color:'var(--C)'});
+ function draw(){const w=W.get()*20,k=[0,5,10,20][K.get()];const x=w/k;const L0=60,L=L0+x*12;let d=`M100,20`;const n=12;for(let i=1;i<=n;i++)d+=` L${100+(i%2?14:-14)},${20+L*i/n}`;
+  let g=`<rect x="70" y="10" width="60" height="10" fill="var(--ink)"/><path d="${d}" fill="none" stroke="var(--C)" stroke-width="2.5"/>`;g+=w?`<rect x="85" y="${20+L}" width="30" height="${8+W.get()*6}" rx="3" fill="var(--B)"/>`:'';
+  for(let i=0;i<=10;i++)g+=SVGL(150,20+L0+i*12,158,20+L0+i*12,'var(--soft)',1)+SVGT(162,24+L0+i*12,i,{s:9,a:'start',c:'var(--soft)',w:500});g+=SVGL(140,20+L,170,20+L,'var(--R)',1.5,'stroke-dasharray="3 2"');
+  const gx=200,gy=200,sx=24,sy=14;g+=SVGL(gx,gy,gx+130,gy,'var(--ink)',1.2)+SVGL(gx,gy,gx,gy-150,'var(--ink)',1.2)+SVGT(gx+130,gy+12,'F (gw)',{s:9,a:'end'})+SVGT(gx-2,gy-152,'伸長量 (cm)',{s:9,a:'start'});
+  [5,10,20].forEach((kk,j)=>g+=SVGL(gx,gy,gx+5*sx,gy-100/kk*sy,['var(--line)','var(--line)','var(--line)'][j],1.5,'stroke-dasharray="3 3"'));g+=SVGL(gx,gy,gx+5*sx,gy-100/k*sy,'var(--C)',2.5)+`<circle cx="${gx+W.get()*sx}" cy="${gy-x*sy}" r="5" fill="var(--B)"/>`;
+  s.innerHTML=g;o.innerHTML=`伸長量 ΔL = F ÷ k = ${w} ÷ ${k} = <b class="cA">${fx(x,1)} cm</b><small class="note" style="display:block">虎克定律：在彈性限度內，彈簧的伸長量和外力成正比（圖形是過原點的直線）。越硬的彈簧斜率越小。</small>`}draw()};
+/* ===== 壓力 P = F / A ===== */
+SIMS.press=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 170');let face=0;
+ const ch=document.createElement('div');ch.innerHTML=chips(['大面朝下','中面朝下','小面朝下'],0);c.appendChild(ch);
+ const Wt=Slider(c,{label:'磚塊重量',min:1,max:6,value:3,fmt:v=>v+' kgw',fn:draw,color:'var(--B)'});
+ ch.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{face=+x.dataset.k;ch.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y===x));draw()});
+ function draw(){const dims=[[20,10,5],[20,5,10],[10,5,20]][face];const A=dims[0]*dims[1];const F=Wt.get()*1000;const P=F/A;const w=dims[0]*5,h=dims[2]*5;const sink=Math.min(26,P/12);
+  let g=`<rect x="20" y="${130}" width="300" height="40" fill="color-mix(in srgb,var(--B) 25%,var(--paper))"/>`;g+=`<rect x="${170-w/2-6}" y="${130}" width="${w+12}" height="${sink}" fill="color-mix(in srgb,var(--B) 55%,transparent)"/>`;
+  g+=`<rect x="${170-w/2}" y="${130+sink-h}" width="${w}" height="${h}" fill="var(--R)" opacity=".8" rx="2"/>`+SVGT(170,130+sink-h/2+4,'磚',{s:13,c:'#fff'});
+  s.innerHTML=g;o.innerHTML=`接觸面積 A = ${dims[0]} × ${dims[1]} = ${A} cm²<br>壓力 P = F ÷ A = ${F} gw ÷ ${A} cm² = <b class="cA">${fx(P,1)} gw/cm²</b><small class="note" style="display:block">同樣的力，接觸面積越小，壓力越大（陷得越深）。例：刀刃磨利、雪鞋做得寬大。</small>`}draw()};
+/* ===== 浮力 ===== */
+SIMS.buoy=(host)=>{const[s,c,o]=svgBox(host,'0 0 340 210');
+ const D=Slider(c,{label:'物體密度',min:.2,max:3,step:.1,value:.6,fmt:v=>v.toFixed(1)+' g/cm³',fn:draw,color:'var(--R)'}),V=Slider(c,{label:'物體體積',min:50,max:300,step:25,value:200,fmt:v=>v+' cm³',fn:draw,color:'var(--C)'}),LQ=Slider(c,{label:'液體密度',min:.8,max:1.4,step:.1,value:1,fmt:v=>v.toFixed(1)+(v===1?'（水）':v===.8?'（酒精）':v>=1.2?'（濃鹽水）':''),fn:draw,color:'var(--A)'});
+ function draw(){const d=D.get(),v=V.get(),l=LQ.get();const W=d*v;const side=Math.cbrt(v)*7.5;const wl=70;const float=d<l;const sub=float?d/l:1;const Vsub=v*sub;const B=Vsub*l;
+  const top=float?wl-side*(1-sub):200-side;let g=`<rect x="30" y="${wl}" width="265" height="${205-wl}" fill="color-mix(in srgb,var(--A) ${10+l*14}%,transparent)"/>${SVGL(30,wl,295,wl,'var(--A)',2)}`;
+  g+=`<rect x="${160-side/2}" y="${top}" width="${side}" height="${side}" rx="3" fill="var(--R)" opacity=".8"/>`;
+  const lw=Math.min(70,W/6),lb=Math.min(70,B/6),fx0=318,fy=135;g+=`<rect x="302" y="58" width="36" height="150" rx="8" fill="var(--paper)" stroke="var(--line)"/>`+SVGT(320,72,'受力',{s:10,c:'var(--soft)'});
+  g+=SVGL(fx0-8,fy,fx0-8,fy+lw,'var(--ink)',3,'marker-end="url(#ar3)"')+SVGT(fx0-8,Math.min(204,fy+lw+12),'W',{s:11})+SVGL(fx0+8,fy,fx0+8,fy-lb,'var(--A)',3,'marker-end="url(#ar3)"')+SVGT(fx0+8,fy-lb-4,'B',{s:11,c:'var(--A)'});
+  g+=`<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>`;s.innerHTML=g;
+  o.innerHTML=`重量 W = ${fx(W,0)} gw；浮力 B = 排開液體重 = ${fx(Vsub,0)} cm³ × ${l} = <b class="cA">${fx(B,0)} gw</b><br>${float?'物體密度 < 液體密度 → <b class="cC">漂浮</b>，浮力 = 重量':'物體密度 > 液體密度 → <b class="cR">沉到底</b>，浮力 < 重量（底部支撐其餘的力）'}<small class="note" style="display:block">阿基米德原理：浮力 = 物體排開液體的重量 = V<sub>沒入</sub> × D<sub>液</sub>。</small>`}draw()};
+/* 統計與機率模擬 */
+const DATASETS={'數學小考（30 人）':[45,52,58,60,61,63,65,66,68,70,70,72,73,75,75,75,77,78,80,81,82,84,85,86,88,90,91,93,95,98],'每天睡眠時數（20 人）':[5,6,6,6.5,7,7,7,7,7.5,7.5,8,8,8,8,8,8.5,8.5,9,9,10],'身高 cm（24 人）':[148,150,152,153,155,155,156,157,158,158,159,160,160,161,162,162,163,165,166,168,170,171,174,178]};
+const median=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+const r1=v=>Math.round(v*100)/100;
+SIMS.freq=(host)=>{host.classList.add('sim');const names=Object.keys(DATASETS);let di=0;
+ host.innerHTML=chips(names,0)+`<div class="ctls"></div><svg viewBox="0 0 340 210"></svg><div class="tblw"></div><div class="out simo"></div>`;
+ const s=host.querySelector('svg'),tb=host.querySelector('.tblw'),o=host.querySelector('.simo'),c=host.querySelector('.ctls');
+ const W=Slider(c,{label:'組距',min:1,max:4,value:2,fmt:v=>['','小','中','大','很大'][v],fn:draw,color:'var(--D)'});
+ host.querySelectorAll(':scope > .chips .chip').forEach(x=>x.onclick=()=>{di=+x.dataset.k;host.querySelectorAll(':scope > .chips .chip').forEach(y=>y.classList.toggle('on',y===x));draw()});
+ function draw(){const d=DATASETS[names[di]];const mn=Math.min(...d),mx=Math.max(...d);const base=[[5,10,15,20],[0.5,1,1.5,2],[4,6,8,10]][di][W.get()-1];
+  const lo=Math.floor(mn/base)*base;const bins=[];for(let a=lo;a<=mx;a+=base)bins.push([a,a+base,d.filter(v=>v>=a&&v<a+base).length]);
+  let cum=0;const rows=bins.map(([a,b,f])=>{cum+=f;return[a,b,f,cum]});const fmax=Math.max(...bins.map(b=>b[2]));
+  const L=30,B=180,bw=(310-L)/bins.length;let g=SVGL(L,B,330,B,'var(--ink)',1.2)+SVGL(L,10,L,B,'var(--ink)',1.2);
+  bins.forEach(([a,b,f],k)=>{const h=f/fmax*150;g+=`<rect x="${L+k*bw}" y="${B-h}" width="${bw}" height="${h}" fill="color-mix(in srgb,var(--A) 55%,transparent)" stroke="var(--A)"/>`+(f?SVGT(L+k*bw+bw/2,B-h-4,f,{s:11}):'')+SVGT(L+k*bw,B+13,r1(a),{s:9,c:'var(--soft)',w:500})});
+  g+=SVGT(L+bins.length*bw,B+13,r1(bins[bins.length-1][1]),{s:9,c:'var(--soft)',w:500});
+  let pts=`${L},${B}`;rows.forEach(([a,b,f,cm],k)=>pts+=` ${L+(k+1)*bw},${B-cm/d.length*150}`);g+=`<polyline points="${pts}" fill="none" stroke="var(--R)" stroke-width="2"/>`+SVGT(330,24,'累積次數折線（比例）',{s:9,a:'end',c:'var(--R)'});
+  s.innerHTML=g;
+  tb.innerHTML=`<table class="tbl"><tr><th>組別</th><th>次數</th><th>累積次數</th><th>相對次數</th></tr>${rows.map(([a,b,f,cm])=>`<tr><td>${r1(a)}～${r1(b)}</td><td>${f}</td><td>${cm}</td><td>${Math.round(f/d.length*100)}%</td></tr>`).join('')}</table>`;
+  const mean=d.reduce((x,y)=>x+y,0)/d.length;const cnt={};d.forEach(v=>cnt[v]=(cnt[v]||0)+1);const top=Math.max(...Object.values(cnt));const modes=Object.keys(cnt).filter(k=>cnt[k]===top);
+  o.innerHTML=`共 ${d.length} 筆資料<br>平均數 = 總和 ÷ 個數 = <b class="cA">${r1(mean)}</b>　中位數 = <b class="cC">${median(d)}</b>　眾數 = <b class="cD">${top>1?modes.join('、'):'（每個都只出現一次）'}</b><small class="note" style="display:block">組距越大，組數越少、圖越粗略；累積次數的最後一格一定等於總人數。</small>`}draw()};
+SIMS.box=(host)=>{host.classList.add('sim');const names=Object.keys(DATASETS);let di=0,extra=0;
+ host.innerHTML=chips(names,0)+`<div class="ctls"></div><svg viewBox="0 0 340 170"></svg><div class="out simo"></div>`;const s=host.querySelector('svg'),o=host.querySelector('.simo'),c=host.querySelector('.ctls');
+ const X=Slider(c,{label:'加入一個極端值',min:0,max:3,value:0,fmt:v=>['不加','小一點','大一點','超大'][v],fn:draw,color:'var(--R)'});
+ host.querySelectorAll(':scope > .chips .chip').forEach(x=>x.onclick=()=>{di=+x.dataset.k;host.querySelectorAll(':scope > .chips .chip').forEach(y=>y.classList.toggle('on',y===x));draw()});
+ function draw(){let d=[...DATASETS[names[di]]];const mx0=Math.max(...d),mn0=Math.min(...d),sp=mx0-mn0;const ev=X.get();if(ev)d.push(r1(mx0+sp*[0,.3,.8,1.6][ev]));d.sort((a,b)=>a-b);
+  const n=d.length;const half=n%2?[d.slice(0,(n-1)/2),d.slice((n+1)/2)]:[d.slice(0,n/2),d.slice(n/2)];const Q1=median(half[0]),Q2=median(d),Q3=median(half[1]);const mn=d[0],mx=d[n-1];const mean=d.reduce((a,b)=>a+b,0)/n;
+  const lo=mn0-sp*.05,hi=mn0+sp*2.7;const x=v=>20+(v-lo)/(hi-lo)*300;let g='';
+  g+=SVGL(20,140,320,140,'var(--line)',1);for(let k=0;k<=5;k++){const v=lo+(hi-lo)*k/5;g+=SVGL(x(v),136,x(v),144,'var(--soft)',1)+SVGT(x(v),158,r1(v),{s:9,c:'var(--soft)',w:500})}
+  d.forEach((v,k)=>g+=`<circle cx="${x(v)}" cy="${30+((k*7)%30)}" r="3" fill="var(--A)" opacity=".6"/>`);
+  const y=95;g+=SVGL(x(mn),y,x(Q1),y,'var(--ink)',2)+SVGL(x(Q3),y,x(mx),y,'var(--ink)',2)+SVGL(x(mn),y-10,x(mn),y+10,'var(--ink)',2)+SVGL(x(mx),y-10,x(mx),y+10,'var(--ink)',2);
+  g+=`<rect x="${x(Q1)}" y="${y-18}" width="${x(Q3)-x(Q1)}" height="36" fill="color-mix(in srgb,var(--C) 30%,transparent)" stroke="var(--C)" stroke-width="2"/>`+SVGL(x(Q2),y-18,x(Q2),y+18,'var(--R)',3);
+  g+=SVGT(x(Q1),y+32,'Q₁',{s:10,c:'var(--C)'})+SVGT(x(Q2),y-22,'Q₂',{s:10,c:'var(--R)'})+SVGT(x(Q3),y+32,'Q₃',{s:10,c:'var(--C)'})+`<path d="M${x(mean)},${y+20} l-5,8 h10z" fill="var(--D)"/>`;
+  s.innerHTML=g;
+  o.innerHTML=`排序後 ${n} 筆：最小 ${mn}，最大 ${mx}<br>Q₁ = <b class="cC">${Q1}</b>　中位數 Q₂ = <b class="cR">${Q2}</b>　Q₃ = <b class="cC">${Q3}</b><br>全距 = ${r1(mx-mn)}　四分位距 IQR = Q₃ − Q₁ = <b>${r1(Q3-Q1)}</b>　平均數（紫色▲）= ${r1(mean)}<small class="note" style="display:block">加入極端值看看：平均數和全距會被拉走，但中位數和四分位距幾乎不動。</small>`}draw()};
+SIMS.prob=(host)=>{host.classList.add('sim');let mode=0,res=[];
+ host.innerHTML=chips(['擲硬幣','擲骰子','兩枚硬幣'],0)+`<div class="tools"><button class="ib" data-n="1">丟 1 次</button><button class="ib" data-n="10">丟 10 次</button><button class="ib" data-n="100">丟 100 次</button><button class="ib" data-n="1000">丟 1000 次</button><button class="ib" data-n="0">清除</button></div><svg viewBox="0 0 340 190"></svg><div class="out simo"></div>`;
+ const s=host.querySelector('svg'),o=host.querySelector('.simo');const OUT=[['正面','反面'],['1','2','3','4','5','6'],['兩正','一正一反','兩反']];const P=[[.5,.5],[1/6,1/6,1/6,1/6,1/6,1/6],[.25,.5,.25]];
+ const roll=()=>mode===0?(Math.random()<.5?0:1):mode===1?Math.floor(Math.random()*6):((Math.random()<.5)+(Math.random()<.5)===2?0:(Math.random()<.5)+(Math.random()<.5)===1?1:2);
+ const roll2=()=>{if(mode!==2)return roll();const a=Math.random()<.5,b=Math.random()<.5;return a&&b?0:!a&&!b?2:1};
+ host.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{mode=+x.dataset.k;res=[];host.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y===x));draw()});
+ host.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(!n)res=[];else for(let i=0;i<n;i++)res.push(roll2());draw()});
+ function draw(){const K=OUT[mode].length,N=res.length;const cnt=Array(K).fill(0);res.forEach(r=>cnt[r]++);const bw=280/K;let g=SVGL(30,160,320,160,'var(--ink)',1.2);
+  for(let v=0;v<=1;v+=.25){const y=160-v*140;g+=SVGL(30,y,320,y,'var(--grid)',1)+SVGT(26,y+4,Math.round(v*100)+'%',{s:9,a:'end',c:'var(--soft)',w:500})}
+  cnt.forEach((c,k)=>{const f=N?c/N:0;g+=`<rect x="${32+k*bw+6}" y="${160-f*140}" width="${bw-12}" height="${f*140}" fill="color-mix(in srgb,var(--A) 55%,transparent)" stroke="var(--A)"/>`+SVGL(32+k*bw+2,160-P[mode][k]*140,32+(k+1)*bw-2,160-P[mode][k]*140,'var(--R)',2.5,'stroke-dasharray="5 3"')+SVGT(32+k*bw+bw/2,176,OUT[mode][k],{s:11})});
+  s.innerHTML=g;o.innerHTML=`已經丟了 <b>${N}</b> 次：${OUT[mode].map((t,k)=>`${t} ${cnt[k]} 次（${N?Math.round(cnt[k]/N*100):0}%）`).join('、')}<br>紅色虛線是理論機率：${OUT[mode].map((t,k)=>`${t} ${['½','⅙','¼'][mode===1?1:mode===2&&k===1?0:mode===2?2:0]}`).join('、')}<small class="note" style="display:block">次數越多，實驗結果（藍色）越接近理論機率（紅線）。兩枚硬幣「一正一反」有 正反、反正 兩種情形，所以機率是 ½。</small>`}draw()};
+UNIT({t:'統計圖表與資料處理',short:'統計圖表',stage:'國二上',
+intro:'把一堆數字整理成表格和圖，再用平均數、中位數、眾數說出資料的特色。',
+must:[
+['次數分配表：把資料分組，數每一組有幾筆（[[次數]]）','組距 = 每組的範圍；各組次數加起來 = 總數'],
+['[[累積次數]]：從第一組加到這一組的次數總和','最後一組的累積次數 = [[總數]]'],
+['[[相對次數]] = 該組次數 ÷ 總數（常寫成百分比）','各組相對次數加起來 = 100%'],
+['平均數 = [[資料總和 ÷ 資料個數]]','容易受[[極端值]]影響'],
+['中位數：資料[[由小到大排好]]後，正中間的數','偶數個資料 → 取中間兩數的平均'],
+['眾數：出現[[次數最多]]的數（可能不只一個）',''],
+['圖表選擇：長條圖比[[多少]]、折線圖看[[變化趨勢]]、圓形圖看[[比例]]','直方圖：次數分配表畫成的圖，長條之間沒有空隙']],
+blocks:[
+{k:'sim',f:'freq',h:'次數分配表與直方圖',note:'換一組資料、改變組距，看表格和圖怎麼變。'},
+{k:'steps',h:'找中位數：一步步來',items:[['資料','7、3、9、5、8、6'],['先排序','3、5、6、7、8、9（共 6 個，偶數個）'],['找中間兩個','第 3 個 6 和第 4 個 7'],['取平均','(6 + 7) ÷ 2 = [[6.5]]']]},
+{k:'tbl',h:'三種代表值怎麼選？',head:['代表值','優點','缺點','適合'],rows:[['平均數','用到每一筆資料','容易被極端值拉走','資料分布平均時'],['中位數','不受極端值影響','只看排名中間','有特別大或特別小的值（如薪水、房價）'],['眾數','一眼看出最常見的','可能很多個或沒有','衣服尺寸、最受歡迎的選項']]}
+],
+quiz:[
+['資料 2、4、4、5、10 的平均數是？',['5','4','4.5','25'],0,'(2 + 4 + 4 + 5 + 10) ÷ 5 = 25 ÷ 5'],
+['資料 3、8、1、6、9 的中位數是？',['6','8','1','5.4'],0,'排序 1、3、6、8、9，中間是 6'],
+['資料 2、5、5、7、9、9、9 的眾數是？',['9','5','7','2'],0,'9 出現 3 次最多'],
+['某班 30 人，最後一組的累積次數是？',['30','15','100%','無法判斷'],0,'累積到最後一組 = 總人數'],
+['想看一年中氣溫的變化趨勢，最適合用？',['折線圖','圓形圖','長條圖','次數分配表'],0,''],
+['想看全班喜歡各種運動的比例，最適合用？',['圓形圖','折線圖','散布圖','直方圖'],0,''],
+['某組次數 6，總數 30，相對次數是？',['20%','6%','30%','5%'],0,'6 ÷ 30 = 0.2']]
+});
+UNIT({t:'四分位數、盒狀圖與機率',short:'四分位數與機率',stage:'國三下',
+intro:'把排序好的資料切成四等份，用盒狀圖看資料的分散；再用實驗和計算認識機率。',
+must:[
+['四分位數：資料排序後，[[Q₁、Q₂、Q₃]] 把資料分成四等份','Q₂ 就是[[中位數]]'],
+['Q₁ = 前半部資料的中位數；Q₃ = 後半部資料的中位數','資料個數為奇數時，中位數本身不放進前後半部'],
+['[[四分位距 IQR = Q₃ − Q₁]]：中間 50% 資料的範圍','全距 = 最大值 − 最小值'],
+['[[盒狀圖]]：最小值、Q₁、Q₂、Q₃、最大值五個數畫成','盒子越長，中間的資料越分散'],
+['機率 = [[符合的情形數 ÷ 所有可能的情形數]]（每種情形出現機會相等）','機率介於 0 和 1 之間'],
+['必然發生的機率 = [[1]]；不可能發生的機率 = [[0]]',''],
+['實驗次數越多，[[實驗機率越接近理論機率]]','']],
+blocks:[
+{k:'sim',f:'box',h:'四分位數與盒狀圖',note:'選一組資料，再加入極端值，看哪些數會被影響。'},
+{k:'steps',h:'找四分位數：一步步來',items:[['資料（已排序）','2、4、5、7、8、10、12、15、18（共 9 個）'],['中位數 Q₂','第 5 個：[[8]]'],['前半部 2、4、5、7','Q₁ = (4 + 5) ÷ 2 = [[4.5]]'],['後半部 10、12、15、18','Q₃ = (12 + 15) ÷ 2 = [[13.5]]'],['四分位距','13.5 − 4.5 = [[9]]']]},
+{k:'sim',f:'prob',h:'機率實驗室',note:'丟越多次，看看實驗結果會不會越接近理論機率。'},
+{k:'tbl',h:'常見機率',head:['情境','所有情形','機率'],rows:[['擲一枚硬幣出現正面','正、反','½'],['擲一顆骰子出現 6','1～6','⅙'],['擲一顆骰子出現偶數','2、4、6 有 3 種','3/6 = ½'],['擲兩枚硬幣都是正面','正正、正反、反正、反反','¼'],['一副牌（52 張）抽到紅心','13 張紅心','13/52 = ¼']]}
+],
+quiz:[
+['資料 1、3、5、7、9、11、13 的 Q₁ 是？',['3','5','7','4'],0,'前半部 1、3、5，中位數 3'],
+['四分位距是？',['Q₃ − Q₁','最大值 − 最小值','Q₂ − Q₁','平均數 − 中位數'],0,''],
+['擲一顆公正骰子，出現大於 4 的機率是？',['⅓','½','⅙','⅔'],0,'5、6 兩種，2/6'],
+['擲兩枚公正硬幣，一正一反的機率是？',['½','¼','⅓','¾'],0,'正反、反正 兩種，2/4'],
+['不可能發生的事件，機率是？',['0','1','½','−1'],0,''],
+['盒狀圖中盒子裡包含了多少比例的資料？',['50%','25%','75%','100%'],0,'Q₁ 到 Q₃'],
+['加入一個特別大的值，最不受影響的是？',['中位數','平均數','全距','最大值'],0,'']]
+});
+ADDC(0,[
+['為什麼薪水、房價常用中位數而不用平均數？','少數特別高的值會把平均數[[拉高]]，中位數比較能代表一般人的情況。','w'],
+['找中位數之前一定要先做什麼？','把資料[[由小到大排序]]。','k'],
+['偶數個資料的中位數怎麼找？','取正中間[[兩個數的平均]]。','k'],
+['累積次數最後一組一定等於什麼？','[[資料總數]]（例如全班人數）。','w'],
+['相對次數怎麼算？','[[該組次數 ÷ 總數]]，常寫成百分比；全部加起來是 100%。','f'],
+['組距變大，次數分配表會怎麼變？','組數變少，每組的次數變多，圖形變得比較[[粗略]]。','w'],
+['長條圖和直方圖有什麼不同？','長條圖比較不同類別，長條之間[[有空隙]]；直方圖畫的是連續的分組資料，長條[[相連]]。','c'],
+['眾數可以有兩個嗎？','[[可以]]，出現次數一樣多就都是眾數。','k']]);
+ADDC(1,[
+['Q₁、Q₂、Q₃ 分別是什麼？','排序後切成四等份的分界點：Q₁ 是前半部的中位數，[[Q₂ 是中位數]]，Q₃ 是後半部的中位數。','k'],
+['為什麼四分位距比全距更能看出資料的集中程度？','全距只看最大和最小，會被[[極端值]]影響；四分位距看中間 50%，比較穩定。','w'],
+['盒狀圖由哪五個數畫成？','[[最小值、Q₁、中位數、Q₃、最大值]]','k'],
+['盒狀圖的盒子很長代表什麼？','中間 50% 的資料比較[[分散]]。','w'],
+['機率的公式？','[[符合的情形數 ÷ 所有可能的情形數]]（每種情形機會相等時）','f'],
+['擲兩枚硬幣，為什麼「一正一反」的機率是 ½ 不是 ⅓？','所有情形是 正正、正反、反正、反反 [[4 種]]，一正一反佔 2 種。','w'],
+['實驗做很多次會發生什麼事？','實驗得到的機率會[[越來越接近理論機率]]。','w'],
+['機率的範圍？','介於 [[0 和 1]] 之間；0 不可能發生、1 一定發生。','k']]);
+/* ========== 記憶練習模組（翻卡自評、重點填空、為什麼卡） ========== */
+/* 需要外部提供：esc、mk、shuffle、beep（mk 支援 [[重點]]） */
+const MEM_T={k:'重點',w:'為什麼',c:'比較',j:'判斷',t:'年代',f:'公式'};
+const strip=s=>String(s).replace(/^小遊戲[：:]\s*/,'').replace(/^翻卡[：:]\s*/,'').replace(/^翻卡複習[：:]\s*/,'');
+function buildDeck(u){const d=[];const add=(f,b,t,sub,n,o,a)=>d.push({f,b,t,sub,n,o,a});
+ (u.cards||[]).forEach(([f,b,t])=>add(f,b,t||'w'));
+ (u.blocks||[]).forEach(bl=>{
+  if(bl.k==='cards')bl.items.forEach(([f,b])=>add(f,b,'k'));
+  if(bl.k==='sort'){const hq=strip(bl.h);bl.items.forEach(([w,ci,why])=>{const cat=bl.cats[ci];
+   const front=bl.ask?bl.ask(w):/[？?]$/.test(hq)?`「${w}」── ${hq}`:`「${w}」屬於哪一個？（${bl.cats.join('／')}）`;
+   const full=bl.full?bl.full(w,ci,cat):'';
+   if(full)add(front,full,'j',bl.note?strip(bl.note):'',`${cat}${why?'：'+why:''}`);else add(front,`[[${cat}]]${why?'　'+why:''}`,'j',bl.note?strip(bl.note):'')})}
+  if(bl.k==='tl')bl.items.forEach(([y,t,dd])=>add(`「${t}」是哪一年？`,`[[${y}]]　${dd||''}`,'t'));
+ });
+ (u.quiz||[]).forEach(([q,ch,ai,why])=>{if(/下列|何者|不包括|不是|錯誤|正確|Which/.test(q))return;const a=ch[ai];
+  if(q.includes('___'))add(q.replace('___','＿＿＿'),q.replace('___','[['+a+']]'),'k','選出正確的答案填入空格',why||'',ch,a);
+  else add(q,`[[${a}]]${why?'　'+why:''}`,'k')});
+ return d}
+function MEMORY(host,u,key){const deck=buildDeck(u);const SK='mem:'+key;let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}st.known=st.known||{};
+ const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};let mode=0;
+ const has=t=>deck.some(c=>c.t===t);
+ const modes=[['🃏 翻卡自評',1],['✍️ 重點填空',(u.must||[]).some(m=>/\[\[/.test(m[0]+(m[1]||'')))],['💡 想一想為什麼',has('w')||has('c')]].map((m,i)=>[...m,i]).filter(m=>m[1]);
+ host.innerHTML=`<div class="chips memm">${modes.map(([l,_,i])=>`<button class="chip${i===mode?' on':''}" data-m="${i}">${l}</button>`).join('')}</div><div class="memb"></div>`;
+ const body=host.querySelector('.memb');host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ const knownN=()=>deck.filter((c,i)=>st.known[i]).length;
+ /* ---- 翻卡 ---- */
+ let filt='all',queue=null,cur=null,flipped=false,round={ok:0,again:0};
+ const pool=()=>deck.map((c,i)=>i).filter(i=>filt==='all'||deck[i].t===filt||(filt==='w'&&deck[i].t==='c'));
+ const startQ=(onlyNew)=>{let p=pool();if(onlyNew){const left=p.filter(i=>!st.known[i]);if(left.length)p=left}queue=shuffle(p);round={ok:0,again:0};next()};
+ const next=()=>{cur=queue.shift();flipped=false;drawFlash()};
+ function drawFlash(){const types=[...new Set(deck.map(c=>c.t==='c'?'w':c.t))];const tot=deck.length,kn=knownN();
+  let h=`<div class="memtop"><div class="memprog"><span>已記住 <b>${kn}</b> / ${tot}</span><span class="pb"><i style="width:${tot?kn/tot*100:0}%"></i></span></div>
+  <div class="chips">${[['all','全部'],...types.map(t=>[t,MEM_T[t]])].map(([k,l])=>`<button class="chip sm${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>`;
+  if(cur===undefined){const all=pool().every(i=>st.known[i]);h+=`<div class="card res"><div class="big">${all?'🎉':'👍'}</div><p>${all?'這一組全部記住了！隔幾天再來複習一次，記得更牢。':`這一輪看完了：記住 ${round.ok} 張，要再看的 ${round.again} 次。`}</p><div class="tools" style="justify-content:center"><button class="ib" data-q="new">只練還沒記住的</button><button class="ib" data-q="all">全部重來</button><button class="ib" data-q="reset">清除記錄</button></div></div>`}
+  else{const c=deck[cur];h+=`<button class="mcard${flipped?' flip':''}" data-flip><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${c.sub?`<span class="msub">${esc(c.sub)}</span>`:''}<span class="mf">${mk(c.f)}</span>${c.o?`<span class="mo">${c.o.map(x=>`<i class="${flipped&&x===c.a?'ok':flipped?'dim':''}">${flipped&&x===c.a?'✓ ':''}${esc(x)}</i>`).join('')}</span>`:''}${flipped?`<span class="mb">${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</span>`:'<span class="mhint">先在心裡想答案，再點卡片翻面</span>'}</button>
+   <div class="mbtns">${flipped?`<button class="mbtn again" data-r="0">😅 再看一次</button><button class="mbtn ok" data-r="1">✅ 記住了</button>`:`<button class="mbtn show" data-flip>翻面看答案</button>`}</div><p class="note" style="text-align:center">這一輪還剩 ${queue.length+1} 張・按「再看一次」的卡等一下會再出現</p>`}
+  body.innerHTML=h;
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;startQ(true)});
+  body.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{if(!flipped){flipped=true;drawFlash()}});
+  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';if(ok){st.known[cur]=1;round.ok++;beep(true)}else{delete st.known[cur];round.again++;queue.splice(Math.min(3,queue.length),0,cur)}save();next()});
+  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='reset'){st.known={};save()}startQ(q==='new')})}
+ /* ---- 填空 ---- */
+ function drawCloze(){let k=0;const blank=s=>mk(s).replace(/<mark>(.*?)<\/mark>/g,(_,x)=>`<button class="blk2" data-b="${k++}"><span>${x}</span></button>`);
+  body.innerHTML=`<div class="tools"><button class="ib" data-all="1">全部揭曉</button><button class="ib" data-all="0">全部遮住</button><button class="ib" data-all="h">隨機遮一半</button></div><p class="note">先說出空格裡的內容，再點一下確認。</p><ol class="clz2">${u.must.map(([a,b])=>`<li><div class="f">${blank(a)}</div>${b?`<div class="mx">${blank(b)}</div>`:''}</li>`).join('')}</ol>`;
+  const bs=[...body.querySelectorAll('.blk2')];bs.forEach(x=>x.onclick=()=>x.classList.toggle('rev'));
+  body.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const v=b.dataset.all;bs.forEach(x=>x.classList.toggle('rev',v==='1'||(v==='h'&&Math.random()<.5)))})}
+ /* ---- 為什麼 ---- */
+ function drawWhy(){const list=deck.filter(c=>c.t==='w'||c.t==='c');
+  body.innerHTML=`<p class="note">每一題先自己想、說說看，再打開解答比對。</p>${list.map(c=>`<details class="why2"><summary><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${mk(c.f)}</summary><div>${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</div></details>`).join('')}`}
+ function draw(){[drawFlash,drawCloze,drawWhy][mode]()}
+ queue=shuffle(pool().filter(i=>!st.known[i]));if(!queue.length)queue=shuffle(pool());cur=queue.shift();draw()}
+
+function PZ(inner,sub){return`<div class="pz"><div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">${sub||'講義內容到這裡結束，下面是練習'}</span></div>${inner}</div>`}
+/* ========== 共用講義引擎 ========== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>').replace(/\^\{(.+?)\}/g,'<sup>$1</sup>').replace(/_\{(.+?)\}/g,'<sub>$1</sub>');
+let actx;function beep(ok){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);const t=actx.currentTime;o.type=ok?'triangle':'sawtooth';o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(990,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.2:.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)}
+const stars3=r=>r>=.9?3:r>=.7?2:r>=.4?1:0;
+const starHTML=n=>`<div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div>`;
+function chips(list,cur,cls='chip'){return`<div class="chips">${list.map((c,k)=>`<button class="${cls}${k===cur?' on':''}" data-k="${k}">${esc(c)}</button>`).join('')}</div>`}
+/* slider helper for sims */
+function Slider(host,{label,min,max,step=1,value,fmt=v=>v,fn,color='var(--A)'}){const w=document.createElement('label');w.className='sl';w.innerHTML=`<span class="sll">${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${value}" style="accent-color:${color}"><b class="slv" style="color:${color}"></b>`;host.appendChild(w);const inp=w.querySelector('input'),out=w.querySelector('b');const upd=()=>{out.textContent=fmt(+inp.value)};inp.addEventListener('input',()=>{upd();fn&&fn(+inp.value)});upd();return{get:()=>+inp.value,set:v=>{inp.value=v;upd()},el:w}}
+const SVGT=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||13}" font-weight="${o.w||700}" fill="${o.c||'var(--ink)'}"${o.x||''}>${t}</text>`;
+const SVGL=(x1,y1,x2,y2,c='var(--ink)',w=2,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+/* ---------- blocks ---------- */
+const B={};
+B.tbl=(host,b)=>{host.innerHTML=`<div class="tblw"><table class="tbl">${b.head?`<tr>${b.head.map(x=>`<th>${mk(x)}</th>`).join('')}</tr>`:''}${b.rows.map(r=>`<tr>${r.map(x=>`<td>${mk(x)}</td>`).join('')}</tr>`).join('')}</table></div>`};
+B.sw=(host,b)=>{let c=0;const draw=()=>{host.innerHTML=chips(b.chips,c)+`<div class="out pop">${(Array.isArray(b.items[c])?b.items[c]:[b.items[c]]).map(x=>`<div class="swi">${mk(x)}</div>`).join('')}</div>`;host.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{c=+x.dataset.k;draw()})};draw()};
+B.ex=(host,b)=>{host.innerHTML=b.items.map(([a,z])=>`<div class="row"><div class="tx"><div class="en">${mk(a)}</div>${z?`<div class="zh">${mk(z)}</div>`:''}</div></div>`).join('')};
+B.cards=(host,b)=>{host.innerHTML=`<div class="tools"><button class="ib" data-all>全部翻開</button></div><div class="fcs">${b.items.map(([f,k])=>`<button class="fc"><span class="ff">${mk(f)}</span><span class="fb2">${mk(k)}</span></button>`).join('')}</div><p class="note">先想想答案，再點卡片翻面。</p>`;
+ host.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));let all=false;host.querySelector('[data-all]').onclick=e=>{all=!all;host.querySelectorAll('.fc').forEach(c=>c.classList.toggle('flip',all));e.target.textContent=all?'全部蓋上':'全部翻開'}};
+B.steps=(host,b)=>{let n=1;const draw=()=>{host.innerHTML=`<ol class="stp">${b.items.slice(0,n).map(([t,d])=>`<li class="pop"><b>${mk(t)}</b><div>${mk(d)}</div></li>`).join('')}</ol>${n<b.items.length?`<button class="ib" data-n>下一步 ▶（${n}/${b.items.length}）</button>`:`<button class="ib" data-r>↺ 從頭</button>`}`;
+ const nb=host.querySelector('[data-n]');if(nb)nb.onclick=()=>{n++;draw()};const rb=host.querySelector('[data-r]');if(rb)rb.onclick=()=>{n=1;draw()}};draw()};
+B.sort=(host,b)=>{let order=shuffle(b.items).slice(0,b.n||99),i=0,ok=0;const draw=()=>{if(i>=order.length){const sn=stars3(ok/order.length);host.innerHTML=`<div class="card res">${starHTML(sn)}<div class="big">${ok} / ${order.length}</div><button class="next">🔁 再玩一次</button></div>`;beep(sn>=2);host.querySelector('.next').onclick=()=>{order=shuffle(b.items).slice(0,b.n||99);i=0;ok=0;draw()};return}
+ const[w,ci,why]=order[i];host.innerHTML=`<div class="card"><div class="qhead"><span>${i+1} / ${order.length}</span><span>答對 ${ok}</span></div><div class="sortw">${mk(w)}</div><div class="cats">${b.cats.map((c,k)=>`<button class="opt" data-k="${k}">${esc(c)}</button>`).join('')}</div><div class="fbx"></div></div>`;
+ host.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(host.querySelector('.opt.ok'))return;const good=+x.dataset.k===ci;beep(good);if(good)ok++;host.querySelectorAll('.opt')[ci].classList.add('ok');if(!good)x.classList.add('no','shake');
+  host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對！':'答錯了'}</b>　${esc(b.cats[ci])}${why?'：'+mk(why):''}</div><button class="next">下一個 →</button>`;host.querySelector('.fbx .next').onclick=()=>{i++;draw()}})};draw()};
+/* timeline + order game */
+B.tl=(host,b)=>{const view=()=>{host.innerHTML=`<div class="tl">${b.items.map(([y,t,d],k)=>`<button class="tli" data-k="${k}"><span class="ty">${esc(y)}</span><span class="tt">${mk(t)}</span><span class="td">${mk(d||'')}</span></button>`).join('')}</div><button class="next" data-g>🧩 排序挑戰：把事件排回正確順序</button>`;
+ host.querySelectorAll('.tli').forEach(x=>x.onclick=()=>x.classList.toggle('open'));host.querySelector('[data-g]').onclick=game};
+ const game=()=>{const n=Math.min(5,b.items.length);const pickI=shuffle(b.items.map((_,k)=>k)).slice(0,n).sort((a,c)=>a-c);let pool=shuffle(pickI);const ans=[];
+  const draw=()=>{host.innerHTML=`<div class="card"><div class="qhead"><span>排序挑戰</span><button class="ib quit" data-quit>✕ 結束</button></div><p class="note">依照時間先後，點選事件（最早的先點）。</p><ol class="oans">${ans.map(k=>`<li>${mk(b.items[k][1])}</li>`).join('')}</ol><div class="opool">${pool.filter(k=>!ans.includes(k)).map(k=>`<button class="opt" data-k="${k}">${mk(b.items[k][1])}</button>`).join('')}</div><div class="fbx"></div></div>`;
+   host.querySelector('[data-quit]').onclick=view;
+   host.querySelectorAll('.opool .opt').forEach(x=>x.onclick=()=>{ans.push(+x.dataset.k);if(ans.length<n)return draw();const good=ans.every((k,j)=>k===pickI[j]);beep(good);draw();
+    host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'順序完全正確！':'順序不對'}</b><ol>${pickI.map(k=>`<li><b>${esc(b.items[k][0])}</b>　${mk(b.items[k][1])}</li>`).join('')}</ol></div><div class="tools"><button class="ib" data-a>🔁 再一題</button><button class="ib" data-v>回時間軸</button></div>`;
+    host.querySelector('[data-a]').onclick=game;host.querySelector('[data-v]').onclick=view})};draw()};view()};
+/* map：全部國家可點、遊戲時隱藏文字、可縮放拖曳 */
+B.map=(host,b)=>{const M=MAPS[b.m];const info=b.info||{};const names=Object.keys(info);let vb={x:0,y:0,w:M.W,h:M.H};
+ const svg=(o={})=>{const hide=o.game;const lab=hide?'':`${M.shapes.filter(s=>s.hl&&s.c&&s.n&&!b.nolabel&&s.a>=(b.minA||450)).map(s=>SVGT(s.c[0],s.c[1]+4,s.n,{s:9,x:' class="ml" data-fs="9"'})).join('')}
+  ${(M.pts||[]).map(([n,x,y,t])=>t==='c'?`<circle cx="${x}" cy="${y}" r="3" data-r="3" fill="var(--R)" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/>${SVGT(x+5,y-4,n,{s:9,a:'start',c:'var(--R)',x:' class="ml" data-fs="9"'})}`:SVGT(x,y,n,{s:9,c:'var(--D)',w:800,x:' class="ml" data-fs="9" font-style="italic"'})).join('')}
+  ${(M.lines||[]).map(([n,c,pts])=>SVGT(pts[Math.floor(pts.length/2)][0]+4,pts[Math.floor(pts.length/2)][1]-5,n,{s:9,a:'start',c,x:' class="ml" data-fs="9"'})).join('')}`;
+  return`<div class="mapw"><svg viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" class="map"><rect x="-2000" y="-2000" width="5000" height="5000" fill="var(--sea)"/>${M.shapes.map((s,k)=>`<path d="${s.d}" data-s="${k}" vector-effect="non-scaling-stroke" class="cty tap${s.hl?' hl':''}${s.n===o.hi?' sel':''}${o.picked&&o.picked[s.n]?' '+o.picked[s.n]:''}"/>`).join('')}
+  ${(M.lines||[]).map(([n,c,pts])=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" opacity=".9"/>`).join('')}${lab}</svg>
+  <div class="zb"><button class="ib" data-z="1.6" aria-label="放大">＋</button><button class="ib" data-z="0.625" aria-label="縮小">－</button><button class="ib" data-z="0" aria-label="重置">⟲</button></div></div><p class="note" style="margin:4px 0 0">兩指縮放或按＋／－，按住拖曳可以移動地圖。</p>`};
+ /* zoom & pan */
+ let onTap=null;
+ function bind(){const el=host.querySelector('svg.map');if(!el)return;const apply=()=>{el.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const z=vb.w/M.W;el.querySelectorAll('[data-fs]').forEach(t=>t.setAttribute('font-size',(+t.dataset.fs*z).toFixed(2)));el.querySelectorAll('[data-r]').forEach(c=>c.setAttribute('r',(+c.dataset.r*z).toFixed(2)));el.querySelectorAll('.ml').forEach(t=>t.style.strokeWidth=(2.5*z)+'px')};
+  const clamp=()=>{vb.w=Math.min(M.W,Math.max(M.W/8,vb.w));vb.h=vb.w*M.H/M.W;vb.x=Math.min(M.W-vb.w,Math.max(0,vb.x));vb.y=Math.min(M.H-vb.h,Math.max(0,vb.y))};
+  const zoomAt=(k,cx,cy)=>{const nw=vb.w/k;const nh=nw*M.H/M.W;vb.x=cx-(cx-vb.x)*nw/vb.w;vb.y=cy-(cy-vb.y)*nh/vb.h;vb.w=nw;vb.h=nh;clamp();apply()};
+  const toSvg=(px,py)=>{const r=el.getBoundingClientRect();return[vb.x+(px-r.left)/r.width*vb.w,vb.y+(py-r.top)/r.height*vb.h]};
+  host.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{const k=+x.dataset.z;if(!k){vb={x:0,y:0,w:M.W,h:M.H};apply();return}zoomAt(k,vb.x+vb.w/2,vb.y+vb.h/2)});
+  el.addEventListener('wheel',e=>{e.preventDefault();const[cx,cy]=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY<0?1.25:0.8,cx,cy)},{passive:false});
+  const P=new Map();let moved=0,start=null,pinch=null;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;start={x:e.clientX,y:e.clientY,vb:{...vb},t:e.target};if(P.size===2){const[a,c]=[...P.values()];pinch={d:Math.hypot(a[0]-c[0],a[1]-c[1]),vb:{...vb},mid:toSvg((a[0]+c[0])/2,(a[1]+c[1])/2)}}});
+  el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);const r=el.getBoundingClientRect();
+   if(P.size===2&&pinch){const[a,c]=[...P.values()];const d=Math.hypot(a[0]-c[0],a[1]-c[1]);vb={...pinch.vb};zoomAt(d/pinch.d,pinch.mid[0],pinch.mid[1]);moved=99;return}
+   if(P.size===1&&start){const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>6){vb.x=start.vb.x-dx/r.width*vb.w;vb.y=start.vb.y-dy/r.height*vb.h;clamp();apply()}}});
+  const up=e=>{const was=P.has(e.pointerId);P.delete(e.pointerId);if(P.size<2)pinch=null;if(!was)return;if(P.size===0&&moved<=6&&start&&e.type==='pointerup'){const t=document.elementFromPoint(e.clientX,e.clientY);const p=t&&t.closest&&t.closest('path[data-s]');if(p&&onTap)onTap(M.shapes[+p.dataset.s].n,p)}if(P.size===0)start=null};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);apply()}
+ const view=(hi)=>{host.innerHTML=`${svg({hi})}<div class="out" id="mi">${hi?`<b>${esc(hi)}</b>${info[hi]?'：'+mk(info[hi]):'<span class="note">（本單元沒有特別介紹這個國家）</span>'}`:'<span class="note">點地圖上任何國家看名稱；有顏色的國家有重點說明。</span>'}</div>${names.length>=4?'<button class="next" data-g>🎯 找找看：點出指定的國家（地圖文字會隱藏）</button>':''}`;
+  onTap=n=>view(n);bind();const g=host.querySelector('[data-g]');if(g)g.onclick=game};
+ const game=()=>{vb={x:0,y:0,w:M.W,h:M.H};const qs=shuffle(names).slice(0,Math.min(8,names.length));let i=0,ok=0;const picked={};
+  const ask=()=>{if(i>=qs.length){const sn=stars3(ok/qs.length);host.innerHTML=`${svg({picked})}<div class="card res">${starHTML(sn)}<div class="big">${ok} / ${qs.length}</div><div class="tools" style="justify-content:center"><button class="ib" data-a>🔁 再玩</button><button class="ib" data-v>回地圖</button></div></div>`;onTap=n=>{const m=host.querySelector('#mi2');if(m)m.innerHTML=esc(n)};bind();beep(sn>=2);host.querySelector('[data-a]').onclick=game;host.querySelector('[data-v]').onclick=()=>view();return}
+   const q=qs[i];let done=false;host.innerHTML=`<div class="qhead"><span>${i+1} / ${qs.length}・答對 ${ok}</span><button class="ib quit" data-quit>✕ 結束遊戲</button></div><div class="qq" style="text-align:center">請點出：<b class="cA">${esc(q)}</b></div>${svg({game:1,picked})}<div id="mi"></div>`;host.querySelector('[data-quit]').onclick=()=>{vb={x:0,y:0,w:M.W,h:M.H};view()};
+   onTap=(n,p)=>{if(done)return;done=true;const good=n===q;beep(good);if(good){ok++;picked[q]='ok'}else{picked[q]='bad';p.classList.add('bad')}
+    const sel=[...host.querySelectorAll('path[data-s]')].find(x=>M.shapes[+x.dataset.s].n===q);if(sel)sel.classList.add('sel');
+    host.querySelector('#mi').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對！':`你點的是「${esc(n)}」`}</b>　${good?'':'正確位置已用橘色標出。'}<br>${esc(q)}：${mk(info[q])}</div><button class="next">下一題 →</button>`;
+    host.querySelector('#mi .next').onclick=()=>{i++;ask()}};bind()};ask()};view()};
+/* climate chart */
+B.chart=(host,b)=>{let c=0;const draw=()=>{const C=b.cities[c];const W=320,H=210,l=36,r=36,t=14,bt=180,bw=(W-l-r)/12;const rmax=Math.max(400,...C.r),tmin=Math.min(-30,...C.t),tmax=40;
+ const ry=v=>bt-(v/rmax)*(bt-t),ty=v=>bt-(v-tmin)/(tmax-tmin)*(bt-t);let g='';
+ for(let v=tmin;v<=tmax;v+=10)g+=SVGL(l,ty(v),W-r,ty(v),'var(--grid)',1)+SVGT(l-4,ty(v)+4,v+'°',{s:9,a:'end',c:'var(--R)',w:600});
+ for(let v=0;v<=rmax;v+=100)g+=SVGT(W-r+4,ry(v)+4,v,{s:9,a:'start',c:'var(--A)',w:600});
+ C.r.forEach((v,k)=>g+=`<rect x="${l+k*bw+2}" y="${ry(v)}" width="${bw-4}" height="${bt-ry(v)}" fill="color-mix(in srgb,var(--A) 55%,transparent)"/>`+SVGT(l+k*bw+bw/2,bt+14,k+1,{s:9,c:'var(--soft)',w:600}));
+ g+=`<polyline points="${C.t.map((v,k)=>`${l+k*bw+bw/2},${ty(v)}`).join(' ')}" fill="none" stroke="var(--R)" stroke-width="2.5"/>`+C.t.map((v,k)=>`<circle cx="${l+k*bw+bw/2}" cy="${ty(v)}" r="2.5" fill="var(--R)"/>`).join('');
+ g+=SVGT(l,10,'氣溫 °C',{s:9,a:'start',c:'var(--R)'})+SVGT(W-r,10,'雨量 mm',{s:9,a:'end',c:'var(--A)'})+SVGT(W/2,H-2,'月',{s:9,c:'var(--soft)'});
+ const sum=C.r.reduce((a,v)=>a+v,0),hi=Math.max(...C.t),lo=Math.min(...C.t);
+ host.innerHTML=chips(b.cities.map(x=>x.n),c)+`<svg viewBox="0 0 ${W} ${H}" class="chart">${g}</svg><div class="out"><b>${esc(C.n)}｜${esc(C.k)}</b><div class="note">年雨量約 ${sum} mm，最熱月 ${hi}°C，最冷月 ${lo}°C</div>${mk(C.d)}</div>`;
+ host.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{c=+x.dataset.k;draw()})};draw()};
+B.sim=(host,b)=>{if(!SIMS[b.f]){host.textContent='（缺少模擬：'+b.f+'）';return}SIMS[b.f](host,b)};
+/* quiz */
+function QUIZ(host,u){let qs,i,ok,wrong;const start=()=>{qs=shuffle(u.quiz).slice(0,10);i=0;ok=0;wrong=[];ask()};
+ const ask=()=>{if(i>=qs.length){const sn=ok>=9?3:ok>=7?2:ok>=4?1:0;host.innerHTML=`<div class="res">${starHTML(sn)}<div class="big">${ok} / ${qs.length}</div>${wrong.length?`<p class="note">要再看一次的：</p>${wrong.map(([q,a,w])=>`<div class="row"><div class="tx"><div class="en">${mk(q)}</div><div class="zh">答案：<b>${mk(a)}</b>　${mk(w)}</div></div></div>`).join('')}`:'<p>全對！太厲害了 🎉</p>'}<button class="next">🔁 再練一輪</button></div>`;host.querySelector('.next').onclick=start;beep(sn>=2);return}
+  const[q,ch,ai,why]=qs[i];const ans=ch[ai];const opts=shuffle(ch);
+  host.innerHTML=`<div class="qhead"><span>第 ${i+1} / ${qs.length} 題</span><span>答對 ${ok}</span></div><div class="qq">${mk(q)}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${mk(o)}</button>`).join('')}</div><div class="fbx"></div>`;
+  host.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(host.querySelector('.opt.ok'))return;const good=opts[+x.dataset.k]===ans;beep(good);if(good)ok++;else wrong.push([q,ans,why]);
+   host.querySelectorAll('.opt').forEach((y,k)=>{if(opts[k]===ans)y.classList.add('ok')});if(!good)x.classList.add('no','shake');
+   host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對了！':'答錯了'}</b>　${mk(why)}</div><button class="next">${i+1<qs.length?'下一題 →':'看結果'}</button>`;
+   host.querySelector('.fbx .next').onclick=()=>{i++;ask();host.scrollIntoView({block:'start',behavior:'smooth'})}})};start()}
+/* ---------- page ---------- */
+const built={};
+function buildUnit(i){const u=UNITS[i],p=$('p'+i);if(built[i])return;built[i]=1;let h='';
+ h+=`<div class="uh"><span class="hotag">📘 講義</span>${u.stage?`<span class="stg">${esc(u.stage)}</span>`:''}<h2>${i+1}. ${esc(u.t)}</h2></div>${u.intro?`<p class="lede2">${mk(u.intro)}</p>`:''}`;
+ h+=`<div class="must"><div class="mh"><b>📌 必背重點</b><button class="ib" data-recite>背誦模式</button></div><ol>${u.must.map(([a,b])=>`<li><div class="f">${mk(a)}</div>${b?`<div class="mx">${mk(b)}</div>`:''}</li>`).join('')}</ol><p class="note">背誦模式會遮住標色的重點，點一下可以偷看。</p></div>`;
+ const SHOW=b=>!['sort','cards'].includes(b.k);
+ u.blocks.forEach((b,k)=>{if(SHOW(b))h+=`<section class="blk" id="b${i}_${k}"><h3>${esc(b.h)}</h3>${b.note?`<p class="note">${mk(b.note)}</p>`:''}<div class="bb"></div></section>`});
+ h+=PZ(`<section class="blk mem"><h3>🧠 記憶練習</h3><p class="note">把這個單元的重點記起來：翻卡自評、重點填空、想一想為什麼。</p><div id="m${i}"></div></section>`);p.innerHTML=h;
+ u.blocks.forEach((b,k)=>{if(!SHOW(b))return;const host=$(`b${i}_${k}`).querySelector('.bb');try{B[b.k](host,b)}catch(e){host.textContent='（此區塊載入失敗）';console.error(e)}});MEMORY($('m'+i),u,PAGE.key+':'+i)}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-recite]');if(r){const box=r.closest('.must');box.classList.toggle('hide');r.textContent=box.classList.contains('hide')?'顯示全部':'背誦模式';return}
+ const f=e.target.closest('.must.hide .f');if(f)f.classList.toggle('peek')});
+function show(i){document.querySelectorAll('[role=tab]').forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.classList.toggle('on',k===i)});document.querySelectorAll('[role=tabpanel]').forEach((p,k)=>p.hidden=k!==i);buildUnit(i);try{localStorage.setItem(PAGE.key,i)}catch(e){}}
+(()=>{$('tabs').innerHTML=UNITS.map((u,i)=>`<button role="tab" id="t${i}" aria-controls="p${i}" class="tab">${i+1}. ${esc(u.short||u.t)}</button>`).join('');
+ $('panels').innerHTML=UNITS.map((u,i)=>`<div role="tabpanel" id="p${i}" class="panel" hidden></div>`).join('');
+ document.querySelectorAll('[role=tab]').forEach((t,i)=>t.onclick=()=>{show(i);t.scrollIntoView({inline:'center',block:'nearest'})});
+ let s=0;try{s=+localStorage.getItem(PAGE.key)||0}catch(e){}if(!(s>=0&&s<UNITS.length))s=0;show(s)})();
+</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[1];if(t)t.click();})()</script></body></html>

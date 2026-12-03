@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta name="description" content="法規位階與名稱、法律 vs 道德宗教"><script>try{localStorage.setItem("civ8b-tab","0")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>國二下公民互動講義</title><style>:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#15171b);--paper:light-dark(#fff,#1e2126);--ink:light-dark(#1b1d21,#eceef1);--soft:light-dark(#62666e,#a3a8b1);--line:light-dark(#e1ded6,#30343b);--grid:light-dark(#eeece6,#262a30);--A:light-dark(#2f6fde,#6ea0ff);--B:light-dark(#d97f06,#f3a541);--C:light-dark(#178a52,#4cc98a);--D:light-dark(#7c4ad6,#a98af0);--R:light-dark(#d23b4e,#ff7d8c);--hl:light-dark(#ffe15a,#7a6510)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;padding:0 0 60px}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:12px 12px 0}
+header h1{font-size:24px;margin:8px 0 2px;letter-spacing:-.01em}
+header .lede{color:var(--soft);margin:0 0 10px;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:8px 0}
+.bar .ttl{font-weight:800;font-size:18px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;min-width:40px;padding:0 12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.ib.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.stat{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat small{color:var(--soft);font-size:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.qbtn{border:0;border-radius:16px;padding:14px 12px;text-align:left;cursor:pointer;background:var(--A);color:#fff;font-weight:800;line-height:1.3}
+.qbtn small{display:block;font-weight:500;opacity:.9;font-size:12px;margin-top:2px}
+.qbtn.b{background:var(--D)}.qbtn.c{background:var(--C)}.qbtn.d{background:var(--B)}
+h2{font-size:17px;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tc{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:108px}
+.tc .em{font-size:26px;line-height:1}
+.tc b{font-size:15px;line-height:1.3}
+.tc small{color:var(--soft);font-size:12px}
+.pb{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;margin-top:auto}
+.pb i{display:block;height:100%;background:var(--C);border-radius:3px}
+.modes{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;position:sticky;top:56px;z-index:4;background:var(--bg)}
+.modes::-webkit-scrollbar{display:none}
+.mode{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.mode.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.sent{display:flex;gap:10px;align-items:flex-start}
+.sent .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hl);color:#1b1d21;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.sent .body{flex:1;min-width:0}
+.en{font-size:18px;line-height:1.75;font-weight:500}
+.en.playing{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--A) 22%,transparent) 60%)}
+.zh{color:var(--soft);font-size:14px;margin-top:2px}
+.hidezh .zh{filter:blur(5px);cursor:pointer}
+.tw{border:0;background:color-mix(in srgb,var(--A) 14%,transparent);color:var(--A);font-weight:800;border-radius:6px;padding:0 3px;cursor:pointer;font-size:inherit;line-height:inherit}
+.tw.m{background:color-mix(in srgb,var(--C) 16%,transparent);color:var(--C)}
+.blank .tw{color:transparent;background:var(--grid);min-width:3em;border-bottom:2px solid var(--A);border-radius:6px 6px 0 0}
+.blank .tw.rev{color:var(--A);background:color-mix(in srgb,var(--A) 14%,transparent)}
+.say{flex:none;display:flex;flex-direction:column;gap:6px}
+.sb{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center}
+.sb:active{transform:scale(.94)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:75vh;overflow:auto;transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.sheet.open{transform:none;visibility:visible;transition:transform .25s}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:19;display:none}
+.scrim.open{display:block}
+.wd{font-size:30px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pos{display:inline-block;font-size:12px;font-weight:700;color:var(--D);border:1.5px solid var(--D);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.ex{border-top:1px dashed var(--line);padding:8px 0;font-size:15px}
+.ex .zh{font-size:13px}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:13px;font-weight:700}
+.combo{color:var(--B)}
+.prompt{text-align:center;padding:14px 0 6px}
+.big{font-size:30px;font-weight:800}
+.bigplay{width:84px;height:84px;border-radius:50%;border:0;background:var(--A);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--A) 40%,transparent)}
+.bigplay:active{transform:scale(.95)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;text-align:left;font-size:17px;font-weight:600;cursor:pointer;min-height:52px}
+.opt.ok{border-color:var(--C);background:color-mix(in srgb,var(--C) 15%,var(--paper))}
+.opt.no{border-color:var(--R);background:color-mix(in srgb,var(--R) 13%,var(--paper))}
+.fb{margin-top:10px;padding:12px;border-radius:14px;background:var(--grid);font-size:15px}
+.fb b.k{color:var(--C)}.fb b.x{color:var(--R)}
+.next{width:100%;margin-top:10px;border:0;border-radius:14px;min-height:50px;background:var(--ink);color:var(--paper);font-weight:800;font-size:16px;cursor:pointer}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:54px;padding:8px;border-radius:14px;background:var(--grid);margin:8px 0}
+.tiles.ans{background:var(--paper);border:1.5px dashed var(--line)}
+.tile{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 11px;font-size:17px;font-weight:600;cursor:pointer}
+.tile.used{visibility:hidden}
+.tiles.ans .tile{border-color:var(--A);color:var(--A)}
+.clz{font-size:19px;line-height:1.8;font-weight:500}
+.gap{display:inline-block;min-width:4.5em;border-bottom:2.5px solid var(--A);text-align:center;color:var(--A);font-weight:800}
+.spell{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px 0}
+.slot{width:34px;height:44px;border-bottom:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.slot.f{border-color:var(--A)}
+.slot.sp{border:0;width:14px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lt{width:44px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:21px;font-weight:800;cursor:pointer}
+.lt.used{opacity:.2;pointer-events:none}
+.timer{height:10px;border-radius:5px;background:var(--grid);overflow:hidden;margin:6px 0}
+.timer i{display:block;height:100%;background:var(--B);transition:width 1s linear}
+.res{text-align:center;padding:10px 0}
+.res .big{font-size:44px}
+.stars{font-size:30px;letter-spacing:4px}
+table.wl{width:100%;border-collapse:collapse;font-size:15px}
+table.wl td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:middle}
+table.wl td:first-child{font-weight:800}
+table.wl .lv{font-size:12px;letter-spacing:1px;color:var(--C)}
+.note{font-size:13px;color:var(--soft)}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-160%);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-weight:700;z-index:30;transition:transform .25s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:6px -12px 0;padding:0 12px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:transparent;color:var(--soft);font-weight:800;font-size:14px;padding:10px 12px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+.tab.on{background:var(--paper);color:var(--ink)}
+.panel{background:var(--paper);border-radius:0 0 18px 18px;padding:14px 12px 24px;margin-bottom:20px}
+.hd{display:flex;align-items:flex-start;gap:8px}.hd>div{flex:1}
+.uh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.uh h2{margin:4px 0;font-size:21px}
+.stg{font-size:12px;font-weight:800;color:var(--D);border:1.5px solid var(--D);border-radius:999px;padding:1px 9px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800;padding:0 1px}
+.must{border:2px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0}
+.must .mh{display:flex;justify-content:space-between;align-items:center}
+.must ol{margin:8px 0 0;padding-left:22px}
+.must li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.must li:last-child{border:0}
+.must .f{font-weight:700;font-size:16px}
+.must .mx{color:var(--soft);font-size:14px;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.must.hide .f mark{filter:blur(6px);cursor:pointer}
+.must.hide .f.peek mark{filter:none}
+.sb.sm{width:32px;height:32px;font-size:14px;flex:none}
+.blk{margin-top:18px}.blk h3{font-size:17px;margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lbl{font-size:12px;color:var(--soft);font-weight:700;margin-top:6px}
+.out{background:var(--grid);border-radius:16px;padding:14px;margin-top:8px;position:relative}
+.out .en{font-size:21px;font-weight:600;line-height:1.5}
+.out .say{display:flex;flex-direction:row;gap:6px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .tx{flex:1;min-width:0}.row .en{font-size:17px;line-height:1.5;font-weight:500}
+.tblw{overflow-x:auto;margin:6px 0}
+.tbl{border-collapse:collapse;width:100%;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+.tbl th{background:var(--grid)}
+.wbtn{border:0;background:none;color:var(--A);font-weight:800;cursor:pointer;padding:0;font-size:inherit}
+.sortw{font-size:24px;font-weight:800;text-align:center;padding:14px 0;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.cats .opt{text-align:center}
+.qq{font-size:19px;font-weight:600;margin:10px 0;line-height:1.6}
+.gap{display:inline-block;min-width:3.5em;border-bottom:2.5px solid var(--A);text-align:center;color:var(--A);font-weight:800}
+:root{--sea:light-dark(#dcebf7,#1b2b3a);--land:light-dark(#e6e2d8,#3a3d42);--hlc:light-dark(#f6d38a,#7a5c1c)}
+.lede2{color:var(--soft);font-size:15px;margin:4px 0 0}
+.swi{font-size:16px;line-height:1.7;padding:4px 0}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fc{position:relative;min-height:104px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);cursor:pointer;padding:12px;text-align:left;font-size:15px;line-height:1.5}
+.fc .ff{font-weight:800;font-size:17px;display:block}.fc .fb2{display:none;color:var(--ink)}
+.fc.flip{background:color-mix(in srgb,var(--C) 12%,var(--paper));border-color:var(--C)}.fc.flip .ff{font-size:13px;color:var(--C)}.fc.flip .fb2{display:block;margin-top:4px}
+.stp{padding-left:22px;margin:4px 0 10px}.stp li{padding:8px 0;border-bottom:1px dashed var(--line)}.stp li div{color:var(--soft);font-size:15px}
+.tl{position:relative;padding-left:18px;border-left:3px solid var(--line);margin:8px 0 12px 8px}
+.tli{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 0 8px 6px;cursor:pointer;position:relative}
+.tli::before{content:'';position:absolute;left:-27px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--D)}
+.tli .ty{display:block;font-size:13px;font-weight:800;color:var(--D)}.tli .tt{display:block;font-weight:800;font-size:16px}
+.tli .td{display:none;color:var(--soft);font-size:15px;margin-top:2px}.tli.open .td{display:block}.tli.open::before{background:var(--D)}
+.oans{min-height:30px;padding-left:22px;font-weight:700}.opool{display:grid;gap:6px}.opool .opt{font-size:15px}
+svg.map{width:100%;height:auto;display:block;border-radius:14px;border:1.5px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mapw{position:relative}.zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.zb .ib{min-width:40px;padding:0;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.cty{fill:var(--land);stroke:var(--paper);stroke-width:.8}.cty.hl{fill:var(--hlc)}.cty.tap{cursor:pointer}.cty.tap:hover{fill:color-mix(in srgb,var(--B) 60%,var(--hlc))}
+.cty.sel{fill:var(--B)}.cty.ok{fill:color-mix(in srgb,var(--C) 70%,transparent)}.cty.bad{fill:color-mix(in srgb,var(--R) 60%,transparent)}
+.ml{paint-order:stroke;stroke:var(--paper);stroke-width:2.5px;pointer-events:none}
+svg.chart{width:100%;height:auto;display:block;background:var(--paper);border-radius:14px;border:1.5px solid var(--line);margin-top:6px}
+.cA{color:var(--A)}.cR{color:var(--R)}.cC{color:var(--C)}.cB{color:var(--B)}.cD{color:var(--D)}
+.sim svg{width:100%;height:auto;display:block;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.sl input{width:100%;height:28px}.sll{font-size:14px;white-space:nowrap}.slv{min-width:4.5em;text-align:right;font-size:15px}
+.simo{margin-top:8px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;margin:10px 0;font-size:20px;font-weight:800}
+.term{display:flex;align-items:center;gap:2px}.stp2{display:flex;flex-direction:column;align-items:center}
+.stp2 button{width:34px;height:28px;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;font-weight:800;cursor:pointer}
+.stp2 b{color:var(--A);font-size:20px;line-height:1.3}.fm{font-size:20px}.arr,.pl{color:var(--soft)}
+.ctls .chips{margin:4px 0}
+.qhead .quit{min-height:34px;font-size:13px;padding:0 12px}
+.memm{margin-bottom:8px}
+.memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
+.chip.sm{min-height:32px;padding:3px 11px;font-size:13px}
+.mcard{display:flex;flex-direction:column;gap:8px;width:100%;min-height:200px;border:2px solid var(--line);border-radius:20px;background:var(--paper);padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s}
+.mcard:active{transform:scale(.98)}.mcard.flip{border-color:var(--C);background:color-mix(in srgb,var(--C) 6%,var(--paper))}
+.mtag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--A);margin-right:6px;display:inline-block}
+.t-w{background:var(--D)}.t-c{background:var(--B)}.t-j{background:var(--C)}.t-t{background:var(--R)}.t-f{background:var(--A)}
+.msub{font-size:12px;color:var(--soft);font-weight:700}
+.mf{font-size:21px;font-weight:800;line-height:1.5}.mb{font-size:17px;line-height:1.7;border-top:1.5px dashed var(--line);padding-top:10px}
+.mhint{color:var(--soft);font-size:13px;margin-top:auto}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbtn{border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:16px;cursor:pointer}
+.mbtn.show{grid-column:1/-1;background:var(--ink);color:var(--paper)}.mbtn.again{background:color-mix(in srgb,var(--B) 22%,var(--paper));color:var(--ink)}.mbtn.ok{background:var(--C);color:#fff}
+.clz2{padding-left:22px}.clz2 li{padding:9px 0;border-bottom:1px dashed var(--line)}.clz2 .f{font-weight:700;font-size:16px;line-height:1.9}.clz2 .mx{color:var(--soft);font-size:14px;margin-top:3px;line-height:1.9}
+.blk2{border:0;border-bottom:2.5px solid var(--A);background:color-mix(in srgb,var(--A) 12%,transparent);border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer;font:inherit;font-weight:800;color:var(--A)}
+.blk2 span{visibility:hidden}.blk2.rev span{visibility:visible}.blk2.rev{background:var(--hl);color:var(--ink);border-color:var(--B)}
+details.why2{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+details.why2 summary{font-weight:800;cursor:pointer;line-height:1.6;list-style:none}details.why2 summary::-webkit-details-marker{display:none}
+details.why2 summary::after{content:' ▾ 看解答';color:var(--A);font-size:13px}details.why2[open] summary::after{content:' ▴'}
+details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
+.mn{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.6}
+.msub{display:block}
+.mo{display:flex;flex-wrap:wrap;gap:6px}.mo i{font-style:normal;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--paper)}
+.mo i.ok{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 0 0 3px color-mix(in srgb,var(--C) 35%,transparent);animation:pop .35s}
+.mo i.dim{opacity:.45}
+.mb mark,.mcard.flip mark{background:var(--C);color:#fff;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 30%,transparent)}
+.pz{margin:34px -12px 0;padding:0 12px 22px;background:color-mix(in srgb,var(--C) 8%,var(--bg,var(--paper)));border-top:5px solid var(--C);border-radius:0 0 18px 18px}
+.pzb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;margin-bottom:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--C) 45%,transparent)}
+.pzt{background:var(--C);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
+.pzs{color:var(--soft);font-size:13px;font-weight:700}
+.pz h3{margin-top:12px}
+.hotag{display:inline-block;font-size:12px;font-weight:800;color:var(--A);border:1.5px solid var(--A);border-radius:999px;padding:1px 9px}
+</style></head><body><div class="wrap"><header><h1>國二下公民互動講義</h1><p class="lede">法律基本概念、民法、刑法與行政法、權利救濟。</p><nav class="tabs" id="tabs" role="tablist"></nav></header><main id="panels"></main></div><div class="toast" id="toast"></div><script>const UNITS=[];function UNIT(u){UNITS.push(u)}
+const PAGE={key:'civ8b-tab'};
+const MAPS={};
+function ADDC(i,a){UNITS[i].cards=(UNITS[i].cards||[]).concat(a)}
+UNIT({t:'法律基本概念',short:'法律概念',stage:'國二下',
+intro:'法律是由國家制定、以強制力保證實施的規範；它有位階、有名稱，也有一定的制定程序。',
+must:[
+['法律和道德、宗教、習俗的差別：法律由[[國家強制力]]保證實施，違反會受到制裁',''],
+['法規的位階：[[憲法 > 法律 > 命令]]','下位法規不能牴觸上位法規，牴觸者無效'],
+['法律的名稱：[[法、律、條例、通則]]','例：民法、刑法、少年事件處理法、地方制度法'],
+['命令的名稱：規程、規則、細則、辦法、綱要、標準、準則','例：道路交通安全規則'],
+['法律由[[立法院三讀通過]]、總統公布；命令由行政機關訂定','法律要明定人民的權利義務'],
+['[[法治]]：政府和人民都要守法，依法行政','權利受到侵害時可以透過法律救濟'],
+['法律的分類：公法（憲法、刑法、行政法）、私法（[[民法]]）','公法規範國家與人民；私法規範人民之間']],
+blocks:[
+{k:'steps',h:'法規金字塔',items:[['最上層：憲法','國家根本大法，保障人民權利、規定政府組織。修憲最難（立法院提出、人民複決）'],['中間：法律','由立法院三讀通過、總統公布；名稱為法、律、條例、通則'],['最下層：命令','由行政機關依法律授權或職權訂定；名稱如規則、細則、辦法'],['重點','[[下位法規不能牴觸上位法規]]，牴觸者無效']]},
+{k:'sort',h:'小遊戲：是法律還是命令？',note:'看名稱最後的字。',cats:['法律','命令'],items:[['民法',0,'「法」'],['道路交通安全規則',1,'「規則」'],['兒童及少年福利與權益保障法',0,''],['個人資料保護法施行細則',1,'「細則」'],['少年事件處理法',0,''],['戒嚴時期人民受損權利回復條例',0,'「條例」'],['國民中小學學生成績評量準則',1,'「準則」'],['地方制度法',0,''],['教師請假規則',1,'']]},
+{k:'sw',h:'法律、道德、宗教有什麼不同？',chips:['法律','道德','宗教'],items:[['由國家制定；違反時由國家強制制裁（例：罰鍰、刑罰）'],['來自社會共同價值；違反時受到輿論批評、良心譴責'],['來自宗教教義；只約束信徒，違反時受宗教團體的規範']]}
+],
+quiz:[
+['下列何者的位階最高？',['憲法','法律','命令','條例'],0,''],
+['命令和法律牴觸時？',['命令無效','法律無效','兩者都有效','由總統決定'],0,'下位不得牴觸上位'],
+['下列何者是法律的名稱？',['條例','規則','細則','辦法'],0,'法、律、條例、通則'],
+['「道路交通安全規則」屬於？',['命令','法律','憲法','判決'],0,''],
+['法律須經過哪個程序？',['立法院三讀通過、總統公布','行政院核定','司法院審查','人民公投'],0,''],
+['法律和道德最大的不同是？',['法律有國家強制力','道德有罰款','法律只約束少數人','道德由立法院制定'],0,''],
+['民法屬於？',['私法','公法','命令','憲法'],0,'規範人民之間'],
+['刑法屬於？',['公法','私法','命令','自治條例'],0,''],
+['「法治」的意思是？',['政府和人民都依法行事','由法官統治國家','只有人民守法','法律越多越好'],0,''],
+['下列何者是命令？',['施行細則','少年事件處理法','民法','通則'],0,''],
+['我國的根本大法是？',['憲法','民法','刑法','行政程序法'],0,''],
+['國中學生成績評量「準則」由誰訂定？',['行政機關（教育部）','立法院','司法院','學校家長會'],0,'命令由行政機關訂定']]
+});
+
+UNIT({t:'民法',short:'民法',stage:'國二下',
+intro:'民法規範人與人之間的生活：從出生、簽約、損害賠償，到結婚、繼承。',
+must:[
+['[[權利能力]]：享有權利、負擔義務的資格，[[始於出生、終於死亡]]','胎兒在特定情況（如繼承）視為已出生'],
+['[[行為能力]]：能自己獨立做出有效法律行為的能力','未滿 7 歲：無行為能力；7～未滿 18 歲：[[限制行為能力]]；滿 18 歲：完全行為能力'],
+['限制行為能力人訂契約，原則上要[[法定代理人]]（父母）同意','但日常生活所需的小額交易、純獲法律上利益（如收禮）可以自己做'],
+['[[契約]]：雙方意思表示一致（要約 + 承諾）就成立，不一定要書面','買賣、租賃、僱傭都是契約'],
+['[[侵權行為]]：因故意或過失侵害他人權利，要負[[損害賠償]]責任','未成年人侵權，法定代理人負連帶賠償責任'],
+['親屬：結婚要書面、二人以上證人簽名，並向戶政機關[[登記]]；最低結婚年齡 18 歲','父母對未成年子女有保護教養的權利義務'],
+['繼承順序：[[配偶]]當然繼承人；其他依序為直系血親卑親屬 → 父母 → 兄弟姊妹 → 祖父母','可以拋棄繼承（避免繼承債務）']],
+blocks:[
+{k:'sw',h:'行為能力：年齡切換',chips:['未滿 7 歲','7～未滿 18 歲','滿 18 歲'],items:[['[[無行為能力]]：法律行為須由法定代理人代為；自己做的無效'],['[[限制行為能力]]：重要的法律行為（買手機、簽約）要法定代理人同意；零用錢買文具、收紅包可以自己做'],['[[完全行為能力]]：成年人，可以自己簽約、負起法律責任']]},
+{k:'sort',h:'小遊戲：13 歲的小明自己做，有效嗎？',cats:['有效','需要父母同意'],items:[['用零用錢買一支原子筆',0,'日常生活小額交易'],['收下親戚給的紅包',0,'純獲法律上利益'],['自己簽約買一支 3 萬元的手機',1,''],['在網路上分期付款買遊戲機',1,''],['在超商買一瓶飲料',0,''],['自己簽約租房子',1,'']]},
+{k:'cards',h:'翻卡：民法情境',items:[['在網路下單、店家也確認了，事後店家說要取消，可以嗎？','買賣契約已經成立，店家原則上應履行'],['騎腳踏車不小心撞壞別人的車，要負什麼責任？','過失侵權，要負損害賠償責任'],['國中生打破鄰居的玻璃，誰要負賠償責任？','法定代理人（父母）負連帶賠償責任'],['父親過世留下的債務比財產多，子女可以怎麼做？','繼承人可以向法院辦理拋棄繼承'],['網路購物有什麼法律保障？','消費者保護法：收到商品後 7 天內可無條件解約退貨（部分商品除外）']]}
+],
+quiz:[
+['權利能力始於何時？',['出生','滿 7 歲','滿 18 歲','結婚'],0,''],
+['10 歲的人屬於？',['限制行為能力人','無行為能力人','完全行為能力人','無權利能力'],0,'7～未滿 18'],
+['滿幾歲有完全行為能力？',['18','20','16','14'],0,'2023 年起成年為 18 歲'],
+['5 歲小孩自己買玩具，法律上？',['無效','有效','需要老師同意','需要公證'],0,'未滿 7 歲無行為能力'],
+['契約成立的條件是？',['雙方意思表示一致','一定要書面','一定要公證','一定要付錢'],0,''],
+['國中生收到親戚送的禮物？',['可以自己收下','要父母同意才有效','違法','要繳稅'],0,'純獲法律上利益'],
+['因過失撞傷別人，要負的責任是？',['損害賠償','刑法上的死刑','行政罰鍰','沒有責任'],0,'侵權行為'],
+['結婚要件不包括？',['舉行宴客','書面','二人以上證人簽名','向戶政機關登記'],0,''],
+['繼承中當然的繼承人是？',['配偶','兄弟姊妹','祖父母','朋友'],0,''],
+['不想繼承父親的債務，可以？',['拋棄繼承','不理會','改名字','移民'],0,''],
+['網購商品收到後幾天內可無條件退貨？',['7 天','3 天','14 天','30 天'],0,'消費者保護法'],
+['未成年子女打破別人東西，父母要？',['負連帶賠償責任','沒有責任','坐牢','只要道歉'],0,'']]
+});
+
+UNIT({t:'刑法與行政法',short:'刑法與行政法',stage:'國二下',
+intro:'刑法處罰犯罪行為，行政法規範政府與人民；處罰的種類和程序都不一樣。',
+must:[
+['[[罪刑法定主義]]：行為時法律有明文規定才能處罰（沒有法律就沒有犯罪、沒有刑罰）',''],
+['刑罰（主刑）：[[死刑、無期徒刑、有期徒刑、拘役、罰金]]','另有沒收等法律效果'],
+['刑事責任年齡：[[未滿 14 歲不罰]]；14～未滿 18 歲得減輕；滿 80 歲得減輕','少年事件處理法：12～未滿 18 歲的少年觸法，由少年法庭處理'],
+['犯罪的構成：行為符合法律規定、違法、有責任','正當防衛、緊急避難可以不罰'],
+['[[行政法]]：規範政府機關的組織和行政行為，人民違反時受[[行政罰]]','例：道路交通管理處罰條例、菸害防制法'],
+['行政罰種類：[[罰鍰]]、沒入、其他種類（如吊扣駕照、停止營業）','罰鍰 ≠ 罰金：罰鍰是行政罰，罰金是刑罰'],
+['未滿 14 歲違反行政法不罰；14～未滿 18 歲得減輕','']],
+blocks:[
+{k:'tbl',h:'罰金 vs 罰鍰',head:['','罰金','罰鍰'],rows:[['性質','[[刑罰]]','[[行政罰]]'],['違反','刑法','行政法'],['由誰決定','法院判決','行政機關裁處'],['例子','竊盜被判罰金','闖紅燈、在禁菸區吸菸被罰款']]},
+{k:'sort',h:'小遊戲：刑罰還是行政罰？',cats:['刑罰','行政罰'],items:[['有期徒刑',0,''],['罰鍰',1,''],['拘役',0,''],['吊扣駕照',1,''],['罰金',0,''],['停止營業',1,''],['無期徒刑',0,''],['沒入違規的物品',1,'']]},
+{k:'sw',h:'不同年齡違法的處理',chips:['未滿 12 歲','12～未滿 14 歲','14～未滿 18 歲','滿 18 歲'],items:[['不適用刑法處罰，也不適用少年事件處理法；由家長與社福、教育單位輔導'],['刑法不罰；依[[少年事件處理法]]由少年法庭處理（如保護處分）'],['少年法庭處理；重大案件可移送檢察官，依刑法處罰但[[得減輕]]'],['依刑法負完全刑事責任']]},
+{k:'cards',h:'翻卡：生活情境',items:[['騎機車沒戴安全帽，會受到什麼處罰？屬於哪種法律責任？','違反道路交通管理處罰條例 → 罰鍰（行政罰）'],['偷別人的錢包，會負什麼法律責任？','竊盜罪 → 刑罰'],['為了保護自己而推開攻擊者，對方受傷了，要負責嗎？','可能構成正當防衛，不罰'],['在網路散布不實謠言毀謗他人，可能要負哪些責任？','可能觸犯刑法誹謗罪，也可能要負民事賠償']]}
+],
+quiz:[
+['「沒有法律就沒有犯罪」是指？',['罪刑法定主義','責任政治','法治國家','比例原則'],0,''],
+['下列何者是刑罰？',['拘役','罰鍰','吊扣駕照','停止營業'],0,''],
+['罰鍰屬於？',['行政罰','刑罰','民事賠償','從刑'],0,''],
+['未滿幾歲的人犯罪不罰？',['14 歲','12 歲','18 歲','7 歲'],0,'刑法第 18 條'],
+['少年事件處理法適用的年齡？',['12～未滿 18 歲','7～未滿 14 歲','14～未滿 20 歲','滿 18 歲'],0,''],
+['闖紅燈被開罰單，屬於？',['行政罰','刑罰','民事責任','道德制裁'],0,''],
+['罰金由誰判決？',['法院','警察局','行政機關','學校'],0,''],
+['偷竊屬於違反？',['刑法','民法','行政法','憲法'],0,''],
+['滿 80 歲的人犯罪？',['得減輕其刑','一律不罰','加重其刑','不能起訴'],0,''],
+['下列何者屬於行政罰？',['吊扣駕照','有期徒刑','死刑','罰金'],0,''],
+['為了閃避突然衝出的狗而撞壞路邊的花盆，可能屬於？',['緊急避難','故意犯罪','正當防衛','罪刑法定'],0,''],
+['規範政府組織與行政行為的法律是？',['行政法','民法','刑法','商事法'],0,'']]
+});
+
+UNIT({t:'權利救濟',short:'權利救濟',stage:'國二下',
+intro:'權利受到侵害時，可以透過調解、訴訟、訴願等管道爭取；不同類型的糾紛，走不同的程序。',
+must:[
+['[[民事糾紛]]：可以先[[和解]]（雙方自行協議）或[[調解]]（鄉鎮市區調解委員會），也可以向法院起訴','民事訴訟原則上[[三級三審]]：地方法院 → 高等法院 → 最高法院'],
+['調解成立經法院核定後，和確定判決[[有同等效力]]','調解免費、快速'],
+['[[刑事訴訟]]：被害人可以「[[告訴]]」，第三人可以「[[告發]]」，犯罪者自己投案稱「[[自首]]」','由檢察官偵查、提起公訴；被害人也可以自訴'],
+['告訴乃論罪（如普通傷害、毀損）：被害人要提出告訴，檢察官才會追訴，可撤回','非告訴乃論罪（如殺人、竊盜）：檢察官主動偵辦'],
+['[[行政救濟]]：不服行政處分 → 先提[[訴願]]（向原處分機關的上級機關）→ 不服再提[[行政訴訟]]','行政訴訟：高等行政法院（含地方行政訴訟庭）→ 最高行政法院'],
+['認為法律或判決違憲 → 可聲請[[憲法法庭]]審理','司法院大法官組成'],
+['經濟困難可向[[法律扶助基金會]]申請免費律師協助','']],
+blocks:[
+{k:'sw',h:'三種救濟管道',chips:['民事','刑事','行政'],items:[['情境：鄰居漏水害你家天花板壞掉 → 和解、調解，或向地方法院民事庭起訴，請求[[損害賠償]]'],['情境：被搶劫 → 向警察或檢察官提出[[告訴]]；檢察官偵查後提起公訴，法院判決有罪、處以刑罰'],['情境：被市政府罰款但你認為不合理 → 先提[[訴願]]，訴願被駁回再提[[行政訴訟]]']]},
+{k:'steps',h:'行政救濟：一步步來',items:[['收到行政處分','例：被環保局罰款'],['訴願','在收到處分的次日起 30 天內，經原處分機關向其上級機關提出'],['訴願決定','如果被駁回或對結果不服'],['行政訴訟','向行政法院提起訴訟'],['判決確定','可能撤銷原處分，也可能維持']]},
+{k:'sort',h:'小遊戲：這是哪一種程序？',cats:['告訴','告發','自首','訴願'],items:[['被害人向警察報案要求追究',0,''],['路人看見有人偷東西去報警',1,''],['犯罪的人主動向警察投案',2,''],['不服國稅局的處分向財政部申訴',3,''],['被打傷的人到地檢署提出告訴',0,''],['老師發現學生被虐待，通報並報案',1,'']]}
+],
+quiz:[
+['民事糾紛由鄉鎮市區調解委員會處理稱為？',['調解','和解','訴願','起訴'],0,''],
+['調解成立經法院核定後，效力等同？',['確定判決','行政處分','命令','契約草稿'],0,''],
+['被害人向檢警報案要求追究犯罪，稱為？',['告訴','告發','自首','訴願'],0,''],
+['第三人知道犯罪而報案，稱為？',['告發','告訴','自首','自訴'],0,''],
+['不服行政處分，第一步通常是？',['提起訴願','提起行政訴訟','向立法院陳情','向監察院彈劾'],0,''],
+['訴願被駁回後，可以？',['提起行政訴訟','提起刑事訴訟','提出民事調解','直接聲請憲法法庭'],0,''],
+['民事訴訟原則上是幾級幾審？',['三級三審','二級二審','一級一審','三級二審'],0,''],
+['偵查犯罪、提起公訴的是？',['檢察官','法官','警察','律師'],0,''],
+['普通傷害罪屬於告訴乃論，表示？',['被害人要提出告訴才會追訴','檢察官一定主動偵辦','不能撤回','不會有刑罰'],0,''],
+['犯罪後主動投案稱為？',['自首','自訴','告發','告訴'],0,''],
+['經濟困難需要律師協助，可以找？',['法律扶助基金會','消費者文教基金會','監察院','考試院'],0,''],
+['認為法律違憲可以聲請？',['憲法法庭','行政法院','鄉鎮調解會','地方議會'],0,'']]
+});
+ADDC(0,[
+['法律和道德最大的差別？','法律有[[國家強制力]]，違反會受到制裁；道德靠良心和輿論約束。','c'],
+['為什麼命令不能牴觸法律？','法規有位階：[[憲法 > 法律 > 命令]]，下位法規牴觸上位法規就無效，才能維持法律秩序。','w'],
+['怎麼從名稱分辨法律和命令？','法律：[[法、律、條例、通則]]；命令：規程、規則、細則、辦法、綱要、標準、準則。','k'],
+['法律由誰制定？命令由誰訂定？','法律：[[立法院]]三讀通過、總統公布；命令：[[行政機關]]訂定。','c'],
+['為什麼限制人民權利要用「法律」而不是「命令」？','法律經過民意代表討論通過，比較能[[保障人民權利]]，避免行政機關任意限制。','w'],
+['法治的意思？','政府和人民都要[[依法]]行事，政府也不能超越法律。','k'],
+['公法和私法怎麼分？','公法：規範[[國家與人民]]（憲法、刑法、行政法）；私法：規範[[人民之間]]（民法）。','c'],
+['宗教規範和法律有什麼不同？','宗教規範只約束[[信徒]]；法律約束國家內的所有人。','c']]);
+ADDC(1,[
+['權利能力和行為能力有什麼不同？','權利能力：[[享有權利的資格]]，人人出生就有；行為能力：自己做出有效法律行為的能力，看年齡。','c'],
+['為什麼未成年人買貴重東西要父母同意？','未成年人判斷能力還不成熟，法律要[[保護]]他們，避免吃虧。','w'],
+['國中生用零用錢買文具，需要父母同意嗎？','[[不需要]]。日常生活所需的小額交易可以自己做。','w'],
+['口頭說好的買賣，契約成立了嗎？','[[成立了]]。契約只要雙方意思表示一致（要約 + 承諾）就成立，不一定要書面。','w'],
+['不小心弄壞別人的東西，要負什麼責任？','民事上的[[損害賠償]]（侵權行為）。','k'],
+['孩子闖禍，為什麼父母也要賠？','父母是[[法定代理人]]，有保護、教養的責任，要負連帶賠償責任。','w'],
+['為什麼可以拋棄繼承？','繼承包含財產和[[債務]]，如果債務比財產多，可以向法院拋棄繼承，避免背債。','w'],
+['結婚要件有哪些？','[[書面]]、二人以上證人簽名、向戶政機關登記；滿 18 歲。','k'],
+['網購為什麼有 7 天鑑賞期？','網購看不到實品，消費者保護法給 [[7 天]]內無條件解約的權利（部分商品例外）。','w'],
+['行為能力的年齡區分？','未滿 7 歲：[[無]]；7～未滿 18：[[限制]]；滿 18：[[完全]]。','k']]);
+ADDC(2,[
+['罪刑法定主義保護了誰？','保護[[人民]]：行為時法律沒有規定的，就不能處罰，避免國家任意定罪。','w'],
+['罰金和罰鍰差在哪裡？','罰金是[[刑罰]]，由法院判決；罰鍰是[[行政罰]]，由行政機關裁處。','c'],
+['為什麼未滿 14 歲犯罪不罰？','法律認為年紀太小，還不能完全[[判斷是非]]、控制行為，重點應放在教育輔導。','w'],
+['少年事件處理法的目的？','以[[保護、教育]]代替處罰，幫助 12～未滿 18 歲的少年改過。','w'],
+['刑罰的主刑有哪五種？','[[死刑、無期徒刑、有期徒刑、拘役、罰金]]','k'],
+['行政罰有哪些？','[[罰鍰]]、沒入、其他種類（吊扣駕照、停止營業等）。','k'],
+['正當防衛和緊急避難有什麼不同？','正當防衛：對抗[[別人的不法侵害]]；緊急避難：為了避免[[緊急危難]]而不得已的行為。','c'],
+['同一件事可能同時有刑事和民事責任嗎？','[[可能]]。例：打傷人 → 刑法傷害罪＋民法損害賠償。','w'],
+['騎車沒戴安全帽違反什麼法？','違反[[行政法]]（道路交通管理處罰條例），處罰鍰。','k']]);
+ADDC(3,[
+['和解和調解有什麼不同？','和解：雙方[[自己協議]]；調解：由[[調解委員會]]居中協調，成立經法院核定後和判決有同樣效力。','c'],
+['告訴、告發、自首怎麼分？','告訴：[[被害人]]提出；告發：[[第三人]]提出；自首：[[犯罪者自己]]投案。','c'],
+['告訴乃論是什麼意思？','要被害人[[提出告訴]]，檢察官才會追訴，而且可以撤回（如普通傷害）。','w'],
+['為什麼不服行政處分要先提訴願？','先給行政機關自我[[檢討改正]]的機會；不服訴願決定，再提行政訴訟。','w'],
+['三級三審的目的？','給當事人[[上訴]]的機會，減少判決錯誤。','w'],
+['誰負責偵查犯罪、提起公訴？','[[檢察官]]。','k'],
+['訴願的期限？','收到行政處分的次日起 [[30 天]]內。','k'],
+['付不起律師費怎麼辦？','可以向[[法律扶助基金會]]申請協助。','k'],
+['認為法律違憲可以向誰聲請？','[[憲法法庭]]（司法院大法官）。','k']]);
+/* ========== 記憶練習模組（翻卡自評、重點填空、為什麼卡） ========== */
+/* 需要外部提供：esc、mk、shuffle、beep（mk 支援 [[重點]]） */
+const MEM_T={k:'重點',w:'為什麼',c:'比較',j:'判斷',t:'年代',f:'公式'};
+const strip=s=>String(s).replace(/^小遊戲[：:]\s*/,'').replace(/^翻卡[：:]\s*/,'').replace(/^翻卡複習[：:]\s*/,'');
+function buildDeck(u){const d=[];const add=(f,b,t,sub,n,o,a)=>d.push({f,b,t,sub,n,o,a});
+ (u.cards||[]).forEach(([f,b,t])=>add(f,b,t||'w'));
+ (u.blocks||[]).forEach(bl=>{
+  if(bl.k==='cards')bl.items.forEach(([f,b])=>add(f,b,'k'));
+  if(bl.k==='sort'){const hq=strip(bl.h);bl.items.forEach(([w,ci,why])=>{const cat=bl.cats[ci];
+   const front=bl.ask?bl.ask(w):/[？?]$/.test(hq)?`「${w}」── ${hq}`:`「${w}」屬於哪一個？（${bl.cats.join('／')}）`;
+   const full=bl.full?bl.full(w,ci,cat):'';
+   if(full)add(front,full,'j',bl.note?strip(bl.note):'',`${cat}${why?'：'+why:''}`);else add(front,`[[${cat}]]${why?'　'+why:''}`,'j',bl.note?strip(bl.note):'')})}
+  if(bl.k==='tl')bl.items.forEach(([y,t,dd])=>add(`「${t}」是哪一年？`,`[[${y}]]　${dd||''}`,'t'));
+ });
+ (u.quiz||[]).forEach(([q,ch,ai,why])=>{if(/下列|何者|不包括|不是|錯誤|正確|Which/.test(q))return;const a=ch[ai];
+  if(q.includes('___'))add(q.replace('___','＿＿＿'),q.replace('___','[['+a+']]'),'k','選出正確的答案填入空格',why||'',ch,a);
+  else add(q,`[[${a}]]${why?'　'+why:''}`,'k')});
+ return d}
+function MEMORY(host,u,key){const deck=buildDeck(u);const SK='mem:'+key;let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}st.known=st.known||{};
+ const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};let mode=0;
+ const has=t=>deck.some(c=>c.t===t);
+ const modes=[['🃏 翻卡自評',1],['✍️ 重點填空',(u.must||[]).some(m=>/\[\[/.test(m[0]+(m[1]||'')))],['💡 想一想為什麼',has('w')||has('c')]].map((m,i)=>[...m,i]).filter(m=>m[1]);
+ host.innerHTML=`<div class="chips memm">${modes.map(([l,_,i])=>`<button class="chip${i===mode?' on':''}" data-m="${i}">${l}</button>`).join('')}</div><div class="memb"></div>`;
+ const body=host.querySelector('.memb');host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ const knownN=()=>deck.filter((c,i)=>st.known[i]).length;
+ /* ---- 翻卡 ---- */
+ let filt='all',queue=null,cur=null,flipped=false,round={ok:0,again:0};
+ const pool=()=>deck.map((c,i)=>i).filter(i=>filt==='all'||deck[i].t===filt||(filt==='w'&&deck[i].t==='c'));
+ const startQ=(onlyNew)=>{let p=pool();if(onlyNew){const left=p.filter(i=>!st.known[i]);if(left.length)p=left}queue=shuffle(p);round={ok:0,again:0};next()};
+ const next=()=>{cur=queue.shift();flipped=false;drawFlash()};
+ function drawFlash(){const types=[...new Set(deck.map(c=>c.t==='c'?'w':c.t))];const tot=deck.length,kn=knownN();
+  let h=`<div class="memtop"><div class="memprog"><span>已記住 <b>${kn}</b> / ${tot}</span><span class="pb"><i style="width:${tot?kn/tot*100:0}%"></i></span></div>
+  <div class="chips">${[['all','全部'],...types.map(t=>[t,MEM_T[t]])].map(([k,l])=>`<button class="chip sm${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>`;
+  if(cur===undefined){const all=pool().every(i=>st.known[i]);h+=`<div class="card res"><div class="big">${all?'🎉':'👍'}</div><p>${all?'這一組全部記住了！隔幾天再來複習一次，記得更牢。':`這一輪看完了：記住 ${round.ok} 張，要再看的 ${round.again} 次。`}</p><div class="tools" style="justify-content:center"><button class="ib" data-q="new">只練還沒記住的</button><button class="ib" data-q="all">全部重來</button><button class="ib" data-q="reset">清除記錄</button></div></div>`}
+  else{const c=deck[cur];h+=`<button class="mcard${flipped?' flip':''}" data-flip><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${c.sub?`<span class="msub">${esc(c.sub)}</span>`:''}<span class="mf">${mk(c.f)}</span>${c.o?`<span class="mo">${c.o.map(x=>`<i class="${flipped&&x===c.a?'ok':flipped?'dim':''}">${flipped&&x===c.a?'✓ ':''}${esc(x)}</i>`).join('')}</span>`:''}${flipped?`<span class="mb">${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</span>`:'<span class="mhint">先在心裡想答案，再點卡片翻面</span>'}</button>
+   <div class="mbtns">${flipped?`<button class="mbtn again" data-r="0">😅 再看一次</button><button class="mbtn ok" data-r="1">✅ 記住了</button>`:`<button class="mbtn show" data-flip>翻面看答案</button>`}</div><p class="note" style="text-align:center">這一輪還剩 ${queue.length+1} 張・按「再看一次」的卡等一下會再出現</p>`}
+  body.innerHTML=h;
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;startQ(true)});
+  body.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{if(!flipped){flipped=true;drawFlash()}});
+  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';if(ok){st.known[cur]=1;round.ok++;beep(true)}else{delete st.known[cur];round.again++;queue.splice(Math.min(3,queue.length),0,cur)}save();next()});
+  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='reset'){st.known={};save()}startQ(q==='new')})}
+ /* ---- 填空 ---- */
+ function drawCloze(){let k=0;const blank=s=>mk(s).replace(/<mark>(.*?)<\/mark>/g,(_,x)=>`<button class="blk2" data-b="${k++}"><span>${x}</span></button>`);
+  body.innerHTML=`<div class="tools"><button class="ib" data-all="1">全部揭曉</button><button class="ib" data-all="0">全部遮住</button><button class="ib" data-all="h">隨機遮一半</button></div><p class="note">先說出空格裡的內容，再點一下確認。</p><ol class="clz2">${u.must.map(([a,b])=>`<li><div class="f">${blank(a)}</div>${b?`<div class="mx">${blank(b)}</div>`:''}</li>`).join('')}</ol>`;
+  const bs=[...body.querySelectorAll('.blk2')];bs.forEach(x=>x.onclick=()=>x.classList.toggle('rev'));
+  body.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const v=b.dataset.all;bs.forEach(x=>x.classList.toggle('rev',v==='1'||(v==='h'&&Math.random()<.5)))})}
+ /* ---- 為什麼 ---- */
+ function drawWhy(){const list=deck.filter(c=>c.t==='w'||c.t==='c');
+  body.innerHTML=`<p class="note">每一題先自己想、說說看，再打開解答比對。</p>${list.map(c=>`<details class="why2"><summary><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${mk(c.f)}</summary><div>${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</div></details>`).join('')}`}
+ function draw(){[drawFlash,drawCloze,drawWhy][mode]()}
+ queue=shuffle(pool().filter(i=>!st.known[i]));if(!queue.length)queue=shuffle(pool());cur=queue.shift();draw()}
+
+function PZ(inner,sub){return`<div class="pz"><div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">${sub||'講義內容到這裡結束，下面是練習'}</span></div>${inner}</div>`}
+/* ========== 共用講義引擎 ========== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>').replace(/\^\{(.+?)\}/g,'<sup>$1</sup>').replace(/_\{(.+?)\}/g,'<sub>$1</sub>');
+let actx;function beep(ok){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);const t=actx.currentTime;o.type=ok?'triangle':'sawtooth';o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(990,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.2:.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)}
+const stars3=r=>r>=.9?3:r>=.7?2:r>=.4?1:0;
+const starHTML=n=>`<div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div>`;
+function chips(list,cur,cls='chip'){return`<div class="chips">${list.map((c,k)=>`<button class="${cls}${k===cur?' on':''}" data-k="${k}">${esc(c)}</button>`).join('')}</div>`}
+/* slider helper for sims */
+function Slider(host,{label,min,max,step=1,value,fmt=v=>v,fn,color='var(--A)'}){const w=document.createElement('label');w.className='sl';w.innerHTML=`<span class="sll">${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${value}" style="accent-color:${color}"><b class="slv" style="color:${color}"></b>`;host.appendChild(w);const inp=w.querySelector('input'),out=w.querySelector('b');const upd=()=>{out.textContent=fmt(+inp.value)};inp.addEventListener('input',()=>{upd();fn&&fn(+inp.value)});upd();return{get:()=>+inp.value,set:v=>{inp.value=v;upd()},el:w}}
+const SVGT=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||13}" font-weight="${o.w||700}" fill="${o.c||'var(--ink)'}"${o.x||''}>${t}</text>`;
+const SVGL=(x1,y1,x2,y2,c='var(--ink)',w=2,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+/* ---------- blocks ---------- */
+const B={};
+B.tbl=(host,b)=>{host.innerHTML=`<div class="tblw"><table class="tbl">${b.head?`<tr>${b.head.map(x=>`<th>${mk(x)}</th>`).join('')}</tr>`:''}${b.rows.map(r=>`<tr>${r.map(x=>`<td>${mk(x)}</td>`).join('')}</tr>`).join('')}</table></div>`};
+B.sw=(host,b)=>{let c=0;const draw=()=>{host.innerHTML=chips(b.chips,c)+`<div class="out pop">${(Array.isArray(b.items[c])?b.items[c]:[b.items[c]]).map(x=>`<div class="swi">${mk(x)}</div>`).join('')}</div>`;host.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{c=+x.dataset.k;draw()})};draw()};
+B.ex=(host,b)=>{host.innerHTML=b.items.map(([a,z])=>`<div class="row"><div class="tx"><div class="en">${mk(a)}</div>${z?`<div class="zh">${mk(z)}</div>`:''}</div></div>`).join('')};
+B.cards=(host,b)=>{host.innerHTML=`<div class="tools"><button class="ib" data-all>全部翻開</button></div><div class="fcs">${b.items.map(([f,k])=>`<button class="fc"><span class="ff">${mk(f)}</span><span class="fb2">${mk(k)}</span></button>`).join('')}</div><p class="note">先想想答案，再點卡片翻面。</p>`;
+ host.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));let all=false;host.querySelector('[data-all]').onclick=e=>{all=!all;host.querySelectorAll('.fc').forEach(c=>c.classList.toggle('flip',all));e.target.textContent=all?'全部蓋上':'全部翻開'}};
+B.steps=(host,b)=>{let n=1;const draw=()=>{host.innerHTML=`<ol class="stp">${b.items.slice(0,n).map(([t,d])=>`<li class="pop"><b>${mk(t)}</b><div>${mk(d)}</div></li>`).join('')}</ol>${n<b.items.length?`<button class="ib" data-n>下一步 ▶（${n}/${b.items.length}）</button>`:`<button class="ib" data-r>↺ 從頭</button>`}`;
+ const nb=host.querySelector('[data-n]');if(nb)nb.onclick=()=>{n++;draw()};const rb=host.querySelector('[data-r]');if(rb)rb.onclick=()=>{n=1;draw()}};draw()};
+B.sort=(host,b)=>{let order=shuffle(b.items).slice(0,b.n||99),i=0,ok=0;const draw=()=>{if(i>=order.length){const sn=stars3(ok/order.length);host.innerHTML=`<div class="card res">${starHTML(sn)}<div class="big">${ok} / ${order.length}</div><button class="next">🔁 再玩一次</button></div>`;beep(sn>=2);host.querySelector('.next').onclick=()=>{order=shuffle(b.items).slice(0,b.n||99);i=0;ok=0;draw()};return}
+ const[w,ci,why]=order[i];host.innerHTML=`<div class="card"><div class="qhead"><span>${i+1} / ${order.length}</span><span>答對 ${ok}</span></div><div class="sortw">${mk(w)}</div><div class="cats">${b.cats.map((c,k)=>`<button class="opt" data-k="${k}">${esc(c)}</button>`).join('')}</div><div class="fbx"></div></div>`;
+ host.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(host.querySelector('.opt.ok'))return;const good=+x.dataset.k===ci;beep(good);if(good)ok++;host.querySelectorAll('.opt')[ci].classList.add('ok');if(!good)x.classList.add('no','shake');
+  host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對！':'答錯了'}</b>　${esc(b.cats[ci])}${why?'：'+mk(why):''}</div><button class="next">下一個 →</button>`;host.querySelector('.fbx .next').onclick=()=>{i++;draw()}})};draw()};
+/* timeline + order game */
+B.tl=(host,b)=>{const view=()=>{host.innerHTML=`<div class="tl">${b.items.map(([y,t,d],k)=>`<button class="tli" data-k="${k}"><span class="ty">${esc(y)}</span><span class="tt">${mk(t)}</span><span class="td">${mk(d||'')}</span></button>`).join('')}</div><button class="next" data-g>🧩 排序挑戰：把事件排回正確順序</button>`;
+ host.querySelectorAll('.tli').forEach(x=>x.onclick=()=>x.classList.toggle('open'));host.querySelector('[data-g]').onclick=game};
+ const game=()=>{const n=Math.min(5,b.items.length);const pickI=shuffle(b.items.map((_,k)=>k)).slice(0,n).sort((a,c)=>a-c);let pool=shuffle(pickI);const ans=[];
+  const draw=()=>{host.innerHTML=`<div class="card"><div class="qhead"><span>排序挑戰</span><button class="ib quit" data-quit>✕ 結束</button></div><p class="note">依照時間先後，點選事件（最早的先點）。</p><ol class="oans">${ans.map(k=>`<li>${mk(b.items[k][1])}</li>`).join('')}</ol><div class="opool">${pool.filter(k=>!ans.includes(k)).map(k=>`<button class="opt" data-k="${k}">${mk(b.items[k][1])}</button>`).join('')}</div><div class="fbx"></div></div>`;
+   host.querySelector('[data-quit]').onclick=view;
+   host.querySelectorAll('.opool .opt').forEach(x=>x.onclick=()=>{ans.push(+x.dataset.k);if(ans.length<n)return draw();const good=ans.every((k,j)=>k===pickI[j]);beep(good);draw();
+    host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'順序完全正確！':'順序不對'}</b><ol>${pickI.map(k=>`<li><b>${esc(b.items[k][0])}</b>　${mk(b.items[k][1])}</li>`).join('')}</ol></div><div class="tools"><button class="ib" data-a>🔁 再一題</button><button class="ib" data-v>回時間軸</button></div>`;
+    host.querySelector('[data-a]').onclick=game;host.querySelector('[data-v]').onclick=view})};draw()};view()};
+/* map：全部國家可點、遊戲時隱藏文字、可縮放拖曳 */
+B.map=(host,b)=>{const M=MAPS[b.m];const info=b.info||{};const names=Object.keys(info);let vb={x:0,y:0,w:M.W,h:M.H};
+ const svg=(o={})=>{const hide=o.game;const lab=hide?'':`${M.shapes.filter(s=>s.hl&&s.c&&s.n&&!b.nolabel&&s.a>=(b.minA||450)).map(s=>SVGT(s.c[0],s.c[1]+4,s.n,{s:9,x:' class="ml" data-fs="9"'})).join('')}
+  ${(M.pts||[]).map(([n,x,y,t])=>t==='c'?`<circle cx="${x}" cy="${y}" r="3" data-r="3" fill="var(--R)" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"/>${SVGT(x+5,y-4,n,{s:9,a:'start',c:'var(--R)',x:' class="ml" data-fs="9"'})}`:SVGT(x,y,n,{s:9,c:'var(--D)',w:800,x:' class="ml" data-fs="9" font-style="italic"'})).join('')}
+  ${(M.lines||[]).map(([n,c,pts])=>SVGT(pts[Math.floor(pts.length/2)][0]+4,pts[Math.floor(pts.length/2)][1]-5,n,{s:9,a:'start',c,x:' class="ml" data-fs="9"'})).join('')}`;
+  return`<div class="mapw"><svg viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" class="map"><rect x="-2000" y="-2000" width="5000" height="5000" fill="var(--sea)"/>${M.shapes.map((s,k)=>`<path d="${s.d}" data-s="${k}" vector-effect="non-scaling-stroke" class="cty tap${s.hl?' hl':''}${s.n===o.hi?' sel':''}${o.picked&&o.picked[s.n]?' '+o.picked[s.n]:''}"/>`).join('')}
+  ${(M.lines||[]).map(([n,c,pts])=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" opacity=".9"/>`).join('')}${lab}</svg>
+  <div class="zb"><button class="ib" data-z="1.6" aria-label="放大">＋</button><button class="ib" data-z="0.625" aria-label="縮小">－</button><button class="ib" data-z="0" aria-label="重置">⟲</button></div></div><p class="note" style="margin:4px 0 0">兩指縮放或按＋／－，按住拖曳可以移動地圖。</p>`};
+ /* zoom & pan */
+ let onTap=null;
+ function bind(){const el=host.querySelector('svg.map');if(!el)return;const apply=()=>{el.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const z=vb.w/M.W;el.querySelectorAll('[data-fs]').forEach(t=>t.setAttribute('font-size',(+t.dataset.fs*z).toFixed(2)));el.querySelectorAll('[data-r]').forEach(c=>c.setAttribute('r',(+c.dataset.r*z).toFixed(2)));el.querySelectorAll('.ml').forEach(t=>t.style.strokeWidth=(2.5*z)+'px')};
+  const clamp=()=>{vb.w=Math.min(M.W,Math.max(M.W/8,vb.w));vb.h=vb.w*M.H/M.W;vb.x=Math.min(M.W-vb.w,Math.max(0,vb.x));vb.y=Math.min(M.H-vb.h,Math.max(0,vb.y))};
+  const zoomAt=(k,cx,cy)=>{const nw=vb.w/k;const nh=nw*M.H/M.W;vb.x=cx-(cx-vb.x)*nw/vb.w;vb.y=cy-(cy-vb.y)*nh/vb.h;vb.w=nw;vb.h=nh;clamp();apply()};
+  const toSvg=(px,py)=>{const r=el.getBoundingClientRect();return[vb.x+(px-r.left)/r.width*vb.w,vb.y+(py-r.top)/r.height*vb.h]};
+  host.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{const k=+x.dataset.z;if(!k){vb={x:0,y:0,w:M.W,h:M.H};apply();return}zoomAt(k,vb.x+vb.w/2,vb.y+vb.h/2)});
+  el.addEventListener('wheel',e=>{e.preventDefault();const[cx,cy]=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY<0?1.25:0.8,cx,cy)},{passive:false});
+  const P=new Map();let moved=0,start=null,pinch=null;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;start={x:e.clientX,y:e.clientY,vb:{...vb},t:e.target};if(P.size===2){const[a,c]=[...P.values()];pinch={d:Math.hypot(a[0]-c[0],a[1]-c[1]),vb:{...vb},mid:toSvg((a[0]+c[0])/2,(a[1]+c[1])/2)}}});
+  el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);const r=el.getBoundingClientRect();
+   if(P.size===2&&pinch){const[a,c]=[...P.values()];const d=Math.hypot(a[0]-c[0],a[1]-c[1]);vb={...pinch.vb};zoomAt(d/pinch.d,pinch.mid[0],pinch.mid[1]);moved=99;return}
+   if(P.size===1&&start){const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>6){vb.x=start.vb.x-dx/r.width*vb.w;vb.y=start.vb.y-dy/r.height*vb.h;clamp();apply()}}});
+  const up=e=>{const was=P.has(e.pointerId);P.delete(e.pointerId);if(P.size<2)pinch=null;if(!was)return;if(P.size===0&&moved<=6&&start&&e.type==='pointerup'){const t=document.elementFromPoint(e.clientX,e.clientY);const p=t&&t.closest&&t.closest('path[data-s]');if(p&&onTap)onTap(M.shapes[+p.dataset.s].n,p)}if(P.size===0)start=null};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);apply()}
+ const view=(hi)=>{host.innerHTML=`${svg({hi})}<div class="out" id="mi">${hi?`<b>${esc(hi)}</b>${info[hi]?'：'+mk(info[hi]):'<span class="note">（本單元沒有特別介紹這個國家）</span>'}`:'<span class="note">點地圖上任何國家看名稱；有顏色的國家有重點說明。</span>'}</div>${names.length>=4?'<button class="next" data-g>🎯 找找看：點出指定的國家（地圖文字會隱藏）</button>':''}`;
+  onTap=n=>view(n);bind();const g=host.querySelector('[data-g]');if(g)g.onclick=game};
+ const game=()=>{vb={x:0,y:0,w:M.W,h:M.H};const qs=shuffle(names).slice(0,Math.min(8,names.length));let i=0,ok=0;const picked={};
+  const ask=()=>{if(i>=qs.length){const sn=stars3(ok/qs.length);host.innerHTML=`${svg({picked})}<div class="card res">${starHTML(sn)}<div class="big">${ok} / ${qs.length}</div><div class="tools" style="justify-content:center"><button class="ib" data-a>🔁 再玩</button><button class="ib" data-v>回地圖</button></div></div>`;onTap=n=>{const m=host.querySelector('#mi2');if(m)m.innerHTML=esc(n)};bind();beep(sn>=2);host.querySelector('[data-a]').onclick=game;host.querySelector('[data-v]').onclick=()=>view();return}
+   const q=qs[i];let done=false;host.innerHTML=`<div class="qhead"><span>${i+1} / ${qs.length}・答對 ${ok}</span><button class="ib quit" data-quit>✕ 結束遊戲</button></div><div class="qq" style="text-align:center">請點出：<b class="cA">${esc(q)}</b></div>${svg({game:1,picked})}<div id="mi"></div>`;host.querySelector('[data-quit]').onclick=()=>{vb={x:0,y:0,w:M.W,h:M.H};view()};
+   onTap=(n,p)=>{if(done)return;done=true;const good=n===q;beep(good);if(good){ok++;picked[q]='ok'}else{picked[q]='bad';p.classList.add('bad')}
+    const sel=[...host.querySelectorAll('path[data-s]')].find(x=>M.shapes[+x.dataset.s].n===q);if(sel)sel.classList.add('sel');
+    host.querySelector('#mi').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對！':`你點的是「${esc(n)}」`}</b>　${good?'':'正確位置已用橘色標出。'}<br>${esc(q)}：${mk(info[q])}</div><button class="next">下一題 →</button>`;
+    host.querySelector('#mi .next').onclick=()=>{i++;ask()}};bind()};ask()};view()};
+/* climate chart */
+B.chart=(host,b)=>{let c=0;const draw=()=>{const C=b.cities[c];const W=320,H=210,l=36,r=36,t=14,bt=180,bw=(W-l-r)/12;const rmax=Math.max(400,...C.r),tmin=Math.min(-30,...C.t),tmax=40;
+ const ry=v=>bt-(v/rmax)*(bt-t),ty=v=>bt-(v-tmin)/(tmax-tmin)*(bt-t);let g='';
+ for(let v=tmin;v<=tmax;v+=10)g+=SVGL(l,ty(v),W-r,ty(v),'var(--grid)',1)+SVGT(l-4,ty(v)+4,v+'°',{s:9,a:'end',c:'var(--R)',w:600});
+ for(let v=0;v<=rmax;v+=100)g+=SVGT(W-r+4,ry(v)+4,v,{s:9,a:'start',c:'var(--A)',w:600});
+ C.r.forEach((v,k)=>g+=`<rect x="${l+k*bw+2}" y="${ry(v)}" width="${bw-4}" height="${bt-ry(v)}" fill="color-mix(in srgb,var(--A) 55%,transparent)"/>`+SVGT(l+k*bw+bw/2,bt+14,k+1,{s:9,c:'var(--soft)',w:600}));
+ g+=`<polyline points="${C.t.map((v,k)=>`${l+k*bw+bw/2},${ty(v)}`).join(' ')}" fill="none" stroke="var(--R)" stroke-width="2.5"/>`+C.t.map((v,k)=>`<circle cx="${l+k*bw+bw/2}" cy="${ty(v)}" r="2.5" fill="var(--R)"/>`).join('');
+ g+=SVGT(l,10,'氣溫 °C',{s:9,a:'start',c:'var(--R)'})+SVGT(W-r,10,'雨量 mm',{s:9,a:'end',c:'var(--A)'})+SVGT(W/2,H-2,'月',{s:9,c:'var(--soft)'});
+ const sum=C.r.reduce((a,v)=>a+v,0),hi=Math.max(...C.t),lo=Math.min(...C.t);
+ host.innerHTML=chips(b.cities.map(x=>x.n),c)+`<svg viewBox="0 0 ${W} ${H}" class="chart">${g}</svg><div class="out"><b>${esc(C.n)}｜${esc(C.k)}</b><div class="note">年雨量約 ${sum} mm，最熱月 ${hi}°C，最冷月 ${lo}°C</div>${mk(C.d)}</div>`;
+ host.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{c=+x.dataset.k;draw()})};draw()};
+B.sim=(host,b)=>{if(!SIMS[b.f]){host.textContent='（缺少模擬：'+b.f+'）';return}SIMS[b.f](host,b)};
+/* quiz */
+function QUIZ(host,u){let qs,i,ok,wrong;const start=()=>{qs=shuffle(u.quiz).slice(0,10);i=0;ok=0;wrong=[];ask()};
+ const ask=()=>{if(i>=qs.length){const sn=ok>=9?3:ok>=7?2:ok>=4?1:0;host.innerHTML=`<div class="res">${starHTML(sn)}<div class="big">${ok} / ${qs.length}</div>${wrong.length?`<p class="note">要再看一次的：</p>${wrong.map(([q,a,w])=>`<div class="row"><div class="tx"><div class="en">${mk(q)}</div><div class="zh">答案：<b>${mk(a)}</b>　${mk(w)}</div></div></div>`).join('')}`:'<p>全對！太厲害了 🎉</p>'}<button class="next">🔁 再練一輪</button></div>`;host.querySelector('.next').onclick=start;beep(sn>=2);return}
+  const[q,ch,ai,why]=qs[i];const ans=ch[ai];const opts=shuffle(ch);
+  host.innerHTML=`<div class="qhead"><span>第 ${i+1} / ${qs.length} 題</span><span>答對 ${ok}</span></div><div class="qq">${mk(q)}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${mk(o)}</button>`).join('')}</div><div class="fbx"></div>`;
+  host.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(host.querySelector('.opt.ok'))return;const good=opts[+x.dataset.k]===ans;beep(good);if(good)ok++;else wrong.push([q,ans,why]);
+   host.querySelectorAll('.opt').forEach((y,k)=>{if(opts[k]===ans)y.classList.add('ok')});if(!good)x.classList.add('no','shake');
+   host.querySelector('.fbx').innerHTML=`<div class="fb"><b class="${good?'k':'x'}">${good?'答對了！':'答錯了'}</b>　${mk(why)}</div><button class="next">${i+1<qs.length?'下一題 →':'看結果'}</button>`;
+   host.querySelector('.fbx .next').onclick=()=>{i++;ask();host.scrollIntoView({block:'start',behavior:'smooth'})}})};start()}
+/* ---------- page ---------- */
+const built={};
+function buildUnit(i){const u=UNITS[i],p=$('p'+i);if(built[i])return;built[i]=1;let h='';
+ h+=`<div class="uh"><span class="hotag">📘 講義</span>${u.stage?`<span class="stg">${esc(u.stage)}</span>`:''}<h2>${i+1}. ${esc(u.t)}</h2></div>${u.intro?`<p class="lede2">${mk(u.intro)}</p>`:''}`;
+ h+=`<div class="must"><div class="mh"><b>📌 必背重點</b><button class="ib" data-recite>背誦模式</button></div><ol>${u.must.map(([a,b])=>`<li><div class="f">${mk(a)}</div>${b?`<div class="mx">${mk(b)}</div>`:''}</li>`).join('')}</ol><p class="note">背誦模式會遮住標色的重點，點一下可以偷看。</p></div>`;
+ const SHOW=b=>!['sort','cards'].includes(b.k);
+ u.blocks.forEach((b,k)=>{if(SHOW(b))h+=`<section class="blk" id="b${i}_${k}"><h3>${esc(b.h)}</h3>${b.note?`<p class="note">${mk(b.note)}</p>`:''}<div class="bb"></div></section>`});
+ h+=PZ(`<section class="blk mem"><h3>🧠 記憶練習</h3><p class="note">把這個單元的重點記起來：翻卡自評、重點填空、想一想為什麼。</p><div id="m${i}"></div></section>`);p.innerHTML=h;
+ u.blocks.forEach((b,k)=>{if(!SHOW(b))return;const host=$(`b${i}_${k}`).querySelector('.bb');try{B[b.k](host,b)}catch(e){host.textContent='（此區塊載入失敗）';console.error(e)}});MEMORY($('m'+i),u,PAGE.key+':'+i)}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-recite]');if(r){const box=r.closest('.must');box.classList.toggle('hide');r.textContent=box.classList.contains('hide')?'顯示全部':'背誦模式';return}
+ const f=e.target.closest('.must.hide .f');if(f)f.classList.toggle('peek')});
+function show(i){document.querySelectorAll('[role=tab]').forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.classList.toggle('on',k===i)});document.querySelectorAll('[role=tabpanel]').forEach((p,k)=>p.hidden=k!==i);buildUnit(i);try{localStorage.setItem(PAGE.key,i)}catch(e){}}
+(()=>{$('tabs').innerHTML=UNITS.map((u,i)=>`<button role="tab" id="t${i}" aria-controls="p${i}" class="tab">${i+1}. ${esc(u.short||u.t)}</button>`).join('');
+ $('panels').innerHTML=UNITS.map((u,i)=>`<div role="tabpanel" id="p${i}" class="panel" hidden></div>`).join('');
+ document.querySelectorAll('[role=tab]').forEach((t,i)=>t.onclick=()=>{show(i);t.scrollIntoView({inline:'center',block:'nearest'})});
+ let s=0;try{s=+localStorage.getItem(PAGE.key)||0}catch(e){}if(!(s>=0&&s<UNITS.length))s=0;show(s)})();
+</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[0];if(t)t.click();})()</script></body></html>

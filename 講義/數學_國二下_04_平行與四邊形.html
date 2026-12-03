@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta name="description" content="截線 8 個角、四邊形變形器與性質表、家族圖、面積剪拼"><script>try{localStorage.setItem("m8b-tab","3")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國二下數學互動教室</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>/* VOICE patient tutor: exact, encouraging, never cluttered
+   IDEA a math notebook where every formula can be pulled apart and rebuilt
+   PICTURE colored area models, number lines, graphs and shapes that move when you touch the sliders
+   COLOUR paper white, graphite ink; quantity a blue, b amber, result green, highlight yellow; level badges green/amber/rose
+   TYPE Noto Sans TC for words, Inter Tight for numbers and formulas
+   LAYOUT phone first: one column, big sliders and buttons; wider screens get two columns for picture + controls */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#121417);--paper:light-dark(#fff,#1b1e22);--ink:light-dark(#1b1d21,#eeece6);--soft:light-dark(#62666d,#a7abb2);--line:light-dark(#dcdcd4,#30353c);--grid:light-dark(#e8ecf0,#262c33);--tint:light-dark(#f7f7f2,#22262b);--hl:light-dark(#ffe14a,#6f5c00);
+--A:light-dark(#2f6fe0,#86a8ff);--B:light-dark(#d98200,#ffb44d);--C:light-dark(#18864a,#4fd18a);--D:light-dark(#8a4fd6,#c4a0ff);--R:light-dark(#d7261e,#ff6b61);
+--ok:light-dark(#18864a,#4fd18a);--no:light-dark(#d7261e,#ff6b61)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.n,.fx{font-family:"Inter Tight","Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header{padding:18px 0 0}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:0;font-weight:900}
+.lede{color:var(--soft);margin:4px 0 14px;font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:inherit;font-weight:800;font-size:15px;padding:9px 14px;min-height:46px;border:0;border-radius:12px 12px 0 0;background:transparent;color:var(--soft);cursor:pointer}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+.sheet{background:var(--paper);border-radius:0 16px 16px 16px;padding:16px 14px 30px;margin-bottom:30px}
+[role=tabpanel][hidden]{display:none}
+h2{font-size:21px;margin:30px 0 4px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 15px "Inter Tight",sans-serif;flex:none}
+h3{font-size:17px;margin:14px 0 6px}
+.intro{color:var(--soft);font-size:14.5px;margin:0 0 12px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--paper);margin:10px 0}
+.tint{background:var(--tint);border-color:transparent}
+.cap{font-size:13px;color:var(--soft)}
+.key{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:800}
+.fx{font-weight:700}
+sup,sub{font-size:.68em;line-height:0}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.92em;line-height:1.15;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+.sq{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:-.22em;margin:0 1px}.sq svg{width:.6em;height:auto;flex:none;overflow:visible;margin-right:-1px}.sq i{display:inline-block;font-style:normal;border-top:1.5px solid currentColor;padding:.12em 3px 0 2px;line-height:1.1}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cA{color:var(--A)}.cB{color:var(--B)}.cC{color:var(--C)}.cD{color:var(--D)}.cR{color:var(--R)}
+/* must-memorize */
+.must{border:2px solid var(--ink);border-radius:18px;padding:12px 14px;margin:6px 0 4px;background:var(--paper)}
+.must .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.must .mh b{font-size:17px}
+.must ol{margin:0;padding:0;list-style:none;counter-reset:m}
+.must li{counter-increment:m;position:relative;padding:9px 0 9px 32px;border-top:1px dashed var(--line)}
+.must li:first-child{border-top:0}
+.must li::before{content:counter(m);position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:var(--hl);font:800 12px/22px "Inter Tight",sans-serif;text-align:center;color:#1b1d21}
+.must .f{font:700 17px/1.6 "Inter Tight","Noto Sans TC",sans-serif;display:block;transition:filter .2s}
+.must .why{font-size:13.5px;color:var(--soft);display:block}
+.must.hide .f{filter:blur(7px);cursor:pointer;user-select:none}
+.must.hide .f.peek{filter:none}
+/* controls */
+.btn{font:inherit;font-weight:700;font-size:15px;padding:8px 15px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.3}
+.btn.on,.btn.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.small{min-height:36px;padding:4px 12px;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sl{margin:6px 0}
+.sl .lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px}
+.sl .lab b{font:800 20px "Inter Tight",sans-serif}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;--c:var(--ink);--p:50%;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--grid) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--grid) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--paper);border:4px solid var(--c);margin-top:-10px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:4px solid var(--c)}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.step button{border:0;background:transparent;color:var(--ink);font:800 20px "Inter Tight",sans-serif;width:42px;height:42px;cursor:pointer}
+.step span{min-width:44px;text-align:center;font:800 18px "Inter Tight",sans-serif}
+.steplab{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.ctl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.inp{font:700 18px "Inter Tight","Noto Sans TC",sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--tint);color:var(--ink);min-height:46px;width:min(220px,100%)}
+/* figures */
+.fig{border:1.5px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.fig svg{display:block;width:100%;height:auto;max-height:460px}
+svg text{font-family:"Inter Tight","Noto Sans TC",system-ui,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text:not([fill]){fill:var(--ink)}
+.mv{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.out{font:700 19px/1.7 "Inter Tight","Noto Sans TC",sans-serif;background:var(--tint);border-radius:12px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.out small{font:500 13px "Noto Sans TC",sans-serif;color:var(--soft);display:block}
+.steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 36px;border-top:1px dashed var(--line);line-height:1.8}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/26px "Inter Tight",system-ui,sans-serif;text-align:center}
+.steps li.dim{opacity:.25}
+.two{display:grid;gap:12px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.wrap{padding:0 22px}.sheet{padding:22px 24px 34px}}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.tbl th{background:var(--tint)}
+.tblw{overflow-x:auto}
+.tip{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--tint);font-size:14.5px}
+.tip b{color:var(--no)}
+/* quiz */
+.lv{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:2px}
+.lv1{background:#3f8f2f}.lv2{background:#c47f00}.lv3{background:#c0245a}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.score{font-size:13px;color:var(--soft)}.score b{font:800 17px "Inter Tight",system-ui,sans-serif;color:var(--ink)}
+.qline{font:600 18px/1.75 "Noto Sans TC","Inter Tight",sans-serif;margin:12px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{font:600 17px "Inter Tight","Noto Sans TC",sans-serif;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:52px;display:grid;grid-template-columns:2.3em minmax(0,1fr);align-items:baseline}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 8%,var(--paper))}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.qbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fb{font-weight:800;margin:8px 0 2px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.sol{border-left:4px solid var(--hl);padding:4px 0 4px 12px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ld{width:auto;margin:6px 0}.ld td{border:0;padding:4px 10px;font:700 17px "Inter Tight",sans-serif;text-align:center;white-space:nowrap}
+.ld .top{border-top:2px solid var(--ink)}.ld .pr{border-bottom:2px solid var(--ink);color:var(--B)}.ld .qrow{color:var(--A)}.ld .dv{text-align:right;color:var(--soft)}.ld .minus{color:var(--B)}.ld .df{color:var(--C)}
+.pair{border:2px solid var(--C);border-radius:10px;padding:3px 10px;font:800 15px "Inter Tight",sans-serif;color:var(--C)}.single{border:2px solid var(--line);border-radius:10px;padding:3px 10px;font:800 15px "Inter Tight",sans-serif;color:var(--soft)}
+.memm{margin-bottom:8px}
+.memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
+.chip.sm{min-height:32px;padding:3px 11px;font-size:13px}
+.mcard{display:flex;flex-direction:column;gap:8px;width:100%;min-height:200px;border:2px solid var(--line);border-radius:20px;background:var(--paper);padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s}
+.mcard:active{transform:scale(.98)}.mcard.flip{border-color:var(--C);background:color-mix(in srgb,var(--C) 6%,var(--paper))}
+.mtag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--A);margin-right:6px;display:inline-block}
+.t-w{background:var(--D)}.t-c{background:var(--B)}.t-j{background:var(--C)}.t-t{background:var(--R)}.t-f{background:var(--A)}
+.msub{font-size:12px;color:var(--soft);font-weight:700}
+.mf{font-size:21px;font-weight:800;line-height:1.5}.mb{font-size:17px;line-height:1.7;border-top:1.5px dashed var(--line);padding-top:10px}
+.mhint{color:var(--soft);font-size:13px;margin-top:auto}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbtn{border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:16px;cursor:pointer}
+.mbtn.show{grid-column:1/-1;background:var(--ink);color:var(--paper)}.mbtn.again{background:color-mix(in srgb,var(--B) 22%,var(--paper));color:var(--ink)}.mbtn.ok{background:var(--C);color:#fff}
+.clz2{padding-left:22px}.clz2 li{padding:9px 0;border-bottom:1px dashed var(--line)}.clz2 .f{font-weight:700;font-size:16px;line-height:1.9}.clz2 .mx{color:var(--soft);font-size:14px;margin-top:3px;line-height:1.9}
+.blk2{border:0;border-bottom:2.5px solid var(--A);background:color-mix(in srgb,var(--A) 12%,transparent);border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer;font:inherit;font-weight:800;color:var(--A)}
+.blk2 span{visibility:hidden}.blk2.rev span{visibility:visible}.blk2.rev{background:var(--hl);color:var(--ink);border-color:var(--B)}
+details.why2{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+details.why2 summary{font-weight:800;cursor:pointer;line-height:1.6;list-style:none}details.why2 summary::-webkit-details-marker{display:none}
+details.why2 summary::after{content:' ▾ 看解答';color:var(--A);font-size:13px}details.why2[open] summary::after{content:' ▴'}
+details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
+.mn{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.6}
+.msub{display:block}
+.mo{display:flex;flex-wrap:wrap;gap:6px}.mo i{font-style:normal;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--paper)}
+.mo i.ok{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 0 0 3px color-mix(in srgb,var(--C) 35%,transparent);animation:pop .35s}
+.mo i.dim{opacity:.45}
+.mb mark,.mcard.flip mark{background:var(--C);color:#fff;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 30%,transparent)}
+.pz{margin:34px -12px 0;padding:0 12px 22px;background:color-mix(in srgb,var(--C) 8%,var(--bg,var(--paper)));border-top:5px solid var(--C);border-radius:0 0 18px 18px}
+.pzb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;margin-bottom:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--C) 45%,transparent)}
+.pzt{background:var(--C);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
+.pzs{color:var(--soft);font-size:13px;font-weight:700}
+.pz h3{margin-top:12px}
+.hotag{display:inline-block;font-size:12px;font-weight:800;color:var(--A);border:1.5px solid var(--A);border-radius:999px;padding:1px 9px}
+.memwrap{margin-top:10px}
+.memwrap h3{font-size:19px;margin:0 0 4px}
+.memwrap .note{font-size:13px;color:var(--soft)}
+.memwrap .ib{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.memwrap .tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.memwrap .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.memwrap .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.memwrap .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.memwrap .pb{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;display:block}.memwrap .pb i{display:block;height:100%;background:var(--C);border-radius:3px}
+.memwrap .card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+.memwrap .res{text-align:center}.memwrap .big{font-size:40px;font-weight:800}
+.memwrap mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800}
+</style></head><body><div class="wrap"><header><h1>國二下數學互動教室</h1><p class="lede">必背公式、看得到的推導、隨堂練習。</p><div class="tabs" role="tablist"><button class="tab" role="tab" id="t0" aria-controls="p0">數列與級數</button><button class="tab" role="tab" id="t1" aria-controls="p1">線型函數</button><button class="tab" role="tab" id="t2" aria-controls="p2">三角形的基本性質</button><button class="tab" role="tab" id="t3" aria-controls="p3">平行與四邊形</button></div></header>
+<div class="sheet"><section role="tabpanel" id="p0" aria-labelledby="t0" hidden></section><section role="tabpanel" id="p1" aria-labelledby="t1" hidden></section><section role="tabpanel" id="p2" aria-labelledby="t2" hidden></section><section role="tabpanel" id="p3" aria-labelledby="t3" hidden></section></div></div>
+<script>{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const riNZ=(a,b)=>{let v;do v=ri(a,b);while(!v);return v};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const M=n=>(n<0?'−':'')+Math.abs(n);           /* number with real minus sign */
+const P=n=>n<0?`(${M(n)})`:String(n);          /* parenthesised when negative */
+const sup=n=>`<sup>${n}</sup>`;
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const sq=x=>`<span class="sq"><span class="vh">√</span><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.5,12.5 L2.6,11.2 L5.4,19.2 L9.6,.75 L10,.75" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><i>${x}</i></span>`;
+/* fraction n/d simplified, as html */
+function fracH(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;if(d===1)return M(n);return(n<0?'−':'')+fr(Math.abs(n),d)}
+function fracT(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):`${n}/${d}`}
+/* polynomial (descending coefficients) → html; v = variable */
+function poly(c,v='x'){const n=c.length-1;let s='';c.forEach((k,i)=>{if(!k)return;const p=n-i;const abs=Math.abs(k);const body=p===0?String(abs):(abs===1?'':abs)+v+(p>1?sup(p):'');s+=s?(k<0?' − ':' + ')+body:(k<0?'−':'')+body});return s||'0'}
+function term(k,p,v='x'){const abs=Math.abs(k);return(k<0?'−':'')+(p===0?abs:(abs===1?'':abs)+v+(p>1?sup(p):''))}
+/* simplest radical √n → [outside, inside] */
+function simpRad(n){let o=1,i=n;for(let k=Math.floor(Math.sqrt(n));k>1;k--){if(n%(k*k)===0){o=k;i=n/(k*k);break}}return[o,i]}
+function radH(n){if(n===0)return'0';const[o,i]=simpRad(n);if(i===1)return String(o);return(o>1?o:'')+sq(i)}
+function radT(n){const[o,i]=simpRad(n);return i===1?String(o):(o>1?o:'')+'√'+i}
+const setP=r=>r.style.setProperty('--p',((+r.value-+r.min)/(+r.max-+r.min)*100)+'%');
+/* slider factory: returns {get,set,el}; calls fn on input */
+function Slider(host,{label,min,max,step=1,value,color='var(--ink)',fmt=v=>v,fn}){const d=document.createElement('div');d.className='sl';
+ d.innerHTML=`<div class="lab"><span>${label}</span><b style="color:${color}"></b></div><input type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label.replace(/<[^>]+>/g,'')}">`;host.appendChild(d);
+ const r=d.querySelector('input'),b=d.querySelector('b');r.style.setProperty('--c',color);
+ const upd=()=>{setP(r);b.innerHTML=fmt(+r.value)};r.addEventListener('input',()=>{upd();fn&&fn(+r.value)});upd();
+ return{get:()=>+r.value,set:v=>{r.value=v;upd()},el:d,input:r}}
+/* stepper: − value + */
+function Stepper(host,{label,min,max,value,fn,fmt=M}){const d=document.createElement('span');d.className='steplab';d.innerHTML=`${label}<span class="step"><button aria-label="減少">−</button><span></span><button aria-label="增加">+</button></span>`;host.appendChild(d);
+ let v=value;const sp=d.querySelector('.step span');const[m,p]=d.querySelectorAll('button');const upd=()=>{sp.innerHTML=fmt(v)};
+ m.onclick=()=>{if(v>min){v--;upd();fn&&fn(v)}};p.onclick=()=>{if(v<max){v++;upd();fn&&fn(v)}};upd();return{get:()=>v,set:x=>{v=x;upd()}}}
+function chipRow(host,list,cur,fn){host.innerHTML=list.map((t,i)=>`<button class="btn small${i===cur?' on':''}" data-i="${i}">${t}</button>`).join('');host.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{host.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x===b));fn(+b.dataset.i)})}
+/* must-memorize card with recite mode */
+function must(items,title='必背重點'){return`<div class="must"><div class="mh"><b>📌 ${title}</b><button class="btn small" data-recite>背誦模式</button></div><ol>${items.map(([f,w])=>`<li><span class="f">${f}</span>${w?`<span class="why">${w}</span>`:''}</li>`).join('')}</ol></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-recite]');if(b){const m=b.closest('.must');const on=m.classList.toggle('hide');b.textContent=on?'顯示全部':'背誦模式';b.classList.toggle('on',on);m.querySelectorAll('.peek').forEach(x=>x.classList.remove('peek'));return}
+ const f=e.target.closest('.must.hide .f');if(f)f.classList.toggle('peek')});
+const sec=(no,title,intro)=>`<h2><span class="no">${no}</span>${title}</h2>${intro?`<p class="intro">${intro}</p>`:''}`;
+/* step-by-step reveal list */
+function Reveal(host,items){let k=1;const draw=()=>{host.innerHTML=`<ol class="steps">${items.map((t,i)=>`<li class="${i<k?'':'dim'}">${t}</li>`).join('')}</ol><div class="qbar"><button class="btn small" data-a="p" ${k>1?'':'disabled'}>上一步</button><button class="btn small main" data-a="n" ${k<items.length?'':'disabled'}>下一步</button><button class="btn small" data-a="all">全部顯示</button></div>`;
+ host.querySelector('[data-a=p]').onclick=()=>{k--;draw()};host.querySelector('[data-a=n]').onclick=()=>{k++;draw()};host.querySelector('[data-a=all]').onclick=()=>{k=items.length;draw()}};draw()}
+/* ---------- quiz engine ---------- */
+const LV=['','基礎','進階','困難'];const pickLv=()=>{const r=Math.random();return r<.6?1:r<.85?2:3};
+const normA=s=>String(s).replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/^[a-z]=/i,'').toLowerCase();
+function numOf(s){s=normA(s);const f=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(f)return f[1]/f[2];return/^-?\d+(\.\d+)?$/.test(s)?+s:NaN}
+function Quiz(box,title,gen){let sc=0,tot=0,lvSel='r',cur;
+ box.innerHTML=`<div class="qhead"><div><h2 style="margin-top:0">✏️ ${title}</h2><p class="cap" style="margin:0">「隨機」依 60% 基礎、25% 進階、15% 困難出題，題目由程式組合，可以一直練。</p></div><div class="score">答對 <b data-s>0</b> ／ <b data-t>0</b></div></div><div class="chips"><button class="btn small on" data-l="r">隨機</button><button class="btn small" data-l="1">基礎</button><button class="btn small" data-l="2">進階</button><button class="btn small" data-l="3">困難</button></div><div data-b></div>`;
+ const body=box.querySelector('[data-b]');box.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lvSel=b.dataset.l;box.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b));next()});
+ function next(){const lv=lvSel==='r'?pickLv():+lvSel;cur=gen(lv);cur.done=false;if(cur.choices){const c=[...new Set(cur.choices)];if(!c.includes(cur.a))c[0]=cur.a;cur.choices=shuffle(c)}
+  body.innerHTML=`<p class="qline"><span class="lv lv${lv}">${LV[lv]}</span>${cur.q}</p>${cur.choices?`<div class="opts">${cur.choices.map((c,i)=>`<button class="opt" data-k="${i}"><b>(${'ABCD'[i]})</b><span>${c}</span></button>`).join('')}</div>`:`<div class="ans"><input class="inp" data-in placeholder="${cur.ph||'輸入答案'}" autocomplete="off" inputmode="${cur.text?'text':'decimal'}"><button class="btn main" data-go>對答案</button></div>`}<div class="qbar"><button class="btn small" data-sh>看解析</button><button class="btn small main" data-nx>下一題 →</button></div><div data-o></div>`;
+  const reveal=(ok,shown,k)=>{if(cur.done)return;cur.done=true;if(!shown){tot++;if(ok)sc++}box.querySelector('[data-s]').textContent=sc;box.querySelector('[data-t]').textContent=tot;
+   if(cur.choices)body.querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;if(cur.choices[kk]===cur.a)b.classList.add('ok');else if(kk===k)b.classList.add('no')});
+   body.querySelector('[data-o]').innerHTML=`${shown?'':`<p class="fb ${ok?'ok':'no'}">${ok?'答對了！':'還差一點，看看解析：'}</p>`}<div class="sol"><p style="margin:2px 0"><b>答案：</b><span class="key">${cur.show||cur.a}</span></p><ol class="steps">${cur.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${cur.tip?`<div class="tip"><b>提醒　</b>${cur.tip}</div>`:''}</div>`};
+  if(cur.choices)body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>reveal(cur.choices[+b.dataset.k]===cur.a,false,+b.dataset.k));
+  else{const inp=body.querySelector('[data-in]');const go=()=>{if(!inp.value.trim())return inp.focus();const v=inp.value;const ok=cur.check?cur.check(v):(()=>{const a=numOf(cur.a),x=numOf(v);return!isNaN(a)&&!isNaN(x)?Math.abs(a-x)<1e-6:normA(v)===normA(cur.a)})();reveal(ok,false)};body.querySelector('[data-go]').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+  body.querySelector('[data-sh]').onclick=()=>reveal(false,true,-1);body.querySelector('[data-nx]').onclick=next}
+ next()}
+/* ---------- svg helpers ---------- */
+const S=(tag,attrs,inner='')=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}>${inner}</${tag}>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||14}" font-weight="${o.w||700}" ${o.c?`fill="${o.c}"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c='var(--ink)',w=2,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const R=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${fill}" ${extra}/>`;
+const PG=(pts,fill,extra='')=>`<polygon points="${pts.map(p=>p.map(v=>+v.toFixed(2)).join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
+const fade=(c,p=22)=>`color-mix(in srgb,${c} ${p}%,var(--paper))`;
+const deg=Math.PI/180;
+function arc(cx,cy,r,a0,a1){/* angles in degrees, math orientation (counterclockwise, y up) drawn in svg (y down) */const p=a=>[cx+r*Math.cos(a*deg),cy-r*Math.sin(a*deg)];const[x0,y0]=p(a0),[x1,y1]=p(a1);const large=((a1-a0)%360+360)%360>180?1:0;return`M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${large} 0 ${x1.toFixed(1)},${y1.toFixed(1)} Z`}
+/* tabs */
+function setupTabs(key){const tabs=[...document.querySelectorAll('[role=tab]')];const show=i=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);$(t.getAttribute('aria-controls')).hidden=i!==j});try{localStorage.setItem(key,i)}catch(e){}window.dispatchEvent(new Event('resize'))};
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));let s=0;try{s=+(localStorage.getItem(key)||0)}catch(e){}show(s<tabs.length?s:0)}
+/* ===================== 數列與級數 ===================== */
+function U_seq(root){
+ root.innerHTML=must([
+  ['等差數列：後項 − 前項 = 公差 d（固定）','例：3, 7, 11, 15, … 公差 d = 4'],
+  [`第 n 項：a<sub>n</sub> = a<sub>1</sub> + (n − 1)d`,'從第 1 項走到第 n 項，要加 (n − 1) 次公差'],
+  [`等差中項：a、b、c 成等差 ⇔ 2b = a + c`,'中間那一項是兩邊的平均'],
+  [`等差級數和：S<sub>n</sub> = ${fr('n(a<sub>1</sub> + a<sub>n</sub>)',2)} = ${fr('n[2a<sub>1</sub> + (n − 1)d]',2)}`,'（首項 + 末項）× 項數 ÷ 2'],
+  [`項數：n = ${fr('a<sub>n</sub> − a<sub>1</sub>','d')} + 1`,'例：5, 8, 11, …, 50 共 (50 − 5) ÷ 3 + 1 = 16 項'],
+  [`等比數列：後項 ÷ 前項 = 公比 r（固定，r ≠ 0）`,'例：3, 6, 12, 24, … 公比 r = 2'],
+  [`等比第 n 項：a<sub>n</sub> = a<sub>1</sub> × r${sup('n − 1')}`,'等比中項：a、b、c 成等比 ⇔ b² = ac']])+
+ sec(1,'等差數列：一步一步加公差','每一根長條是一項。拉動首項和公差，再選第幾項，看「加了幾次公差」。')+
+ `<div class="fig"><svg id="asv" viewBox="0 0 340 250"></svg></div><div id="asl"></div><div class="out" id="aout"></div>`+
+ sec(2,'等差級數：高斯的配對法','把數列倒過來再排一次，上下兩排每一組加起來都一樣大，拼成一個長方形。')+
+ `<div class="fig"><svg id="gsv" viewBox="0 0 340 260"></svg></div><div id="gsl"></div><div class="ctl"><button class="btn main" id="ggo">▶ 倒過來疊上去</button></div><div class="out" id="gout"></div>`+
+ sec(3,'找規律：火柴棒排正方形','排 n 個正方形要幾根火柴？把每一圖的根數列出來，就是一個等差數列。')+
+ `<div class="fig"><svg id="msv" viewBox="0 0 340 120"></svg></div><div id="msl"></div><div class="tblw" id="mtb"></div><div class="out" id="mout"></div>`+
+ sec(4,'等比數列：一直乘公比','每一項都是前一項乘 r。r 是負數時正負交錯；0 &lt; r &lt; 1 時越來越小。')+
+ `<div class="chips" id="rsel"></div><div class="fig"><svg id="esv" viewBox="0 0 340 230"></svg></div><div class="out" id="eout"></div>`+
+ `<div class="card" id="sq2" style="margin-top:30px"></div>`;
+ /* 1 arithmetic */
+ const s1=Slider($('asl'),{label:'首項 a<sub>1</sub>',min:-5,max:10,value:2,color:'var(--A)',fmt:M,fn:drawA}),sd=Slider($('asl'),{label:'公差 d',min:-3,max:4,value:3,color:'var(--B)',fmt:M,fn:drawA}),sn=Slider($('asl'),{label:'看第 n 項',min:1,max:8,value:5,color:'var(--C)',fn:drawA});
+ function drawA(){const a=s1.get(),d=sd.get(),n=sn.get();const v=Array.from({length:8},(_,i)=>a+i*d);const mx=Math.max(1,...v.map(Math.abs));const has=v.some(x=>x<0);
+  const W=340,bw=34,gap=6,x0=24,base=has?125:215,sc=(has?100:185)/mx;let g=L(x0-6,base,W-6,base,'var(--soft)',1.5);
+  v.forEach((x,i)=>{const X=x0+i*(bw+gap),h=x*sc,sel=i===n-1;g+=R(X,h>=0?base-h:base,bw,Math.abs(h),sel?fade('var(--C)',70):i===0?fade('var(--A)',50):fade('var(--ink)',12),`stroke="${sel?'var(--C)':i===0?'var(--A)':'var(--line)'}" stroke-width="2"`)+T(X+bw/2,h>=0?base-h-6:base-h+16,M(x),{s:13,c:sel?'var(--C)':'var(--ink)'})+T(X+bw/2,has?245:240,`a${i+1}`.replace(/(\d+)$/,'<tspan font-size="10">$1</tspan>'),{s:12,c:'var(--soft)',w:500});
+   if(i>0&&i<n)g+=`<path d="M${X-gap-bw/2+4},${base-(v[i-1]*sc)-(d>=0?22:-22)} Q${X-gap/2},${base-Math.max(v[i-1],x)*sc-34} ${X+bw/2-4},${base-x*sc-(d>=0?22:-22)}" fill="none" stroke="var(--B)" stroke-width="1.8"/>`+T(X-gap/2,base-Math.max(v[i-1],x)*sc-36,(d>=0?'+':'')+M(d),{s:11,c:'var(--B)'})});
+  $('asv').innerHTML=g;
+  $('aout').innerHTML=`a<sub>${n}</sub> = a<sub>1</sub> + (${n} − 1)d = ${M(a)} + ${n-1} × ${P(d)} = <b class="key">${M(a+(n-1)*d)}</b><small>從 a₁ 走到 a${n}，中間加了 ${n-1} 次公差（橘色箭頭）。</small>`}
+ drawA();
+ /* 2 Gauss */
+ let flip=false;const g1=Slider($('gsl'),{label:'首項 a<sub>1</sub>',min:1,max:8,value:1,color:'var(--A)',fn:()=>{flip=false;drawG()}}),gd=Slider($('gsl'),{label:'公差 d',min:0,max:3,value:1,color:'var(--B)',fn:()=>{flip=false;drawG()}}),gn=Slider($('gsl'),{label:'項數 n',min:3,max:10,value:6,color:'var(--C)',fn:()=>{flip=false;drawG()}});
+ $('ggo').onclick=()=>{flip=!flip;drawG()};
+ function drawG(){const a=g1.get(),d=gd.get(),n=gn.get();const v=Array.from({length:n},(_,i)=>a+i*d),an=v[n-1],tot=a+an;const bw=Math.min(30,(300/n)-4),gap=4,x0=20,base=225,sc=190/tot;let g='';
+  v.forEach((x,i)=>{const X=x0+i*(bw+gap);g+=R(X,base-x*sc,bw,x*sc,fade('var(--A)',45),'stroke="var(--A)" stroke-width="1.5"')+T(X+bw/2,base-x*sc/2+5,x,{s:12,c:'var(--A)'});
+   const y=v[n-1-i];g+=`<g class="mv" style="transform:translate(0px,${flip?0:-260}px);opacity:${flip?1:0};transition:transform .8s,opacity .5s">${R(X,base-x*sc-y*sc,bw,y*sc,fade('var(--B)',45),'stroke="var(--B)" stroke-width="1.5"')}${T(X+bw/2,base-x*sc-y*sc/2+5,y,{s:12,c:'var(--B)'})}</g>`});
+  if(flip)g+=L(x0-4,base-tot*sc,x0+n*(bw+gap),base-tot*sc,'var(--C)',2.5,'stroke-dasharray="6 4"')+T(x0+n*(bw+gap)/2,base-tot*sc-8,`每一組都是 ${a} + ${an} = ${tot}`,{s:13,c:'var(--C)'});
+  g+=L(x0-4,base,x0+n*(bw+gap),base,'var(--soft)',1.5);$('gsv').innerHTML=g;$('ggo').textContent=flip?'↺ 拿掉':'▶ 倒過來疊上去';
+  const S=n*tot/2;$('gout').innerHTML=flip?`兩排加起來 = ${n} 組 × ${tot} = ${n*tot}<br>只要一排 → S<sub>${n}</sub> = ${fr(`${n} × (${a} + ${an})`,2)} = <b class="key">${S}</b>`:`${v.join(' + ')} = ?<small>按按鈕，把同一個數列倒過來疊在上面。</small>`}
+ drawG();
+ /* 3 matchsticks */
+ const ms=Slider($('msl'),{label:'第 n 圖（n 個正方形）',min:1,max:7,value:3,color:'var(--C)',fn:drawM});
+ function drawM(){const n=ms.get(),u=36,x0=(340-n*u)/2,y0=30;let g='';const stick=(x1,y1,x2,y2,c)=>L(x1,y1,x2,y2,c,5,'stroke-linecap="round"')+`<circle cx="${x2}" cy="${y2}" r="3.5" fill="var(--R)"/>`;
+  g+=stick(x0,y0+u,x0,y0,'var(--B)');for(let i=0;i<n;i++){const X=x0+i*u;g+=stick(X,y0,X+u,y0,'var(--A)')+stick(X,y0+u,X+u,y0+u,'var(--A)')+stick(X+u,y0+u,X+u,y0,'var(--C)')}
+  g+=T(170,y0+u+34,`第 ${n} 圖：${3*n+1} 根`,{s:15});$('msv').innerHTML=g;
+  $('mtb').innerHTML=`<table class="tbl"><tr><th>第 n 圖</th>${[1,2,3,4,5,6,7].map(i=>`<th style="${i===n?'background:'+fade('var(--C)',30):''}">${i}</th>`).join('')}</tr><tr><th>根數</th>${[1,2,3,4,5,6,7].map(i=>`<td style="${i===n?'font-weight:800':''}">${3*i+1}</td>`).join('')}</tr></table>`;
+  $('mout').innerHTML=`根數：4, 7, 10, 13, … 每多一個正方形多 3 根（綠色那一組「ㄇ」） → 公差 3<br>a<sub>n</sub> = 4 + (n − 1) × 3 = <b class="key">3n + 1</b><small>也可以這樣看：最左邊 1 根（橘），每個正方形再補 3 根。</small>`}
+ drawM();
+ /* 4 geometric */
+ const RS=[[2,1],[3,1],[-2,1],[1,2]];let ri0=0;
+ chipRow($('rsel'),['r = 2','r = 3','r = −2','r = ½'],0,i=>{ri0=i;drawE()});
+ function drawE(){const[rn,rd]=RS[ri0];const a=rd===2?64:1;const v=[];let num=a,den=1;for(let i=0;i<6;i++){v.push([num,den]);num*=rn;den*=rd}const val=v.map(([p,q])=>p/q);const mx=Math.max(...val.map(Math.abs));const neg=val.some(x=>x<0);
+  const base=neg?120:200,sc=(neg?95:175)/mx,bw=40,gap=12,x0=18;let g=L(x0-4,base,330,base,'var(--soft)',1.5);
+  val.forEach((x,i)=>{const X=x0+i*(bw+gap),h=x*sc;g+=R(X,h>=0?base-h:base,bw,Math.max(1.5,Math.abs(h)),fade(x<0?'var(--R)':'var(--D)',45),`stroke="${x<0?'var(--R)':'var(--D)'}" stroke-width="1.5"`)+T(X+bw/2,h>=0?base-h-6:base-h+16,fracT(v[i][0],v[i][1]).replace('-','−'),{s:13});
+   if(i)g+=T(X-gap/2,neg?225:222,`×${rd===2?'½':M(rn)}`,{s:11,c:'var(--D)'})});
+  $('esv').innerHTML=g;const rs=rd===2?'½':M(rn);
+  $('eout').innerHTML=`${v.map(([p,q])=>fracH(p,q)).join(', ')}, …<br>a<sub>n</sub> = ${a} × (${rs})${sup('n − 1')}　例：a<sub>6</sub> = ${a} × (${rs})${sup(5)} = <b class="key">${fracH(v[5][0],v[5][1])}</b>`}
+ drawE();
+ Quiz($('sq2'),'練習：數列與級數',genSeq)}
+function genSeq(lv){
+ if(lv===1){const t=pick([0,1]);const a=ri(-5,12),d=riNZ(-4,6);
+  if(t===0){const n=ri(8,30);return{q:`等差數列首項 ${M(a)}、公差 ${M(d)}，第 ${n} 項是多少？`,a:String(a+(n-1)*d),steps:[`a<sub>n</sub> = a<sub>1</sub> + (n − 1)d`,`a<sub>${n}</sub> = ${M(a)} + ${n-1} × ${P(d)} = ${M(a+(n-1)*d)}`],tip:'是乘 (n − 1)，不是乘 n。'}}
+  const v=[0,1,2,3].map(i=>a+i*d);return{q:`等差數列 ${v.map(M).join(', ')}, … 的公差是多少？`,a:String(d),steps:[`公差 = 後項 − 前項`,`${M(v[1])} − ${P(v[0])} = ${M(d)}`]}}
+ if(lv===2){const t=pick([0,1,2]);
+  if(t===0){const a=ri(1,10),d=ri(1,5),n=ri(6,20);const an=a+(n-1)*d;return{q:`求等差級數 ${a} + ${a+d} + ${a+2*d} + … + ${an} 的和。`,a:String(n*(a+an)/2),steps:[`先求項數：n = (${an} − ${a}) ÷ ${d} + 1 = ${n}`,`S = ${fr(`${n} × (${a} + ${an})`,2)} = ${n*(a+an)/2}`],tip:'等差級數一定要先知道「有幾項」。'}}
+  if(t===1){const a=ri(-6,10),c=a+2*ri(-5,8);return{q:`若 ${M(a)}、x、${M(c)} 成等差數列，x = ？`,a:String((a+c)/2),steps:[`等差中項：2x = ${M(a)} + ${P(c)}`,`x = ${M((a+c)/2)}`]}}
+  const a=pick([1,2,3,5]),r=pick([2,3,-2]);const v=[0,1,2,3].map(i=>a*r**i);return{q:`等比數列 ${v.map(M).join(', ')}, … 的下一項是多少？`,a:String(a*r**4),steps:[`公比 r = ${M(v[1])} ÷ ${P(v[0])} = ${M(r)}`,`下一項 = ${M(v[3])} × ${P(r)} = ${M(a*r**4)}`]}}
+ const t=pick([0,1,2]);
+ if(t===0){const a=ri(-5,10),d=riNZ(-4,5),m=ri(2,5),k=m+ri(3,8);const am=a+(m-1)*d,ak=a+(k-1)*d;return{q:`等差數列中，a<sub>${m}</sub> = ${M(am)}、a<sub>${k}</sub> = ${M(ak)}，求首項 a<sub>1</sub>。`,a:String(a),steps:[`從第 ${m} 項到第 ${k} 項加了 ${k-m} 次公差：${k-m}d = ${M(ak)} − ${P(am)} = ${M(ak-am)}，d = ${M(d)}`,`a<sub>1</sub> = a<sub>${m}</sub> − (${m} − 1)d = ${M(am)} − ${m-1} × ${P(d)} = ${M(a)}`]}}
+ if(t===1){const a=ri(1,9),d=ri(2,7),n=ri(10,40);const an=a+(n-1)*d;return{q:`等差數列 ${a}, ${a+d}, ${a+2*d}, …, ${an} 共有幾項？`,a:String(n),steps:[`n = (a<sub>n</sub> − a<sub>1</sub>) ÷ d + 1`,`(${an} − ${a}) ÷ ${d} + 1 = ${n-1} + 1 = ${n}`],tip:'別忘了 +1（植樹問題的道理）。'}}
+ const n=ri(8,30);return{q:`用火柴棒排一列正方形：1 個用 4 根、2 個用 7 根、3 個用 10 根……排 ${n} 個正方形要幾根？`,a:String(3*n+1),steps:[`根數是首項 4、公差 3 的等差數列`,`a<sub>${n}</sub> = 4 + (${n} − 1) × 3 = ${3*n+1}`]}}
+/* ===================== 線型函數 ===================== */
+function U_func(root){
+ root.innerHTML=must([
+  ['函數：每一個 x，都<b>恰好只有一個</b> y 和它對應','一個 x 對到兩個以上的 y → 不是函數；不同 x 對到同一個 y → 還是函數'],
+  ['線型函數：y = ax + b，圖形是一條直線','a ≠ 0 是一次函數；a = 0 時 y = b 是常數函數，圖形是水平線'],
+  ['a：x 每增加 1，y 就增加 a','a > 0 圖形往右上升、a < 0 往右下降；|a| 越大越陡'],
+  ['b：圖形和 y 軸交在 (0, b)','令 x = 0 就得到 y = b'],
+  ['和 x 軸交點：令 y = 0，解出 x','例：y = 2x − 6，0 = 2x − 6，x = 3 → (3, 0)'],
+  ['已知兩點求函數：代入 y = ax + b，解聯立方程式','先算 a = (y₂ − y₁) ÷ (x₂ − x₁)，再代入一點求 b'],
+  ['f(x) 的寫法：f(3) 就是 x = 3 時的 y 值','例：f(x) = 2x + 1，f(3) = 2 × 3 + 1 = 7']])+
+ sec(1,'函數機器：放進一個 x，出來一個 y','拉動 x，看機器做了什麼；下面判斷哪些對應是函數。')+
+ `<div class="fig"><svg id="fmv" viewBox="0 0 340 150"></svg></div><div id="fsl"></div><div class="tblw" id="ftb"></div>
+ <h3>哪些是函數？</h3><div class="chips" id="msel"></div><div class="two"><div class="fig"><svg id="mpv" viewBox="0 0 300 200"></svg></div><div class="out" id="mpo"></div></div>`+
+ sec(2,'y = ax + b 的圖形','座標軸固定，只有直線會動。拉動 a、b，看直線怎麼變。')+
+ `<div class="two"><div class="fig"><svg id="gfv" viewBox="0 0 320 320"></svg></div><div><div id="gsl2"></div><div class="out" id="gfo"></div></div></div>`+
+ sec(3,'已知兩點，求函數','用 − / + 調整兩個點，看 a、b 怎麼算出來。')+
+ `<div class="card tint"><div class="ctl" id="tp1"></div><div class="ctl" id="tp2"></div></div><div class="two"><div class="fig"><svg id="tpv" viewBox="0 0 320 320"></svg></div><div id="tpo"></div></div>`+
+ `<div class="card" id="fq2" style="margin-top:30px"></div>`;
+ /* machine */
+ let A=2,B=1;
+ const fx=Slider($('fsl'),{label:'放進的 x',min:-5,max:5,value:3,color:'var(--A)',fmt:M,fn:drawMach});
+ function drawMach(){const x=fx.get(),y=A*x+B;let g=R(110,30,120,80,fade('var(--D)',25),'rx="14" stroke="var(--D)" stroke-width="2"')+T(170,64,'函數機器',{s:13,c:'var(--D)'})+T(170,90,`× ${P(A)}　+ ${P(B)}`,{s:16});
+  g+=`<circle cx="45" cy="70" r="26" fill="${fade('var(--A)',35)}" stroke="var(--A)" stroke-width="2"/>`+T(45,76,`x=${M(x)}`,{s:14,c:'var(--A)'})+L(72,70,106,70,'var(--ink)',2.5,'marker-end="url(#ar)"');
+  g+=`<circle cx="295" cy="70" r="30" fill="${fade('var(--C)',35)}" stroke="var(--C)" stroke-width="2"/>`+T(295,76,`y=${M(y)}`,{s:14,c:'var(--C)'})+L(232,70,262,70,'var(--ink)',2.5,'marker-end="url(#ar)"');
+  g+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>`+T(170,138,`y = ${poly([A,B])}　→　${A}×${P(x)} ${B<0?'−':'+'} ${Math.abs(B)} = ${M(y)}`,{s:13});
+  $('fmv').innerHTML=g;$('ftb').innerHTML=`<table class="tbl"><tr><th>x</th>${[-2,-1,0,1,2,3].map(v=>`<td style="${v===x?'background:'+fade('var(--A)',25):''}">${M(v)}</td>`).join('')}</tr><tr><th>y</th>${[-2,-1,0,1,2,3].map(v=>`<td style="${v===x?'background:'+fade('var(--C)',25):''}">${M(A*v+B)}</td>`).join('')}</tr></table><p class="cap">x 每增加 1，y 都增加 ${A}（就是 a）。x = 0 時 y = ${M(B)}（就是 b）。</p>`}
+ drawMach();
+ const MAPS=[{n:'例 1',l:[1,2,3],r:[2,4,6],e:[[0,0],[1,1],[2,2]],ok:true,t:'每個 x 都只連到一個 y → <b class="cC">是函數</b>（y = 2x）'},
+  {n:'例 2',l:[1,2,3],r:[5],e:[[0,0],[1,0],[2,0]],ok:true,t:'三個 x 都連到同一個 y = 5 → 每個 x 還是只有一個 y，<b class="cC">是函數</b>（常數函數 y = 5）'},
+  {n:'例 3',l:[4,9],r:[2,-2,3,-3],e:[[0,0],[0,1],[1,2],[1,3]],ok:false,t:'x = 4 同時連到 2 和 −2 → 一個 x 有兩個 y，<b class="cR">不是函數</b>'},
+  {n:'例 4',l:[-1,0,1],r:[0,1],e:[[0,1],[1,0],[2,1]],ok:true,t:'−1 和 1 都對到 1，但每個 x 只有一個 y → <b class="cC">是函數</b>（y = x²）'}];
+ chipRow($('msel'),MAPS.map(m=>m.n),0,drawMap);
+ function drawMap(k){const m=MAPS[k];const ly=i=>40+i*(140/Math.max(1,m.l.length-1||1)),ry=i=>30+i*(150/Math.max(1,m.r.length-1||1));let g=`<ellipse cx="70" cy="100" rx="42" ry="88" fill="${fade('var(--A)',15)}" stroke="var(--A)"/><ellipse cx="230" cy="100" rx="42" ry="88" fill="${fade('var(--C)',15)}" stroke="var(--C)"/>`+T(70,14,'x',{c:'var(--A)'})+T(230,14,'y',{c:'var(--C)'});
+  const LY=i=>m.l.length===1?100:ly(i),RY=i=>m.r.length===1?100:ry(i);
+  m.e.forEach(([i,j])=>g+=L(84,LY(i),214,RY(j),m.ok?'var(--ink)':(m.e.filter(e=>e[0]===i).length>1?'var(--R)':'var(--ink)'),2,'marker-end="url(#ar2)"'));
+  m.l.forEach((v,i)=>g+=T(70,LY(i)+5,M(v),{s:16}));m.r.forEach((v,i)=>g+=T(230,RY(i)+5,M(v),{s:16}));
+  g+=`<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>`;
+  $('mpv').innerHTML=g;$('mpo').innerHTML=m.t}
+ drawMap(0);
+ /* grapher */
+ const ga=Slider($('gsl2'),{label:'a',min:-3,max:3,step:.5,value:2,color:'var(--A)',fmt:M,fn:drawGr}),gb=Slider($('gsl2'),{label:'b',min:-6,max:6,value:1,color:'var(--B)',fmt:M,fn:drawGr});
+ const AX=(g0)=>{let g='';const G=v=>160+v*14;for(let i=-10;i<=10;i++){g+=L(G(i),20,G(i),300,i===0?'var(--soft)':'var(--grid)',i===0?1.6:1)+L(20,G(i),300,G(i),i===0?'var(--soft)':'var(--grid)',i===0?1.6:1)}for(const i of[-10,-5,5,10])g+=T(G(i),174,i,{s:10,c:'var(--soft)',w:500})+T(150,320-G(i)+4,i,{s:10,c:'var(--soft)',w:500,a:'end'});return g+T(300,154,'x',{s:12})+T(168,28,'y',{s:12})};
+ const gx=v=>160+v*14,gy=v=>160-v*14;
+ function lineSeg(a,b,col,w=3.5){const pts=[];for(const x of[-10,10]){pts.push([x,a*x+b])}const[x1,y1]=pts[0],[x2,y2]=pts[1];return`<clipPath id="cp${col.length}"><rect x="20" y="20" width="280" height="280"/></clipPath><line x1="${gx(x1)}" y1="${gy(y1)}" x2="${gx(x2)}" y2="${gy(y2)}" stroke="${col}" stroke-width="${w}" clip-path="url(#cp${col.length})"/>`}
+ function drawGr(){A=ga.get();B=gb.get();let g=AX()+lineSeg(A,B,'var(--C)');
+  g+=`<circle cx="${gx(0)}" cy="${gy(B)}" r="6" fill="var(--B)"/>`+T(gx(0)-10,gy(B)+(A>0?-8:16),`(0, ${M(B)})`,{s:12,c:'var(--B)',a:'end'});
+  if(A!==0){const xi=-B/A;if(Math.abs(xi)<=10&&Math.abs(xi)>.01)g+=`<circle cx="${gx(xi)}" cy="${gy(0)}" r="6" fill="var(--D)"/>`+T(gx(xi)+(A>0?8:-8),gy(0)+18,`(${fracT(-2*B,2*A).replace('-','−')}, 0)`,{s:12,c:'var(--D)',a:A>0?'start':'end'});
+   let x0=null;for(const c of[3,4,2,5,-4,-5,-3,6,-6]){const y1=A*c+B,y2=A*(c+2)+B;if(Math.max(Math.abs(y1),Math.abs(y2))<=9.5&&c+2<=10&&!(xi>c-2.5&&xi<c+4)&&Math.min(Math.abs(y1),Math.abs(y2))>1.2){x0=c;break}}
+   if(x0!==null){const y0=A*x0+B;g+=L(gx(x0),gy(y0),gx(x0+2),gy(y0),'var(--A)',2.5,'stroke-dasharray="4 3"')+L(gx(x0+2),gy(y0),gx(x0+2),gy(y0+2*A),'var(--A)',2.5,'stroke-dasharray="4 3"')+T(gx(x0+1),gy(y0)+(A>0?16:-8),'x +2',{s:11,c:'var(--A)'})+T(gx(x0+2)+5,gy(y0+A)+4,`y ${A>0?'+':'−'}${Math.abs(2*A)}`,{s:11,c:'var(--A)',a:'start'})}}
+  $('gfv').innerHTML=g;
+  const xs=A!==0?`令 y = 0：${poly([A,B])} = 0，x = ${fracH(-2*B,2*A)} → 交 x 軸於 (${fracH(-2*B,2*A)}, 0)`:'a = 0：水平線，和 x 軸'+(B===0?'重合':'不相交');
+  $('gfo').innerHTML=`y = <b>${A===0?M(B):poly([A,B])}</b><small>藍色虛線：x 增加 2，y 就變化 2 × a = ${M(2*A)}</small><small>${A>0?'a > 0：往右上升':A<0?'a < 0：往右下降':'a = 0：常數函數，水平線'}</small><small>和 y 軸交於 (0, ${M(B)})</small><small>${xs}</small>`}
+ drawGr();
+ /* two points */
+ let p1=[-2,-1],p2=[2,5];const h1=$('tp1'),h2=$('tp2');h1.insertAdjacentHTML('beforeend','<b class="cA">A 點</b>');h2.insertAdjacentHTML('beforeend','<b class="cB">B 點</b>');
+ Stepper(h1,{label:'x',min:-6,max:6,value:p1[0],fn:v=>{p1[0]=v;drawTP()}});Stepper(h1,{label:'y',min:-6,max:6,value:p1[1],fn:v=>{p1[1]=v;drawTP()}});Stepper(h2,{label:'x',min:-6,max:6,value:p2[0],fn:v=>{p2[0]=v;drawTP()}});Stepper(h2,{label:'y',min:-6,max:6,value:p2[1],fn:v=>{p2[1]=v;drawTP()}});
+ function drawTP(){const[x1,y1]=p1,[x2,y2]=p2;let g=AX();let html='';
+  if(x1===x2){g+=y1===y2?'':L(gx(x1),20,gx(x1),300,'var(--R)',3);html=`<div class="out">x₁ = x₂ = ${M(x1)}：${y1===y2?'兩點重合，無法決定一條直線。':'這是一條<b>鉛直線</b>，同一個 x 對到很多 y，<b class="cR">不是函數</b>。'}</div>`}
+  else{const an=y2-y1,ad=x2-x1;const a=an/ad,b=y1-a*x1;g+=lineSeg(a,b,'var(--C)');const bn=y1*ad-an*x1;
+   html=`<ol class="steps"><li>設 y = ax + b，兩點代入：<br>${M(y1)} = ${P(x1)}a + b<br>${M(y2)} = ${P(x2)}a + b</li><li>兩式相減，消去 b：<br>${M(y2)} − ${P(y1)} = (${M(x2)} − ${P(x1)})a<br>a = ${fr(M(an),M(ad))} = <b class="cA">${fracH(an,ad)}</b></li><li>代回第一式求 b：<br>b = ${M(y1)} − (${fracH(an,ad)}) × ${P(x1)} = <b class="cB">${fracH(bn,ad)}</b></li></ol><div class="out">y = <b class="key">${an===0?fracH(bn,ad):`${fracH(an,ad)}x ${bn*Math.sign(ad)<0?'−':'+'} ${fracH(Math.abs(bn),Math.abs(ad))}`.replace(/^1x/,'x').replace(/^−1x/,'−x').replace(/ \+ 0$/,'')}</b></div>`}
+  [[p1,'A','var(--A)'],[p2,'B','var(--B)']].forEach(([[x,y],n,c])=>g+=`<circle cx="${gx(x)}" cy="${gy(y)}" r="7" fill="${c}"/>`+T(gx(x)+9,gy(y)-9,`${n}(${M(x)}, ${M(y)})`,{s:12,c,a:'start'}));
+  $('tpv').innerHTML=g;$('tpo').innerHTML=html}
+ drawTP();
+ Quiz($('fq2'),'練習：線型函數',genFunc)}
+function genFunc(lv){
+ if(lv===1){const t=pick([0,1,2]);const a=riNZ(-5,5),b=ri(-9,9);
+  if(t===0){const x=ri(-5,6);return{q:`f(x) = ${poly([a,b])}，求 f(${M(x)})。`,a:String(a*x+b),steps:[`把 x = ${M(x)} 代進去`,`${M(a)} × ${P(x)} ${b<0?'−':'+'} ${Math.abs(b)} = ${M(a*x+b)}`]}}
+  if(t===1)return{q:`y = ${poly([a,b])} 的圖形和 y 軸交於哪一點？`,choices:[`(0, ${M(b)})`,`(${M(b)}, 0)`,`(0, ${M(a)})`,`(${M(a)}, ${M(b)})`],a:`(0, ${M(b)})`,steps:['和 y 軸的交點，x = 0',`y = ${M(a)} × 0 ${b<0?'−':'+'} ${Math.abs(b)} = ${M(b)}`]};
+  const c=ri(-6,6);return{q:`下列哪一個是常數函數？`,choices:[`y = ${M(c)}`,`y = ${poly([a,b])}`,`y = ${poly([1,0])}`,`y = ${poly([a,0])}`],a:`y = ${M(c)}`,steps:['常數函數：y = b（a = 0），不管 x 是多少，y 都一樣','圖形是一條水平線']}}
+ if(lv===2){const t=pick([0,1]);
+  if(t===0){const a=riNZ(-4,4),b=ri(-6,6);const x1=ri(-4,1),x2=x1+ri(1,4);const y1=a*x1+b,y2=a*x2+b;return{q:`線型函數的圖形通過 (${M(x1)}, ${M(y1)}) 和 (${M(x2)}, ${M(y2)})，則 a = ？`,a:String(a),steps:[`a = (y₂ − y₁) ÷ (x₂ − x₁)`,`(${M(y2)} − ${P(y1)}) ÷ (${M(x2)} − ${P(x1)}) = ${M(y2-y1)} ÷ ${x2-x1} = ${M(a)}`]}}
+  const a=riNZ(-4,4),r=ri(-5,5);const b=-a*r;return{q:`y = ${poly([a,b])} 的圖形和 x 軸交點的 x 坐標是多少？`,a:String(r),steps:['令 y = 0',`${poly([a,b])} = 0 → x = ${M(r)}`]}}
+ const a=riNZ(-4,4),b=ri(-6,6);const x1=ri(-3,1),x2=x1+ri(1,3),x3=x2+ri(1,4);return{q:`線型函數 f(x) 中，f(${M(x1)}) = ${M(a*x1+b)}、f(${M(x2)}) = ${M(a*x2+b)}，求 f(${M(x3)})。`,a:String(a*x3+b),steps:[`a = (${M(a*x2+b)} − ${P(a*x1+b)}) ÷ (${M(x2)} − ${P(x1)}) = ${M(a)}`,`b = ${M(a*x1+b)} − ${P(a)} × ${P(x1)} = ${M(b)}，所以 f(x) = ${poly([a,b])}`,`f(${M(x3)}) = ${M(a*x3+b)}`]}}
+/* ===================== 三角形的基本性質 ===================== */
+function triPts(A,B,C,W=300,H=170,ox=20,oy=10){/* angles in degrees → vertices fitted in box; returns {A,B,C} svg coords */const tA=Math.sin(C*deg)/Math.sin(A*deg);const ax=tA*Math.cos(B*deg),ay=tA*Math.sin(B*deg);
+ const xs=[0,1,ax],ys=[0,0,ay];const minx=Math.min(...xs),maxx=Math.max(...xs),maxy=Math.max(...ys);const sc=Math.min(W/(maxx-minx),H/maxy);
+ const f=(x,y)=>[ox+(x-minx)*sc+(W-(maxx-minx)*sc)/2,oy+H-y*sc];return{A:f(ax,ay),B:f(0,0),C:f(1,0)}}
+const ang=(p,q)=>Math.atan2(-(q[1]-p[1]),q[0]-p[0])/deg;/* direction p→q in math degrees */
+function angArc(V,P1,P2,r,col,lab){let a0=ang(V,P1),a1=ang(V,P2);let d=((a1-a0)%360+360)%360;if(d>180){[a0,a1]=[a1,a0];d=360-d}const mid=(a0+d/2)*deg;return`<path d="${arc(V[0],V[1],r,a0,a0+d)}" fill="${fade(col,45)}" stroke="${col}" stroke-width="1.5"/>`+(lab?T(V[0]+(r+12)*Math.cos(mid),V[1]-(r+12)*Math.sin(mid)+5,lab,{s:12,c:col}):'')}
+function U_tri(root){
+ root.innerHTML=must([
+  ['三角形內角和 = 180°','三個角「撕下來」拼在一起剛好是一條直線'],
+  ['外角 = 不相鄰的兩個內角和','三角形的外角和 = 360°'],
+  ['n 邊形內角和 = (n − 2) × 180°','從一個頂點畫對角線，可以分成 (n − 2) 個三角形'],
+  ['正 n 邊形：每個內角 = (n − 2) × 180° ÷ n，每個外角 = 360° ÷ n','任何多邊形的外角和都是 360°'],
+  ['全等判別：SSS、SAS、ASA、AAS、RHS','S = 邊、A = 角、H = 斜邊、R = 直角；SAS 的角要「夾在兩邊中間」'],
+  ['不能判別全等：SSA、AAA','AAA 只能說形狀一樣（相似），大小可以不同'],
+  ['全等三角形：對應邊相等、對應角相等','證完全等之後，常用來證「某兩條線段一樣長」'],
+  ['等腰三角形：兩底角相等；頂角平分線垂直平分底邊','反過來，兩個角相等的三角形是等腰三角形'],
+  ['中垂線上的點到線段兩端等距；角平分線上的點到角的兩邊等距','三角形三邊的中垂線交於外心；三個角的角平分線交於內心'],
+  ['大邊對大角、大角對大邊；任兩邊和 > 第三邊 > 任兩邊差','例：兩邊 3、7，第三邊 x：4 < x < 10']])+
+ sec(1,'內角和 180°：把三個角撕下來','拉動 ∠A、∠B，三角形會變，但三個角拼起來永遠是一條直線。')+
+ `<div class="fig"><svg id="tr1" viewBox="0 0 340 330"></svg></div><div id="tr1s"></div><div class="out" id="tr1o"></div>`+
+ sec(2,'多邊形的內角和','從一個頂點出發畫對角線，數一數分成幾個三角形。')+
+ `<div class="two"><div class="fig"><svg id="tr2" viewBox="0 0 300 300"></svg></div><div><div id="tr2s"></div><div class="out" id="tr2o"></div></div></div>`+
+ sec(3,'全等判別：要哪些條件？','點選判別法，同顏色代表「已知相等」的邊或角。')+
+ `<div class="chips" id="tr3c"></div><div class="fig"><svg id="tr3" viewBox="0 0 340 190"></svg></div><div class="out" id="tr3o"></div>`+
+ sec(4,'三邊能不能圍成三角形？','拉動三邊的長度。兩短邊加起來不夠長，就圍不起來。')+
+ `<div class="fig"><svg id="tr4" viewBox="0 0 340 220"></svg></div><div id="tr4s"></div><div class="out" id="tr4o"></div>`+
+ sec(5,'中垂線與角平分線','拉動 P 點，看距離是不是一直相等。')+
+ `<div class="chips" id="tr5c"></div><div class="fig"><svg id="tr5" viewBox="0 0 340 230"></svg></div><div id="tr5s"></div><div class="out" id="tr5o"></div>`+
+ `<div class="card" id="tq" style="margin-top:30px"></div>`;
+ const CA='var(--A)',CB='var(--B)',CC='var(--C)';
+ /* 1 angle sum */
+ const sAa=Slider($('tr1s'),{label:'∠A',min:20,max:130,value:70,color:CA,fmt:v=>v+'°',fn:()=>{if(sBb.get()>170-sAa.get())sBb.set(170-sAa.get());d1()}}),sBb=Slider($('tr1s'),{label:'∠B',min:15,max:140,value:50,color:CB,fmt:v=>v+'°',fn:()=>{if(sBb.get()>170-sAa.get())sBb.set(170-sAa.get());d1()}});
+ function d1(){const A=sAa.get(),B=sBb.get(),C=180-A-B;const p=triPts(A,B,C,240,150,30,20);let g='';
+  g+=L(p.C[0],p.C[1],p.C[0]+70,p.C[1],'var(--soft)',2,'stroke-dasharray="5 4"')+`<path d="${arc(p.C[0],p.C[1],30,0,180-C)}" fill="${fade('var(--D)',25)}" stroke="var(--D)" stroke-width="1.5"/>`+T(p.C[0]+46,p.C[1]-12,'外角',{s:11,c:'var(--D)'});
+  g+=PG([p.A,p.B,p.C],'none','stroke="var(--ink)" stroke-width="2.5"')+angArc(p.A,p.B,p.C,24,CA)+angArc(p.B,p.C,p.A,24,CB)+angArc(p.C,p.A,p.B,20,CC);
+  g+=T(p.A[0],p.A[1]-8,'A',{s:14})+T(p.B[0]-10,p.B[1]+16,'B',{s:14})+T(p.C[0]+6,p.C[1]+16,'C',{s:14});
+  const cx=170,cy=300,r=80;g+=L(cx-110,cy,cx+110,cy,'var(--ink)',2.5)+`<path d="${arc(cx,cy,r,0,B)}" fill="${fade(CB,50)}" stroke="${CB}"/><path d="${arc(cx,cy,r,B,B+A)}" fill="${fade(CA,50)}" stroke="${CA}"/><path d="${arc(cx,cy,r,B+A,180)}" fill="${fade(CC,50)}" stroke="${CC}"/>`;
+  const lab=(a0,a1,t,c)=>{const m=(a0+a1)/2*deg;return T(cx+(r*.62)*Math.cos(m),cy-(r*.62)*Math.sin(m)+5,t,{s:13,c})};g+=lab(0,B,`${B}°`,CB)+lab(B,B+A,`${A}°`,CA)+lab(B+A,180,`${C}°`,CC)+T(cx,cy-r-8,'拼起來 = 平角 180°',{s:13});
+  $('tr1').innerHTML=g;$('tr1o').innerHTML=`∠A + ∠B + ∠C = ${A}° + ${B}° + ${C}° = <b class="key">180°</b><br>∠C 的外角 = 180° − ${C}° = ${180-C}° = ∠A + ∠B（${A}° + ${B}°）<small>外角和不相鄰的兩個內角合起來一樣大（紫色）。</small>`}
+ d1();
+ /* 2 polygon */
+ const sn=Slider($('tr2s'),{label:'n 邊形',min:3,max:12,value:6,color:'var(--D)',fn:d2});
+ function d2(){const n=sn.get(),cx=150,cy=152,r=125;const V=Array.from({length:n},(_,i)=>[cx+r*Math.cos((90+360*i/n)*deg),cy-r*Math.sin((90+360*i/n)*deg)]);let g='';
+  for(let i=1;i<n-1;i++)g+=PG([V[0],V[i],V[i+1]],fade(i%2?'var(--A)':'var(--B)',35),'stroke="var(--line)"')+T((V[0][0]+V[i][0]+V[i+1][0])/3,(V[0][1]+V[i][1]+V[i+1][1])/3+5,i,{s:13});
+  g+=PG(V,'none','stroke="var(--ink)" stroke-width="2.5"');for(let i=2;i<n-1;i++)g+=L(V[0][0],V[0][1],V[i][0],V[i][1],'var(--ink)',1.5,'stroke-dasharray="5 4"');g+=`<circle cx="${V[0][0]}" cy="${V[0][1]}" r="6" fill="var(--R)"/>`;
+  $('tr2').innerHTML=g;const S=(n-2)*180,e=360/n;$('tr2o').innerHTML=`分成 <b>${n-2}</b> 個三角形<br>內角和 = (${n} − 2) × 180° = <b class="key">${S}°</b><br>正${n}邊形每個內角 = ${S}° ÷ ${n} = ${Number.isInteger(S/n)?S/n:(S/n).toFixed(2)}°<br>每個外角 = 360° ÷ ${n} = ${Number.isInteger(e)?e:e.toFixed(2)}°`}
+ d2();
+ /* 3 congruence */
+ const CASES=[['SSS',[0,1,2],[],true,'三組對應邊相等 → 全等'],['SAS',[0,1],['B'],true,'兩邊和「夾角」相等 → 全等（角一定要夾在兩邊中間）'],['ASA',[1],['B','C'],true,'兩角和「夾邊」相等 → 全等'],['AAS',[2],['A','B'],true,'兩角和「其中一角的對邊」相等 → 全等（兩角相等，第三角也相等，就變成 ASA）'],['RHS',[0,1],['C'],true,'直角三角形：斜邊和一股相等 → 全等'],['SSA ✗',[],[],false,'兩邊和「不是夾角」的角相等：可能畫出兩個不一樣的三角形 → <b class="cR">不能判別全等</b>'],['AAA ✗',[],[],false,'三個角相等：形狀一樣但大小可以不同 → <b class="cR">不能判別全等</b>（是相似）']];
+ const SC=['var(--A)','var(--B)','var(--C)'],ACOL={A:'var(--D)',B:'var(--R)',C:'var(--B)'};
+ chipRow($('tr3c'),CASES.map(c=>c[0]),0,d3);
+ function d3(k){const[name,sides,angs,ok,txt]=CASES[k];let g='';
+  const draw=(P,sh,sz=1)=>{const pts={A:P[0],B:P[1],C:P[2]};let s=PG(P,'none','stroke="var(--ink)" stroke-width="2"');const S=[[P[0],P[1]],[P[1],P[2]],[P[2],P[0]]];
+   sides.forEach(i=>s+=L(S[i][0][0],S[i][0][1],S[i][1][0],S[i][1][1],SC[i],6,'stroke-linecap="round" opacity=".8"'));
+   angs.forEach(v=>{const i='ABC'.indexOf(v);const V=P[i],P1=P[(i+1)%3],P2=P[(i+2)%3];s+=angArc(V,P1,P2,20,ACOL[v])});
+   if(name==='RHS'){const C=P[2];s+=R(C[0]-12,C[1]-12,12,12,'none','stroke="var(--ink)" stroke-width="1.5"')}
+   ['A','B','C'].forEach((v,i)=>s+=T(P[i][0]+(sh?-1:1)*0,P[i][1]+(i===0?-8:16),v+(sh?'′':''),{s:13}));return s};
+  if(k<5){const base=name==='RHS'?[[30,30],[30,160],[140,160]].map(([x,y])=>[x,y]):[[80,30],[20,160],[150,160]];const T1=name==='RHS'?[[30,30],[150,160],[30,160]]:base;
+   const flip=T1.map(([x,y])=>[340-x-10,y]);g+=draw(T1,false)+draw(flip,true)}
+  else if(k===5){const ab=120,ac=88,h=ab*Math.sin(40*deg),dx=Math.sqrt(ac*ac-h*h);const mk=(bx,far)=>{const B=[bx,165],A=[bx+ab*Math.cos(40*deg),165-h],C=[A[0]+(far?dx:-dx),165];return[A,B,C]};
+   const[A,B,C1]=mk(20,false),[A2,B2,C3]=mk(170,true);g+=PG([A,B,C1],fade('var(--A)',20),'stroke="var(--ink)" stroke-width="2"')+PG([A2,B2,C3],fade('var(--B)',20),'stroke="var(--ink)" stroke-width="2"');
+   [[A,B],[A2,B2]].forEach(([p,q])=>g+=L(p[0],p[1],q[0],q[1],'var(--A)',6,'opacity=".8" stroke-linecap="round"'));[[A,C1],[A2,C3]].forEach(([p,q])=>g+=L(p[0],p[1],q[0],q[1],'var(--C)',6,'opacity=".8" stroke-linecap="round"'));
+   g+=angArc(B,C1,A,22,'var(--R)')+angArc(B2,C3,A2,22,'var(--R)')+T(B[0]+50,184,'△1',{s:12,c:'var(--soft)'})+T(B2[0]+70,184,'△2',{s:12,c:'var(--soft)'})+T(170,22,'兩邊和一角都一樣，卻是不同的三角形',{s:12,c:'var(--R)'})}
+  else{const P1=[[60,90],[20,160],[120,160]],P2=[[230,30],[160,160],[330,160]];g+=PG(P1,'none','stroke="var(--ink)" stroke-width="2"')+PG(P2,'none','stroke="var(--ink)" stroke-width="2"');[P1,P2].forEach(P=>{g+=angArc(P[0],P[1],P[2],16,'var(--D)')+angArc(P[1],P[2],P[0],16,'var(--R)')+angArc(P[2],P[0],P[1],16,'var(--B)')});g+=T(170,184,'角都一樣，但大小不同',{s:12,c:'var(--soft)'})}
+  $('tr3').innerHTML=g;$('tr3o').innerHTML=`<b>${name}</b>：${txt}`}
+ d3(0);
+ /* 4 triangle inequality */
+ const sa=Slider($('tr4s'),{label:'a（BC）',min:1,max:12,value:5,color:CA,fn:d4}),sb=Slider($('tr4s'),{label:'b（CA）',min:1,max:12,value:6,color:CB,fn:d4}),sc=Slider($('tr4s'),{label:'c（AB）',min:1,max:12,value:8,color:CC,fn:d4});
+ function d4(){const a=sa.get(),b=sb.get(),c=sc.get();const sides=[['a',a,CA],['b',b,CB],['c',c,CC]].sort((x,y)=>y[1]-x[1]);const[L1,s1,s2]=sides;let g='';const k=22;
+  if(s1[1]+s2[1]>L1[1]){const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(0,b*b-x*x));const minx=Math.min(0,x),maxx=Math.max(c,x);const sc2=Math.min(300/(maxx-minx),170/Math.max(y,1));const f=(X,Y)=>[20+(X-minx)*sc2+(300-(maxx-minx)*sc2)/2,195-Y*sc2];
+   const A=f(0,0),B=f(c,0),C=f(x,y);g+=L(A[0],A[1],B[0],B[1],CC,5)+L(B[0],B[1],C[0],C[1],CA,5)+L(C[0],C[1],A[0],A[1],CB,5)+T(A[0]-10,A[1]+16,'A')+T(B[0]+10,B[1]+16,'B')+T(C[0],C[1]-10,'C');
+   const angA=Math.acos((b*b+c*c-a*a)/(2*b*c))/deg,angB=Math.acos((a*a+c*c-b*b)/(2*a*c))/deg,angC=180-angA-angB;const big={a:'A',b:'B',c:'C'}[L1[0]];
+   g+=angArc(big==='A'?A:big==='B'?B:C,...(big==='A'?[B,C]:big==='B'?[C,A]:[A,B]),20,'var(--R)');
+   $('tr4').innerHTML=g;$('tr4o').innerHTML=`✔ 可以圍成三角形：${s1[1]} + ${s2[1]} = ${s1[1]+s2[1]} &gt; ${L1[1]}<br>最長邊是 ${L1[0]} = ${L1[1]}，它對面的角 ∠${big} 最大（${({A:angA,B:angB,C:angC})[big].toFixed(1)}°）<small>大邊對大角：∠A ≈ ${angA.toFixed(1)}°、∠B ≈ ${angB.toFixed(1)}°、∠C ≈ ${angC.toFixed(1)}°</small>`}
+  else{const u=300/L1[1];g+=L(20,170,20+L1[1]*u,170,L1[2],6)+T(20+L1[1]*u/2,195,`${L1[0]} = ${L1[1]}`,{s:13,c:L1[2]});
+   g+=L(20,150,20+s1[1]*u,150,s1[2],6)+L(20+L1[1]*u,130,20+(L1[1]-s2[1])*u,130,s2[2],6)+T(20+s1[1]*u/2,142,`${s1[0]} = ${s1[1]}`,{s:12,c:s1[2]})+T(20+(L1[1]-s2[1]/2)*u,122,`${s2[0]} = ${s2[1]}`,{s:12,c:s2[2]});
+   const gap=L1[1]-s1[1]-s2[1];g+=T(170,60,gap>0?`差了 ${gap}，兩短邊接不起來`:'剛好接上，但被壓成一條線',{s:15,c:'var(--R)'});$('tr4').innerHTML=g;
+   $('tr4o').innerHTML=`✘ 不能圍成三角形：${s1[1]} + ${s2[1]} = ${s1[1]+s2[1]} ${gap>0?'&lt;':'='} ${L1[1]}<small>規則：兩短邊的和一定要「大於」最長邊。</small>`}}
+ d4();
+ /* 5 bisectors */
+ let m5=0;const st=Slider($('tr5s'),{label:'移動 P 點',min:-4,max:4,step:.5,value:2,color:'var(--D)',fmt:v=>v,fn:d5});
+ chipRow($('tr5c'),['中垂線','角平分線'],0,i=>{m5=i;d5()});
+ function d5(){const t=st.get();let g='';
+  if(m5===0){const A=[60,190],B=[280,190],mx=170;const P=[mx,110-t*18];g+=L(A[0],A[1],B[0],B[1],'var(--ink)',3)+L(mx,20,mx,215,'var(--D)',2,'stroke-dasharray="6 4"')+R(mx,178,12,12,'none','stroke="var(--ink)"')+L(P[0],P[1],A[0],A[1],CA,3)+L(P[0],P[1],B[0],B[1],CB,3)+`<circle cx="${P[0]}" cy="${P[1]}" r="7" fill="var(--D)"/>`+T(P[0]+12,P[1]-6,'P',{a:'start'})+T(A[0]-8,A[1]+18,'A')+T(B[0]+8,B[1]+18,'B');
+   const d=Math.hypot(P[0]-A[0],P[1]-A[1])/22;$('tr5').innerHTML=g;$('tr5o').innerHTML=`PA = <span class="cA">${d.toFixed(2)}</span>、PB = <span class="cB">${d.toFixed(2)}</span>　→　<b class="key">PA = PB</b><small>P 在 AB 的中垂線上，到 A、B 兩點一樣遠。</small>`}
+  else{const O=[40,200],th=50,r1=280;const u1=[1,0],u2=[Math.cos(th*deg),-Math.sin(th*deg)],ub=[Math.cos(th/2*deg),-Math.sin(th/2*deg)];const dist=120+t*20;const P=[O[0]+ub[0]*dist,O[1]+ub[1]*dist];
+   const F1=[P[0],O[1]],k2=(P[0]-O[0])*u2[0]+(P[1]-O[1])*u2[1],F2=[O[0]+u2[0]*k2,O[1]+u2[1]*k2];
+   g+=L(O[0],O[1],O[0]+r1,O[1],'var(--ink)',3)+L(O[0],O[1],O[0]+u2[0]*r1,O[1]+u2[1]*r1,'var(--ink)',3)+L(O[0],O[1],O[0]+ub[0]*r1,O[1]+ub[1]*r1,'var(--D)',2,'stroke-dasharray="6 4"')+L(P[0],P[1],F1[0],F1[1],CA,3)+L(P[0],P[1],F2[0],F2[1],CB,3)+`<circle cx="${P[0]}" cy="${P[1]}" r="7" fill="var(--D)"/>`+T(P[0]+12,P[1]+4,'P',{a:'start'})+T(O[0]-10,O[1]+4,'O',{a:'end'});
+   const d=Math.hypot(P[0]-F1[0],P[1]-F1[1])/22;$('tr5').innerHTML=g;$('tr5o').innerHTML=`P 到兩邊的距離：<span class="cA">${d.toFixed(2)}</span> 和 <span class="cB">${d.toFixed(2)}</span>　→　<b class="key">相等</b><small>P 在 ∠O 的角平分線上，到角的兩邊（垂直距離）一樣遠。</small>`}}
+ d5();
+ Quiz($('tq'),'練習：三角形的基本性質',genTri)}
+function genTri(lv){
+ if(lv===1){const t=pick([0,1,2]);
+  if(t===0){const A=ri(30,100),B=ri(20,150-A);return{q:`△ABC 中，∠A = ${A}°、∠B = ${B}°，∠C = ？（只填數字）`,a:String(180-A-B),steps:['內角和 180°',`∠C = 180° − ${A}° − ${B}° = ${180-A-B}°`]}}
+  if(t===1){const A=ri(30,80),B=ri(30,80);return{q:`△ABC 中，∠A = ${A}°、∠B = ${B}°，∠C 的外角是幾度？`,a:String(A+B),steps:['外角 = 不相鄰兩內角的和',`${A}° + ${B}° = ${A+B}°`]}}
+  const n=ri(5,12);return{q:`${n} 邊形的內角和是幾度？`,a:String((n-2)*180),steps:[`(n − 2) × 180°`,`(${n} − 2) × 180° = ${(n-2)*180}°`]}}
+ if(lv===2){const t=pick([0,1,2]);
+  if(t===0){const n=pick([5,6,8,9,10,12]);return{q:`正 ${n} 邊形每一個內角是幾度？`,a:String((n-2)*180/n),steps:[`內角和 (${n} − 2) × 180° = ${(n-2)*180}°`,`每個內角 = ${(n-2)*180}° ÷ ${n} = ${(n-2)*180/n}°`],tip:`也可以用外角算：360° ÷ ${n} = ${360/n}°，內角 = 180° − ${360/n}°。`}}
+  if(t===1){const n=pick([5,6,8,9,10,12,15,18,20]);return{q:`正多邊形的每一個外角是 ${360/n}°，它是正幾邊形？`,a:String(n),steps:['外角和 = 360°',`360° ÷ ${360/n}° = ${n}`]}}
+  const top=ri(20,140);const base=(180-top)/2;if(!Number.isInteger(base))return genTri(2);return{q:`等腰三角形的頂角是 ${top}°，每一個底角是幾度？`,a:String(base),steps:['兩個底角相等',`(180° − ${top}°) ÷ 2 = ${base}°`]}}
+ const t=pick([0,1,2]);
+ if(t===0){const a=ri(2,8),b=a+ri(1,7);const cnt=(a+b-1)-(b-a+1)+1;return{q:`三角形兩邊長 ${a}、${b}，第三邊長是整數，共有幾種可能？`,a:String(cnt),steps:[`兩邊差 < 第三邊 < 兩邊和：${b-a} < x < ${a+b}`,`x = ${b-a+1}, ${b-a+2}, …, ${a+b-1}，共 ${cnt} 種`]}}
+ if(t===1){const s=shuffle([ri(4,6),ri(7,9),ri(10,12)]);const names=['BC','CA','AB'],opp=['∠A','∠B','∠C'];const i=s.indexOf(Math.max(...s));return{q:`△ABC 中，BC = ${s[0]}、CA = ${s[1]}、AB = ${s[2]}，哪一個角最大？`,choices:[opp[i],...opp.filter((_,j)=>j!==i),'無法判斷'].slice(0,4),a:opp[i],steps:['大邊對大角',`最長邊是 ${names[i]} = ${s[i]}，它對面的角是 ${opp[i]}`]}}
+ const C=[['兩組對應邊相等，以及它們的夾角相等','SAS'],['三組對應邊相等','SSS'],['兩組對應角相等，以及它們的夾邊相等','ASA'],['兩組對應角相等，以及其中一角的對邊相等','AAS'],['直角三角形的斜邊和一股對應相等','RHS']];const[d,a]=pick(C);
+ return{q:`兩個三角形「${d}」，可以用哪一個性質判定全等？`,choices:[a,...shuffle(['SSS','SAS','ASA','AAS','RHS','SSA'].filter(x=>x!==a)).slice(0,3)],a,steps:[`S 是邊、A 是角；看角是不是「夾」在兩邊（或兩角夾一邊）`,`→ ${a}`],tip:'SSA 和 AAA 不能判別全等。'}}
+/* ===================== 平行與四邊形 ===================== */
+function U_para(root){
+ root.innerHTML=must([
+  ['兩直線平行 ⇒ 同位角相等、內錯角相等、同側內角互補（和 180°）','反過來，只要其中一個成立，兩直線就平行'],
+  ['平行四邊形：兩組對邊平行','性質：對邊相等、對角相等、鄰角互補、對角線互相平分'],
+  ['平行四邊形判別：兩組對邊相等／一組對邊平行且相等／兩組對角相等／對角線互相平分','記法：「邊、邊、角、對角線」'],
+  ['長方形：平行四邊形 + 一個直角 → 對角線等長','菱形：平行四邊形 + 鄰邊相等 → 對角線互相垂直，且平分頂角'],
+  ['正方形 = 長方形 + 菱形','擁有平行四邊形、長方形、菱形的所有性質'],
+  ['梯形：只有一組對邊平行；等腰梯形兩腰相等、同底的兩底角相等、對角線等長','箏形：兩組鄰邊相等，對角線互相垂直'],
+  ['面積：平行四邊形 = 底 × 高；梯形 = (上底 + 下底) × 高 ÷ 2','菱形、箏形 = 兩對角線乘積 ÷ 2']])+
+ sec(1,'平行線與截線：8 個角','拉動截線的角度，再點選角的種類，看哪些角一樣大。')+
+ `<div class="chips" id="pa1c"></div><div class="fig"><svg id="pa1" viewBox="0 0 340 260"></svg></div><div id="pa1s"></div><div class="out" id="pa1o"></div>`+
+ sec(2,'四邊形變形器','調整邊長比例與角度，看圖形變成哪一種四邊形、具有哪些性質。')+
+ `<div class="chips" id="pa2c"></div><div class="fig"><svg id="pa2" viewBox="0 0 340 220"></svg></div><div id="pa2s"></div><div class="tblw" id="pa2t"></div>`+
+ sec(3,'四邊形家族圖','越往下，條件越多、性質也越多（下面的會擁有上面的所有性質）。')+
+ `<div class="fig"><svg id="pa3" viewBox="0 0 340 250"></svg></div>`+
+ sec(4,'面積公式怎麼來？','按按鈕，看平行四邊形剪一刀變長方形、梯形複製一個拼成平行四邊形。')+
+ `<div class="chips" id="pa4c"></div><div class="fig"><svg id="pa4" viewBox="0 0 340 210"></svg></div><div class="ctl"><button class="btn main" id="pa4b">▶ 剪拼</button></div><div class="out" id="pa4o"></div>`+
+ `<div class="card" id="paq" style="margin-top:30px"></div>`;
+ /* 1 transversal */
+ let kind=0;const KINDS=[['同位角',[[1,5],[2,6],[3,7],[4,8]],'相等'],['內錯角',[[3,5],[4,6]],'相等'],['同側內角',[[3,6],[4,5]],'互補'],['對頂角',[[1,3],[2,4],[5,7],[6,8]],'相等']];
+ chipRow($('pa1c'),KINDS.map(k=>k[0]),0,i=>{kind=i;d1()});
+ const sth=Slider($('pa1s'),{label:'截線角度 ∠1',min:35,max:145,value:60,color:'var(--A)',fmt:v=>v+'°',fn:d1});
+ function d1(){const th=sth.get(),y1=80,y2=180,cx=170;const dx=100/Math.tan(th*deg);const P=[cx+dx/2,y1],Q=[cx-dx/2,y2];const ux=Math.cos(th*deg),uy=-Math.sin(th*deg);let g='';
+  g+=L(20,y1,320,y1,'var(--ink)',2.5)+L(20,y2,320,y2,'var(--ink)',2.5)+T(326,y1+4,'L₁',{s:12,a:'start'})+T(326,y2+4,'L₂',{s:12,a:'start'})+L(Q[0]-ux*80,Q[1]-uy*80,P[0]+ux*80,P[1]+uy*80,'var(--soft)',2.5);
+  g+=`<path d="M150,${y1-6}l8,6l-8,6M150,${y2-6}l8,6l-8,6" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+  /* angles at P: 1 upper-right(0..th),2 upper-left(th..180),3 lower-left(180..180+th),4 lower-right(180+th..360) */
+  const spans=[[0,th],[th,180],[180,180+th],[180+th,360]];const pair=KINDS[kind][1];const colors=['var(--A)','var(--B)','var(--C)','var(--D)'];
+  const col=n=>{const i=pair.findIndex(p=>p.includes(n));return i<0?null:colors[i]};
+  [[P,0],[Q,4]].forEach(([V,off])=>spans.forEach(([a0,a1],i)=>{const n=i+1+off,c=col(n),m=(a0+a1)/2*deg;g+=c?`<path d="${arc(V[0],V[1],24,a0,a1)}" fill="${fade(c,55)}" stroke="${c}"/>`:'';g+=T(V[0]+38*Math.cos(m),V[1]-38*Math.sin(m)+5,n,{s:13,c:c||'var(--soft)'})}));
+  $('pa1').innerHTML=g;const big=Math.max(th,180-th),sm=Math.min(th,180-th);const val=n=>[1,3,5,7].includes(n)?th:180-th;
+  $('pa1o').innerHTML=`<b>${KINDS[kind][0]}${KINDS[kind][2]}</b>：${pair.map(([a,b])=>`∠${a} 與 ∠${b}${KINDS[kind][2]==='互補'?`（${val(a)}° + ${val(b)}° = 180°）`:`（都是 ${val(a)}°）`}`).join('、')}<small>8 個角其實只有兩種大小：${sm}° 和 ${big}°，兩者相加 = 180°。</small>`}
+ d1();
+ /* 2 morph */
+ const PRE=[['平行四邊形',1.6,65,0],['長方形',1.6,90,0],['菱形',1,65,0],['正方形',1,90,0],['梯形',1.6,65,1],['等腰梯形',1.6,65,2]];let trap=0;
+ chipRow($('pa2c'),PRE.map(p=>p[0]),0,i=>{const[_,r,a,t]=PRE[i];trap=t;sr.set(r);sa.set(a);d2()});
+ const sr=Slider($('pa2s'),{label:'底 ÷ 斜邊',min:.6,max:2,step:.1,value:1.6,color:'var(--A)',fmt:v=>v.toFixed(1),fn:d2}),sa=Slider($('pa2s'),{label:'底角',min:45,max:90,value:65,color:'var(--B)',fmt:v=>v+'°',fn:d2});
+ function d2(){const r=sr.get(),a=sa.get();const s=Math.min(140/Math.sin(a*deg),300/(r+Math.cos(a*deg)+.01),150);const b=r*s;const hx=s*Math.cos(a*deg),hy=s*Math.sin(a*deg);
+  let A=[0,0],B=[b,0],C,D=[hx,hy];if(trap===0)C=[b+hx,hy];else if(trap===1)C=[b*.55+hx,hy];else C=[b-hx,hy];if(trap===2&&b-2*hx<10){C=[hx+10,hy];}
+  const pts=[A,B,C,D];const minx=Math.min(...pts.map(p=>p[0])),maxx=Math.max(...pts.map(p=>p[0]));const ox=(340-(maxx-minx))/2-minx,f=p=>[p[0]+ox,190-p[1]];const F=pts.map(f);
+  let g=PG(F,fade('var(--A)',18),'stroke="var(--ink)" stroke-width="2.5"')+L(F[0][0],F[0][1],F[2][0],F[2][1],'var(--C)',1.8,'stroke-dasharray="5 4"')+L(F[1][0],F[1][1],F[3][0],F[3][1],'var(--D)',1.8,'stroke-dasharray="5 4"');
+  ['A','B','C','D'].forEach((n,i)=>g+=T(F[i][0]+(i===1||i===2?12:-12),F[i][1]+(i<2?18:-6),n,{s:13}));
+  const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),eq=(x,y)=>Math.abs(x-y)<.5;const AB=dist(A,B),BC=dist(B,C),CD=dist(C,D),DA=dist(D,A),AC=dist(A,C),BD=dist(B,D);
+  const par1=Math.abs(C[1]-D[1])<.01,par2=trap===0;const para=par1&&par2;const right=para&&eq(a,90),rh=para&&eq(AB,DA);
+  const name=!para?(trap===2||(eq(DA,BC))?'等腰梯形':'梯形'):right&&rh?'正方形':right?'長方形':rh?'菱形':'平行四邊形';
+  const dv=(C[0]-A[0])*(D[0]-B[0])+(C[1]-A[1])*(D[1]-B[1]);
+  const props=[['兩組對邊平行',para],['只有一組對邊平行',!para],['兩組對邊相等',eq(AB,CD)&&eq(BC,DA)],['四個角都是直角',right],['四邊都相等',eq(AB,BC)&&eq(BC,CD)&&eq(CD,DA)],['對角線等長',eq(AC,BD)],['對角線互相垂直',Math.abs(dv)<1],['對角線互相平分',para]];
+  g+=T(170,22,name,{s:17,c:'var(--A)'});$('pa2').innerHTML=g;
+  $('pa2t').innerHTML=`<table class="tbl">${props.map(([t,v])=>`<tr><td style="text-align:left">${t}</td><td style="font-weight:800;color:${v?'var(--C)':'var(--R)'}">${v?'✓':'✗'}</td></tr>`).join('')}</table>`}
+ d2();
+ /* 3 family */
+ const N=[['四邊形',170,24],['梯形',60,84],['平行四邊形',230,84],['等腰梯形',60,150],['長方形',175,150],['菱形',285,150],['正方形',230,220]];const E=[[0,1],[0,2],[1,3],[2,4],[2,5],[4,6],[5,6]];
+ const lab=['一組對邊平行','兩組對邊平行','兩腰相等','有一個直角','鄰邊相等','鄰邊相等','有一個直角'];let g3='';
+ const LP=[[100,52,'end'],[212,52,'start'],[66,121,'start'],[196,121,'end'],[264,121,'start'],[196,190,'end'],[264,190,'start']];E.forEach(([i,j],k)=>{const[,x1,y1]=N[i],[,x2,y2]=N[j];g3+=L(x1,y1+12,x2,y2-14,'var(--soft)',1.8)+T(LP[k][0],LP[k][1],lab[k],{s:10,c:'var(--D)',w:500,a:LP[k][2]})});
+ N.forEach(([t,x,y],i)=>g3+=R(x-46,y-14,92,28,fade(['var(--ink)','var(--B)','var(--A)','var(--B)','var(--C)','var(--D)','var(--R)'][i],20),'rx="14"')+T(x,y+5,t,{s:13}));$('pa3').innerHTML=g3;
+ /* 4 area */
+ let am=0,cut=false;chipRow($('pa4c'),['平行四邊形','梯形','菱形'],0,i=>{am=i;cut=false;d4()});$('pa4b').onclick=()=>{cut=!cut;d4()};
+ function d4(){let g='';const tr=`transition:transform .9s`;
+  if(am===0){const b=180,h=110,o=60,x0=40,y0=170;g+=PG([[x0+o,y0-h],[x0+o+b,y0-h],[x0+b,y0],[x0+o,y0]],fade('var(--A)',40),'stroke="var(--A)" stroke-width="2"');
+   g+=`<g style="${tr};transform:translate(${cut?b:0}px,0)">${PG([[x0,y0],[x0+o,y0-h],[x0+o,y0]],fade('var(--B)',55),'stroke="var(--B)" stroke-width="2"')}</g>`+L(x0+o,y0-h,x0+o,y0,'var(--R)',2,'stroke-dasharray="5 4"')+T(x0+o+b/2,y0+20,'底',{s:13})+T(x0+o-6,y0-h/2,'高',{s:13,c:'var(--R)',a:'end'});
+   $('pa4o').innerHTML=cut?'剪下左邊的三角形，搬到右邊 → 變成長方形：面積 = <b class="key">底 × 高</b>':'沿著高剪一刀……'}
+  else if(am===1){const a=90,b=170,h=90,x0=30,y0=110;const T1=[[x0+40,y0-h],[x0+40+a,y0-h],[x0+b,y0],[x0,y0]];g+=PG(T1,fade('var(--A)',40),'stroke="var(--A)" stroke-width="2"')+T(x0+40+a/2,y0-h-6,'上底 a',{s:12})+T(x0+b/2,y0+16,'下底 b',{s:12});
+      g+=`<g style="${tr};transform:translate(0,${cut?0:90}px);opacity:${cut?1:.0}">${PG([[x0+b,y0],[x0+40+a,y0-h],[x0+40+a+b,y0-h],[x0+b+a,y0]],fade('var(--B)',45),'stroke="var(--B)" stroke-width="2"')}</g>`;
+   if(cut)g+=T(x0+(a+b)/2+20,y0+40,'拼成平行四邊形：底 = a + b',{s:13,c:'var(--B)'});
+   $('pa4o').innerHTML=cut?'兩個一樣的梯形拼成平行四邊形，面積 (a + b) × h；一個梯形只要一半 → <b class="key">(上底 + 下底) × 高 ÷ 2</b>':'複製一個一樣的梯形，旋轉 180° 接在旁邊……'}
+  else{const cx=170,cy=105,p=130,q=80;const Rh=[[cx,cy-q],[cx+p,cy],[cx,cy+q],[cx-p,cy]];g+=`<g style="${tr};opacity:${cut?1:0}">${R(cx-p,cy-q,2*p,2*q,fade('var(--B)',20),'stroke="var(--B)" stroke-dasharray="5 4"')}</g>`+PG(Rh,fade('var(--A)',45),'stroke="var(--A)" stroke-width="2"')+L(cx-p,cy,cx+p,cy,'var(--C)',2)+L(cx,cy-q,cx,cy+q,'var(--D)',2)+T(cx+p/2,cy-6,'d₁',{s:13,c:'var(--C)'})+T(cx+8,cy-q/2,'d₂',{s:13,c:'var(--D)',a:'start'});
+   $('pa4o').innerHTML=cut?'菱形剛好是外面長方形（d₁ × d₂）的一半 → <b class="key">面積 = d₁ × d₂ ÷ 2</b><small>箏形也一樣，因為對角線互相垂直。</small>':'畫出包住菱形的長方形……'}
+  $('pa4').innerHTML=g;$('pa4b').textContent=cut?'↺ 還原':'▶ 剪拼'}
+ d4();
+ Quiz($('paq'),'練習：平行與四邊形',genPara)}
+function genPara(lv){
+ if(lv===1){const t=pick([0,1,2]);const x=ri(35,145);
+  if(t===0)return{q:`L₁ // L₂，被截線所截，若 ∠1 = ${x}°，它的同側內角是幾度？`,a:String(180-x),steps:['兩直線平行，同側內角互補',`180° − ${x}° = ${180-x}°`]};
+  if(t===1)return{q:`L₁ // L₂，若某角 = ${x}°，它的內錯角是幾度？`,a:String(x),steps:['兩直線平行，內錯角相等',`${x}°`]};
+  const A=ri(50,130);return{q:`平行四邊形 ABCD 中，∠A = ${A}°，∠B = ？`,a:String(180-A),steps:['平行四邊形鄰角互補',`∠B = 180° − ${A}° = ${180-A}°`],tip:`∠C = ∠A = ${A}°（對角相等）。`}}
+ if(lv===2){const t=pick([0,1,2]);
+  if(t===0){const a=ri(3,10),b=a+ri(2,10),h=ri(2,9)*2;return{q:`梯形上底 ${a}、下底 ${b}、高 ${h}，面積 = ？`,a:String((a+b)*h/2),steps:['(上底 + 下底) × 高 ÷ 2',`(${a} + ${b}) × ${h} ÷ 2 = ${(a+b)*h/2}`]}}
+  if(t===1){const p=ri(3,12)*2,q=ri(3,12);return{q:`菱形兩條對角線長 ${p}、${q}，面積 = ？`,a:String(p*q/2),steps:['對角線乘積 ÷ 2',`${p} × ${q} ÷ 2 = ${p*q/2}`]}}
+  const[d,a]=pick([['對角線互相垂直的平行四邊形','菱形'],['有一個直角的平行四邊形','長方形'],['對角線等長的平行四邊形','長方形'],['鄰邊相等的長方形','正方形'],['有一個直角的菱形','正方形']]);
+  return{q:`「${d}」一定是什麼？`,choices:[a,...shuffle(['菱形','長方形','正方形','梯形','箏形'].filter(x=>x!==a)).slice(0,3)],a,steps:['看四邊形家族圖：平行四邊形多一個條件會變成什麼',`→ ${a}`]}}
+ const t=pick([0,1]);
+ if(t===0){const a=ri(4,12);return{q:`平行四邊形 ABCD 的對角線交於 O，若 AO = ${a}，則 AC = ？`,a:String(2*a),steps:['平行四邊形對角線互相平分','AC = 2 × AO = '+2*a]}}
+ const x=ri(40,80),y=ri(30,180-x-20);return{q:`L₁ // L₂，A 在 L₁、B 在 L₂，折線 A–C–B 的轉折點 C 在兩平行線之間且凹向右側，AC 與 L₁ 的夾角是 ${x}°、BC 與 L₂ 的夾角是 ${y}°（都在右側），求 ∠ACB。`,a:String(x+y),steps:['過 C 畫一條和 L₁ 平行的線',`利用兩次內錯角相等：∠C = ${x}° + ${y}° = ${x+y}°`],tip:'「凹進去」的折線角 = 兩邊與平行線夾角的和。'}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mk=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>').replace(/\^\{(.+?)\}/g,'<sup>$1</sup>').replace(/_\{(.+?)\}/g,'<sub>$1</sub>');
+function beep(){}
+const MC={
+poly:{must:[['和的平方：(a + b)² = [[a² + 2ab + b²]]',''],['差的平方：(a − b)² = [[a² − 2ab + b²]]',''],['平方差：(a + b)(a − b) = [[a² − b²]]',''],['多項式加減：只能合併[[同類項]]（文字和次方都相同）',''],['多項式除法：被除式 = [[除式 × 商式 + 餘式]]','餘式次數要小於除式次數']],
+ cards:[['(a + b)² 等於？','[[a² + 2ab + b²]]','f'],['(a − b)² 等於？','[[a² − 2ab + b²]]','f'],['(a + b)(a − b) 等於？','[[a² − b²]]','f'],['為什麼 (a + b)² 不等於 a² + b²？','用正方形面積看：邊長 a + b 的正方形，除了 a² 和 b² 兩塊，還有[[兩塊 ab 的長方形]]。','w'],['98² 怎麼心算最快？','(100 − 2)² = 10000 − 400 + 4 = [[9604]]（差的平方）','w'],['102 × 98 怎麼心算？','(100 + 2)(100 − 2) = 10000 − 4 = [[9996]]（平方差）','w'],['什麼是同類項？','[[文字部分和次方都相同]]的項，例如 3x² 和 −5x²；3x² 和 3x 不是。','k'],['多項式的「次數」怎麼看？','看[[最高次項]]的次方。3x³ − x + 5 是三次多項式。','k'],['除法的驗算式？','被除式 = [[除式 × 商式 + 餘式]]','f'],['(x + 3)(x + 5) 展開？','x² + [[8]]x + [[15]]：一次項係數是 3 + 5，常數是 3 × 5。','f']]},
+root:{must:[['√a 是[[正平方根]]；a 的平方根是 [[±√a]]',''],['√a × √b = [[√(ab)]]；√a ÷ √b = √(a ÷ b)',''],['最簡根式：根號內[[不含平方因數]]、不含分母','√12 = 2√3'],['畢氏定理：直角三角形兩股 a、b，斜邊 c，[[a² + b² = c²]]',''],['兩點距離：AB = [[√[(x₂ − x₁)² + (y₂ − y₁)²]]]','']],
+ cards:[['9 的平方根是？√9 是？','9 的平方根是 [[±3]]；√9 = [[3]]（只取正的）','c'],['√2 + √3 等於 √5 嗎？','[[不等於]]。根號只能乘除合併，加減要是「同類方根」（如 2√3 + 5√3 = 7√3）。','w'],['√12 化成最簡根式？','√(4 × 3) = [[2√3]]','f'],['為什麼要「分母有理化」？','把根號移到分子，數值比較容易估算和比較，也是最簡根式的要求：1/√2 = [[√2/2]]','w'],['畢氏定理的公式？','[[a² + b² = c²]]（c 是斜邊）','f'],['常見的畢氏三元數？','[[3、4、5]]、5、12、13、8、15、17、7、24、25','k'],['斜邊為什麼最長？','c² = a² + b² 比 a² 和 b² 都大，所以 c 比兩股都長。','w'],['√50 介於哪兩個整數之間？','7² = 49、8² = 64 → [[7 和 8]] 之間，而且很接近 7。','w'],['兩點距離公式其實就是？','以兩點為斜邊端點畫直角三角形，用[[畢氏定理]]算斜邊。','w']]},
+factor:{must:[['因式分解：把多項式寫成[[幾個多項式相乘]]','是展開的反過程'],['先提[[公因式]]：ax + ay = a(x + y)',''],['乘法公式：a² + 2ab + b² = [[(a + b)²]]；a² − b² = [[(a + b)(a − b)]]',''],['十字交乘：x² + bx + c，找兩數[[相乘 = c、相加 = b]]','']],
+ cards:[['因式分解第一步做什麼？','先找[[公因式]]提出來。','k'],['x² − 9 怎麼分解？','平方差：[[(x + 3)(x − 3)]]','f'],['x² + 6x + 9 怎麼分解？','和的平方：[[(x + 3)²]]','f'],['x² + 5x + 6 怎麼分解？','找相乘 6、相加 5 的兩數：2 和 3 → [[(x + 2)(x + 3)]]','f'],['x² − x − 6 怎麼分解？','相乘 −6、相加 −1：−3 和 2 → [[(x − 3)(x + 2)]]','f'],['因式分解和乘法展開的關係？','互為[[反運算]]：展開是把乘積寫成和；分解是把和寫成乘積。','c'],['怎麼檢查分解得對不對？','把答案[[乘開]]，看是不是等於原式。','w'],['2x² − 8 完全分解？','先提 2：2(x² − 4) = [[2(x + 2)(x − 2)]]','f']]},
+seq:{must:[['等差數列第 n 項：aₙ = [[a₁ + (n − 1)d]]',''],['等差中項：a、b、c 成等差 ⇔ [[2b = a + c]]',''],['等差級數和：Sₙ = [[n(a₁ + aₙ) ÷ 2]]','= n[2a₁ + (n − 1)d] ÷ 2'],['項數：n = [[(aₙ − a₁) ÷ d + 1]]',''],['等比數列第 n 項：aₙ = [[a₁ × rⁿ⁻¹]]','']],
+ cards:[['等差數列第 n 項公式？','[[aₙ = a₁ + (n − 1)d]]','f'],['為什麼是 (n − 1)d 而不是 nd？','從第 1 項走到第 n 項，只「跨」了 [[n − 1]] 步公差。','w'],['等差級數和公式？','[[Sₙ = n(a₁ + aₙ) ÷ 2]]','f'],['高斯怎麼算 1 + 2 + … + 100？','頭尾配對：每對都是 101，共 50 對 → [[5050]]','w'],['5, 8, 11, …, 50 有幾項？','(50 − 5) ÷ 3 + 1 = [[16]] 項；別忘了 +1（像植樹問題）。','w'],['等差中項是什麼？','三數成等差時，中間那一項是兩邊的[[平均]]。','k'],['等比數列第 n 項？','[[aₙ = a₁ × rⁿ⁻¹]]','f'],['等差和等比怎麼分？','等差：後項 − 前項固定（[[公差]]）；等比：後項 ÷ 前項固定（[[公比]]）。','c'],['排 n 個正方形要幾根火柴？','4, 7, 10, … → [[3n + 1]]','w']]},
+func:{must:[['函數：每一個 x 都[[恰好對應一個]] y',''],['線型函數 y = ax + b，a 代表 x 每增加 1，y 增加 [[a]]',''],['圖形和 y 軸交於 [[(0, b)]]',''],['和 x 軸交點：令 [[y = 0]]','']],
+ cards:[['什麼樣的對應不是函數？','一個 x 對到[[兩個以上的 y]]。不同 x 對到同一個 y 還是函數。','k'],['y = ax + b 中 a 的意義？','x 每增加 1，y 變化 [[a]]；a > 0 往右上升，a < 0 往右下降。','w'],['b 的意義？','圖形和 y 軸交點的 y 坐標：[[(0, b)]]','w'],['a = 0 時是什麼函數？圖形？','[[常數函數]] y = b，圖形是水平線。','k'],['怎麼求和 x 軸的交點？','令 [[y = 0]] 解 x。','f'],['已知兩點怎麼求 a？','a = [[(y₂ − y₁) ÷ (x₂ − x₁)]]','f'],['鉛直線 x = 3 是函數嗎？','[[不是]]，x = 3 對到無限多個 y。','w'],['f(3) 是什麼意思？','x = 3 時的 [[y 值]]。','k']]},
+tri:{must:[['三角形內角和 = [[180°]]',''],['外角 = [[不相鄰兩內角和]]；外角和 = 360°',''],['n 邊形內角和 = [[(n − 2) × 180°]]',''],['全等判別：[[SSS、SAS、ASA、AAS、RHS]]','SSA、AAA 不能判別'],['任兩邊和 [[>]] 第三邊；大邊對[[大角]]','']],
+ cards:[['為什麼三角形內角和是 180°？','把三個角撕下來拼在一起，剛好拼成一條直線（[[平角]]）。','w'],['n 邊形內角和為什麼是 (n − 2) × 180°？','從一個頂點畫對角線，可以分成 [[n − 2]] 個三角形。','w'],['正六邊形每個內角幾度？','(6 − 2) × 180° ÷ 6 = [[120°]]','f'],['任何多邊形的外角和？','[[360°]]','k'],['為什麼 SSA 不能判別全等？','同樣兩邊和一個非夾角，可能畫出[[兩種不同]]的三角形。','w'],['為什麼 AAA 不能判別全等？','形狀一樣但[[大小可以不同]]，只是相似。','w'],['SAS 的 A 有什麼限制？','角必須是那兩邊的[[夾角]]。','k'],['兩邊 3、7，第三邊範圍？','7 − 3 < x < 7 + 3 → [[4 < x < 10]]','f'],['中垂線上的點有什麼性質？','到線段[[兩端點等距]]。','k'],['角平分線上的點有什麼性質？','到角的[[兩邊等距]]。','k'],['等腰三角形的底角？','兩個底角[[相等]]。','k']]},
+para:{must:[['兩直線平行：同位角[[相等]]、內錯角[[相等]]、同側內角[[互補]]',''],['平行四邊形：對邊[[相等]]、對角[[相等]]、對角線[[互相平分]]',''],['長方形對角線[[等長]]；菱形對角線[[互相垂直]]',''],['梯形面積 = [[(上底 + 下底) × 高 ÷ 2]]',''],['菱形面積 = [[對角線乘積 ÷ 2]]','']],
+ cards:[['同位角、內錯角、同側內角的關係？（兩線平行時）','同位角[[相等]]、內錯角[[相等]]、同側內角[[和 180°]]。','k'],['平行四邊形的四個性質？','對邊相等、對角相等、[[鄰角互補]]、對角線互相平分。','k'],['平行四邊形面積為什麼是底 × 高？','沿著高剪下一塊三角形搬到另一邊，就拼成[[長方形]]。','w'],['梯形面積公式怎麼來？','兩個一樣的梯形倒過來拼成[[平行四邊形]]，底是上底 + 下底，再除以 2。','w'],['菱形面積為什麼是對角線乘積 ÷ 2？','菱形剛好是外面那個長方形（d₁ × d₂）的[[一半]]。','w'],['正方形和長方形、菱形的關係？','正方形 = [[長方形 + 菱形]]，有兩者所有性質。','c'],['長方形和菱形的對角線差在哪？','長方形：[[等長]]；菱形：[[互相垂直]]。兩者都互相平分。','c'],['等腰梯形的特色？','兩腰相等、同底的兩底角相等、對角線[[等長]]。','k']]}};
+function memMath(root,id,key){const s=document.createElement('section');s.className='memwrap';s.innerHTML=PZ('<h3>🔢 計算練習</h3><p class="note">每次換數字，練到熟為止。</p><div class="qslot"></div><h3>🧠 記憶練習：公式與觀念</h3><p class="note">翻卡自評、公式填空、想一想為什麼。</p><div class="mh2"></div>');const qz=[...root.children].find(x=>x.classList.contains('card')&&/margin-top:\s*30px/.test(x.getAttribute('style')||''));if(qz){qz.style.marginTop='6px';s.querySelector('.qslot').appendChild(qz)}root.appendChild(s);MEMORY(s.querySelector('.mh2'),{must:MC[id].must,cards:MC[id].cards,blocks:[],quiz:[]},key)}
+/* ========== 記憶練習模組（翻卡自評、重點填空、為什麼卡） ========== */
+/* 需要外部提供：esc、mk、shuffle、beep（mk 支援 [[重點]]） */
+const MEM_T={k:'重點',w:'為什麼',c:'比較',j:'判斷',t:'年代',f:'公式'};
+const strip=s=>String(s).replace(/^小遊戲[：:]\s*/,'').replace(/^翻卡[：:]\s*/,'').replace(/^翻卡複習[：:]\s*/,'');
+function buildDeck(u){const d=[];const add=(f,b,t,sub,n,o,a)=>d.push({f,b,t,sub,n,o,a});
+ (u.cards||[]).forEach(([f,b,t])=>add(f,b,t||'w'));
+ (u.blocks||[]).forEach(bl=>{
+  if(bl.k==='cards')bl.items.forEach(([f,b])=>add(f,b,'k'));
+  if(bl.k==='sort'){const hq=strip(bl.h);bl.items.forEach(([w,ci,why])=>{const cat=bl.cats[ci];
+   const front=bl.ask?bl.ask(w):/[？?]$/.test(hq)?`「${w}」── ${hq}`:`「${w}」屬於哪一個？（${bl.cats.join('／')}）`;
+   const full=bl.full?bl.full(w,ci,cat):'';
+   if(full)add(front,full,'j',bl.note?strip(bl.note):'',`${cat}${why?'：'+why:''}`);else add(front,`[[${cat}]]${why?'　'+why:''}`,'j',bl.note?strip(bl.note):'')})}
+  if(bl.k==='tl')bl.items.forEach(([y,t,dd])=>add(`「${t}」是哪一年？`,`[[${y}]]　${dd||''}`,'t'));
+ });
+ (u.quiz||[]).forEach(([q,ch,ai,why])=>{if(/下列|何者|不包括|不是|錯誤|正確|Which/.test(q))return;const a=ch[ai];
+  if(q.includes('___'))add(q.replace('___','＿＿＿'),q.replace('___','[['+a+']]'),'k','選出正確的答案填入空格',why||'',ch,a);
+  else add(q,`[[${a}]]${why?'　'+why:''}`,'k')});
+ return d}
+function MEMORY(host,u,key){const deck=buildDeck(u);const SK='mem:'+key;let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}st.known=st.known||{};
+ const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};let mode=0;
+ const has=t=>deck.some(c=>c.t===t);
+ const modes=[['🃏 翻卡自評',1],['✍️ 重點填空',(u.must||[]).some(m=>/\[\[/.test(m[0]+(m[1]||'')))],['💡 想一想為什麼',has('w')||has('c')]].map((m,i)=>[...m,i]).filter(m=>m[1]);
+ host.innerHTML=`<div class="chips memm">${modes.map(([l,_,i])=>`<button class="chip${i===mode?' on':''}" data-m="${i}">${l}</button>`).join('')}</div><div class="memb"></div>`;
+ const body=host.querySelector('.memb');host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ const knownN=()=>deck.filter((c,i)=>st.known[i]).length;
+ /* ---- 翻卡 ---- */
+ let filt='all',queue=null,cur=null,flipped=false,round={ok:0,again:0};
+ const pool=()=>deck.map((c,i)=>i).filter(i=>filt==='all'||deck[i].t===filt||(filt==='w'&&deck[i].t==='c'));
+ const startQ=(onlyNew)=>{let p=pool();if(onlyNew){const left=p.filter(i=>!st.known[i]);if(left.length)p=left}queue=shuffle(p);round={ok:0,again:0};next()};
+ const next=()=>{cur=queue.shift();flipped=false;drawFlash()};
+ function drawFlash(){const types=[...new Set(deck.map(c=>c.t==='c'?'w':c.t))];const tot=deck.length,kn=knownN();
+  let h=`<div class="memtop"><div class="memprog"><span>已記住 <b>${kn}</b> / ${tot}</span><span class="pb"><i style="width:${tot?kn/tot*100:0}%"></i></span></div>
+  <div class="chips">${[['all','全部'],...types.map(t=>[t,MEM_T[t]])].map(([k,l])=>`<button class="chip sm${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>`;
+  if(cur===undefined){const all=pool().every(i=>st.known[i]);h+=`<div class="card res"><div class="big">${all?'🎉':'👍'}</div><p>${all?'這一組全部記住了！隔幾天再來複習一次，記得更牢。':`這一輪看完了：記住 ${round.ok} 張，要再看的 ${round.again} 次。`}</p><div class="tools" style="justify-content:center"><button class="ib" data-q="new">只練還沒記住的</button><button class="ib" data-q="all">全部重來</button><button class="ib" data-q="reset">清除記錄</button></div></div>`}
+  else{const c=deck[cur];h+=`<button class="mcard${flipped?' flip':''}" data-flip><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${c.sub?`<span class="msub">${esc(c.sub)}</span>`:''}<span class="mf">${mk(c.f)}</span>${c.o?`<span class="mo">${c.o.map(x=>`<i class="${flipped&&x===c.a?'ok':flipped?'dim':''}">${flipped&&x===c.a?'✓ ':''}${esc(x)}</i>`).join('')}</span>`:''}${flipped?`<span class="mb">${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</span>`:'<span class="mhint">先在心裡想答案，再點卡片翻面</span>'}</button>
+   <div class="mbtns">${flipped?`<button class="mbtn again" data-r="0">😅 再看一次</button><button class="mbtn ok" data-r="1">✅ 記住了</button>`:`<button class="mbtn show" data-flip>翻面看答案</button>`}</div><p class="note" style="text-align:center">這一輪還剩 ${queue.length+1} 張・按「再看一次」的卡等一下會再出現</p>`}
+  body.innerHTML=h;
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;startQ(true)});
+  body.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{if(!flipped){flipped=true;drawFlash()}});
+  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';if(ok){st.known[cur]=1;round.ok++;beep(true)}else{delete st.known[cur];round.again++;queue.splice(Math.min(3,queue.length),0,cur)}save();next()});
+  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='reset'){st.known={};save()}startQ(q==='new')})}
+ /* ---- 填空 ---- */
+ function drawCloze(){let k=0;const blank=s=>mk(s).replace(/<mark>(.*?)<\/mark>/g,(_,x)=>`<button class="blk2" data-b="${k++}"><span>${x}</span></button>`);
+  body.innerHTML=`<div class="tools"><button class="ib" data-all="1">全部揭曉</button><button class="ib" data-all="0">全部遮住</button><button class="ib" data-all="h">隨機遮一半</button></div><p class="note">先說出空格裡的內容，再點一下確認。</p><ol class="clz2">${u.must.map(([a,b])=>`<li><div class="f">${blank(a)}</div>${b?`<div class="mx">${blank(b)}</div>`:''}</li>`).join('')}</ol>`;
+  const bs=[...body.querySelectorAll('.blk2')];bs.forEach(x=>x.onclick=()=>x.classList.toggle('rev'));
+  body.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const v=b.dataset.all;bs.forEach(x=>x.classList.toggle('rev',v==='1'||(v==='h'&&Math.random()<.5)))})}
+ /* ---- 為什麼 ---- */
+ function drawWhy(){const list=deck.filter(c=>c.t==='w'||c.t==='c');
+  body.innerHTML=`<p class="note">每一題先自己想、說說看，再打開解答比對。</p>${list.map(c=>`<details class="why2"><summary><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${mk(c.f)}</summary><div>${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</div></details>`).join('')}`}
+ function draw(){[drawFlash,drawCloze,drawWhy][mode]()}
+ queue=shuffle(pool().filter(i=>!st.known[i]));if(!queue.length)queue=shuffle(pool());cur=queue.shift();draw()}
+
+function PZ(inner,sub){return`<div class="pz"><div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">${sub||'講義內容到這裡結束，下面是練習'}</span></div>${inner}</div>`}
+
+U_seq($("p0"));memMath($("p0"),"seq","m8b-tab:0");U_func($("p1"));memMath($("p1"),"func","m8b-tab:1");U_tri($("p2"));memMath($("p2"),"tri","m8b-tab:2");U_para($("p3"));memMath($("p3"),"para","m8b-tab:3");
+setupTabs("m8b-tab");
+}</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[3];if(t)t.click();})()</script></body></html>

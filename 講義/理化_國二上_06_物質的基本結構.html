@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta name="description" content="元素與化合物、原子結構、週期表初步"><script>try{localStorage.setItem("st","1")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>會考理化互動教室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, exact, encouraging
+   IDEA a lab notebook beside the bench: a real thermometer, beakers, a hand-drawn atom and a wall periodic table
+   PICTURE live thermometer + energy bars; live atom model + clickable periodic table; animated heat-transfer scenes
+   COLOUR paper white, graphite ink; heat runs blue→orange→red; metals steel blue, nonmetals amber, noble gases violet; highlighter yellow for results
+   TYPE Noto Sans TC for words, Inter Tight for numbers and formulas
+   LAYOUT laptop: controls + large picture side by side, then worked steps, then practice; phone: picture, controls, steps, practice */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#121417);--paper:light-dark(#ffffff,#1b1e22);--ink:light-dark(#1b1d21,#eeece6);--soft:light-dark(#62666d,#a7abb2);--grid:light-dark(#e6ebf0,#262c33);--line:light-dark(#dcdcd4,#30353c);--hot:light-dark(#d7261e,#ff6b61);--warm:light-dark(#e07a00,#ffae4a);--cold:light-dark(#1f56d8,#86a8ff);--hl:light-dark(#ffe14a,#6f5c00);--ok:light-dark(#18864a,#4fd18a);--tint:light-dark(#f7f7f2,#22262b);--metal:light-dark(#4a6fa5,#7f9fd1);--non:light-dark(#c98a00,#e6b54a);--noble:light-dark(#7b4fb3,#b391e6);--semi:light-dark(#3f8f7a,#6cc4ac)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.n,.m{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.m{font-weight:600;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:26px 0 0}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:900}
+.lede{color:var(--soft);margin:6px 0 18px;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:700;font-size:16px;padding:10px 20px;min-height:46px;border:0;border-radius:12px 12px 0 0;background:transparent;color:var(--soft);cursor:pointer}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.sheet{background:var(--paper);border-radius:0 16px 16px 16px;padding:clamp(16px,2.4vw,28px);margin-bottom:40px}
+.panel[hidden]{display:none}
+.sec{margin-top:30px;padding-top:22px;border-top:2px solid var(--ink)}
+.sec:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:clamp(21px,2.4vw,26px);margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 8px}
+.intro{color:var(--soft);margin:0 0 14px;font-size:15px}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:stretch}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.fig{position:relative;min-height:380px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.ctl{margin:12px 0}
+.ctl .lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px}
+.ctl .row{display:flex;gap:10px;align-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:transparent;--c:var(--ink);--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--grid) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--grid) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper);border:4px solid var(--c);margin-top:-8px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--c)}
+input[type=text]{font:600 16px "Inter Tight","Noto Sans TC",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--tint);color:var(--ink);min-height:44px}
+.btn{font:inherit;font-weight:700;font-size:15px;padding:8px 16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.on,.btn.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips .btn{font-size:14px;padding:6px 13px}
+.cap{font-size:13px;color:var(--soft);margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:16px 0 0}
+.stat{border-radius:12px;padding:10px 14px;background:var(--tint)}
+.stat b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.stat span{font:800 clamp(20px,2.3vw,26px)/1.25 "Inter Tight","Noto Sans TC",sans-serif}
+.stat.key span{background:linear-gradient(transparent 58%,var(--hl) 58%)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 38px;border-top:1px dashed var(--line);line-height:1.9}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/26px "Inter Tight";text-align:center}
+.res{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:800}
+.vH{color:var(--hot)}.vM{color:var(--cold)}.vS{color:var(--noble)}.vT{color:var(--warm)}
+.formula{font:800 clamp(22px,2.8vw,30px)/1.3 "Inter Tight","Noto Sans TC",sans-serif;margin:4px 0 10px}
+.bars{display:grid;gap:8px;margin-top:8px}
+.brow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px}
+.brow .bar{height:22px;border-radius:5px;background:color-mix(in srgb,var(--warm) 70%,var(--paper));transition:width .35s}
+.brow.sel .bar{background:var(--hot)}
+.brow.sel{font-weight:800}
+.brow .n{text-align:right;white-space:nowrap}
+.scene{position:relative;height:220px;border-radius:12px;background:var(--tint);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.ex{margin:10px 0 0;padding-left:20px;font-size:15px}
+.ex li{margin:3px 0}
+.tip{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--tint);font-size:15px}
+.tip b{color:var(--hot)}
+.ptable{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.el{border:0;border-radius:8px;padding:5px 2px 4px;text-align:center;cursor:pointer;font:inherit;color:#fff;min-height:58px;line-height:1.15}
+.el .z{display:block;font:600 11px "Inter Tight";opacity:.9}
+.el .sy{display:block;font:800 clamp(16px,2vw,21px) "Inter Tight"}
+.el .nm{display:block;font-size:11px}
+.el.metal{background:var(--metal)}.el.non{background:var(--non)}.el.noble{background:var(--noble)}.el.semi{background:var(--semi)}
+.el.sel{outline:3px solid var(--ink);outline-offset:2px}
+.gap{visibility:hidden}
+.gh{font:600 12px "Inter Tight";color:var(--soft);text-align:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.card{border-radius:12px;background:var(--tint);padding:12px 14px}
+.card .big{font:900 34px/1 "Inter Tight";margin:4px 0}
+.pbox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pbox figure{margin:0;text-align:center}
+.pbox svg{width:100%;aspect-ratio:1;border-radius:10px;background:var(--tint)}
+.pbox figcaption{font-size:14px;font-weight:700;margin-top:4px}
+.pbox figcaption small{display:block;font-weight:400;color:var(--soft)}
+.lv{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px;color:#fff;margin-right:8px;vertical-align:2px}
+.lv1{background:#3f8f2f}.lv2{background:#c47f00}.lv3{background:#c0245a}
+.quiz{margin-top:22px}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.score{font-size:14px;color:var(--soft)}
+.score .n{font-size:18px;color:var(--ink);font-weight:800}
+.qline{font-size:19px;font-weight:700;margin:14px 0 8px;line-height:1.7}
+.qpic{width:150px;height:150px;border-radius:10px;background:var(--tint);display:block;margin:4px 0 10px}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans input{width:min(240px,100%)}
+.fb{font-weight:800;font-size:17px;margin:10px 0 4px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--hot)}
+.sol{border-left:4px solid var(--hl);padding:4px 0 4px 14px;margin-top:8px}
+@media(max-width:880px){.top{grid-template-columns:minmax(0,1fr)}.top .fig{order:-1}.two,.three{grid-template-columns:minmax(0,1fr)}.pbox{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fig{min-height:320px}.sheet{border-radius:0 0 16px 16px}.qline{font-size:17px}.el .nm{display:none}.el{min-height:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes jig{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1px,1.5px)}75%{transform:translate(-1.5px,-.5px)}}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.jig{animation:jig .35s linear infinite}
+.flow{stroke-dasharray:10 10;animation:flow 1.2s linear infinite}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>會考理化互動教室</h1>
+<p class="lede">動手調數值，看溫度、熱量與原子即時變化；每題練習都附完整解析。</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="tab-h" aria-selected="true" aria-controls="p-h">溫度與熱</button>
+<button class="tab" role="tab" id="tab-a" aria-selected="false" aria-controls="p-a">物質的基本結構</button>
+</div>
+</header>
+<div class="sheet">
+<!-- ================= HEAT ================= -->
+<section class="panel" id="p-h" role="tabpanel" aria-labelledby="tab-h">
+<div class="sec">
+<h2>熱量計算：H = M × S × ΔT</h2>
+<p class="intro">選一種物質，調整質量與吸收的熱量，看溫度計怎麼變。</p>
+<div class="top">
+<div class="box">
+<div class="chips" id="subs"></div>
+<div class="ctl"><div class="lab"><label for="hm" class="vM">質量 M</label><span class="n vM" id="vhm"></span></div><div class="row"><input type="range" id="hm" min="50" max="1000" step="50" style="--c:var(--cold)"></div></div>
+<div class="ctl"><div class="lab"><label for="hh" class="vH">吸收熱量 H</label><span class="n vH" id="vhh"></span></div><div class="row"><input type="range" id="hh" min="0" max="20000" step="500" style="--c:var(--hot)"></div></div>
+<div class="ctl"><div class="lab"><label for="ht">初溫</label><span class="n" id="vht"></span></div><div class="row"><input type="range" id="ht" min="0" max="40" step="1" style="--c:var(--warm)"></div></div>
+<p class="cap">比熱單位：cal/(g‧°C)。數值為課本常用的近似值。</p>
+</div>
+<div class="fig" id="thfig"><svg id="thsvg" role="img" aria-label="溫度計"></svg></div>
+</div>
+<div class="stats" id="hstats"></div>
+<div class="two">
+<div class="box"><h3>代入公式</h3><ol class="steps" id="hsteps"></ol></div>
+<div class="box"><h3>同樣吸收 <span id="hsame"></span>，各物質升高幾度？</h3><div class="bars" id="hbars"></div><div class="tip"><b>重點　</b>質量、熱量相同時，<b>比熱越小，溫度上升越多</b>。水的比熱最大，所以升溫最慢、降溫也最慢，海邊溫差比內陸小就是這個原因。</div></div>
+</div>
+</div>
+
+<div class="sec">
+<h2>熱平衡：熱水加冷水</h2>
+<p class="intro">兩杯水混合後，熱水放出的熱 = 冷水吸收的熱，直到溫度相同。</p>
+<div class="top">
+<div class="box">
+<div class="ctl"><div class="lab"><label for="m1" class="vH">熱水質量</label><span class="n vH" id="vm1"></span></div><div class="row"><input type="range" id="m1" min="50" max="500" step="50" style="--c:var(--hot)"></div></div>
+<div class="ctl"><div class="lab"><label for="t1" class="vH">熱水溫度</label><span class="n vH" id="vt1"></span></div><div class="row"><input type="range" id="t1" min="40" max="100" step="1" style="--c:var(--hot)"></div></div>
+<div class="ctl"><div class="lab"><label for="m2" class="vM">冷水質量</label><span class="n vM" id="vm2"></span></div><div class="row"><input type="range" id="m2" min="50" max="500" step="50" style="--c:var(--cold)"></div></div>
+<div class="ctl"><div class="lab"><label for="t2" class="vM">冷水溫度</label><span class="n vM" id="vt2"></span></div><div class="row"><input type="range" id="t2" min="0" max="35" step="1" style="--c:var(--cold)"></div></div>
+<p class="cap">假設沒有熱量散失到周圍。</p>
+</div>
+<div class="fig" id="mxfig"><svg id="mxsvg" role="img" aria-label="熱水與冷水混合示意"></svg></div>
+</div>
+<div class="box" style="margin-top:16px"><h3>怎麼算末溫</h3><ol class="steps" id="mxsteps"></ol></div>
+</div>
+
+<div class="sec">
+<h2>熱的三種傳播方式</h2>
+<p class="intro">熱總是由高溫處傳到低溫處，傳播方式有三種。</p>
+<div class="three">
+<div class="box"><h3 style="color:var(--hot)">傳導</h3><div class="scene"><svg id="sc1" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid meet"></svg></div><p style="margin:10px 0 0">粒子<b>碰撞</b>，把熱一個接一個傳下去，<b>需要介質、但物質本身不移動</b>。金屬是熱的良導體；木頭、塑膠、空氣是不良導體。</p><ul class="ex"><li>金屬湯匙攪熱湯，手柄變燙</li><li>鍋子把手用木頭或塑膠</li></ul></div>
+<div class="box"><h3 style="color:var(--warm)">對流</h3><div class="scene"><svg id="sc2" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid meet"></svg></div><p style="margin:10px 0 0">液體或氣體受熱後<b>密度變小而上升</b>，冷的下降補充，形成循環。<b>靠流體本身流動</b>，只發生在液體和氣體中。</p><ul class="ex"><li>冷氣機裝高處、暖氣放低處</li><li>海風與陸風、燒開水時水上下翻滾</li></ul></div>
+<div class="box"><h3 style="color:var(--noble)">輻射</h3><div class="scene"><svg id="sc3" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid meet"></svg></div><p style="margin:10px 0 0">以<b>電磁波</b>直接傳出，<b>不需要介質，可以在真空中傳播</b>。深色表面容易吸收輻射，亮面容易反射。</p><ul class="ex"><li>太陽光照暖地球</li><li>站在火爐旁感到溫暖</li></ul></div>
+</div>
+<div class="tip"><b>保溫瓶</b>　真空夾層阻止<b>傳導和對流</b>；內壁鍍銀反射<b>輻射</b>；瓶塞減少對流和蒸發。一個例子就考到三種方式。</div>
+</div>
+
+<div class="sec">
+<h2>溫度計：攝氏與華氏</h2>
+<div class="top">
+<div class="box">
+<div class="ctl"><div class="lab"><label for="cc">攝氏溫度</label><span class="n" id="vcc"></span></div><div class="row"><input type="range" id="cc" min="-20" max="110" step="1" style="--c:var(--warm)"></div></div>
+<div class="chips"><button class="btn" data-c="0">水結冰 0 °C</button><button class="btn" data-c="37">體溫 37 °C</button><button class="btn" data-c="100">水沸騰 100 °C</button><button class="btn" data-c="-10">−10 °C</button></div>
+<div class="formula" style="margin-top:14px">°F = <span class="m">9/5</span> × °C + 32</div>
+<ol class="steps" id="cfsteps"></ol>
+</div>
+<div class="fig" id="cffig" style="min-height:340px"><svg id="cfsvg" role="img" aria-label="攝氏與華氏溫度計"></svg></div>
+</div>
+<div class="tip"><b>記住兩個點</b>　1 大氣壓下，水的冰點是 0 °C = 32 °F，沸點是 100 °C = 212 °F。攝氏 100 格對應華氏 180 格，所以攝氏 1 度 = 華氏 1.8 度。</div>
+</div>
+<div class="box quiz" id="quizH"></div>
+</section>
+
+<!-- ================= ATOMS ================= -->
+<section class="panel" id="p-a" role="tabpanel" aria-labelledby="tab-a" hidden>
+<div class="sec">
+<h2>原子模型：質子、中子、電子</h2>
+<p class="intro">調整三種粒子的數目，或在下面的週期表點一個元素。</p>
+<div class="top">
+<div class="box">
+<div class="ctl"><div class="lab"><label for="ap" style="color:var(--hot)">質子數（決定是哪一種元素）</label><span class="n" id="vap" style="color:var(--hot)"></span></div><div class="row"><input type="range" id="ap" min="1" max="20" step="1" style="--c:var(--hot)"></div></div>
+<div class="ctl"><div class="lab"><label for="an">中子數</label><span class="n" id="van"></span></div><div class="row"><input type="range" id="an" min="0" max="22" step="1" style="--c:var(--soft)"></div></div>
+<div class="ctl"><div class="lab"><label for="ae" style="color:var(--cold)">電子數</label><span class="n" id="vae" style="color:var(--cold)"></span></div><div class="row"><input type="range" id="ae" min="0" max="22" step="1" style="--c:var(--cold)"></div></div>
+<div class="chips"><button class="btn" id="neutral">變成中性原子</button><button class="btn" id="common">常見中子數</button></div>
+<p class="cap">右圖是示意圖，原子核實際上比整個原子小非常多。</p>
+</div>
+<div class="fig" id="atfig"><svg id="atsvg" role="img" aria-label="原子結構示意圖"></svg></div>
+</div>
+<div class="stats" id="astats"></div>
+<div class="box" style="margin-top:16px"><h3>對照關係</h3><ol class="steps" id="asteps"></ol></div>
+</div>
+
+<div class="sec">
+<h2>週期表初步（1–20 號元素）</h2>
+<p class="intro">橫列是<b>週期</b>，直行是<b>族</b>。同一族的元素化學性質相似。點元素看資料。</p>
+<div class="two" style="margin-top:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+<div><div class="ptable" id="ptable"></div>
+<div class="legend"><span><i style="background:var(--metal)"></i>金屬</span><span><i style="background:var(--non)"></i>非金屬</span><span><i style="background:var(--semi)"></i>類金屬</span><span><i style="background:var(--noble)"></i>惰性氣體（鈍氣）</span></div>
+<p class="cap">第 3–12 族（過渡元素，如鐵、銅）從第 4 週期 21 號以後才出現，這裡省略。</p></div>
+<div class="card" id="elcard"></div>
+</div>
+</div>
+
+<div class="sec">
+<h2>元素、化合物、混合物</h2>
+<p class="intro">用粒子圖分辨：每個圓代表一個原子，顏色不同代表不同元素。</p>
+<div class="pbox" id="pbox"></div>
+<div class="tip"><b>判斷口訣</b>　先看是不是<b>只有一種粒子</b>（純物質）；是的話，再看那種粒子<b>由幾種原子組成</b>：一種是元素，兩種以上是化合物。框裡有兩種以上的粒子，就是混合物。</div>
+</div>
+<div class="box quiz" id="quizA"></div>
+</section>
+</div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const neg=v=>v<0?'−'+Math.abs(v):''+v;
+const fmt=(v,d=2)=>{const p=10**d,r=Math.round(v*p)/p;return neg(Object.is(r,-0)?0:r)};
+const pickLv=()=>{const r=Math.random();return r<.6?1:r<.85?2:3};
+const pnum=t=>{t=String(t).trim().replace(/−/g,'-').replace(/[^\d.\-/+]/g,'');if(/^[+-]?\d+(\.\d+)?\/\d+$/.test(t)){const[a,b]=t.split('/').map(Number);return a/b}return t===''?NaN:Number(t)};
+const setRange=r=>r.style.setProperty('--p',((+r.value-+r.min)/(+r.max-+r.min)*100)+'%');
+const LV=['','基礎','進階','困難'];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* tabs */
+const tabs=[['tab-h','p-h'],['tab-a','p-a']];
+function show(i){tabs.forEach(([t,p],j)=>{$(t).setAttribute('aria-selected',i===j);$(p).hidden=i!==j});if(i)drawAtom();else{drawTh();drawMx();drawCF()}try{localStorage.setItem('st',i)}catch(e){}}
+tabs.forEach(([t],i)=>$(t).addEventListener('click',()=>show(i)));
+/* quiz engine */
+function Quiz(box,title,gen){let sc=0,tot=0,cur=null,lvSel='r';
+ box.innerHTML=`<div class="qhead"><div><h2>${title}</h2><p class="cap">「隨機」依 60% 基礎、25% 進階、15% 困難出題。作答後會出現完整解析。</p></div><div class="score">答對 <span class="n" data-sc>0</span> ／ 作答 <span class="n" data-tot>0</span></div></div>
+ <div class="chips"><button class="btn on" data-l="r">隨機</button><button class="btn" data-l="1">基礎</button><button class="btn" data-l="2">進階</button><button class="btn" data-l="3">困難</button></div><div data-body></div>`;
+ const body=box.querySelector('[data-body]');
+ box.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lvSel=b.dataset.l;box.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b));next()}));
+ function next(){const lv=lvSel==='r'?pickLv():+lvSel;cur=gen(lv);cur.done=false;
+  const inputHtml=cur.choices?`<div class="chips">${cur.choices.map(c=>`<button class="btn" data-ch="${c}">${c}</button>`).join('')}</div><div class="ans" style="margin-top:8px">`:`<div class="ans"><input type="text" data-in aria-label="你的答案" autocomplete="off" placeholder="${cur.ph||'輸入答案'}"><button class="btn main" data-go>對答案</button>`;
+  body.innerHTML=`<p class="qline"><span class="lv lv${lv}">${LV[lv]}</span>${cur.q}</p>${cur.pic||''}${inputHtml}<button class="btn" data-sh>直接看解析</button><button class="btn" data-nx>下一題 →</button></div><div data-out aria-live="polite"></div>`;
+  const reveal=(ok,shown)=>{if(!cur.done){tot++;if(ok)sc++;cur.done=true;box.querySelector('[data-sc]').textContent=sc;box.querySelector('[data-tot]').textContent=tot}
+   body.querySelector('[data-out]').innerHTML=`${shown?'':`<p class="fb ${ok?'ok':'no'}">${ok?'答對了！':'還差一點，看看解析：'}</p>`}<div class="sol"><p><b>答案：</b><span class="res">${cur.a}</span></p><ol class="steps">${cur.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${cur.tip?`<div class="tip"><b>觀念提醒　</b>${cur.tip}</div>`:''}</div>`;
+   if(cur.apply)cur.apply()};
+  if(cur.choices)body.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{body.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));reveal(cur.check(b.dataset.ch),false)});
+  else{const inp=body.querySelector('[data-in]');body.querySelector('[data-go]').onclick=()=>{if(inp.value.trim()==='')return inp.focus();reveal(cur.check(inp.value),false)};inp.onkeydown=e=>{if(e.key==='Enter')body.querySelector('[data-go]').click()}}
+  body.querySelector('[data-sh]').onclick=()=>reveal(false,true);
+  body.querySelector('[data-nx]').onclick=next}
+ next()}
+/* ===== heat: calculator ===== */
+const SUBS=[['水',1],['酒精',0.58],['冰',0.5],['鋁',0.21],['沙',0.2],['鐵',0.11],['銅',0.09]];
+let hs=0,hm=200,hh=6000,ht=20;
+$('subs').innerHTML=SUBS.map(([n,s],i)=>`<button class="btn" data-s="${i}">${n}<span class="n" style="font-weight:500;font-size:12px"> ${s}</span></button>`).join('');
+$('subs').querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{hs=+b.dataset.s;updH()}));
+[['hm',v=>hm=v],['hh',v=>hh=v],['ht',v=>ht=v]].forEach(([id,f])=>$(id).addEventListener('input',e=>{f(+e.target.value);updH()}));
+const tColor=t=>t<15?'var(--cold)':t<45?'var(--warm)':'var(--hot)';
+function updH(){$('hm').value=hm;$('hh').value=hh;$('ht').value=ht;['hm','hh','ht'].forEach(i=>setRange($(i)));
+ $('vhm').textContent=hm+' g';$('vhh').textContent=hh+' cal';$('vht').textContent=ht+' °C';
+ $('subs').querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===hs));
+ const[name,S]=SUBS[hs],dT=hh/(hm*S),T=ht+dT;
+ $('hstats').innerHTML=[['物質',`${name}（S = ${S}）`],['溫度變化 ΔT',`${fmt(dT,1)} °C`,1],['末溫',`${fmt(T,1)} °C`],['吸收熱量',`${hh} cal`]].map(([t,v,k])=>`<div class="stat${k?' key':''}"><b>${t}</b><span>${v}</span></div>`).join('');
+ $('hsteps').innerHTML=[`公式 <span class="m"><span class="vH">H</span> = <span class="vM">M</span> × <span class="vS">S</span> × <span class="vT">ΔT</span></span>，要求 ΔT，就把式子改成 <span class="m">ΔT = H ÷ (M × S)</span>`,
+  `代入：<span class="m">ΔT = <span class="vH">${hh}</span> ÷ (<span class="vM">${hm}</span> × <span class="vS">${S}</span>) = ${hh} ÷ ${fmt(hm*S)} = </span><span class="res m">${fmt(dT,1)} °C</span>`,
+  `末溫 = 初溫 + ΔT = ${ht} + ${fmt(dT,1)} = <span class="m">${fmt(T,1)} °C</span>`,
+  (name==='水'&&T>100)?'<span style="color:var(--hot);font-weight:700">注意：水到 100 °C 會沸騰，吸收的熱改用來汽化，溫度不再上升。這裡只示範公式，沒有考慮狀態改變。</span>':(name==='冰'&&T>0)?'<span style="color:var(--hot);font-weight:700">注意：冰到 0 °C 會熔化，熔化時溫度不變。冰的比熱只適用於 0 °C 以下；這裡只示範公式。</span>':'單位要對齊：H 用 cal、M 用 g、S 用 cal/(g‧°C)，算出的 ΔT 才是 °C。'].map(s=>`<li>${s}</li>`).join('');
+ $('hsame').textContent=`${hh} cal、質量 ${hm} g`;
+ const mx=hh/(hm*Math.min(...SUBS.map(s=>s[1])))||1;
+ $('hbars').innerHTML=SUBS.map(([n,s],i)=>{const d=hh/(hm*s);return`<div class="brow${i===hs?' sel':''}"><span>${n}</span><div><div class="bar" style="width:${Math.max(1,d/mx*100)}%"></div></div><span class="n">+${fmt(d,1)} °C</span></div>`}).join('');
+ drawTh()}
+function thermo(W,H,x,T,lo,hi,label,showF){const top=34,bot=H-58,X=x;const y=v=>bot-(v-lo)/(hi-lo)*(bot-top);const tv=Math.max(lo,Math.min(hi,T));let g='';
+ g+=`<rect x="${X-11}" y="${top-12}" width="22" height="${bot-top+24}" rx="11" fill="var(--tint)" stroke="var(--line)" stroke-width="2"/>`;
+ g+=`<rect x="${X-5}" y="${y(tv)}" width="10" height="${bot-y(tv)+8}" fill="${tColor(T)}" style="transition:all .35s"/><circle cx="${X}" cy="${bot+26}" r="22" fill="${tColor(T)}" stroke="var(--line)" stroke-width="2"/>`;
+ const step=(hi-lo)>80?20:10;for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){g+=`<line x1="${X+12}" x2="${X+24}" y1="${y(v)}" y2="${y(v)}" stroke="var(--soft)"/><text x="${X+28}" y="${y(v)+4}" font-size="12" fill="var(--soft)">${v} °C</text>`;if(showF)g+=`<line x1="${X-24}" x2="${X-12}" y1="${y(v)}" y2="${y(v)}" stroke="var(--soft)"/><text x="${X-28}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${fmt(v*9/5+32,0)} °F</text>`}
+ g+=`<text x="${X}" y="${top-20}" text-anchor="middle" font-weight="800">${label}</text>`;
+ return{g,y}}
+function drawTh(){const s=$('thsvg'),W=s.clientWidth,H=s.clientHeight;if(!W||$('p-h').hidden)return;
+ const[name,S]=SUBS[hs],dT=hh/(hm*S),T=ht+dT,hi=Math.max(100,Math.ceil((T+10)/20)*20);
+ const tx=Math.min(W*.3,170);const{g,y}=thermo(W,H,tx,T,0,hi,`${name}　${fmt(T,1)} °C`,false);let o=g;
+ o+=`<line x1="${tx-20}" x2="${tx+120}" y1="${y(ht)}" y2="${y(ht)}" stroke="var(--cold)" stroke-dasharray="5 4"/><text x="${tx+124}" y="${y(ht)+4}" fill="var(--cold)" font-weight="700">初溫 ${ht} °C</text>`;
+ if(T<=hi){const ax=tx+(W-tx)*.55;o+=`<line x1="${ax}" x2="${ax}" y1="${y(ht)}" y2="${y(Math.min(T,hi))+6}" stroke="var(--hot)" stroke-width="3" marker-end="url(#ar)"/><text x="${ax+10}" y="${(y(ht)+y(T))/2}" fill="var(--hot)" font-weight="800" font-size="15">ΔT = +${fmt(dT,1)} °C</text>`}
+ const bx=Math.min(W-150,tx+(W-tx)*.55-60),by=H-120;
+ o+=`<text x="${W-16}" y="${H-16}" text-anchor="end" fill="var(--soft)">比熱 S = ${S}　質量 ${hm} g</text>`;
+ s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--hot)"/></marker></defs>`+o}
+const roTh=new ResizeObserver(drawTh);roTh.observe($('thfig'));
+/* ===== heat: mixing ===== */
+let m1=200,t1=80,m2=300,t2=20;
+[['m1',v=>m1=v],['t1',v=>t1=v],['m2',v=>m2=v],['t2',v=>t2=v]].forEach(([id,f])=>$(id).addEventListener('input',e=>{f(+e.target.value);updMx()}));
+function updMx(){[['m1',m1,' g'],['t1',t1,' °C'],['m2',m2,' g'],['t2',t2,' °C']].forEach(([id,v,u])=>{$(id).value=v;setRange($(id));$('v'+id).textContent=v+u});
+ const T=(m1*t1+m2*t2)/(m1+m2),Q=m1*(t1-T);
+ $('mxsteps').innerHTML=[`熱水放出的熱 = 冷水吸收的熱：<span class="m">${m1} × 1 × (${t1} − T) = ${m2} × 1 × (T − ${t2})</span>`,
+  `展開：<span class="m">${m1*t1} − ${m1}T = ${m2}T − ${m2*t2}</span>`,
+  `移項：<span class="m">${m1*t1+m2*t2} = ${m1+m2}T</span> → T = ${m1*t1+m2*t2} ÷ ${m1+m2} = <span class="res m">${fmt(T,1)} °C</span>`,
+  `檢查：熱水放熱 ${m1} × ${fmt(t1-T,1)} ≈ <span class="m">${fmt(Q,0)} cal</span>，冷水吸熱 ${m2} × ${fmt(T-t2,1)} ≈ <span class="m">${fmt(m2*(T-t2),0)} cal</span>，兩者相等 ✓`,
+  `末溫一定介於兩個溫度之間，而且<b>比較靠近質量大的那杯</b>（這裡是${m1>m2?'熱水':m1<m2?'冷水':'正中間，因為兩杯一樣重'}）。`].map(s=>`<li>${s}</li>`).join('');
+ drawMx()}
+function drawMx(){const s=$('mxsvg'),W=s.clientWidth,H=s.clientHeight;if(!W||$('p-h').hidden)return;
+ const T=(m1*t1+m2*t2)/(m1+m2),Q=m1*(t1-T);
+ const cup=(cx,mass,t,lab,col)=>{const w=Math.min(110,W*.2),h=150,top=H/2-h/2-20,fill=h*mass/500*.9;return`<path d="M${cx-w/2},${top} L${cx-w/2+8},${top+h} L${cx+w/2-8},${top+h} L${cx+w/2},${top}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M${cx-w/2+8*(1-fill/h)+2},${top+h-fill} L${cx-w/2+10},${top+h-2} L${cx+w/2-10},${top+h-2} L${cx+w/2-8*(1-fill/h)-2},${top+h-fill}z" fill="${col}" opacity=".85" style="transition:all .35s"/><text x="${cx}" y="${top-12}" text-anchor="middle" font-weight="800">${lab}</text><text x="${cx}" y="${top+h+22}" text-anchor="middle">${mass} g，${fmt(t,1)} °C</text>`};
+ const c1=W*.16,c2=W*.42,c3=W*.78;
+ let g=cup(c1,m1,t1,'熱水','var(--hot)')+`<text x="${(c1+c2)/2}" y="${H/2-14}" text-anchor="middle" font-size="26" font-weight="800">+</text>`+cup(c2,m2,t2,'冷水','var(--cold)')+`<text x="${(c2+c3)/2}" y="${H/2-14}" text-anchor="middle" font-size="26" font-weight="800">→</text>`+cup(c3,Math.min(500,m1+m2),T,'混合後',tColor(T));
+ const bw=Math.min(W*.6,360),bx=(W-bw)/2,by=H-34,mxq=Math.max(Q,1);
+ g+=`<rect x="${bx}" y="${by}" width="${bw/2-4}" height="16" rx="4" fill="var(--hot)"/><rect x="${bx+bw/2+4}" y="${by}" width="${bw/2-4}" height="16" rx="4" fill="var(--cold)"/><text x="${bx+bw/4}" y="${by-6}" text-anchor="middle" font-size="12" fill="var(--hot)" font-weight="700">放熱 ${fmt(Q,0)} cal</text><text x="${bx+bw*3/4}" y="${by-6}" text-anchor="middle" font-size="12" fill="var(--cold)" font-weight="700">吸熱 ${fmt(Q,0)} cal</text><text x="${W/2}" y="${by+13}" text-anchor="middle" font-size="13" font-weight="800">＝</text>`;
+ s.innerHTML=g}
+const roMx=new ResizeObserver(drawMx);roMx.observe($('mxfig'));
+/* ===== heat transfer scenes ===== */
+(function(){let g='<defs><linearGradient id="rod" x1="0" x2="1"><stop offset="0" stop-color="#e2321f"/><stop offset=".5" stop-color="#f29a2e"/><stop offset="1" stop-color="#7aa6e8"/></linearGradient></defs>';
+ g+='<rect x="40" y="96" width="230" height="28" rx="6" fill="url(#rod)"/>';
+ for(let i=0;i<12;i++){const x=52+i*19;for(let j=0;j<2;j++)g+=`<circle class="jig" style="animation-duration:${.18+i*.05}s" cx="${x}" cy="${104+j*12}" r="4.5" fill="#fff" opacity=".85"/>`}
+ g+='<path d="M30,150 q8,-22 0,-40 q14,14 10,30 q8,-8 6,-22 q14,20 -4,40z" fill="#e2321f"/><text x="40" y="180">熱源</text><text x="268" y="150" text-anchor="end">熱 → 冷</text><path d="M80,72 h140" stroke="var(--hot)" stroke-width="3" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--hot)"/></marker></defs><text x="150" y="62" text-anchor="middle">粒子振動，一個傳一個</text>';
+ $('sc1').innerHTML=g;
+ let c='<rect x="80" y="40" width="140" height="140" rx="6" fill="#cfe3ff" opacity=".55" stroke="var(--ink)" stroke-width="2.5"/><path d="M130,198 q6,-16 0,-28 q10,10 8,22 q6,-6 4,-16 q10,14 -2,28z" fill="#e2321f"/><path d="M160,198 q6,-16 0,-28 q10,10 8,22 q6,-6 4,-16 q10,14 -2,28z" fill="#e2321f"/>';
+ const path='M150,165 C150,120 150,90 150,62 C175,58 200,62 205,80 C208,120 205,150 200,165 C180,172 160,172 150,165';const path2='M150,165 C150,120 150,90 150,62 C125,58 100,62 95,80 C92,120 95,150 100,165 C120,172 140,172 150,165';
+ c+=`<path d="${path}" fill="none" stroke="var(--warm)" stroke-width="2.5" class="flow"/><path d="${path2}" fill="none" stroke="var(--warm)" stroke-width="2.5" class="flow"/>`;
+ for(let i=0;i<5;i++){[path,path2].forEach((p,k)=>{c+=`<circle r="5" fill="${'#e2321f'}">${RM?'':`<animateMotion dur="5s" begin="${-i}s" repeatCount="indefinite" path="${p}"/>`}<animate attributeName="fill" values="#e2321f;#e2321f;#3d7be0;#3d7be0;#e2321f" dur="5s" begin="${-i}s" repeatCount="indefinite"/></circle>`})}
+ c+='<text x="150" y="30" text-anchor="middle">熱水上升、冷水下降</text><text x="60" y="200">加熱</text>';
+ $('sc2').innerHTML=c;
+ let r='<circle cx="58" cy="110" r="34" fill="#ffc531"/><circle cx="58" cy="110" r="44" fill="#ffc531" opacity=".25"/>';
+ for(let i=0;i<4;i++){const y=70+i*26;r+=`<path d="M108,${y} q12,-10 24,0 t24,0 t24,0 t24,0 t24,0" fill="none" stroke="var(--noble)" stroke-width="2.5" class="flow" style="animation-duration:${1+i*.15}s"/>`}
+ r+='<circle cx="252" cy="110" r="26" fill="#3d7be0"/><path d="M236,100 q10,-8 18,2 q8,10 14,4" stroke="#3faa5b" stroke-width="6" fill="none"/><text x="150" y="190" text-anchor="middle">太空是真空，熱照樣傳到地球</text><text x="58" y="170" text-anchor="middle">太陽</text><text x="252" y="160" text-anchor="middle">地球</text>';
+ $('sc3').innerHTML=r})();
+/* ===== C/F ===== */
+let cc=37;$('cc').addEventListener('input',e=>{cc=+e.target.value;updCF()});
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{cc=+b.dataset.c;updCF()}));
+function updCF(){$('cc').value=cc;setRange($('cc'));$('vcc').textContent=cc+' °C';const F=cc*9/5+32;
+ $('cfsteps').innerHTML=[`<span class="m">°F = 9/5 × ${neg(cc)} + 32 = ${fmt(cc*9/5,1)} + 32 = </span><span class="res m">${fmt(F,1)} °F</span>`,`反過來：<span class="m">°C = (°F − 32) × 5/9 = (${fmt(F,1)} − 32) × 5/9 = ${neg(cc)} °C</span>`].map(s=>`<li>${s}</li>`).join('');drawCF()}
+function drawCF(){const s=$('cfsvg'),W=s.clientWidth,H=s.clientHeight;if(!W||$('p-h').hidden)return;const{g,y}=thermo(W,H,W/2,cc,-20,110,`${cc} °C ＝ ${fmt(cc*9/5+32,1)} °F`,true);
+ s.innerHTML=g+`<text x="${W/2-40}" y="${H-12}" text-anchor="end" fill="var(--soft)" font-weight="700">華氏</text><text x="${W/2+40}" y="${H-12}" fill="var(--soft)" font-weight="700">攝氏</text>`}
+const roCF=new ResizeObserver(drawCF);roCF.observe($('cffig'));
+/* heat quiz */
+const TRANS=[['用金屬湯匙攪熱湯，手柄變燙','傳導'],['冷氣機裝在牆壁高處','對流'],['太陽光照暖地球','輻射'],['燒開水時，鍋中的水上下翻滾','對流'],['站在火爐旁感到溫暖','輻射'],['冰塊放在手心，手覺得冰','傳導'],['白天吹海風、晚上吹陸風','對流'],['電暖器放在房間的低處','對流'],['熨斗燙衣服，衣服變熱','傳導'],['夏天穿淺色衣服比較涼','輻射']];
+function genH(lv){
+ if(lv===1){const t=ri(0,4);
+  if(t===0){const m=ri(1,10)*50,d=ri(1,8)*5;return{q:`將 ${m} g 的水由 20 °C 加熱到 ${20+d} °C，需要吸收多少熱量（cal）？`,ph:'只填數字',check:x=>Math.abs(pnum(x)-m*d)<1e-6,a:`${m*d} cal`,
+   steps:[`水的比熱 S = 1 cal/(g‧°C)，ΔT = ${20+d} − 20 = ${d} °C`,`H = M × S × ΔT = ${m} × 1 × ${d} = <span class="res">${m*d}</span> cal`],tip:'ΔT 是「溫度差」，不是末溫。先算出升高了幾度再代入。',apply:()=>{hs=0;hm=Math.min(1000,m);ht=20;hh=Math.min(20000,Math.round(m*d/500)*500);updH()}}}
+  if(t===1){const m=ri(1,8)*100,d=ri(2,20);const H=m*d;return{q:`${m} g 的水吸收 ${H} cal 的熱量，溫度會上升幾 °C？`,ph:'只填數字',check:x=>Math.abs(pnum(x)-d)<1e-6,a:`${d} °C`,
+   steps:[`由 H = M × S × ΔT 得 ΔT = H ÷ (M × S)`,`ΔT = ${H} ÷ (${m} × 1) = <span class="res">${d}</span> °C`],tip:'看到求溫度變化，就把公式改寫成 ΔT = H ÷ (M × S)。'}}
+  if(t===2){const set=[...SUBS].filter(s=>s[0]!=='冰').sort(()=>Math.random()-.5).slice(0,4);const mn=set.reduce((a,b)=>b[1]<a[1]?b:a);
+   return{q:`質量相同的 ${set.map(s=>s[0]).join('、')} 吸收相同的熱量，哪一個溫度上升最多？`,choices:set.map(s=>s[0]),check:x=>x===mn[0],a:mn[0],
+    steps:[`H、M 相同時，ΔT = H ÷ (M × S)，<b>S 越小，ΔT 越大</b>。`,`比熱：${set.map(s=>`${s[0]} ${s[1]}`).join('、')}`,`比熱最小的是 <span class="res">${mn[0]}</span>，所以升溫最多。`],tip:'比熱大＝不容易變熱也不容易變冷。水的比熱特別大。',apply:()=>{hs=SUBS.findIndex(s=>s[0]===mn[0]);updH()}}}
+  if(t===3){const[ex,ans]=pick(TRANS);return{q:`「${ex}」主要是哪一種熱的傳播方式？`,choices:['傳導','對流','輻射'],check:x=>x===ans,a:ans,
+   steps:[ans==='傳導'?'熱經由物體直接接觸、粒子碰撞傳遞，物質本身沒有流動 → 傳導。':ans==='對流'?'液體或氣體受熱上升、冷的下降，靠流體本身流動 → 對流。':'熱以電磁波直接傳出，不需要介質 → 輻射。'],tip:'判斷順序：有沒有接觸（傳導）→ 是不是液體、氣體在流動（對流）→ 隔空、甚至隔著真空也能熱（輻射）。'}}
+  const c=ri(-2,10)*5,F=c*9/5+32;return{q:`${neg(c)} °C 等於多少 °F？`,ph:'只填數字',check:x=>Math.abs(pnum(x)-F)<1e-6,a:`${neg(F)} °F`,steps:[`°F = 9/5 × °C + 32`,`= 9/5 × ${P(c)} + 32 = ${neg(c*9/5)} + 32 = <span class="res">${neg(F)}</span> °F`],tip:'先乘 9/5 再加 32，順序不能顛倒。',apply:()=>{cc=c;updCF()}}}
+ if(lv===2){const t=ri(0,2);
+  if(t===0){let a,b,x,y,T;do{a=ri(1,6)*50;b=ri(1,6)*50;x=ri(50,95);y=ri(5,30);T=(a*x+b*y)/(a+b)}while(T!==Math.round(T));
+   return{q:`將 ${a} g、${x} °C 的熱水與 ${b} g、${y} °C 的冷水混合，若沒有熱量散失，末溫是幾 °C？`,ph:'只填數字',check:v=>Math.abs(pnum(v)-T)<1e-6,a:`${T} °C`,
+    steps:[`設末溫 T，熱水放熱 = 冷水吸熱：${a} × 1 × (${x} − T) = ${b} × 1 × (T − ${y})`,`${a*x} − ${a}T = ${b}T − ${b*y}`,`${a*x+b*y} = ${a+b}T → T = <span class="res">${T}</span> °C`],tip:'都是水時可以用「加權平均」：T = (m₁T₁ + m₂T₂) ÷ (m₁ + m₂)。末溫一定在兩個初溫之間。',apply:()=>{m1=Math.min(500,a);t1=Math.min(100,Math.max(40,x));m2=Math.min(500,b);t2=Math.min(35,y);updMx()}}}
+  if(t===1){const S=pick([0.09,0.11,0.21,0.5,0.25]),m=ri(1,5)*100,d=ri(2,10)*5,H=Math.round(m*S*d*100)/100;
+   return{q:`某金屬 ${m} g 吸收 ${H} cal 後，溫度上升 ${d} °C。這種金屬的比熱是多少 cal/(g‧°C)？`,ph:'例如 0.2',check:v=>Math.abs(pnum(v)-S)<.006,a:`${S}`,
+    steps:[`由 H = M × S × ΔT 得 S = H ÷ (M × ΔT)`,`S = ${H} ÷ (${m} × ${d}) = ${H} ÷ ${m*d} = <span class="res">${S}</span>`],tip:'比熱是物質的特性，和質量、吸收多少熱都無關，可以用來辨認物質。'}}
+  const F=ri(1,12)*9+32,c=(F-32)*5/9;return{q:`${F} °F 等於多少 °C？`,ph:'只填數字',check:v=>Math.abs(pnum(v)-c)<1e-6,a:`${c} °C`,steps:[`°C = (°F − 32) × 5/9`,`= (${F} − 32) × 5/9 = ${F-32} × 5/9 = <span class="res">${c}</span> °C`],tip:'先減 32 再乘 5/9。',apply:()=>{cc=Math.max(-20,Math.min(110,c));updCF()}}}
+ if(Math.random()<.55){let mm,S,Tm,mw,Tw,Tf;do{mm=ri(1,4)*100;S=pick([0.1,0.2,0.25,0.5]);Tm=ri(16,20)*5;mw=ri(2,10)*50;Tw=ri(10,30);Tf=(mw*Tw+mm*S*Tm)/(mw+mm*S)}while(Tf!==Math.round(Tf)||Tf<=Tw);
+  return{q:`把 ${mm} g、${Tm} °C 的金屬塊放進 ${mw} g、${Tw} °C 的水中，達到熱平衡時溫度為 ${Tf} °C。若熱量沒有散失，金屬的比熱是多少？`,ph:'例如 0.2',check:v=>Math.abs(pnum(v)-S)<.006,a:`${S} cal/(g‧°C)`,
+   steps:[`金屬放熱 = 水吸熱`,`金屬：${mm} × S × (${Tm} − ${Tf}) = ${mm*(Tm-Tf)} × S`,`水：${mw} × 1 × (${Tf} − ${Tw}) = ${mw*(Tf-Tw)} cal`,`${mm*(Tm-Tf)} × S = ${mw*(Tf-Tw)} → S = ${mw*(Tf-Tw)} ÷ ${mm*(Tm-Tf)} = <span class="res">${S}</span>`],tip:'熱平衡題先寫出「放熱 = 吸熱」，再分別算兩邊的溫度差。金屬降溫是 (初溫 − 末溫)，水升溫是 (末溫 − 初溫)。'}}
+ const r=pick([[10,20,0.5],[12,20,0.6],[10,25,0.4],[15,20,0.75],[8,10,0.8]]);
+ return{q:`用相同熱源分別加熱質量相同的水和某液體 5 分鐘，水升高 ${r[0]} °C、液體升高 ${r[1]} °C。這種液體的比熱是多少？`,ph:'例如 0.5',check:v=>Math.abs(pnum(v)-r[2])<.006,a:`${r[2]} cal/(g‧°C)`,
+  steps:['相同熱源、相同時間 → 兩者吸收的熱量 H 相同；質量 M 也相同。',`H = M × S × ΔT，所以 S × ΔT 相同：1 × ${r[0]} = S × ${r[1]}`,`S = ${r[0]} ÷ ${r[1]} = <span class="res">${r[2]}</span>`],tip:'「相同熱源加熱相同時間」是在告訴你吸收的熱量相同，這是讀圖題最常見的條件。'}}
+const P=v=>v<0?`(${neg(v)})`:`${v}`;
+Quiz($('quizH'),'隨機練習：溫度與熱',genH);
+/* ===== atoms ===== */
+const EL=[null,['H','氫','non','氣體',1,1,1,'氫氣是乾淨燃料，燃燒只產生水'],['He','氦','noble','氣體',4,18,1,'密度小又不可燃，用來灌氣球'],['Li','鋰','metal','固體',7,1,2,'鋰電池（手機、電動車）'],['Be','鈹','metal','固體',9,2,2,'質輕堅硬，用於航太合金'],['B','硼','semi','固體',11,13,2,'硼酸可做眼藥、殺蟲'],['C','碳','non','固體',12,14,2,'鑽石和石墨都是碳，結構不同'],['N','氮','non','氣體',14,15,2,'約占空氣體積 78%，常用來保存食品'],['O','氧','non','氣體',16,16,2,'約占空氣 21%，可以助燃'],['F','氟','non','氣體',19,17,2,'含氟牙膏可預防蛀牙'],['Ne','氖','noble','氣體',20,18,2,'霓虹燈的紅光'],['Na','鈉','metal','固體',23,1,3,'食鹽（氯化鈉）的成分之一，金屬鈉遇水劇烈反應'],['Mg','鎂','metal','固體',24,2,3,'燃燒發出強光，用於煙火'],['Al','鋁','metal','固體',27,13,3,'地殼中含量最多的金屬，做鋁罐、鋁箔'],['Si','矽','semi','固體',28,14,3,'電腦晶片、太陽能板'],['P','磷','non','固體',31,15,3,'火柴盒側面的紅磷'],['S','硫','non','固體',32,16,3,'黃色固體，常見於火山口'],['Cl','氯','non','氣體',35,17,3,'自來水消毒'],['Ar','氬','non','氣體',40,18,3,'填充在燈泡中，保護燈絲'],['K','鉀','metal','固體',39,1,4,'香蕉含鉀，植物需要的養分'],['Ca','鈣','metal','固體',40,2,4,'骨骼、牙齒、大理石都含鈣']];
+EL[18][2]='noble';
+const CAT={metal:'金屬',non:'非金屬',noble:'惰性氣體',semi:'類金屬'};
+let ap=6,an=6,ae=6;
+[['ap',v=>ap=v],['an',v=>an=v],['ae',v=>ae=v]].forEach(([id,f])=>$(id).addEventListener('input',e=>{f(+e.target.value);updAtom()}));
+$('neutral').onclick=()=>{ae=ap;updAtom()};$('common').onclick=()=>{an=EL[ap][4]-ap;updAtom()};
+const GROUPS=[1,2,13,14,15,16,17,18];
+let pt='<div class="gh">1</div><div class="gh">2</div><div class="gh">13</div><div class="gh">14</div><div class="gh">15</div><div class="gh">16</div><div class="gh">17</div><div class="gh">18</div>';
+for(let p=1;p<=4;p++)GROUPS.forEach(g=>{const z=EL.findIndex((e,i)=>e&&e[5]===g&&e[6]===p);pt+=z>0?`<button class="el ${EL[z][2]}" data-z="${z}" aria-label="${EL[z][1]} ${EL[z][0]}"><span class="z">${z}</span><span class="sy">${EL[z][0]}</span><span class="nm">${EL[z][1]}</span></button>`:'<div class="gap"></div>'});
+$('ptable').innerHTML=pt;
+$('ptable').querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>{ap=+b.dataset.z;ae=ap;an=EL[ap][4]-ap;updAtom()}));
+function sup(c){if(!c)return'';const a=Math.abs(c);return`<sup>${a>1?a:''}${c>0?'+':'−'}</sup>`}
+function updAtom(){[['ap',ap],['an',an],['ae',ae]].forEach(([id,v])=>{$(id).value=v;setRange($(id));$('v'+id).textContent=v});
+ const e=EL[ap],A=ap+an,ch=ap-ae;
+ $('astats').innerHTML=[['元素',`${e[1]} ${e[0]}`,1],['原子序',ap],['質量數',A],['電性',ch===0?'中性原子':`離子 ${e[0]}${sup(ch)}`]].map(([t,v,k])=>`<div class="stat${k?' key':''}"><b>${t}</b><span>${v}</span></div>`).join('');
+ $('asteps').innerHTML=[`<b>原子序 = 質子數</b> = ${ap} → 質子數決定元素種類，所以這是「${e[1]}」。改變中子或電子都不會變成別的元素。`,
+  `<b>質量數 = 質子數 + 中子數</b> = ${ap} + ${an} = <span class="res m">${A}</span>（電子很輕，不算進質量數）${an!==e[4]-ap?`；${e[1]}最常見的中子數是 ${e[4]-ap}`:''}`,
+  ch===0?`質子數 = 電子數 = ${ap}，正負電荷抵消，是<b>中性原子</b>。`:`質子 ${ap} 個（+${ap}）、電子 ${ae} 個（−${ae}），${ch>0?'少了':'多了'} ${Math.abs(ch)} 個電子，帶 <span class="res m">${ch>0?'+':'−'}${Math.abs(ch)}</span> 的電荷，寫成 ${e[0]}${sup(ch)}。`,
+  '質子帶正電、電子帶負電、中子不帶電；質子和中子在原子核裡，電子在核外運動。'].map(s=>`<li>${s}</li>`).join('');
+ $('ptable').querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('sel',+b.dataset.z===ap));
+ $('elcard').innerHTML=`<div class="cap">${e[6]} 週期・${e[5]} 族・${CAT[e[2]]}</div><div class="big">${e[0]}</div><h3 style="margin:0">${e[1]}　<span class="n" style="font-weight:500">原子序 ${ap}</span></h3><p style="margin:6px 0">常溫是${e[3]}。${e[7]}。</p><p class="cap" style="margin:0">同族的元素：${EL.map((x,i)=>x&&x[5]===e[5]&&i!==ap?`${x[1]}（${x[0]}）`:'').filter(Boolean).join('、')||'—'}，化學性質相似。</p>`;
+ drawAtom()}
+function drawAtom(){const s=$('atsvg'),W=s.clientWidth,H=s.clientHeight;if(!W||$('p-a').hidden)return;
+ const cx=W/2,cy=H/2+6,R=Math.min(W,H)/2-26;const shells=[2,8,8,8];const rr=[R*.38,R*.6,R*.8,R*.98];let g='';
+ let left=ae;const used=[];shells.forEach(c=>{const k=Math.min(c,left);used.push(k);left-=k});if(left>0)used[3]+=left;
+ used.forEach((k,i)=>{if(k||i===0)g+=`<circle cx="${cx}" cy="${cy}" r="${rr[i]}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="${k?'':'4 4'}"/>`;for(let j=0;j<k;j++){const a=-Math.PI/2+j*2*Math.PI/k+i*.3;g+=`<circle cx="${cx+rr[i]*Math.cos(a)}" cy="${cy+rr[i]*Math.sin(a)}" r="7" fill="var(--cold)"/><text x="${cx+rr[i]*Math.cos(a)}" y="${cy+rr[i]*Math.sin(a)+4}" text-anchor="middle" font-size="10" fill="#fff" stroke="none">−</text>`}});
+ const N=ap+an,nr=Math.max(10,Math.sqrt(N)*6.2);const parts=[];for(let i=0;i<N;i++)parts.push(i<ap?'p':'n');parts.sort((a,b)=>((a.charCodeAt(0)*7+parts.length)%3)-((b.charCodeAt(0)*5)%3));
+ let pi=0,ni=0;const seq=[];for(let i=0;i<N;i++)seq.push((i%2===0&&pi<ap)||ni>=an?(pi++,'p'):(ni++,'n'));
+ seq.forEach((t,i)=>{const a=i*2.39996,rad=nr*Math.sqrt((i+.5)/N)*.9;g+=`<circle cx="${cx+rad*Math.cos(a)}" cy="${cy+rad*Math.sin(a)}" r="6.5" fill="${t==='p'?'var(--hot)':'#9aa0a8'}" stroke="var(--paper)" stroke-width="1"/>`});
+ g+=`<text x="16" y="24" font-weight="800">${EL[ap][1]} ${EL[ap][0]}${ap!==ae?`（${ap>ae?'+':'−'}${Math.abs(ap-ae)}）`:''}</text>`;
+ g+=`<circle cx="22" cy="${H-62}" r="6.5" fill="var(--hot)"/><text x="34" y="${H-58}">質子 ${ap}（+）</text><circle cx="22" cy="${H-40}" r="6.5" fill="#9aa0a8"/><text x="34" y="${H-36}">中子 ${an}</text><circle cx="22" cy="${H-18}" r="6.5" fill="var(--cold)"/><text x="34" y="${H-14}">電子 ${ae}（−）</text>`;
+ s.innerHTML=g}
+const roAt=new ResizeObserver(drawAtom);roAt.observe($('atfig'));
+/* particle boxes */
+const COL={H:'#f2f2f2',O:'#e2321f',C:'#3a3a3a',He:'#a77be0',Ne:'#ff8a3d',N:'#3d7be0'};
+const MOL={He:[['He',0,0,9]],Ne:[['Ne',0,0,9]],O2:[['O',-6,0,8],['O',6,0,8]],H2:[['H',-5,0,6],['H',5,0,6]],N2:[['N',-6,0,8],['N',6,0,8]],H2O:[['O',0,0,9],['H',-9,6,6],['H',9,6,6]],CO2:[['C',0,0,8],['O',-13,0,8],['O',13,0,8]]};
+function seeded(n){let s=n*9301+49297;return()=>(s=(s*16807)%2147483647)/2147483647}
+function pbox(list,seed=1){const rnd=seeded(seed);const pos=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)pos.push([30+c*45+rnd()*10-5,30+r*45+rnd()*10-5]);
+ let g='';list.forEach((m,i)=>{const[x,y]=pos[i];const rot=rnd()*180;g+=`<g transform="translate(${x},${y}) rotate(${rot})">`+MOL[m].map(([el,dx,dy,r])=>`<circle cx="${dx}" cy="${dy}" r="${r}" fill="${COL[el]}" stroke="#555" stroke-width="1"/>`).join('')+'</g>'});
+ return`<svg viewBox="0 0 150 150" aria-hidden="true">${g}</svg>`}
+const BOXES=[['元素','單原子：氦 He',Array(7).fill('He')],['元素','雙原子分子：氧 O₂',Array(7).fill('O2')],['化合物','水 H₂O',Array(7).fill('H2O')],['混合物','氧 O₂ ＋ 水 H₂O',['O2','H2O','O2','H2O','O2','H2O','O2']]];
+$('pbox').innerHTML=BOXES.map(([k,t,l],i)=>`<figure>${pbox(l,i+3)}<figcaption>${k}<small>${t}</small></figcaption></figure>`).join('');
+/* atom quiz */
+const PBX=[[['He','He','He','He','He','He'],'元素','只有一種粒子，而且每個粒子只由一種原子（氦）組成。'],[['N2','N2','N2','N2','N2','N2'],'元素','只有一種粒子 N₂，雖然是兩個原子結合，但都是氮原子，所以是元素。'],[['O2','O2','O2','O2','O2'],'元素','只有一種粒子 O₂，由同一種原子組成。'],[['H2O','H2O','H2O','H2O','H2O','H2O'],'化合物','只有一種粒子 H₂O，由氫、氧兩種原子組成。'],[['CO2','CO2','CO2','CO2','CO2'],'化合物','只有一種粒子 CO₂，由碳、氧兩種原子組成。'],[['H2','O2','H2','O2','H2','H2'],'混合物','有 H₂ 和 O₂ 兩種粒子，雖然各自都是元素，混在一起就是混合物。'],[['He','Ne','He','Ne','He','Ne'],'混合物','有氦和氖兩種粒子，是混合物。'],[['CO2','H2O','CO2','H2O','CO2'],'混合物','有 CO₂ 和 H₂O 兩種粒子（兩種化合物），是混合物。'],[['N2','O2','N2','N2','O2','N2','N2'],'混合物','有 N₂ 和 O₂ 兩種粒子，就像空氣，是混合物。']];
+const IONS=[[11,1],[12,2],[13,3],[19,1],[20,2],[9,-1],[17,-1],[8,-2],[16,-2]];
+function genA(lv){
+ if(lv===1){const t=ri(0,2);
+  if(t===0){const z=ri(1,20),e=EL[z];const w=Math.random()<.5;return{q:`${e[1]}（${e[0]}）的原子序是 ${z}，它的中性原子有幾個${w?'電子':'質子'}？`,ph:'只填數字',check:x=>pnum(x)===z,a:`${z} 個`,
+   steps:[`原子序 = 質子數 = ${z}`,w?`中性原子的電子數 = 質子數 = <span class="res">${z}</span>`:`所以質子數 = <span class="res">${z}</span>`],tip:'原子序、質子數、（中性時的）電子數三個數字相同；中子數不一定相同。',apply:()=>{ap=z;ae=z;an=e[4]-z;updAtom()}}}
+  if(t===1){const z=ri(1,20),e=EL[z];const opts=[e[1]];while(opts.length<4){const o=EL[ri(1,20)][1];if(!opts.includes(o))opts.push(o)}opts.sort(()=>Math.random()-.5);
+   return{q:`元素符號「${e[0]}」代表哪一種元素？`,choices:opts,check:x=>x===e[1],a:`${e[1]}`,steps:[`${e[0]} 是 ${e[1]}，原子序 ${z}。`,'元素符號第一個字母大寫，第二個字母（如果有）小寫，例如 Na、Cl、Ca。'],tip:'容易搞混的：Na 鈉、Ne 氖、N 氮；Ca 鈣、C 碳、Cl 氯；Mg 鎂、Mn 錳。',apply:()=>{ap=z;ae=z;an=e[4]-z;updAtom()}}}
+  const[l,ans,why]=pick(PBX);return{q:'下圖框中的物質屬於哪一類？（每個圓是一個原子，顏色不同代表不同元素）',pic:pbox(l,ri(1,99)).replace('<svg','<svg class="qpic"'),choices:['元素','化合物','混合物'],check:x=>x===ans,a:ans,steps:['先看框裡有幾種粒子：一種是純物質，兩種以上是混合物。','純物質再看粒子由幾種原子組成：一種是元素，兩種以上是化合物。',why],tip:'O₂、N₂ 這種「兩個相同原子」的分子仍然是元素，不是化合物。'}}
+ if(lv===2){if(Math.random()<.5){const z=ri(2,20),e=EL[z],A=e[4];return{q:`某${e[1]}原子的質量數是 ${A}，它有幾個中子？（${e[1]}的原子序是 ${z}）`,ph:'只填數字',check:x=>pnum(x)===A-z,a:`${A-z} 個`,
+   steps:['質量數 = 質子數 + 中子數',`中子數 = 質量數 − 質子數 = ${A} − ${z} = <span class="res">${A-z}</span>`],tip:'質子數就是原子序，不用另外背。',apply:()=>{ap=z;ae=z;an=A-z;updAtom()}}}
+  const z=pick([3,4,9,11,12,17,19,20,2,10,8,16]),e=EL[z];const same=EL.map((x,i)=>x&&x[5]===e[5]&&i!==z?i:0).filter(Boolean);const ans=pick(same);
+  const opts=[EL[ans][1]];while(opts.length<4){const k=ri(1,20);if(EL[k][5]!==e[5]&&!opts.includes(EL[k][1]))opts.push(EL[k][1])}opts.sort(()=>Math.random()-.5);
+  return{q:`下列哪一種元素的化學性質和「${e[1]}（${e[0]}）」最相似？`,choices:opts,check:x=>x===EL[ans][1],a:EL[ans][1],steps:[`${e[1]}在第 ${e[5]} 族。`,`同一族的元素化學性質相似；選項中只有 ${EL[ans][1]}（${EL[ans][0]}）也在第 ${e[5]} 族。`],tip:'週期表「直行同族、性質相似」，「橫列同週期」性質會逐漸改變。',apply:()=>{ap=z;ae=z;an=e[4]-z;updAtom()}}}
+ if(Math.random()<.6){const[z,c]=pick(IONS),e=EL[z],ee=z-c;const ans=`${c>0?'+':'-'}${Math.abs(c)}`;
+  return{q:`某粒子有 ${z} 個質子、${ee} 個電子。它帶多少電荷？（例如 +1、−2）`,ph:'例如 +2',check:x=>{const t=x.replace(/\s/g,'').replace('−','-').replace('正','+').replace('負','-');const m=t.match(/^([+-])?(\d)([+-])?$/);if(!m)return false;const sg=m[1]||m[3]||'+';return Number(sg+m[2])===c},a:`${c>0?'+':'−'}${Math.abs(c)}（${e[0]}${sup(c)}）`,
+   steps:[`質子帶正電：+${z}；電子帶負電：−${ee}`,`總電荷 = ${z} − ${ee} = <span class="res">${c>0?'+':'−'}${Math.abs(c)}</span>`,`質子數 ${z} → 是${e[1]}，所以這個粒子是${e[1]}離子 ${e[0]}${sup(c)}。`],tip:`原子${c>0?'失去':'得到'}電子會變成${c>0?'正':'負'}離子；質子數不變，所以還是同一種元素。金屬容易失去電子，非金屬容易得到電子。`,apply:()=>{ap=z;ae=ee;an=e[4]-z;updAtom()}}}
+ const z=ri(3,18),e=EL[z];const items=[[`原子序 ${z}`,true],[`第 ${e[6]} 週期`,true],[`第 ${e[5]} 族`,true]];const wrongPeriod=e[6]===2?3:2;const wrong=[`第 ${wrongPeriod} 週期`,false];
+ const st=[...items.slice(0,2),wrong].sort(()=>Math.random()-.5);
+ return{q:`某元素的中性原子有 ${z} 個電子。在週期表 1–20 號的範圍內，它位於第幾週期、第幾族？（答案格式：週期,族）`,ph:'例如 3,16',check:x=>{const v=x.split(/[,，、\s]+/).map(pnum);return v.length===2&&v[0]===e[6]&&v[1]===e[5]},a:`第 ${e[6]} 週期、第 ${e[5]} 族（${e[1]} ${e[0]}）`,
+  steps:[`中性原子：電子數 = 質子數 = 原子序 = ${z}`,`原子序 ${z} 是${e[1]}（${e[0]}）。`,`1–2 號在第 1 週期，3–10 號在第 2 週期，11–18 號在第 3 週期，19–20 號在第 4 週期 → 第 <span class="res">${e[6]}</span> 週期`,`在該週期中的位置對到第 <span class="res">${e[5]}</span> 族。`],tip:'記住每一週期的起點：H(1)、Li(3)、Na(11)、K(19)，就能快速定位。',apply:()=>{ap=z;ae=z;an=e[4]-z;updAtom()}}}
+Quiz($('quizA'),'隨機練習：物質的基本結構',genA);
+/* start */
+updH();updMx();updCF();updAtom();let t0=0;try{t0=+(localStorage.getItem('st')||0)}catch(e){}show(t0===1?1:0);
+}
+</script>
+<!--MEMINJ--><style>.memm{margin-bottom:8px}
+.memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
+.chip.sm{min-height:32px;padding:3px 11px;font-size:13px}
+.mcard{display:flex;flex-direction:column;gap:8px;width:100%;min-height:200px;border:2px solid var(--line);border-radius:20px;background:var(--paper);padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s}
+.mcard:active{transform:scale(.98)}.mcard.flip{border-color:var(--C);background:color-mix(in srgb,var(--C) 6%,var(--paper))}
+.mtag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--A);margin-right:6px;display:inline-block}
+.t-w{background:var(--D)}.t-c{background:var(--B)}.t-j{background:var(--C)}.t-t{background:var(--R)}.t-f{background:var(--A)}
+.msub{font-size:12px;color:var(--soft);font-weight:700}
+.mf{font-size:21px;font-weight:800;line-height:1.5}.mb{font-size:17px;line-height:1.7;border-top:1.5px dashed var(--line);padding-top:10px}
+.mhint{color:var(--soft);font-size:13px;margin-top:auto}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbtn{border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:16px;cursor:pointer}
+.mbtn.show{grid-column:1/-1;background:var(--ink);color:var(--paper)}.mbtn.again{background:color-mix(in srgb,var(--B) 22%,var(--paper));color:var(--ink)}.mbtn.ok{background:var(--C);color:#fff}
+.clz2{padding-left:22px}.clz2 li{padding:9px 0;border-bottom:1px dashed var(--line)}.clz2 .f{font-weight:700;font-size:16px;line-height:1.9}.clz2 .mx{color:var(--soft);font-size:14px;margin-top:3px;line-height:1.9}
+.blk2{border:0;border-bottom:2.5px solid var(--A);background:color-mix(in srgb,var(--A) 12%,transparent);border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer;font:inherit;font-weight:800;color:var(--A)}
+.blk2 span{visibility:hidden}.blk2.rev span{visibility:visible}.blk2.rev{background:var(--hl);color:var(--ink);border-color:var(--B)}
+details.why2{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+details.why2 summary{font-weight:800;cursor:pointer;line-height:1.6;list-style:none}details.why2 summary::-webkit-details-marker{display:none}
+details.why2 summary::after{content:' ▾ 看解答';color:var(--A);font-size:13px}details.why2[open] summary::after{content:' ▴'}
+details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
+.mn{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.6}
+.msub{display:block}
+.mo{display:flex;flex-wrap:wrap;gap:6px}.mo i{font-style:normal;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--paper)}
+.mo i.ok{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 0 0 3px color-mix(in srgb,var(--C) 35%,transparent);animation:pop .35s}
+.mo i.dim{opacity:.45}
+.mb mark,.mcard.flip mark{background:var(--C);color:#fff;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 30%,transparent)}
+.pz{margin:34px -12px 0;padding:0 12px 22px;background:color-mix(in srgb,var(--C) 8%,var(--bg,var(--paper)));border-top:5px solid var(--C);border-radius:0 0 18px 18px}
+.pzb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;margin-bottom:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--C) 45%,transparent)}
+.pzt{background:var(--C);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
+.pzs{color:var(--soft);font-size:13px;font-weight:700}
+.pz h3{margin-top:12px}
+.hotag{display:inline-block;font-size:12px;font-weight:800;color:var(--A);border:1.5px solid var(--A);border-radius:999px;padding:1px 9px}
+.memwrap{margin-top:10px}
+.memwrap h3{font-size:19px;margin:0 0 4px}
+.memwrap .note{font-size:13px;color:var(--soft)}
+.memwrap .ib{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.memwrap .tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.memwrap .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.memwrap .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.memwrap .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.memwrap .pb{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;display:block}.memwrap .pb i{display:block;height:100%;background:var(--C);border-radius:3px}
+.memwrap .card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+.memwrap .res{text-align:center}.memwrap .big{font-size:40px;font-weight:800}
+.memwrap mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800}
+.memwrap{--A:light-dark(#2f6fde,#6ea0ff);--B:light-dark(#d97f06,#f3a541);--C:light-dark(#178a52,#4cc98a);--D:light-dark(#7c4ad6,#a98af0);--R:light-dark(#d23b4e,#ff7d8c);--hl:light-dark(#ffe15a,#7a6510);--line:light-dark(#e1ded6,#30343b);--soft:light-dark(#62666e,#a3a8b1);--grid:light-dark(#eeece6,#262a30)}</style><script>(()=>{const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const mk=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};function beep(){}
+/* ========== 記憶練習模組（翻卡自評、重點填空、為什麼卡） ========== */
+/* 需要外部提供：esc、mk、shuffle、beep（mk 支援 [[重點]]） */
+const MEM_T={k:'重點',w:'為什麼',c:'比較',j:'判斷',t:'年代',f:'公式'};
+const strip=s=>String(s).replace(/^小遊戲[：:]\s*/,'').replace(/^翻卡[：:]\s*/,'').replace(/^翻卡複習[：:]\s*/,'');
+function buildDeck(u){const d=[];const add=(f,b,t,sub,n,o,a)=>d.push({f,b,t,sub,n,o,a});
+ (u.cards||[]).forEach(([f,b,t])=>add(f,b,t||'w'));
+ (u.blocks||[]).forEach(bl=>{
+  if(bl.k==='cards')bl.items.forEach(([f,b])=>add(f,b,'k'));
+  if(bl.k==='sort'){const hq=strip(bl.h);bl.items.forEach(([w,ci,why])=>{const cat=bl.cats[ci];
+   const front=bl.ask?bl.ask(w):/[？?]$/.test(hq)?`「${w}」── ${hq}`:`「${w}」屬於哪一個？（${bl.cats.join('／')}）`;
+   const full=bl.full?bl.full(w,ci,cat):'';
+   if(full)add(front,full,'j',bl.note?strip(bl.note):'',`${cat}${why?'：'+why:''}`);else add(front,`[[${cat}]]${why?'　'+why:''}`,'j',bl.note?strip(bl.note):'')})}
+  if(bl.k==='tl')bl.items.forEach(([y,t,dd])=>add(`「${t}」是哪一年？`,`[[${y}]]　${dd||''}`,'t'));
+ });
+ (u.quiz||[]).forEach(([q,ch,ai,why])=>{if(/下列|何者|不包括|不是|錯誤|正確|Which/.test(q))return;const a=ch[ai];
+  if(q.includes('___'))add(q.replace('___','＿＿＿'),q.replace('___','[['+a+']]'),'k','選出正確的答案填入空格',why||'',ch,a);
+  else add(q,`[[${a}]]${why?'　'+why:''}`,'k')});
+ return d}
+function MEMORY(host,u,key){const deck=buildDeck(u);const SK='mem:'+key;let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}st.known=st.known||{};
+ const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};let mode=0;
+ const has=t=>deck.some(c=>c.t===t);
+ const modes=[['🃏 翻卡自評',1],['✍️ 重點填空',(u.must||[]).some(m=>/\[\[/.test(m[0]+(m[1]||'')))],['💡 想一想為什麼',has('w')||has('c')]].map((m,i)=>[...m,i]).filter(m=>m[1]);
+ host.innerHTML=`<div class="chips memm">${modes.map(([l,_,i])=>`<button class="chip${i===mode?' on':''}" data-m="${i}">${l}</button>`).join('')}</div><div class="memb"></div>`;
+ const body=host.querySelector('.memb');host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ const knownN=()=>deck.filter((c,i)=>st.known[i]).length;
+ /* ---- 翻卡 ---- */
+ let filt='all',queue=null,cur=null,flipped=false,round={ok:0,again:0};
+ const pool=()=>deck.map((c,i)=>i).filter(i=>filt==='all'||deck[i].t===filt||(filt==='w'&&deck[i].t==='c'));
+ const startQ=(onlyNew)=>{let p=pool();if(onlyNew){const left=p.filter(i=>!st.known[i]);if(left.length)p=left}queue=shuffle(p);round={ok:0,again:0};next()};
+ const next=()=>{cur=queue.shift();flipped=false;drawFlash()};
+ function drawFlash(){const types=[...new Set(deck.map(c=>c.t==='c'?'w':c.t))];const tot=deck.length,kn=knownN();
+  let h=`<div class="memtop"><div class="memprog"><span>已記住 <b>${kn}</b> / ${tot}</span><span class="pb"><i style="width:${tot?kn/tot*100:0}%"></i></span></div>
+  <div class="chips">${[['all','全部'],...types.map(t=>[t,MEM_T[t]])].map(([k,l])=>`<button class="chip sm${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>`;
+  if(cur===undefined){const all=pool().every(i=>st.known[i]);h+=`<div class="card res"><div class="big">${all?'🎉':'👍'}</div><p>${all?'這一組全部記住了！隔幾天再來複習一次，記得更牢。':`這一輪看完了：記住 ${round.ok} 張，要再看的 ${round.again} 次。`}</p><div class="tools" style="justify-content:center"><button class="ib" data-q="new">只練還沒記住的</button><button class="ib" data-q="all">全部重來</button><button class="ib" data-q="reset">清除記錄</button></div></div>`}
+  else{const c=deck[cur];h+=`<button class="mcard${flipped?' flip':''}" data-flip><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${c.sub?`<span class="msub">${esc(c.sub)}</span>`:''}<span class="mf">${mk(c.f)}</span>${c.o?`<span class="mo">${c.o.map(x=>`<i class="${flipped&&x===c.a?'ok':flipped?'dim':''}">${flipped&&x===c.a?'✓ ':''}${esc(x)}</i>`).join('')}</span>`:''}${flipped?`<span class="mb">${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</span>`:'<span class="mhint">先在心裡想答案，再點卡片翻面</span>'}</button>
+   <div class="mbtns">${flipped?`<button class="mbtn again" data-r="0">😅 再看一次</button><button class="mbtn ok" data-r="1">✅ 記住了</button>`:`<button class="mbtn show" data-flip>翻面看答案</button>`}</div><p class="note" style="text-align:center">這一輪還剩 ${queue.length+1} 張・按「再看一次」的卡等一下會再出現</p>`}
+  body.innerHTML=h;
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;startQ(true)});
+  body.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{if(!flipped){flipped=true;drawFlash()}});
+  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';if(ok){st.known[cur]=1;round.ok++;beep(true)}else{delete st.known[cur];round.again++;queue.splice(Math.min(3,queue.length),0,cur)}save();next()});
+  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='reset'){st.known={};save()}startQ(q==='new')})}
+ /* ---- 填空 ---- */
+ function drawCloze(){let k=0;const blank=s=>mk(s).replace(/<mark>(.*?)<\/mark>/g,(_,x)=>`<button class="blk2" data-b="${k++}"><span>${x}</span></button>`);
+  body.innerHTML=`<div class="tools"><button class="ib" data-all="1">全部揭曉</button><button class="ib" data-all="0">全部遮住</button><button class="ib" data-all="h">隨機遮一半</button></div><p class="note">先說出空格裡的內容，再點一下確認。</p><ol class="clz2">${u.must.map(([a,b])=>`<li><div class="f">${blank(a)}</div>${b?`<div class="mx">${blank(b)}</div>`:''}</li>`).join('')}</ol>`;
+  const bs=[...body.querySelectorAll('.blk2')];bs.forEach(x=>x.onclick=()=>x.classList.toggle('rev'));
+  body.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const v=b.dataset.all;bs.forEach(x=>x.classList.toggle('rev',v==='1'||(v==='h'&&Math.random()<.5)))})}
+ /* ---- 為什麼 ---- */
+ function drawWhy(){const list=deck.filter(c=>c.t==='w'||c.t==='c');
+  body.innerHTML=`<p class="note">每一題先自己想、說說看，再打開解答比對。</p>${list.map(c=>`<details class="why2"><summary><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${mk(c.f)}</summary><div>${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</div></details>`).join('')}`}
+ function draw(){[drawFlash,drawCloze,drawWhy][mode]()}
+ queue=shuffle(pool().filter(i=>!st.known[i]));if(!queue.length)queue=shuffle(pool());cur=queue.shift();draw()}
+
+function PZ(inner,sub){return`<div class="pz"><div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">${sub||'講義內容到這裡結束，下面是練習'}</span></div>${inner}</div>`}
+
+const OLD={
+sci:{hide:['quizA','quizH'],panels:{
+'p-h':{must:[['熱量 H = [[M × S × ΔT]]','M 質量（g）、S 比熱（cal/g·°C）、ΔT 溫度變化'],['水的比熱 = [[1 cal/g·°C]]','比熱越大，溫度越不容易改變'],['熱平衡：高溫放出的熱 = [[低溫吸收的熱]]','最後溫度相同'],['熱的傳播：[[傳導]]（固體）、[[對流]]（液體氣體）、[[輻射]]（不需介質）',''],['華氏 = [[攝氏 × 9/5 + 32]]','水的冰點 0 °C = 32 °F，沸點 100 °C = 212 °F']],
+ cards:[['熱量公式？','[[H = M × S × ΔT]]','f'],['溫度和熱量有什麼不同？','溫度是冷熱的[[程度]]；熱量是傳遞的[[能量]]。一大鍋溫水的熱量可能比一小杯熱水多。','c'],['為什麼海邊白天吹海風？','水的比熱大，白天陸地升溫快、空氣上升，海上較冷的空氣[[流向陸地]]。','w'],['為什麼用水當汽車冷卻液？','水的[[比熱大]]，吸收很多熱溫度也不會升太快。','w'],['熱平衡時，熱量怎麼流？','由[[高溫]]流向低溫，直到兩邊溫度相同。','k'],['冷氣裝在高處、暖氣放在低處，原因？','利用[[對流]]：冷空氣下沉、熱空氣上升。','w'],['太陽的熱怎麼傳到地球？','[[輻射]]，不需要介質，可以穿過太空真空。','w'],['為什麼鍋子的把手用木頭或塑膠？','它們是[[熱的不良導體]]，不容易燙手。','w'],['保溫瓶怎麼同時防止三種傳熱？','真空層防傳導和對流，鍍銀內壁[[反射]]輻射。','w'],['37 °C 等於多少 °F？','37 × 9/5 + 32 = [[98.6 °F]]','f'],['同質量的水和沙，吸收相同熱量，誰升溫快？','[[沙]]，因為沙的比熱比水小。','c']]},
+'p-a':{must:[['原子由[[原子核]]（質子 + 中子）和核外[[電子]]組成',''],['原子序 = [[質子數]] = 電子數（中性原子）',''],['質量數 = [[質子數 + 中子數]]','電子質量很小，可忽略'],['元素：[[只含一種原子]]；化合物：兩種以上元素以固定比例結合',''],['週期表：同一族（直行）[[化學性質相似]]；同一週期（橫列）電子層數相同','']],
+ cards:[['質子、中子、電子的帶電？','質子[[正電]]、中子[[不帶電]]、電子[[負電]]。','k'],['原子為什麼是電中性？','質子數 = [[電子數]]，正負電量抵消。','w'],['原子序由什麼決定？','[[質子數]]。質子數不同就是不同元素。','k'],['質量數怎麼算？','[[質子數 + 中子數]]','f'],['為什麼原子的質量幾乎集中在原子核？','電子的質量只有質子的約 [[1/1840]]，非常小。','w'],['元素和化合物怎麼分？','元素只含[[一種原子]]（O₂、Fe）；化合物由兩種以上元素組成（H₂O、CO₂）。','c'],['化合物和混合物怎麼分？','化合物組成[[固定]]、要用化學方法分解；混合物組成不固定、可以用物理方法分離。','c'],['週期表同一族的元素有什麼共同點？','最外層電子數相同，[[化學性質相似]]。','k'],['惰性氣體（第 18 族）為什麼不容易反應？','最外層電子[[已經填滿]]，結構穩定。','w'],['氧原子（原子序 8、質量數 16）有幾個中子？','16 − 8 = [[8]] 個','f'],['1～20 號元素的前五個？','[[H、He、Li、Be、B]]（氫、氦、鋰、鈹、硼）','k']]}}},
+hist:{hide:['quizA','quizB','quizC','sortA','sortB','sortC'],panels:{
+'p0':{must:[['周朝：[[封建]]（分封諸侯）＋[[宗法]]（嫡長子繼承）',''],['秦朝：皇帝制、[[郡縣制]]（中央派官治理）；統一文字、度量衡、貨幣',''],['漢朝：郡國並行 → 漢武帝[[推恩令]]削弱諸侯；選才用[[察舉]]',''],['魏晉南北朝：[[九品官人法]] → 門第社會；北魏孝文帝[[漢化]]','民族融合'],['隋唐：[[科舉]]考試選才；唐朝文化開放，形成[[東亞文化圈]]','']],
+ cards:[['封建和郡縣最大的差別？','封建：土地和權力[[分給諸侯]]世襲；郡縣：中央[[派官]]治理，官員不世襲。','c'],['秦朝為什麼要統一文字和度量衡？','方便[[中央統治]]、政令推行和各地交流貿易。','w'],['漢武帝的推恩令怎麼削弱諸侯？','讓諸侯把封地[[分給所有兒子]]，封國越分越小，無力對抗中央。','w'],['察舉、九品官人法、科舉怎麼選人？','察舉：地方[[推薦]]；九品官人法：[[品評]]人才（後被門第壟斷）；科舉：[[考試]]。','c'],['為什麼科舉比九品官人法公平？','以[[考試成績]]選才，平民也有機會做官，打破門第壟斷。','w'],['北魏孝文帝漢化做了什麼？','遷都洛陽、改漢姓、穿漢服、說漢語、與漢人通婚，促進[[民族融合]]。','k'],['絲路是哪個朝代開通的？','[[漢朝]]（張騫出使西域）。','k'],['東亞文化圈的共同元素？','[[漢字、儒學、佛教、律令制度]]','k'],['唐朝為什麼被稱為文化開放？','胡漢交流頻繁，外國人可以在唐朝[[做官、經商、留學]]。','w']]},
+'p1':{must:[['宋代都市：[[坊市制度]]被打破，可以隨處開店、有夜市',''],['經濟重心南移：[[永嘉之禍]]、[[安史之亂]]、[[靖康之難]]三波北人南遷','南宋時經濟重心完全移到南方'],['宋代經濟：發行紙幣[[交子]]；海外貿易發達，設[[市舶司]]',''],['多國並立：宋與[[遼、西夏、金]]並存','宋以歲幣換取和平'],['元朝：統治者為蒙古人，將人民分為[[四等]]；地方設[[行省]]','']],
+ cards:[['唐和宋的城市差在哪？','唐：[[坊市分開]]、夜晚宵禁；宋：坊市界線打破，商店到處開、有夜市。','c'],['經濟重心為什麼南移？','北方戰亂，人口大量南遷，帶去[[勞力與技術]]，開發南方。','w'],['三波北人南遷是哪三次？','[[永嘉之禍]]（西晉）、[[安史之亂]]（唐）、[[靖康之難]]（北宋）。','k'],['世界最早的紙幣？','北宋的[[交子]]（四川）。','k'],['宋朝為什麼要給遼、西夏歲幣？','軍事較弱，用[[錢財換取和平]]。','w'],['元朝的四等人制？','蒙古人、色目人、漢人、南人，[[民族不平等]]。','k'],['行省制度影響到今天的什麼？','中國的「[[省]]」就是從元朝行省而來。','w'],['宋代海外貿易為什麼興盛？','經濟重心南移、造船和[[指南針]]技術進步，設市舶司管理。','w']]},
+'p2':{must:[['明太祖[[廢宰相]]，皇帝直接管六部；清朝設[[軍機處]]','皇權越來越集中'],['朝貢體系：以[[中國皇帝]]為中心，各國朝貢、中國冊封賞賜',''],['明朝鄭和[[下西洋]]；但長期實施[[海禁]]',''],['明末清初傳教士[[利瑪竇]]等傳入西方科學','中西交流'],['晚清：鴉片戰爭→[[南京條約]]（五口通商、割香港）；英法聯軍；[[自強運動]]','']],
+ cards:[['明太祖為什麼廢宰相？','怕宰相權力太大威脅皇帝，[[集中皇權]]。','w'],['軍機處的特色？','由皇帝親信組成，[[直接聽命皇帝]]、處理機密，皇權達到頂點。','k'],['朝貢體系是怎麼運作的？','外國派使節[[朝貢]]，中國皇帝[[冊封]]並給予更多賞賜，建立以中國為中心的天下秩序。','w'],['鄭和下西洋的目的？','宣揚國威、建立[[朝貢關係]]（不是為了殖民或貿易擴張）。','w'],['南京條約的內容？','[[五口通商]]、割讓香港、賠款、協定關稅。','k'],['自強運動的口號？為什麼失敗？','「[[中學為體，西學為用]]」；只學技術不改制度，甲午戰敗證明不足。','w'],['利瑪竇帶來了什麼？','西方的[[天文、數學、地理]]知識（如世界地圖）。','k'],['海禁政策的影響？','限制民間海外貿易，[[走私與海盜]]問題變多，也錯失海上發展機會。','w']]}}},
+eng:{hide:['quizG','quizT','quizV','sortG'],panels:{
+'p0':{must:[['want / hope / plan / decide / need + [[to V]]',''],['enjoy / finish / mind / practice / keep + [[V-ing]]',''],['助動詞（can / will / must / should）+ [[原形]]',''],['使役 make / let / have + 受詞 + [[原形]]',''],['介系詞後面 + [[V-ing]]','I\'m good at swimming.']],
+ cards:[['want 後面接什麼？','[[to V]]：I want to go.','k'],['enjoy 後面接什麼？','[[V-ing]]：I enjoy reading.','k'],['can 後面接什麼？','[[原形]]：She can swim.','k'],['Let me ___ (help) you.','[[help]]（let + 受詞 + 原形）','k'],['Thank you for ___ (come).','[[coming]]（介系詞 for + V-ing）','k'],['to V 和 V-ing 的大方向？','to V 多半是[[還沒做、要去做]]；V-ing 多半是[[正在做、已經做、習慣]]。','w'],['stop to talk 和 stop talking？','stop to talk：停下來[[去說話]]；stop talking：[[不再說話]]。','c'],['like / love / start 後面接什麼？','[[to V 或 V-ing 都可以]]，意思差不多。','k']]},
+'p1':{must:[['現在簡單式：主詞 + [[V / V(s)]]，表示習慣、事實',''],['現在進行式：[[be + V-ing]]，表示正在進行',''],['過去簡單式：[[V-ed]] / 不規則過去式',''],['未來式：[[will + 原形]] / be going to + 原形',''],['現在完成式：[[have / has + p.p.]]','']],
+ cards:[['every day 用什麼時態？','[[現在簡單式]]','k'],['now / Look! 用什麼時態？','[[現在進行式]]','k'],['yesterday / ago 用什麼時態？','[[過去簡單式]]','k'],['tomorrow / next week 用什麼時態？','[[未來式]]','k'],['since / for / already / yet 常用什麼時態？','[[現在完成式]]','k'],['過去進行式什麼時候用？','過去某個時間點[[正在]]做的事：I was sleeping at ten last night.','k'],['判斷時態的第一步？','先看句子裡的[[時間線索]]（yesterday、now、tomorrow…）。','w'],['過去式和現在完成式差在哪？','過去式只說那時候；完成式和[[現在]]有關。','c']]},
+'p2':{must:[['第三人稱單數：一般 + s；s, x, sh, ch, o + [[es]]；子音 + y → [[ies]]',''],['V-ing：不發音 e 去 e；[[短母音 + 單子音]]重複字尾；ie → ying',''],['規則過去式：+ ed；e 結尾 + d；子音 + y → ied；短母音 + 單子音重複字尾','']],
+ cards:[['watch 的第三人稱單數？','[[watches]]（ch 結尾加 es）','k'],['study 的第三人稱單數？過去式？','[[studies]]／[[studied]]','k'],['make 的 V-ing？','[[making]]（去 e）','k'],['run 的 V-ing？','[[running]]（短母音 + 單子音，重複 n）','k'],['lie 的 V-ing？','[[lying]]（ie → y）','k'],['stop 的過去式？','[[stopped]]','k'],['visit 為什麼是 visited 不是 visitted？','重音在[[第一音節]]（VIS-it），最後音節不重讀就不重複字尾。','w'],['go / eat / see 的過去式？','[[went / ate / saw]]','k'],['不規則動詞的四種類型？','AAA 三態同形（cut）；ABB 過去式＝過去分詞（buy-bought-bought）；ABA（come-came-come）；ABC 全不同（go-went-gone）。','k']]}}},
+math:{hide:[],panels:{
+'p-q':{must:[['一元二次方程式標準式：[[ax² + bx + c = 0]]（a ≠ 0）',''],['解法：[[因式分解法]]、[[配方法]]、[[公式解]]',''],['公式解：x = [[(−b ± √(b² − 4ac)) ÷ 2a]]',''],['判別式 D = b² − 4ac：D > 0 [[兩相異根]]；D = 0 [[重根]]；D < 0 [[無解]]','']],
+ cards:[['公式解？','[[x = (−b ± √(b² − 4ac)) ÷ 2a]]','f'],['判別式是什麼？用來做什麼？','D = [[b² − 4ac]]，判斷有幾個解。','f'],['D > 0、D = 0、D < 0 分別是？','兩相異實根、[[重根]]、[[沒有實數解]]。','k'],['因式分解法的原理？','若 AB = 0，則 [[A = 0 或 B = 0]]。','w'],['配方法的關鍵步驟？','把 x² + bx 加上 [[(b/2)²]]，湊成完全平方。','f'],['x² = 9 的解？','[[x = ±3]]（別忘了負的）','w'],['什麼時候用哪種解法？','能分解就用[[因式分解]]（最快）；不好分解再用公式解。','w'],['x² − 5x + 6 = 0 的解？','(x − 2)(x − 3) = 0 → [[x = 2 或 3]]','f']]},
+'p-s':{must:[['平均數 = [[資料總和 ÷ 資料個數]]',''],['中位數：資料排序後[[最中間]]的數（偶數個取中間兩數平均）',''],['眾數：出現[[次數最多]]的數',''],['全距 = [[最大值 − 最小值]]；四分位距 = Q₃ − Q₁','']],
+ cards:[['平均數、中位數、眾數哪個容易受極端值影響？','[[平均數]]','c'],['為什麼薪水常看中位數？','少數高薪會把平均數拉高，[[中位數]]比較能代表一般人。','w'],['中位數怎麼找？','先[[排序]]，奇數個取正中間；偶數個取中間兩數的平均。','k'],['全距的意義？','資料的[[分散程度]]：最大值 − 最小值。','k'],['四分位距是什麼？','[[Q₃ − Q₁]]，中間 50% 資料的範圍，不受極端值影響。','f'],['長條圖、折線圖、圓形圖各適合什麼？','長條：比較[[多少]]；折線：看[[變化趨勢]]；圓形：看[[比例]]。','c'],['累積次數分配表怎麼看中位數？','找累積次數達到[[一半]]的那一組。','k']]}}}};
+
+const C=OLD['sci'];C.hide.forEach(id=>{const e=document.getElementById(id);if(!e)return;let box=e.closest('.sec');if(!box||box.matches('[role=tabpanel]'))box=e;box.style.display='none'});
+Object.entries(C.panels).forEach(([pid,d])=>{const p=document.getElementById(pid);if(!p)return;const s=document.createElement('section');s.className='memwrap';s.innerHTML=PZ('<div class="qslot"></div><h3>🧠 記憶練習</h3><p class="note">翻卡自評、重點填空、想一想為什麼，把這個單元的重點記起來。</p><div class="mh2"></div>');p.querySelectorAll('.box.quiz').forEach(q=>{const h=document.createElement('h3');h.textContent='🔢 計算練習';s.querySelector('.qslot').append(h,q)});p.appendChild(s);MEMORY(s.querySelector('.mh2'),{must:d.must,cards:d.cards,blocks:[],quiz:[]},'old-sci:'+pid)});})();</script><!--/MEMINJ--><script>(function(){var t=document.querySelectorAll("[role=tab]")[1];if(t)t.click();})()</script></body>
+</html>
