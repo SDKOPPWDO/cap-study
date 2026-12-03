@@ -48,9 +48,12 @@ handouts.sort((a, b) => a.subject.localeCompare(b.subject) || GRADES.indexOf(a.g
 /* ---------- 練習 ---------- */
 function parseTxt(text, file) {
   const lines = text.replace(/^﻿/, '').split(/\r?\n/);
-  const set = { title: '', description: '', feedback: 'end', topics: {}, questions: [] };
+  const set = { title: '', description: '', feedback: 'end', topics: {}, questions: [], handoutName: '' };
+  let sec = '', secLv = 0;
   let q = null, field = null; const errs = [];
-  const KEY = /^(標題|說明|回饋|答案|解析|單元|難度|提示)\s*[：:]\s*(.*)$/;
+  const KEY = /^(標題|說明|回饋|講義|答案|解析|單元|難度|提示)\s*[：:]\s*(.*)$/;
+  const SEC = /^(?:【\s*([^】]+?)\s*】|#+\s*(.+))$/;
+  const SECLV = t => /基礎|基本|簡單/.test(t) ? 1 : /進階|中等|普通/.test(t) ? 2 : /困難|挑戰|難/.test(t) ? 3 : 0;
   const finish = () => {
     if (!q) return;
     let bad = false;
@@ -66,19 +69,21 @@ function parseTxt(text, file) {
     q.topic = q.topic || set.title || '綜合';
     if (q.topic && !set.topics[q.topic]) set.topics[q.topic] = {};
     if (q.tip && q.topic) set.topics[q.topic].tip = q.tip;
-    delete q.tip; delete q._n; set.questions.push(q); q = null;
+    q._sec = sec; delete q.tip; delete q._n; set.questions.push(q); q = null;
   };
   for (const raw of lines) {
     const line = raw.trim();
     if (!line) { field = null; continue; }
+    const sm = line.match(SEC);
+    if (sm) { finish(); sec = (sm[1] || sm[2]).trim(); secLv = SECLV(sec); field = null; continue; }
     const km = line.match(KEY);
     const qm = line.match(/^(\d+)\s*[.、．)）]\s*(.+)$/);
     const om = q && line.match(/^[(（]?([A-Ha-h])[)）.、．]\s*(.+)$/);
-    if (qm && !(q && field === 'q' && false)) { finish(); q = { _n: +qm[1], q: esc(qm[2]), options: [], answer: [], explain: '', topic: '', level: 1 }; field = 'q'; continue; }
+    if (qm && !(q && field === 'q' && false)) { finish(); q = { _n: +qm[1], q: esc(qm[2]), options: [], answer: [], explain: '', topic: '', level: secLv || 1 }; field = 'q'; continue; }
     if (km) {
       const [, k, v] = km;
-      if (!q) { if (k === '標題') set.title = v; else if (k === '說明') set.description = v; else if (k === '回饋') set.feedback = /立即|每題/.test(v) ? 'each' : 'end'; continue; }
-      if (k === '答案') q.answer = v.split(/[／/｜|,，、]/).map(s => s.trim()).filter(Boolean);
+      if (!q) { if (k === '標題') set.title = v; else if (k === '說明') set.description = v; else if (k === '回饋') set.feedback = /立即|每題/.test(v) ? 'each' : 'end'; else if (k === '講義') set.handoutName = v.trim(); continue; }
+      if (k === '答案') q.answer = v.split(/[／｜|，、]/).map(s => s.trim()).filter(Boolean);
       else if (k === '解析') { q.explain = esc(v); field = 'explain'; }
       else if (k === '單元') q.topic = v;
       else if (k === '難度') q.level = Math.min(3, Math.max(1, parseInt(v) || 1));
@@ -98,6 +103,7 @@ function parseTxt(text, file) {
   return set;
 }
 const sets = [];
+const SECLVG = t => /基礎|基本|簡單/.test(t) ? 1 : /進階|中等|普通/.test(t) ? 2 : /困難|挑戰|難/.test(t) ? 3 : 0;
 for (const f of listFiles('練習')) {
   const ext = path.extname(f).toLowerCase();
   if (!['.txt', '.json'].includes(ext)) { warnings.push(`練習/${f}：不支援的檔案類型（可以用 .txt 或 .json）`); continue; }
@@ -109,6 +115,26 @@ for (const f of listFiles('練習')) {
   else s = parseTxt(text, f);
   if (!s.questions || !s.questions.length) continue;
   Object.assign(s, { id: idOf('p', f), subject: n.subjectName, grade: n.grade, title: s.title || n.title, published: true, fromFile: true, file: '練習/' + f, order: n.order });
+  // 對應講義：檔頭「講義：」優先，否則用標題開頭比對同科同學期的講義
+  const same = handouts.filter(h => h.subject === n.subject);
+  let h = null;
+  if (s.handoutName) { h = same.find(x => x.title === s.handoutName) || same.find(x => x.title.includes(s.handoutName) || s.handoutName.includes(x.title));
+    if (!h) warnings.push(`練習/${f}：找不到講義「${s.handoutName}」，這份練習會放在${n.subjectName}${n.grade}底下`); }
+  if (!h) h = same.filter(x => x.grades.includes(n.grade) && s.title.startsWith(x.title)).sort((a, b) => b.title.length - a.title.length)[0] || null;
+  if (h) s.handout = h.id;
+  delete s.handoutName;
+  // 分段（【基礎】【進階】【困難】）：每段是一份小練習，學生可以自己選先做哪段
+  const secs = [...new Set(s.questions.map(q => q._sec))];
+  if (secs.length > 1 || secs[0]) {
+    secs.forEach((name, k) => {
+      const qs = s.questions.filter(q => q._sec === name).map(q => { const c = { ...q }; delete c._sec; return c; });
+      const lv = SECLVG(name);
+      sets.push({ ...s, id: s.id + '-' + (k + 1), title: s.title + '・' + (name || '其他'), group: s.id, groupTitle: s.title, part: name || '其他', partNo: k + 1, partLevel: lv, questions: qs, count: qs.length,
+        description: `${name || '其他'} ${qs.length} 題`, topics: Object.fromEntries(Object.entries(s.topics).filter(([t]) => qs.some(q => q.topic === t))) });
+    });
+    continue;
+  }
+  s.questions.forEach(q => delete q._sec);
   s.count = s.questions.length;
   s.description = s.description || `共 ${s.count} 題`;
   sets.push(s);
