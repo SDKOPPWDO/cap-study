@@ -392,6 +392,17 @@ html{-webkit-tap-highlight-color:transparent}
 @media(min-width:1000px){.inst{left:auto;right:20px;bottom:20px;max-width:420px}}
 @media(display-mode:standalone){.foot{padding-bottom:calc(90px + env(safe-area-inset-bottom))}}
 
+/* 分段試卷方格 */
+.gset h3{margin:6px 0 2px}.gset .meta{color:var(--soft);font-size:14px}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;margin-top:12px;max-width:560px}
+.ptile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:1/1;max-height:140px;border-radius:16px;border:2px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s}
+.ptile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.ptile b{font-size:20px}.ptile .pn{font-size:13px;color:var(--soft)}.ptile .ps{font-size:13px}
+.ptile.lv1{border-color:#86c99a;background:#f1faf3}.ptile.lv1>b{color:#1f7a3a}
+.ptile.lv2{border-color:#f0c36b;background:#fff8e8}.ptile.lv2>b{color:#a06200}
+.ptile.lv3{border-color:#ee8f8f;background:#fdf0f0}.ptile.lv3>b{color:#b42323}
+.gset.compact{padding:12px 14px;margin-bottom:10px}.gset.compact h3{font-size:16px;margin:0}.gset.compact .ptiles{grid-template-columns:repeat(3,1fr);gap:8px}.gset.compact .ptile{aspect-ratio:auto;padding:10px 4px}.gset.compact .ptile b{font-size:16px}
+
 </style>
 <script src="config.js"></script>
 <script>if(window.SITE_CONFIG&&SITE_CONFIG.firebase&&SITE_CONFIG.firebase.apiKey){document.write('<script src="firebase.js"><\/script>');document.title=SITE_CONFIG.siteName||document.title}</script>
@@ -403,7 +414,7 @@ html{-webkit-tap-highlight-color:transparent}
 <button class="who" id="who"></button>
 </div></header>
 <main id="main"></main>
-<div class="foot"><span style="margin-right:14px;letter-spacing:.12em">鍾少華製作</span><a href="#/admin">老師後台</a></div>
+<div class="foot"><span style="letter-spacing:.12em">鍾少華製作</span></div>
 <nav class="tabbar" id="tabbar" hidden><a href="#/" data-r="home"><i>🏠</i>首頁</a><a href="#/handout" data-r="handout"><i>📖</i>講義</a><a href="#/practice" data-r="practice"><i>✏️</i>練習</a><a href="#/record" data-r="record"><i>📊</i>紀錄</a></nav>
 <div id="reader" class="reader" hidden><div class="rhead" id="rhead"></div><div class="rbody"><iframe class="rframe" id="rframe" title="講義"></iframe><div class="rdoc" id="rdoc" hidden></div><aside class="rside" id="rside"></aside><button class="pfab" id="pfab" hidden>✏️ 練習</button></div><div class="scrim" id="scrim"></div></div>
 <script>
@@ -511,7 +522,7 @@ let BUILTIN=[];/* 由 content.json 載入（GitHub 的「講義」資料夾） *
 let FILESETS={},FILESETMETA=[],CONTENT_WARN=[],CONTENT_TIME='';
 async function loadContent(){try{const r=await fetch('content.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const c=await r.json();
  BUILTIN=(c.handouts||[]).map(h=>({...h,path:h.file}));FILESETS={};(c.sets||[]).forEach(s=>FILESETS[s.id]=s);
- FILESETMETA=(c.sets||[]).map(s=>({id:s.id,subject:s.subject,grade:s.grade,title:s.title,count:s.count,description:s.description,date:s.date||'',published:true,fromFile:true,file:s.file}));
+ FILESETMETA=(c.sets||[]).map(s=>({id:s.id,subject:s.subject,grade:s.grade,title:s.title,count:s.count,description:s.description,date:s.date||'',published:true,fromFile:true,file:s.file,handout:s.handout||'',group:s.group||'',groupTitle:s.groupTitle||'',part:s.part||'',partLevel:s.partLevel||0}));
  CONTENT_WARN=c.warnings||[];CONTENT_TIME=c.generated||''}catch(e){console.warn('content.json',e)}}
 async function getSetAny(id){if(FILESETS[id])return JSON.parse(JSON.stringify(FILESETS[id]));return STORE.getSet(id)}
 
@@ -575,7 +586,7 @@ async function patchMe(changes){if(!ME)return;changes.forEach(([p,v])=>applyPatc
 let CTX=null;let lastAct=Date.now();const bump=()=>{lastAct=Date.now()};
 ['pointerdown','keydown','scroll','touchstart','wheel'].forEach(e=>addEventListener(e,bump,{passive:true,capture:true}));
 let pend={};const TICK=10;
-setInterval(()=>{if(!ME||document.body.classList.contains('adminmode')||document.visibilityState!=='visible'||Date.now()-lastAct>180000)return;const s=CTX?CTX.subj:'_',k=CTX&&CTX.kind==='practice'?'p':'r';const d=today();
+setInterval(()=>{if(!ME||document.body.classList.contains('adminmode')||document.visibilityState!=='visible'||Date.now()-lastAct>300000)return;const s=CTX?CTX.subj:'_',k=CTX&&CTX.kind==='practice'?'p':'r';const d=today();
  pend[d]=pend[d]||{};pend[d][s]=pend[d][s]||{r:0,p:0};pend[d][s][k]+=TICK;applyPatch(ME,['daily',d,s,k],{__inc:TICK})},TICK*1000);
 async function flushTime(){const P=pend;pend={};const ch=[];Object.entries(P).forEach(([d,o])=>Object.entries(o).forEach(([s,v])=>['r','p'].forEach(k=>{if(v[k])ch.push([['daily',d,s,k],{__inc:v[k]}])})));
  if(ch.length&&STORE&&STORE.sid){try{await STORE.patchMe(ch)}catch(e){Object.entries(P).forEach(([d,o])=>Object.entries(o).forEach(([s,v])=>{pend[d]=pend[d]||{};pend[d][s]=pend[d][s]||{r:0,p:0};pend[d][s].r+=v.r;pend[d][s].p+=v.p}))}}}
@@ -606,7 +617,7 @@ $('who').onclick=async()=>{if(!ME)return;const ok=await confirmBox(`登出 ${esc
 /* ================= login ================= */
 function showLogin(){setNav('');main.innerHTML=`<div class="login card"><h1>${esc(CFG.siteName||'會考複習站')}</h1><p class="lede">輸入你的名字開始學習。之後用同一個名字登入，在別台平板也能接著用。</p>
  <input class="inp" id="lname" placeholder="例如：王小明" autocomplete="off" style="width:100%"><button class="btn main" id="lgo" style="width:100%;margin-top:12px">開始學習 →</button>
- <p class="cap" style="margin-top:16px">登入後會自動記錄學習時間（放著不動超過 3 分鐘就不算）。</p></div>`;
+ <p class="cap" style="margin-top:16px">登入後會自動記錄學習時間（放著不動超過 5 分鐘就不算）。</p></div>`;
  const go=async()=>{const v=$('lname').value.trim();if(!v)return $('lname').focus();$('lgo').disabled=true;try{await STORE.login(v);ME=await STORE.loadMe();renderWho();route()}catch(e){toast(e.message||'登入失敗');$('lgo').disabled=false}};
  $('lgo').onclick=go;$('lname').onkeydown=e=>{if(e.key==='Enter')go()}}
 
@@ -644,7 +655,7 @@ async function showHome(){CTX=null;const wr=Object.values(ME.wrong||{});const to
   <div class="row" style="margin:14px 0 6px">${Object.keys(SUBJECTS).map(s=>{const n=wr.filter(w=>w.subject===s).length;return n?`<a class="btn main sbtn" style="--sc:${SUBJECTS[s].color}" href="#/wrong/${s}">✏️ ${SUBJECTS[s].name}錯題（${Math.min(n,20)}）</a>`:''}).join('')}</div>
   <h3 style="margin-top:12px">最常錯的題目</h3><ul class="wl" id="wl">${wr.sort((a,b)=>b.n-a.n||b.t-a.t).slice(0,6).map((w,i)=>`<li${i>=3?' class="more"':''}><span class="dotc" style="background:${SUBJECTS[w.subject].color}"></span><span><b>${esc(w.q)}</b><br><span class="cap">${SUBJECTS[w.subject].name}・${esc(w.topic)}・${esc(w.title)}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul>${wr.length>3?`<button class="btn small wlmore" onclick="document.getElementById('wl').classList.add('all');this.remove()">顯示更多</button>`:''}</div>`
  :`<div class="card"><p style="margin:0">${done?'🎉 目前沒有待訂正的錯題！':'做完練習後，答錯的題目會自動收進這裡，方便你之後重做。'}</p></div>`}</section>
- <section><div class="dh"><h2>⏱ 每一科的學習時間</h2><span class="cap">登入後自動計時，放著不動超過 3 分鐘不算</span></div>
+ <section><div class="dh"><h2>⏱ 每一科的學習時間</h2><span class="cap">登入後自動計時，放著不動超過 5 分鐘不算</span></div>
  <div class="two"><div class="card"><h3>最近 7 天（分鐘）</h3>${weekChart(ME.daily)}<div class="legend">${Object.entries(SUBJECTS).map(([k,s])=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}<span><i style="background:var(--line)"></i>其他</span></div></div>
  <div class="card"><h3>累積時間</h3><div class="tt">${donut(tot)}<div class="ttl">${timeTable(tot)}</div></div></div></div></section>
  <section><div class="dh"><h2>💪 各科強弱</h2><span class="cap">依每份題組最近一次的作答計算</span></div>
@@ -663,7 +674,7 @@ async function showHandoutList(s,g){const I=await getIndex();const H=allHandouts
  if(!SUBJECTS[s]){main.innerHTML=`<h1>講義</h1><p class="lede">先選科目，再選年級學期。</p>${subjectTiles('handout',k=>`<b>${of(k).length}</b> 個單元`)}`;return}
  const one=ONLY_REVIEW.has(s);const cnt=gg=>of(s,gg).length;g=one?'總複習':GRADES.includes(g)?g:(GRADES.find(cnt)||GRADES[0]);const S=SUBJECTS[s];const L=one?of(s):of(s,g);const sets=pubSets(I);
  main.innerHTML=`${crumbs([['講義','#/handout'],[S.name,'']])}<h1 style="color:${S.color}">${S.name}講義</h1>${one?'':gradeChips('handout',s,g,cnt,' 個單元')}
- <h2>${g}</h2>${L.length?`<div class="grid">${L.map(h=>{const n=setsFor(h,sets).length;return`<a class="card subj hcard" style="--sc:${S.color}" href="#/read/${encodeURIComponent(h.id)}"><span class="chip c">${h.builtin?'互動講義':'講義'}</span><h3>${esc(h.title)}</h3><p>${esc(h.desc)}</p><div class="row"><span class="btn small main sbtn" style="--sc:${S.color}">📖 開始上課</span>${n?`<span class="cap">✏️ 有 ${n} 份練習</span>`:''}</div></a>`}).join('')}</div>`:`<div class="card"><p style="margin:0">${g}的${S.name}講義還在製作中。</p></div>`}`}
+ <h2>${g}</h2>${L.length?`<div class="grid">${L.map(h=>{const n=groupItems(setsFor(h,sets)).length;return`<a class="card subj hcard" style="--sc:${S.color}" href="#/read/${encodeURIComponent(h.id)}"><span class="chip c">${h.builtin?'互動講義':'講義'}</span><h3>${esc(h.title)}</h3><p>${esc(h.desc)}</p><div class="row"><span class="btn small main sbtn" style="--sc:${S.color}">📖 開始上課</span>${n?`<span class="cap">✏️ 有 ${n} 份練習</span>`:''}</div></a>`}).join('')}</div>`:`<div class="card"><p style="margin:0">${g}的${S.name}講義還在製作中。</p></div>`}`}
 let curReader=null;
 async function showReader(id){const I=await getIndex();const h=allHandouts(I).find(x=>x.id===id);if(!h){location.hash='#/handout';return}const S=SUBJECTS[h.subject];
  document.documentElement.style.setProperty('--top',document.querySelector('.bar').offsetHeight+'px');main.innerHTML='';
@@ -674,25 +685,31 @@ async function showReader(id){const I=await getIndex();const h=allHandouts(I).fi
   if(h.builtin&&h.type==='md'){f.hidden=true;docv.hidden=false;docv.innerHTML='<p class="cap">讀取講義中…</p>';try{const t=await (await fetch(encodeURI(h.path),{cache:'no-cache'})).text();docv.innerHTML=`<article class="doc" style="--sc:${S.color}"><span class="chip c">${S.name}・${esc(g)}</span><h1>${esc(h.title)}</h1>${mdHTML(t)}</article>`;docv.scrollTop=0}catch(e){docv.innerHTML=`<p class="err">讀不到講義檔案</p>`}}
   else if(h.builtin){docv.hidden=true;f.hidden=false;f.removeAttribute('srcdoc');f.src=encodeURI(h.path);f.onload=()=>{try{['pointerdown','keydown','scroll','touchstart','wheel'].forEach(e=>f.contentWindow.addEventListener(e,bump,{passive:true,capture:true}))}catch(e){}}}
   else{f.hidden=true;docv.hidden=false;docv.innerHTML='<p class="cap">讀取講義中…</p>';try{const full=await STORE.getHandout(id);docv.innerHTML=`<article class="doc" style="--sc:${S.color}"><span class="chip c">${S.name}・${esc(g)}</span><h1>${esc(full.title)}</h1>${full.desc?`<p class="lede">${esc(full.desc)}</p>`:''}${sanitize(full.html)}</article>`;docv.scrollTop=0}catch(e){docv.innerHTML=`<p class="err">${esc(e.message)}</p>`}}}
- const side=$('rside');const rd=$('reader');rd.classList.toggle('open',matchMedia('(min-width: 1000px)').matches);const tog=()=>rd.classList.toggle('open');$('ptoggle').onclick=tog;$('pfab').onclick=tog;$('scrim').onclick=()=>rd.classList.remove('open');
+ const side=$('rside');const rd=$('reader');rd.classList.remove('open');const tog=()=>rd.classList.toggle('open');$('ptoggle').onclick=tog;$('pfab').onclick=tog;$('scrim').onclick=()=>rd.classList.remove('open');
  const mine=setsFor(h,pubSets(I));const wn=Object.values(ME.wrong||{}).filter(w=>w.subject===h.subject).length;
  side.innerHTML=`<div class="grab"></div><div class="sh"><h3>✏️ 這個單元的練習</h3><button class="btn small" id="pclose" aria-label="收起">✕</button></div><p class="cap" style="margin:0 0 10px">講義看完，直接做題目檢查自己懂了沒。</p>
- ${mine.length?mine.slice().reverse().map(x=>{const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;return`<a class="pset" href="#/set/${encodeURIComponent(x.id)}"><b>${esc(x.title)}</b><span class="cap">${x.count} 題${p!==null?`・上次 <b class="${band(p)[0]}">${p} 分</b>`:''}</span><span class="go">${p!==null?'再做一次':'開始'} →</span></a>`}).join(''):'<div class="card" style="padding:12px 14px"><p style="margin:0" class="cap">老師還沒有出這個單元的練習。</p></div>'}
+ ${mine.length?groupItems(mine).reverse().map(it=>it.parts?groupCard(it,true):(x=>{const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;return`<a class="pset" href="#/set/${encodeURIComponent(x.id)}"><b>${esc(x.title)}</b><span class="cap">${x.count} 題${p!==null?`・上次 <b class="${band(p)[0]}">${p} 分</b>`:''}</span><span class="go">${p!==null?'再做一次':'開始'} →</span></a>`})(it)).join(''):'<div class="card" style="padding:12px 14px"><p style="margin:0" class="cap">老師還沒有出這個單元的練習。</p></div>'}
  ${wn?`<a class="pset" href="#/wrong/${h.subject}" style="border-color:var(--bad)"><b>❌ ${S.name}錯題本</b><span class="cap">${wn} 題待訂正</span><span class="go">練習 →</span></a>`:''}
  ${g?`<a class="btn small" href="#/practice/${h.subject}/${encodeURIComponent(g)}" style="margin-top:10px">看${S.name}${g}全部練習</a>`:''}`;
- $('pfab').hidden=false;$('pfab').innerHTML=`✏️ 練習${mine.length?`<b>${mine.length}</b>`:''}`;$('pclose').onclick=()=>$('reader').classList.remove('open')}
+ $('pfab').hidden=false;const nG=groupItems(mine).length;$('pfab').innerHTML=`✏️ 練習${nG?`<b>${nG}</b>`:''}`;$('pclose').onclick=()=>$('reader').classList.remove('open')}
 addEventListener('resize',()=>document.documentElement.style.setProperty('--top',document.querySelector('.bar').offsetHeight+'px'));
 
 /* ================= practice list ================= */
+/* 分段試卷：同一份試卷的基礎／進階／困難合成一張卡片，學生自己選先做哪段 */
+function groupItems(list){const out=[],G={};list.forEach(x=>{if(!x.group){out.push(x);return}if(!G[x.group]){G[x.group]={group:x.group,title:x.groupTitle||x.title,subject:x.subject,grade:x.grade,parts:[]};out.push(G[x.group])}G[x.group].parts.push(x)});return out}
+function partTile(x){const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;const prog=(ME.progress||{})[x.id];
+ return`<a class="ptile lv${x.partLevel||0}" href="#/set/${encodeURIComponent(x.id)}"><b>${esc(x.part||x.title)}</b><span class="pn">${x.count} 題</span><span class="ps">${p!==null?`<b class="${band(p)[0]}">${p} 分</b>`:prog?'做到一半':'還沒做'}</span></a>`}
+function groupCard(it,compact){const s=SUBJECTS[subjKey(it.subject)];const total=it.parts.reduce((a,x)=>a+x.count,0);const done=it.parts.filter(x=>(ME.latest||{})[x.id]).length;
+ return`<div class="card gset subj${compact?' compact':''}" style="--sc:${s.color}">${compact?'':`<span class="chip c">${s.name}</span>${it.grade?` <span class="chip">${esc(it.grade)}</span>`:''}`}<h3>${esc(it.title)}</h3><div class="meta">共 ${total} 題・已完成 ${done}/${it.parts.length} 段　<span class="cap">選一段開始</span></div><div class="ptiles">${it.parts.map(partTile).join('')}</div></div>`}
 function setRow(x){const k=subjKey(x.subject),s=SUBJECTS[k];const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;const prog=(ME.progress||{})[x.id];
  return`<div class="card set subj" style="--sc:${s.color}" onclick="if(!event.target.closest('a'))location.hash='#/set/${encodeURIComponent(x.id)}'"><div><span class="chip c">${s.name}</span>${x.grade?` <span class="chip">${esc(x.grade)}</span>`:''}${x.date?` <span class="cap">${esc(x.date)}</span>`:''}<h3>${esc(x.title)}</h3><div class="meta">${x.count} 題${x.description?'　'+esc(x.description):''}</div>${p!==null?`<div class="done ${band(p)[0]}">上次 ${p} 分</div>`:prog?'<div class="done m">做到一半，可以繼續</div>':''}</div><a class="btn main" href="#/set/${encodeURIComponent(x.id)}">${p!==null?'再做一次':prog?'繼續':'開始'}</a></div>`}
 async function showPractice(s,g){const I=await getIndex();const sets=pubSets(I);
- if(!SUBJECTS[s]){main.innerHTML=`<h1>練習</h1><p class="lede">先選科目，再選年級學期。做完會有分析，告訴你哪個單元要加強。</p>${subjectTiles('practice',k=>{const n=sets.filter(x=>subjKey(x.subject)===k).length;const w=Object.values(ME.wrong||{}).filter(x=>x.subject===k).length;return`<b>${n}</b> 份題組${w?`<br><span class="b">${w} 題錯題待訂正</span>`:''}`})}`;return}
- const mine=sets.filter(x=>subjKey(x.subject)===s);const cnt=gg=>mine.filter(x=>x.grade===gg).length;
+ if(!SUBJECTS[s]){main.innerHTML=`<h1>練習</h1><p class="lede">先選科目，再選年級學期。做完會有分析，告訴你哪個單元要加強。</p>${subjectTiles('practice',k=>{const n=groupItems(sets.filter(x=>subjKey(x.subject)===k)).length;const w=Object.values(ME.wrong||{}).filter(x=>x.subject===k).length;return`<b>${n}</b> 份題組${w?`<br><span class="b">${w} 題錯題待訂正</span>`:''}`})}`;return}
+ const mine=sets.filter(x=>subjKey(x.subject)===s);const cnt=gg=>groupItems(mine.filter(x=>x.grade===gg)).length;
  const one=ONLY_REVIEW.has(s);const ung=one?[]:mine.filter(x=>!GRADES.includes(x.grade));g=one?'總複習':GRADES.includes(g)?g:(GRADES.find(cnt)||GRADES[0]);const S=SUBJECTS[s];const L=one?mine:mine.filter(x=>x.grade===g);const w=Object.values(ME.wrong||{}).filter(x=>x.subject===s).length;
  main.innerHTML=`${crumbs([['練習','#/practice'],[S.name,'']])}<h1 style="color:${S.color}">${S.name}練習</h1>${one?'':gradeChips('practice',s,g,cnt,' 份')}
  ${w?`<a class="card set subj" style="--sc:var(--bad);text-decoration:none;color:inherit" href="#/wrong/${s}"><div><h3 style="color:var(--bad)">❌ ${S.name}錯題本</h3><div class="meta">${w} 題待訂正，答對一次就會從錯題本移除</div></div><span class="btn main">練習錯題</span></a>`:''}
- <h2>${g}</h2>${L.length?L.slice().reverse().map(setRow).join(''):`<div class="card"><p style="margin:0">${g}還沒有${S.name}題組。</p></div>`}${ung.length?`<h2>其他</h2>${ung.map(setRow).join('')}`:''}`}
+ <h2>${g}</h2>${L.length?groupItems(L).reverse().map(it=>it.parts?groupCard(it):setRow(it)).join(''):`<div class="card"><p style="margin:0">${g}還沒有${S.name}題組。</p></div>`}${ung.length?`<h2>其他</h2>${groupItems(ung).map(it=>it.parts?groupCard(it):setRow(it)).join('')}`:''}`}
 
 /* ================= runner ================= */
 function prepare(set,onlyIdx){const qs=(set.questions||[]).map((q,i)=>({...q,_i:i,type:q.type||'choice'}));let list=onlyIdx?qs.filter(q=>onlyIdx.includes(q._i)):qs;
@@ -769,7 +786,7 @@ function showResult(R,att){CTX=null;const set=R.set,k=subjKey(set.subject),p=Mat
  ${strong.length?`<p class="cap">✔ 熟練的單元：${strong.map(g=>esc(g.k)).join('、')}</p>`:''}
  <h2>逐題檢討</h2><div class="card">${R.list.map((q,j)=>{const a=R.ans[j],ok=isRight(q,a);const yours=a===null||a===''||a===undefined?'<i>（沒作答）</i>':q.type==='choice'?fmt(q.options[a]):esc(a);const right=q.type==='choice'?fmt(q.options[q._ans]):esc([].concat(q.answer)[0]);
   return`<div class="rv"><div class="row" style="gap:8px"><b class="${ok?'g':'b'}">${ok?'✔':'✘'} 第 ${j+1} 題</b><span class="chip">${esc(q.topic)}</span>${q.level?`<span class="pill lv${q.level}">${LV[q.level]}</span>`:''}</div><div class="q">${fmt(q.q)}</div><div class="a">你的答案：<span class="${ok?'ok':'no'}">${yours}</span>${ok?'':`　正確答案：<span class="key">${right}</span>`}</div>${q.explain?`<div class="ex">💡 ${fmt(q.explain)}</div>`:''}</div>`}).join('')}</div>
- <div class="row" style="margin-top:20px">${R.preview?'<a class="btn" href="#/admin/sets">回後台</a>':`${fromH?`<a class="btn main" href="#/read/${encodeURIComponent(fromH)}">📖 回講義</a>`:''}<a class="btn" href="#/practice/${k}">回${SUBJECTS[k].name}練習</a><a class="btn" href="#/">回首頁</a>`}</div></div>`;
+ ${!R.preview&&set.group?(()=>{const others=(INDEX?INDEX.sets:FILESETMETA).filter(x=>x.group===set.group);return others.length>1?`<h2>${esc(set.groupTitle||'')}：其他段</h2><div class="card gset" style="--sc:${SUBJECTS[k].color}"><div class="ptiles">${others.map(partTile).join('')}</div></div>`:''})():''}<div class="row" style="margin-top:20px">${R.preview?'<a class="btn" href="#/admin/sets">回後台</a>':`${fromH?`<a class="btn main" href="#/read/${encodeURIComponent(fromH)}">📖 回講義</a>`:''}<a class="btn" href="#/practice/${k}">回${SUBJECTS[k].name}練習</a><a class="btn" href="#/">回首頁</a>`}</div></div>`;
  if($('retry'))$('retry').onclick=()=>startSet(set.id,{set,retry:wrongIdx,preview:R.preview,wrongbook:R.wrongbook})}
 
 /* ================= record ================= */
