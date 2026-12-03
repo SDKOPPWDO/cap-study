@@ -403,6 +403,16 @@ html{-webkit-tap-highlight-color:transparent}
 .ptile.lv3{border-color:#ee8f8f;background:#fdf0f0}.ptile.lv3>b{color:#b42323}
 .gset.compact{padding:12px 14px;margin-bottom:10px}.gset.compact h3{font-size:16px;margin:0}.gset.compact .ptiles{grid-template-columns:repeat(3,1fr);gap:8px}.gset.compact .ptile{aspect-ratio:auto;padding:10px 4px}.gset.compact .ptile b{font-size:16px}
 
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.card.unit{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:0;padding:14px 16px}
+.card.unit h3{margin:0 0 4px;font-size:17px}.card.unit .meta{color:var(--soft);font-size:13.5px}.card.unit .go{font-size:26px;color:var(--sc)}
+.dot.lv1{background:#e7f6ea;border-color:#86c99a}.dot.lv2{background:#fff3d6;border-color:#f0c36b}.dot.lv3{background:#fde3e3;border-color:#ee8f8f}
+.dot.lv1{color:#1f7a3a}.dot.lv2{color:#8a5600}.dot.lv3{color:#a51d1d}
+.dot.lv1.a{background:#3f9d57;border-color:#3f9d57;color:#fff}.dot.lv2.a{background:#e0a21f;border-color:#e0a21f;color:#fff}.dot.lv3.a{background:#d64545;border-color:#d64545;color:#fff}
+.dot.lv1.cur,.dot.lv2.cur,.dot.lv3.cur{border:2.5px solid var(--ink)}
+.dot.ok{background:color-mix(in srgb,var(--good) 25%,var(--paper))!important;color:var(--ink)!important}.dot.no{background:color-mix(in srgb,var(--bad) 22%,var(--paper))!important;color:var(--ink)!important}
+.dotlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:6px 0 0}.dotlegend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px;border:1.5px solid}
+
 </style>
 <script src="config.js"></script>
 <script>if(window.SITE_CONFIG&&SITE_CONFIG.firebase&&SITE_CONFIG.firebase.apiKey){document.write('<script src="firebase.js"><\/script>');document.title=SITE_CONFIG.siteName||document.title}</script>
@@ -535,7 +545,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const LV=['','基礎','進階','困難'];
 const fmt=s=>String(s??'').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\^(-?\d+)/g,'<sup>$1</sup>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/\n/g,'<br>');
 const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
-const plain=s=>String(s??'').replace(/<[^>]+>/g,'').replace(/\^\{([^}]*)\}|\^(-?\d+)/g,(m,a,b)=>[...(a??b)].map(c=>SUP[c]||c).join(''));
+const plain=s=>String(s??'').replace(/<[^>]+>/g,'').replace(/\^\{([^}]*)\}|\^(-?\d+)/g,(m,a,b)=>[...(a??b)].map(c=>SUP[c]||c).join('')).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>dkey(new Date());
 const hm=s=>{s=Math.round(s||0);return s>=3600?`${Math.floor(s/3600)} 小時 ${Math.round(s%3600/60)} 分`:`${Math.round(s/60)} 分`};
@@ -598,14 +608,14 @@ const tsum=v=>(v.r||0)+(v.p||0);
 /* ================= router ================= */
 function setNav(r){document.querySelectorAll('.nav a,.tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.r===r))}
 let RUN=null;
-async function route(){const h=location.hash.replace(/^#\/?/,'');const[p,a,b]=h.split('/').map(x=>decodeURIComponent(x||''));
+async function route(){const h=location.hash.replace(/^#\/?/,'');const[p,a,b,c]=h.split('/').map(x=>decodeURIComponent(x||''));
  $('reader').hidden=p!=='read';document.body.style.overflow=p==='read'?'hidden':'';CTX=null;document.body.classList.toggle('adminmode',p==='admin');document.body.classList.toggle('reading',p==='read');document.body.classList.remove('inquiz');$('reader').classList.remove('open');
  if(p==='admin'){setNav('');return showAdmin(a,b)}
  if(!ME){return showLogin()}
  if(p==='read'){setNav('handout');return showReader(a)}
  window.scrollTo(0,0);
  if(p==='handout'){setNav('handout');return showHandoutList(a,b)}
- if(p==='practice'){setNav('practice');return showPractice(a,b)}
+ if(p==='practice'){setNav('practice');return showPractice(a,b,c)}
  if(p==='set'){setNav('practice');return startSet(a)}
  if(p==='wrong'){setNav('home');return startWrong(a)}
  if(p==='record'){setNav('record');return showRecord()}
@@ -703,13 +713,29 @@ function groupCard(it,compact){const s=SUBJECTS[subjKey(it.subject)];const total
  return`<div class="card gset subj${compact?' compact':''}" style="--sc:${s.color}">${compact?'':`<span class="chip c">${s.name}</span>${it.grade?` <span class="chip">${esc(it.grade)}</span>`:''}`}<h3>${esc(it.title)}</h3><div class="meta">共 ${total} 題・已完成 ${done}/${it.parts.length} 段　<span class="cap">選一段開始</span></div><div class="ptiles">${it.parts.map(partTile).join('')}</div></div>`}
 function setRow(x){const k=subjKey(x.subject),s=SUBJECTS[k];const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;const prog=(ME.progress||{})[x.id];
  return`<div class="card set subj" style="--sc:${s.color}" onclick="if(!event.target.closest('a'))location.hash='#/set/${encodeURIComponent(x.id)}'"><div><span class="chip c">${s.name}</span>${x.grade?` <span class="chip">${esc(x.grade)}</span>`:''}${x.date?` <span class="cap">${esc(x.date)}</span>`:''}<h3>${esc(x.title)}</h3><div class="meta">${x.count} 題${x.description?'　'+esc(x.description):''}</div>${p!==null?`<div class="done ${band(p)[0]}">上次 ${p} 分</div>`:prog?'<div class="done m">做到一半，可以繼續</div>':''}</div><a class="btn main" href="#/set/${encodeURIComponent(x.id)}">${p!==null?'再做一次':prog?'繼續':'開始'}</a></div>`}
-async function showPractice(s,g){const I=await getIndex();const sets=pubSets(I);
- if(!SUBJECTS[s]){main.innerHTML=`<h1>練習</h1><p class="lede">先選科目，再選年級學期。做完會有分析，告訴你哪個單元要加強。</p>${subjectTiles('practice',k=>{const n=groupItems(sets.filter(x=>subjKey(x.subject)===k)).length;const w=Object.values(ME.wrong||{}).filter(x=>x.subject===k).length;return`<b>${n}</b> 份題組${w?`<br><span class="b">${w} 題錯題待訂正</span>`:''}`})}`;return}
- const mine=sets.filter(x=>subjKey(x.subject)===s);const cnt=gg=>groupItems(mine.filter(x=>x.grade===gg)).length;
- const one=ONLY_REVIEW.has(s);const ung=one?[]:mine.filter(x=>!GRADES.includes(x.grade));g=one?'總複習':GRADES.includes(g)?g:(GRADES.find(cnt)||GRADES[0]);const S=SUBJECTS[s];const L=one?mine:mine.filter(x=>x.grade===g);const w=Object.values(ME.wrong||{}).filter(x=>x.subject===s).length;
+async function showPractice(s,g,hid){const I=await getIndex();const sets=pubSets(I);const HS=allHandouts(I);
+ const linked=x=>[].concat(x.handout||[]).filter(Boolean);
+ const unitSets=h=>sets.filter(x=>linked(x).includes(h.id)).sort((a,b)=>a.title.localeCompare(b.title,'zh-Hant',{numeric:true}));
+ if(!SUBJECTS[s]){main.innerHTML=`<h1>練習</h1><p class="lede">先選科目，再選單元，最後選要做的試卷。做完會有分析，告訴你哪裡要加強。</p>${subjectTiles('practice',k=>{const n=sets.filter(x=>subjKey(x.subject)===k).length;const w=Object.values(ME.wrong||{}).filter(x=>x.subject===k).length;return`<b>${n}</b> 份試卷${w?`<br><span class="b">${w} 題錯題待訂正</span>`:''}`})}`;return}
+ const S=SUBJECTS[s];const one=ONLY_REVIEW.has(s);const mine=sets.filter(x=>subjKey(x.subject)===s);const myH=HS.filter(h=>h.subject===s);
+ const cnt=gg=>mine.filter(x=>x.grade===gg).length;
+ g=one?'總複習':GRADES.includes(g)?g:(GRADES.find(cnt)||GRADES.find(gg=>myH.some(h=>(h.grades||[]).includes(gg)))||GRADES[0]);
+ const w=Object.values(ME.wrong||{}).filter(x=>x.subject===s).length;
+ const wrongCard=w?`<a class="card set subj" style="--sc:var(--bad);text-decoration:none;color:inherit" href="#/wrong/${s}"><div><h3 style="color:var(--bad)">❌ ${S.name}錯題本</h3><div class="meta">${w} 題待訂正，答對一次就會從錯題本移除</div></div><span class="btn main">練習錯題</span></a>`:'';
+ // 第三層：單元裡的試卷
+ if(hid){const h=myH.find(x=>x.id===hid);if(!h){location.hash=`#/practice/${s}/${encodeURIComponent(g)}`;return}
+  const L=unitSets(h);
+  main.innerHTML=`${crumbs([['練習','#/practice'],[S.name,`#/practice/${s}/${encodeURIComponent(g)}`],[g,`#/practice/${s}/${encodeURIComponent(g)}`],[h.title,'']])}<h1 style="color:${S.color}">${esc(h.title)}</h1>
+  <p class="lede">選一份試卷開始。<a href="#/read/${encodeURIComponent(h.id)}">📖 先看講義</a></p>
+  ${L.length?L.map(setRow).join(''):`<div class="card"><p style="margin:0">老師還沒有出這個單元的試卷。</p></div>`}`;return}
+ // 第二層：單元列表
+ const units=myH.filter(h=>(h.grades||[]).includes(g));const other=mine.filter(x=>x.grade===g&&!linked(x).some(id=>units.some(h=>h.id===id)));
+ const unitCard=h=>{const L=unitSets(h);const done=L.filter(x=>(ME.latest||{})[x.id]);const best=done.length?Math.max(...done.map(x=>{const r=ME.latest[x.id];return Math.round(r.score/r.total*100)})):null;
+  return`<a class="card unit subj" style="--sc:${S.color}" href="#/practice/${s}/${encodeURIComponent(g)}/${encodeURIComponent(h.id)}"><div><h3>${esc(h.title)}</h3><div class="meta">${L.length?`${L.length} 份試卷・做過 ${done.length} 份${best!==null?`・最高 <b class="${band(best)[0]}">${best} 分</b>`:''}`:'還沒有試卷'}</div></div><span class="go">›</span></a>`};
  main.innerHTML=`${crumbs([['練習','#/practice'],[S.name,'']])}<h1 style="color:${S.color}">${S.name}練習</h1>${one?'':gradeChips('practice',s,g,cnt,' 份')}
- ${w?`<a class="card set subj" style="--sc:var(--bad);text-decoration:none;color:inherit" href="#/wrong/${s}"><div><h3 style="color:var(--bad)">❌ ${S.name}錯題本</h3><div class="meta">${w} 題待訂正，答對一次就會從錯題本移除</div></div><span class="btn main">練習錯題</span></a>`:''}
- <h2>${g}</h2>${L.length?groupItems(L).reverse().map(it=>it.parts?groupCard(it):setRow(it)).join(''):`<div class="card"><p style="margin:0">${g}還沒有${S.name}題組。</p></div>`}${ung.length?`<h2>其他</h2>${groupItems(ung).map(it=>it.parts?groupCard(it):setRow(it)).join('')}`:''}`}
+ ${wrongCard}
+ <h2>${g}・選單元</h2>${units.length?`<div class="units">${units.map(unitCard).join('')}</div>`:`<div class="card"><p style="margin:0">${g}還沒有${S.name}講義。</p></div>`}
+ ${other.length?`<h2>其他練習</h2>${other.map(setRow).join('')}`:''}`}
 
 /* ================= runner ================= */
 function prepare(set,onlyIdx){const qs=(set.questions||[]).map((q,i)=>({...q,_i:i,type:q.type||'choice'}));let list=onlyIdx?qs.filter(q=>onlyIdx.includes(q._i)):qs;
@@ -724,7 +750,7 @@ async function startSet(id,opts={}){main.innerHTML='<p class="cap">讀取題目�
  let list;
  if(saved){list=saved.order.map(o=>{const q=set.questions[o.i];return{...q,_i:o.i,type:q.type||'choice',_ord:o.ord,_ans:ansIndex(q.answer)}})}else list=prepare(set,opts.retry);
  if(!opts.preview)CTX={subj:subjKey(set.subject),kind:'practice'};
- RUN={active:true,set,list,ans:saved?saved.ans:list.map(()=>null),locked:saved?(saved.locked||list.map(()=>false)):list.map(()=>false),idx:saved?saved.idx:0,start:Date.now()-(saved?saved.elapsed||0:0),preview:!!opts.preview,retry:opts.retry||null,wrongbook:!!opts.wrongbook,each:set.feedback==='each',sc:SUBJECTS[subjKey(set.subject)].color,live};
+ RUN={active:true,set,list,lv:new Set(list.map(q=>q.level||1)).size>1,ans:saved?saved.ans:list.map(()=>null),locked:saved?(saved.locked||list.map(()=>false)):list.map(()=>false),idx:saved?saved.idx:0,start:Date.now()-(saved?saved.elapsed||0:0),preview:!!opts.preview,retry:opts.retry||null,wrongbook:!!opts.wrongbook,each:set.feedback==='each',sc:SUBJECTS[subjKey(set.subject)].color,live};
  drawQ()}
 let persistT=null;
 function persist(){if(!RUN||!RUN.live)return;clearTimeout(persistT);const R=RUN;persistT=setTimeout(()=>{patchMe([[['progress',R.set.id],{n:R.set.questions.length,order:R.list.map(q=>({i:q._i,ord:q._ord||null})),ans:R.ans,locked:R.locked,idx:R.idx,elapsed:Date.now()-R.start}]])},2500)}
@@ -739,7 +765,7 @@ function drawQ(){document.body.classList.add('inquiz');const R=RUN,q=R.list[R.id
  <div class="card qcard"><div class="row" style="gap:8px"><b class="n" style="font-size:20px">第 ${R.idx+1} 題</b>${q.level?`<span class="pill lv${q.level}">${LV[q.level]||''}</span>`:''}<span class="chip">${esc(q.topic)}</span></div>
  <div class="qtext">${fmt(q.q)}</div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="題目圖片">`:''}${body}${fb}
  <div class="qnav"><button class="btn" id="prev" ${R.idx?'':'disabled'}>← 上一題</button>${R.idx<n-1?'<button class="btn main" id="next">下一題 →</button>':'<button class="btn main" id="submit">交卷，看分析</button>'}</div></div>
- <div class="dots" id="dots">${R.list.map((qq,j)=>{const aa=R.ans[j];let c=(aa!==null&&aa!=='')?' a':'';if(R.locked[j])c=isRight(qq,aa)?' ok':' no';return`<button class="dot${c}${j===R.idx?' cur':''}" data-j="${j}">${j+1}</button>`}).join('')}</div>
+ <div class="dots" id="dots">${R.list.map((qq,j)=>{const aa=R.ans[j];let c=(aa!==null&&aa!=='')?' a':'';if(R.locked[j])c=isRight(qq,aa)?' ok':' no';return`<button class="dot${R.lv?' lv'+(qq.level||1):''}${c}${j===R.idx?' cur':''}" data-j="${j}" title="${R.lv?LV[qq.level||1]:''}">${j+1}</button>`}).join('')}</div>${R.lv?`<div class="dotlegend">${[1,2,3].filter(v=>R.list.some(q=>(q.level||1)===v)).map(v=>`<span><i class="dot lv${v}"></i>${LV[v]}</span>`).join('')}<span>　顏色變深＝已作答</span></div>`:''}
  ${R.idx<n-1?'<div style="margin-top:16px"><button class="btn small" id="submit2">交卷</button></div>':''}</div>`;
  const go=j=>{saveInput();R.idx=j;persist();drawQ()};
  main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{R.ans[R.idx]=+b.dataset.o;if(R.each)R.locked[R.idx]=true;persist();drawQ()});
@@ -786,7 +812,7 @@ function showResult(R,att){CTX=null;const set=R.set,k=subjKey(set.subject),p=Mat
  ${strong.length?`<p class="cap">✔ 熟練的單元：${strong.map(g=>esc(g.k)).join('、')}</p>`:''}
  <h2>逐題檢討</h2><div class="card">${R.list.map((q,j)=>{const a=R.ans[j],ok=isRight(q,a);const yours=a===null||a===''||a===undefined?'<i>（沒作答）</i>':q.type==='choice'?fmt(q.options[a]):esc(a);const right=q.type==='choice'?fmt(q.options[q._ans]):esc([].concat(q.answer)[0]);
   return`<div class="rv"><div class="row" style="gap:8px"><b class="${ok?'g':'b'}">${ok?'✔':'✘'} 第 ${j+1} 題</b><span class="chip">${esc(q.topic)}</span>${q.level?`<span class="pill lv${q.level}">${LV[q.level]}</span>`:''}</div><div class="q">${fmt(q.q)}</div><div class="a">你的答案：<span class="${ok?'ok':'no'}">${yours}</span>${ok?'':`　正確答案：<span class="key">${right}</span>`}</div>${q.explain?`<div class="ex">💡 ${fmt(q.explain)}</div>`:''}</div>`}).join('')}</div>
- ${!R.preview&&set.group?(()=>{const others=(INDEX?INDEX.sets:FILESETMETA).filter(x=>x.group===set.group);return others.length>1?`<h2>${esc(set.groupTitle||'')}：其他段</h2><div class="card gset" style="--sc:${SUBJECTS[k].color}"><div class="ptiles">${others.map(partTile).join('')}</div></div>`:''})():''}<div class="row" style="margin-top:20px">${R.preview?'<a class="btn" href="#/admin/sets">回後台</a>':`${fromH?`<a class="btn main" href="#/read/${encodeURIComponent(fromH)}">📖 回講義</a>`:''}<a class="btn" href="#/practice/${k}">回${SUBJECTS[k].name}練習</a><a class="btn" href="#/">回首頁</a>`}</div></div>`;
+ ${false&&set.group?(()=>{const others=(INDEX?INDEX.sets:FILESETMETA).filter(x=>x.group===set.group);return others.length>1?`<h2>${esc(set.groupTitle||'')}：其他段</h2><div class="card gset" style="--sc:${SUBJECTS[k].color}"><div class="ptiles">${others.map(partTile).join('')}</div></div>`:''})():''}<div class="row" style="margin-top:20px">${R.preview?'<a class="btn" href="#/admin/sets">回後台</a>':`${fromH?`<a class="btn main" href="#/read/${encodeURIComponent(fromH)}">📖 回講義</a>`:''}<a class="btn" href="#/practice/${k}">回${SUBJECTS[k].name}練習</a><a class="btn" href="#/">回首頁</a>`}</div></div>`;
  if($('retry'))$('retry').onclick=()=>startSet(set.id,{set,retry:wrongIdx,preview:R.preview,wrongbook:R.wrongbook})}
 
 /* ================= record ================= */
