@@ -1,0 +1,118 @@
+// 掃描「講義」和「練習」資料夾，產生 content.json（網站讀這個檔案來顯示內容）
+// GitHub 每次有檔案變動時會自動執行；老師不需要手動跑。
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+
+const ROOT = process.argv[2] || '.';
+const SUBJ = { 國文: 'chi', 英文: 'eng', 數學: 'math', 地科: 'earth', 理化: 'sci', 生物: 'bio', 歷史: 'hist', 地理: 'geo', 公民: 'civ' };
+const GRADES = ['國一上', '國一下', '國二上', '國二下', '國三上', '國三下', '總複習'];
+const warnings = [];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function parseName(file) {
+  const base = path.basename(file).replace(/\.[^.]+$/, '');
+  const parts = base.split('_');
+  if (parts.length < 3) return { error: `檔名要用「科目_學期_標題」，例如「數學_國二上_乘法公式」` };
+  const [s, g, ...rest] = parts;
+  if (!SUBJ[s]) return { error: `科目「${s}」看不懂，請用：${Object.keys(SUBJ).join('、')}` };
+  if (!GRADES.includes(g)) return { error: `學期「${g}」看不懂，請用：${GRADES.join('、')}` };
+  let order = 999, title = rest.join('_');
+  if (rest.length > 1 && /^\d+$/.test(rest[0])) { order = +rest[0]; title = rest.slice(1).join('_'); }
+  return { subject: SUBJ[s], subjectName: s, grade: g, order, title: title.trim() };
+}
+const listFiles = dir => { const p = path.join(ROOT, dir); return fs.existsSync(p) ? fs.readdirSync(p).filter(f => !f.startsWith('.') && !f.startsWith('~')).sort() : []; };
+const idOf = (kind, file) => kind + '-' + crypto.createHash('sha1').update(path.basename(file).normalize('NFC')).digest('hex').slice(0, 10);
+
+/* ---------- 講義 ---------- */
+const handouts = [];
+for (const f of listFiles('講義')) {
+  const ext = path.extname(f).toLowerCase();
+  if (!['.html', '.htm', '.pdf', '.md'].includes(ext)) { warnings.push(`講義/${f}：不支援的檔案類型（可以用 .html、.pdf、.md）`); continue; }
+  const n = parseName(f);
+  if (n.error) { warnings.push(`講義/${f}：${n.error}`); continue; }
+  let desc = '';
+  const full = path.join(ROOT, '講義', f);
+  if (ext === '.html' || ext === '.htm') {
+    const t = fs.readFileSync(full, 'utf8');
+    const m = t.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || t.match(/<p[^>]*>([^<]{6,120})/i);
+    if (m) desc = m[1].trim();
+  } else if (ext === '.md') {
+    const t = fs.readFileSync(full, 'utf8').split(/\r?\n/).find(l => l.trim() && !l.startsWith('#'));
+    if (t) desc = t.trim().slice(0, 100);
+  } else desc = 'PDF 講義';
+  handouts.push({ id: idOf('h', f), subject: n.subject, grades: [n.grade], order: n.order, title: n.title, desc, file: '講義/' + f, type: ext === '.pdf' ? 'pdf' : ext === '.md' ? 'md' : 'html' });
+}
+handouts.sort((a, b) => a.subject.localeCompare(b.subject) || GRADES.indexOf(a.grades[0]) - GRADES.indexOf(b.grades[0]) || a.order - b.order || a.title.localeCompare(b.title, 'zh-Hant'));
+
+/* ---------- 練習 ---------- */
+function parseTxt(text, file) {
+  const lines = text.replace(/^﻿/, '').split(/\r?\n/);
+  const set = { title: '', description: '', feedback: 'end', topics: {}, questions: [] };
+  let q = null, field = null; const errs = [];
+  const KEY = /^(標題|說明|回饋|答案|解析|單元|難度|提示)\s*[：:]\s*(.*)$/;
+  const finish = () => {
+    if (!q) return;
+    let bad = false;
+    if (!q.answer.length) { errs.push(`第 ${q._n} 題沒有「答案：」，這題先不會出現`); bad = true; }
+    else if (q.options.length === 1) { errs.push(`第 ${q._n} 題只有一個選項，這題先不會出現`); bad = true; }
+    else if (q.options.length) {
+      const L = q.answer[0].trim().toUpperCase().replace(/[（）()]/g, '');
+      const i = 'ABCDEFGH'.indexOf(L);
+      if (i < 0 || i >= q.options.length) { errs.push(`第 ${q._n} 題的答案「${q.answer[0]}」要寫選項字母（A、B、C…），這題先不會出現`); bad = true; }
+      q.answer = 'ABCDEFGH'[i]; q.type = 'choice';
+    } else { q.type = 'input'; delete q.options; }
+    if (bad) { q = null; return; }
+    q.topic = q.topic || set.title || '綜合';
+    if (q.topic && !set.topics[q.topic]) set.topics[q.topic] = {};
+    if (q.tip && q.topic) set.topics[q.topic].tip = q.tip;
+    delete q.tip; delete q._n; set.questions.push(q); q = null;
+  };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { field = null; continue; }
+    const km = line.match(KEY);
+    const qm = line.match(/^(\d+)\s*[.、．)）]\s*(.+)$/);
+    const om = q && line.match(/^[(（]?([A-Ha-h])[)）.、．]\s*(.+)$/);
+    if (qm && !(q && field === 'q' && false)) { finish(); q = { _n: +qm[1], q: esc(qm[2]), options: [], answer: [], explain: '', topic: '', level: 1 }; field = 'q'; continue; }
+    if (km) {
+      const [, k, v] = km;
+      if (!q) { if (k === '標題') set.title = v; else if (k === '說明') set.description = v; else if (k === '回饋') set.feedback = /立即|每題/.test(v) ? 'each' : 'end'; continue; }
+      if (k === '答案') q.answer = v.split(/[／/｜|,，、]/).map(s => s.trim()).filter(Boolean);
+      else if (k === '解析') { q.explain = esc(v); field = 'explain'; }
+      else if (k === '單元') q.topic = v;
+      else if (k === '難度') q.level = Math.min(3, Math.max(1, parseInt(v) || 1));
+      else if (k === '提示') q.tip = v;
+      continue;
+    }
+    if (om) { q.options.push(esc(om[2])); field = 'opt'; continue; }
+    if (q && field === 'q') { q.q += '<br>' + esc(line); continue; }
+    if (q && field === 'explain') { q.explain += '<br>' + esc(line); continue; }
+    if (!q) continue;
+  }
+  finish();
+  if (!set.questions.length) errs.push('沒有可以用的題目（題目要用「1.」「2.」開頭，每題都要有「答案：」），整份先不會出現');
+  if (!set.title) set.title = path.basename(file).replace(/\.[^.]+$/, '').split('_').slice(2).join('_');
+  set.questions.forEach(q => { if (!q.topic) q.topic = set.title; if (!set.topics[q.topic]) set.topics[q.topic] = {}; });
+  errs.forEach(e => warnings.push(`練習/${file}：${e}`));
+  return set;
+}
+const sets = [];
+for (const f of listFiles('練習')) {
+  const ext = path.extname(f).toLowerCase();
+  if (!['.txt', '.json'].includes(ext)) { warnings.push(`練習/${f}：不支援的檔案類型（可以用 .txt 或 .json）`); continue; }
+  const n = parseName(f);
+  if (n.error) { warnings.push(`練習/${f}：${n.error}`); continue; }
+  const text = fs.readFileSync(path.join(ROOT, '練習', f), 'utf8');
+  let s;
+  if (ext === '.json') { try { s = JSON.parse(text); } catch (e) { warnings.push(`練習/${f}：JSON 格式錯誤`); continue; } }
+  else s = parseTxt(text, f);
+  if (!s.questions || !s.questions.length) continue;
+  Object.assign(s, { id: idOf('p', f), subject: n.subjectName, grade: n.grade, title: s.title || n.title, published: true, fromFile: true, file: '練習/' + f, order: n.order });
+  s.count = s.questions.length;
+  s.description = s.description || `共 ${s.count} 題`;
+  sets.push(s);
+}
+const out = { generated: new Date().toISOString(), handouts, sets, warnings };
+fs.writeFileSync(path.join(ROOT, 'content.json'), JSON.stringify(out));
+console.log(`講義 ${handouts.length} 份、練習 ${sets.length} 份` + (warnings.length ? `\n⚠ 需要注意：\n- ${warnings.join('\n- ')}` : ''));
