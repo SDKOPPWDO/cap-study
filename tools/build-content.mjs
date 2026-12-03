@@ -21,7 +21,7 @@ function parseName(file) {
   if (rest.length > 1 && /^\d+$/.test(rest[0])) { order = +rest[0]; title = rest.slice(1).join('_'); }
   return { subject: SUBJ[s], subjectName: s, grade: g, order, title: title.trim() };
 }
-const listFiles = dir => { const p = path.join(ROOT, dir); return fs.existsSync(p) ? fs.readdirSync(p).filter(f => !f.startsWith('.') && !f.startsWith('~')).sort() : []; };
+const listFiles = dir => { const p = path.join(ROOT, dir); return fs.existsSync(p) ? fs.readdirSync(p).filter(f => !f.startsWith('.') && !f.startsWith('~') && !/^readme\.md$/i.test(f)).sort() : []; };
 const idOf = (kind, file) => kind + '-' + crypto.createHash('sha1').update(path.basename(file).normalize('NFC')).digest('hex').slice(0, 10);
 
 /* ---------- 講義 ---------- */
