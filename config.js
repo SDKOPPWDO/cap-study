@@ -1,16 +1,15 @@
 // ===== 會考複習站設定 =====
-// 1. 還沒設定 Firebase 時，網站會用「示範模式」（資料只存在各自的裝置）。
-// 2. 照 README 建好 Firebase 後，把 Firebase 給你的設定貼到下面 firebase: { ... } 裡。
-// 3. teachers 填你登入後台用的 Google 帳號（可以填好幾個）。
+// teachers：可以登入老師後台的 Google 帳號（可以填好幾個）。
+// 注意：要新增老師，Firebase 的 Firestore 規則也要加上同一個 email。
 window.SITE_CONFIG = {
   siteName: "會考複習站",
-  teachers: ["your.name@gmail.com"],
+  teachers: ["austin555542@gmail.com"],
   firebase: {
-    // apiKey: "……",
-    // authDomain: "……",
-    // projectId: "……",
-    // storageBucket: "……",
-    // messagingSenderId: "……",
-    // appId: "……"
+    apiKey: "AIzaSyDgEVDzUDV5vfXcKJLWbkpRGzxJv5cW03E",
+    authDomain: "cap-review-ca05f.firebaseapp.com",
+    projectId: "cap-review-ca05f",
+    storageBucket: "cap-review-ca05f.firebasestorage.app",
+    messagingSenderId: "186629140420",
+    appId: "1:186629140420:web:f236e72d3d76f6bd40be91"
   }
 };

@@ -5,7 +5,7 @@ service cloud.firestore {
     // ↓↓↓ 把下面的 email 換成你登入後台用的 Google 帳號（可以放好幾個，用逗號隔開）
     function isTeacher() {
       return signedIn() && request.auth.token.email != null
-        && request.auth.token.email.lower() in ['your.name@gmail.com'];
+        && request.auth.token.email.lower() in ['austin555542@gmail.com'];
     }
     // 題目、講義、清單：學生可以讀，只有老師可以改
     match /meta/{doc}     { allow read: if signedIn(); allow write: if isTeacher(); }
