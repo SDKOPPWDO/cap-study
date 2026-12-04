@@ -45,13 +45,26 @@ for (const f of listFiles('講義')) {
 }
 handouts.sort((a, b) => a.subject.localeCompare(b.subject) || GRADES.indexOf(a.grades[0]) - GRADES.indexOf(b.grades[0]) || a.order - b.order || a.title.localeCompare(b.title, 'zh-Hant'));
 
+/* ---------- 引導（逐題檢討時給學生的思考步驟） ---------- */
+const GUIDES = {};
+for (const f of listFiles('引導')) {
+  if (!/\.txt$/i.test(f)) continue;
+  let subj = '';
+  for (const raw of fs.readFileSync(path.join(ROOT, '引導', f), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const line = raw.trim(); if (!line || line.startsWith('#')) continue;
+    const sm = line.match(/^【\s*([^】]+?)\s*】$/); if (sm) { subj = sm[1]; GUIDES[subj] = GUIDES[subj] || {}; continue; }
+    const m = line.match(/^([^：:]+)[：:]\s*(.+)$/);
+    if (m && subj) GUIDES[subj][m[1].trim()] = m[2].split(/[／]/).map(x => esc(x.trim())).filter(Boolean);
+  }
+}
+
 /* ---------- 練習 ---------- */
 function parseTxt(text, file) {
   const lines = text.replace(/^﻿/, '').split(/\r?\n/);
   const set = { title: '', description: '', feedback: 'end', topics: {}, questions: [], handoutName: '' };
   let sec = '', secLv = 0;
   let q = null, field = null; const errs = [];
-  const KEY = /^(標題|說明|回饋|講義|答案|解析|單元|難度|提示)\s*[：:]\s*(.*)$/;
+  const KEY = /^(標題|說明|回饋|講義|答案|解析|單元|難度|提示|引導)\s*[：:]\s*(.*)$/;
   const SEC = /^(?:【\s*([^】]+?)\s*】|#+\s*(.+))$/;
   const SECLV = t => /基礎|基本|簡單/.test(t) ? 1 : /進階|中等|普通/.test(t) ? 2 : /困難|挑戰|難/.test(t) ? 3 : 0;
   const finish = () => {
@@ -88,6 +101,7 @@ function parseTxt(text, file) {
       else if (k === '單元') q.topic = v;
       else if (k === '難度') q.level = Math.min(3, Math.max(1, parseInt(v) || 1));
       else if (k === '提示') q.tip = v;
+      else if (k === '引導') q.guide = v.split(/[／]/).map(x => esc(x.trim())).filter(Boolean);
       continue;
     }
     if (om) { q.options.push(esc(om[2])); field = 'opt'; continue; }
@@ -126,6 +140,8 @@ for (const f of listFiles('練習')) {
   // 分段（【基礎】【進階】【困難】）：每段是一份小練習，學生可以自己選先做哪段
   // 【基礎】【進階】【困難】只決定每題的難度（題號方格的顏色），整份還是一份試卷
   s.questions.forEach(q => delete q._sec);
+  const G = GUIDES[n.subjectName] || {};
+  for (const t of Object.keys(s.topics || {})) if (G[t]) s.topics[t].guide = G[t];
   s.count = s.questions.length;
   s.description = s.description || `共 ${s.count} 題`;
   sets.push(s);
