@@ -412,6 +412,76 @@ html{-webkit-tap-highlight-color:transparent}
 .dot.lv1.cur,.dot.lv2.cur,.dot.lv3.cur{border:2.5px solid var(--ink)}
 .dot.ok{background:color-mix(in srgb,var(--good) 25%,var(--paper))!important;color:var(--ink)!important}.dot.no{background:color-mix(in srgb,var(--bad) 22%,var(--paper))!important;color:var(--ink)!important}
 .dotlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:6px 0 0}.dotlegend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px;border:1.5px solid}
+/* ===== 逐題檢討（新版）：左題目＋引導，右蓋住的解答 ===== */
+.rvbar{display:grid;gap:10px;padding:16px 18px}
+.rvbar>div:first-child{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.rvbar>div:first-child b{font-size:18px}
+.rvprog{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--soft)}
+.rvprog b{font-size:18px;color:var(--ink);margin-left:2px}
+.rvprog .g b{color:var(--good)}.rvprog .m b{color:var(--mid)}
+.rvline{display:flex;height:8px;border-radius:99px;background:var(--tint);overflow:hidden;border:1px solid var(--line)}
+.rvline i{display:block;height:100%;width:0;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.rvline i.g{background:var(--good)}.rvline i.m{background:var(--mid)}
+.rvlist{display:grid;gap:18px;margin-top:16px;counter-reset:rv}
+.rv2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 10px 28px -18px rgba(0,0,0,.35);transition:border-color .3s,box-shadow .3s}
+.rv2.solved{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}
+.rvL{padding:18px 20px 20px;border-left:6px solid var(--bad);transition:border-color .3s}
+.rv2.peeked .rvL{border-left-color:var(--mid)}
+.rv2.solved .rvL{border-left-color:var(--good)}
+.rvh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rvno{display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:800;font-size:18px}
+.rvtags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rvst{margin-left:auto;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--bad) 12%,var(--paper));color:var(--bad);white-space:nowrap}
+.rv2.peeked .rvst{background:color-mix(in srgb,var(--mid) 15%,var(--paper));color:var(--mid)}
+.rv2.solved .rvst{background:color-mix(in srgb,var(--good) 14%,var(--paper));color:var(--good)}
+.rvq{font-size:18px;font-weight:600;line-height:1.75;margin:4px 0 10px}
+.rvmine{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px;padding:8px 12px;border-radius:10px;background:var(--tint)}
+.rvmine span{color:var(--soft);font-size:13px;font-weight:700}
+.rvmine s{color:var(--bad);text-decoration-thickness:2px;font-weight:700}
+.guide{margin:14px 0 0;padding:14px 16px 12px;border-radius:14px;background:color-mix(in srgb,var(--sc,var(--math)) 7%,var(--paper));border:1.5px dashed color-mix(in srgb,var(--sc,var(--math)) 45%,var(--line))}
+.guide h4,.redo h4{margin:0 0 6px;font-size:15.5px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.guide h4{color:var(--sc,var(--math))}
+.guide h4 small{font-weight:500;color:var(--soft);font-size:13px}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g;display:grid;gap:6px}
+.guide li{counter-increment:g;display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:6px;line-height:1.65;font-size:16px}
+.guide li::before{content:counter(g);display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--sc,var(--math));color:#fff;font:800 13px/1 "Inter Tight",sans-serif;margin-top:.2em}
+.redo{margin-top:14px}
+.ropts{display:grid;gap:8px}
+.ropt{position:relative;display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:baseline;gap:4px;text-align:left;padding:9px 12px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:16px;line-height:1.55;transition:border-color .15s,background .15s,transform .1s}
+.ropt b{font-family:"Inter Tight",sans-serif;color:var(--soft)}
+.ropt em{font-style:normal;font-size:12px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 7px;align-self:center}
+.ropt:hover:not(:disabled){border-color:var(--sc,var(--ink))}
+.ropt:active:not(:disabled){transform:scale(.99)}
+.ropt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--paper));opacity:.7}
+.ropt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--paper))}
+.ropt:disabled{cursor:default}
+.rin{display:flex;gap:8px;flex-wrap:wrap}.rin .inp{flex:1 1 180px}
+.rfb{min-height:0;margin-top:8px;font-weight:700;font-size:15px}
+.rfb.ok{color:var(--good)}.rfb.no{color:var(--bad)}
+.inp.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.rvR{background:repeating-linear-gradient(135deg,var(--tint) 0 10px,var(--paper) 10px 20px);border-left:1.5px solid var(--line);padding:16px}
+.ansbox{position:sticky;top:76px;min-height:220px;border-radius:16px;overflow:hidden;background:var(--paper);border:1.5px solid var(--line)}
+.ansin{padding:16px 18px;filter:blur(7px);opacity:.35;transition:filter .5s,opacity .5s;user-select:none}
+.albl{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--soft);margin:2px 0 4px}
+.aval{font-size:19px;margin-bottom:12px}
+.aex{font-size:15.5px;line-height:1.75}
+.cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:18px;color:var(--paper);background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--sc,var(--math)) 70%,#fff) 0,transparent 55%),linear-gradient(150deg,var(--sc,var(--math)),color-mix(in srgb,var(--sc,var(--math)) 55%,#000));transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .4s .15s}
+.cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 8px,transparent 8px 16px);pointer-events:none}
+.cover .cvi{font-size:30px;line-height:1}
+.cover b{font-size:18px;color:#fff}
+.cover span{font-size:13.5px;opacity:.9;line-height:1.5;color:#fff}
+.cover .reveal{margin-top:6px;background:#fff;color:#1b1d21;border-color:#fff;font-weight:800;position:relative}
+.ansbox.open .ansin{filter:none;opacity:1;user-select:auto}
+.ansbox.open .cover{transform:translateY(-102%);opacity:0;pointer-events:none}
+.rvok{margin-top:18px;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:4px 16px}
+.rvok summary{cursor:pointer;font-weight:800;color:var(--good);padding:10px 0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rvok summary small{color:var(--soft);font-weight:500;font-size:13px}
+.okrow{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.okrow>.n{font-weight:800;color:var(--good)}
+.rvdone{font-size:18px;font-weight:700}
+@media(max-width:820px){.rv2{grid-template-columns:minmax(0,1fr)}.rvR{border-left:0;border-top:1.5px solid var(--line)}.ansbox{position:relative;top:0;min-height:180px}.rvL{padding:16px}}
+@media(prefers-reduced-motion:reduce){.cover,.ansin,.rvline i{transition:none}}
 
 </style>
 <script src="config.js"></script>
@@ -810,10 +880,41 @@ function showResult(R,att){CTX=null;const set=R.set,k=subjKey(set.subject),p=Mat
  <h2>各單元答對率</h2><div class="card">${bars(topics)}</div>
  ${levels.length?`<h2>各難度答對率</h2><div class="card">${bars(levels,x=>LV[x]+'題')}</div>`:''}
  ${strong.length?`<p class="cap">✔ 熟練的單元：${strong.map(g=>esc(g.k)).join('、')}</p>`:''}
- <h2>逐題檢討</h2><div class="card">${R.list.map((q,j)=>{const a=R.ans[j],ok=isRight(q,a);const yours=a===null||a===''||a===undefined?'<i>（沒作答）</i>':q.type==='choice'?fmt(q.options[a]):esc(a);const right=q.type==='choice'?fmt(q.options[q._ans]):esc([].concat(q.answer)[0]);
-  return`<div class="rv"><div class="row" style="gap:8px"><b class="${ok?'g':'b'}">${ok?'✔':'✘'} 第 ${j+1} 題</b><span class="chip">${esc(q.topic)}</span>${q.level?`<span class="pill lv${q.level}">${LV[q.level]}</span>`:''}</div><div class="q">${fmt(q.q)}</div><div class="a">你的答案：<span class="${ok?'ok':'no'}">${yours}</span>${ok?'':`　正確答案：<span class="key">${right}</span>`}</div>${q.explain?`<div class="ex">💡 ${fmt(q.explain)}</div>`:''}</div>`}).join('')}</div>
+ ${reviewHTML(R,set)}
  ${false&&set.group?(()=>{const others=(INDEX?INDEX.sets:FILESETMETA).filter(x=>x.group===set.group);return others.length>1?`<h2>${esc(set.groupTitle||'')}：其他段</h2><div class="card gset" style="--sc:${SUBJECTS[k].color}"><div class="ptiles">${others.map(partTile).join('')}</div></div>`:''})():''}<div class="row" style="margin-top:20px">${R.preview?'<a class="btn" href="#/admin/sets">回後台</a>':`${fromH?`<a class="btn main" href="#/read/${encodeURIComponent(fromH)}">📖 回講義</a>`:''}<a class="btn" href="#/practice/${k}">回${SUBJECTS[k].name}練習</a><a class="btn" href="#/">回首頁</a>`}</div></div>`;
- if($('retry'))$('retry').onclick=()=>startSet(set.id,{set,retry:wrongIdx,preview:R.preview,wrongbook:R.wrongbook})}
+ if($('retry'))$('retry').onclick=()=>startSet(set.id,{set,retry:wrongIdx,preview:R.preview,wrongbook:R.wrongbook});bindReview(R,set)}
+
+/* ================= 逐題檢討：左邊錯題＋引導＋自己再解一次，右邊蓋住的解答 ================= */
+const ABC='ABCDEFGH';
+function guideOf(q,set){const g=q.guide||((set.topics||{})[q.topic]||{}).guide;return Array.isArray(g)?g:g?[g]:[]}
+function rightText(q){return q.type==='choice'?`(${ABC[q._ord.indexOf(q._ans)]}) ${fmt(q.options[q._ans])}`:esc([].concat(q.answer)[0])}
+function reviewHTML(R,set){const wrong=[],right=[];R.list.forEach((q,j)=>(isRight(q,R.ans[j])?right:wrong).push(j));
+ const card=j=>{const q=R.list[j],a=R.ans[j],none=a===null||a===''||a===undefined;const g=guideOf(q,set);
+  const yours=none?'<i>沒有作答</i>':q.type==='choice'?`(${ABC[q._ord.indexOf(a)]}) ${fmt(q.options[a])}`:esc(a);
+  const redo=q.type==='choice'?`<div class="ropts">${q._ord.map((o,k)=>`<button class="ropt${o===a?' was':''}" data-o="${o}"><b>${ABC[k]}</b><span>${fmt(q.options[o])}</span>${o===a?'<em>原本選的</em>':''}</button>`).join('')}</div>`
+   :`<div class="rin"><input class="inp" placeholder="把你重新算的答案填在這裡" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn main rchk">檢查</button></div>${q.unit?`<p class="cap">單位：${esc(q.unit)}（只要填數字）</p>`:''}`;
+  return`<article class="rv2" data-j="${j}"><div class="rvL">
+   <header class="rvh"><span class="rvno n">${j+1}</span><div class="rvtags">${q.level?`<span class="pill lv${q.level}">${LV[q.level]}</span>`:''}<span class="chip">${esc(q.topic)}</span></div><span class="rvst">待訂正</span></header>
+   <div class="rvq">${fmt(q.q)}</div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="題目圖片">`:''}
+   <div class="rvmine"><span>你原本的答案</span><s>${yours}</s></div>
+   ${g.length?`<section class="guide"><h4>🧭 引導 <small>先照著想一想，再自己解一次</small></h4><ol>${g.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></section>`:''}
+   <section class="redo"><h4>✏️ 自己再解一次</h4>${redo}<div class="rfb" aria-live="polite"></div></section>
+  </div><aside class="rvR"><div class="ansbox"><div class="ansin"><div class="albl">正確答案</div><div class="aval"><span class="key">${rightText(q)}</span></div>${q.explain?`<div class="albl">解析</div><div class="aex">${fmt(q.explain)}</div>`:''}</div>
+   <div class="cover"><div class="cvi">🔒</div><b>解答先蓋著</b><span>看完引導、自己解一次<br>真的不會再翻開</span><button class="btn reveal">翻開解答</button></div></div></aside></article>`};
+ const ok=right.length?`<details class="rvok"><summary>✔ 答對的 ${right.length} 題<small>點開看題目和解析</small></summary>${right.map(j=>{const q=R.list[j];return`<div class="okrow"><span class="n">${j+1}</span><div><div>${fmt(q.q)}</div><div class="cap">答案：<span class="key">${rightText(q)}</span>${q.explain?`　${fmt(q.explain)}`:''}</div></div></div>`}).join('')}</details>`:'';
+ if(!wrong.length)return`<h2>逐題檢討</h2><div class="card rvdone">🎉 全部答對，沒有要訂正的題目！</div>${ok}`;
+ return`<h2>逐題檢討</h2><div class="rvbar card"><div><b>錯了 ${wrong.length} 題</b><span class="cap">先看「引導」自己再解一次；還是不會，再按「翻開解答」。</span></div><div class="rvprog"><span class="g">自己解出 <b class="n" id="rvSolved">0</b></span><span class="m">看了解答 <b class="n" id="rvPeek">0</b></span><span>待訂正 <b class="n" id="rvLeft">${wrong.length}</b></span></div><div class="rvline"><i class="g" id="rvBarS"></i><i class="m" id="rvBarP"></i></div></div>
+ <div class="rvlist">${wrong.map(card).join('')}</div>${ok}`}
+function bindReview(R,set){const total=main.querySelectorAll('.rv2').length;if(!total)return;
+ const tally=()=>{const s=main.querySelectorAll('.rv2.solved').length,p=main.querySelectorAll('.rv2.peeked:not(.solved)').length;$('rvSolved').textContent=s;$('rvPeek').textContent=p;$('rvLeft').textContent=total-s-p;$('rvBarS').style.width=s/total*100+'%';$('rvBarP').style.width=p/total*100+'%'};
+ main.querySelectorAll('.rv2').forEach(el=>{const j=+el.dataset.j,q=R.list[j];let tries=0;const fb=el.querySelector('.rfb'),st=el.querySelector('.rvst');
+  const open=()=>{el.querySelector('.ansbox').classList.add('open')};
+  const done=()=>{el.classList.add('solved');st.textContent=el.classList.contains('peeked')?'看解答後訂正':'自己解出 ✔';fb.className='rfb ok';fb.innerHTML=el.classList.contains('peeked')?'✔ 對了！記住這次的想法。':'✔ 你自己解出來了！右邊的解析可以再對照一次。';open();el.querySelectorAll('.ropt,.rin input,.rchk').forEach(b=>b.disabled=true);tally()};
+  const miss=()=>{tries++;fb.className='rfb no';fb.innerHTML=tries>=2?'✘ 還是不對。可以按右邊「翻開解答」，看懂之後再試一次。':'✘ 還不對，回去對照引導的每一步，再想一次。'};
+  el.querySelector('.reveal').onclick=()=>{el.classList.add('peeked');if(!el.classList.contains('solved'))st.textContent='看了解答';open();tally()};
+  el.querySelectorAll('.ropt').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;if(o===q._ans){b.classList.add('ok');done()}else{b.classList.add('no');b.disabled=true;miss()}});
+  const inp=el.querySelector('.rin input');if(inp){const chk=()=>{if(!inp.value.trim())return inp.focus();if(checkInput(q,inp.value))done();else{inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400);miss()}};el.querySelector('.rchk').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()}}
+ })}
 
 /* ================= record ================= */
 async function showRecord(){main.innerHTML='<p class="cap">讀取紀錄中…</p>';let A=[];try{A=await STORE.myAttempts(80)}catch(e){}
