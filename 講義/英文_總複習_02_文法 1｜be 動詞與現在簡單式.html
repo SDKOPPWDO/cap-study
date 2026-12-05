@@ -268,6 +268,8 @@ details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line
 .fg-list s{color:#d23b4e}
 @media(max-width:560px){.fg-game{grid-template-columns:118px minmax(0,1fr);gap:8px}.fg-scene{top:92px;height:58vh;min-height:300px;border-radius:16px}.fg-ht b{font-size:20px}.fg-hs{font-size:11px;padding:1px 6px}.fg-hb{font-size:11px;flex-direction:column;align-items:flex-start}
  .fg-intro{grid-template-columns:96px minmax(0,1fr);gap:10px}.fg-prev{width:96px;height:180px}.fg-q{padding:12px}.fg-opt{font-size:15.5px;min-height:44px;padding:8px 10px}.fg-qq{font-size:16.5px}}
+.fg-say{border:1.5px solid var(--line,#e1ded6);background:var(--paper,#fff);border-radius:50%;width:34px;height:34px;margin-right:8px;cursor:pointer;font-size:15px;vertical-align:middle}
+.fg-say:active{transform:scale(.92)}
 </style></head><body><div class="wrap"><header><div class="hd"><div><h1>國中英文文法總複習</h1><p class="lede">12 個單元：必背重點、點一下就變身的句型、例句都有中文和發音，最後用爬繩挑戰檢查自己。</p></div><button class="ib" id="slow" title="慢速朗讀">🐢</button></div><nav class="tabs" id="tabs" role="tablist"></nav></header><main id="panels"></main></div><div class="toast" id="toast"></div><script>const UNITS=[];function UNIT(u){UNITS.push(u)}
 UNIT({t:'be 動詞與現在簡單式',stage:'階段一',
 must:[
@@ -903,7 +905,7 @@ window.FireGame=function(host,o){o=Object.assign({v0:.24,climb:1.25,stars:[30,60
   const nextQ=()=>{if(over)return;delete box.dataset.lock;box.classList.remove('fg-in');void box.offsetWidth;box.classList.add('fg-in');const Q=o.next();if(!Q){box.innerHTML='<p>沒有題目了。</p>';return}
    if(Q.render)return Q.render(box,answer);
    const fin=(good,yours)=>{if(box.dataset.lock)return;box.dataset.lock=1;const out=box.querySelector('.fg-fb');out.innerHTML=`<b class="${good?'fg-k':'fg-x'}">${good?'答對了！':'答錯了'}</b>　答案：<b>${fe(Q.a)}</b>${Q.why?`<div class="fg-why">${Q.why}</div>`:''}`;if(Q.say)fsay(Q.say);
-    answer(good,{q:Q.q,yours:fe(yours),a:fe(Q.a),why:Q.why||''},good?700:1700)};
+    answer(good,{q:Q.q,yours:fe(yours),a:fe(Q.a),why:Q.why||'',say:Q.say||''},good?700:1700)};
    if(Q.input){box.innerHTML=`<div class="fg-qq">${Q.q}</div>${Q.hint?`<p class="fg-note">${Q.hint}</p>`:''}<div class="fg-inrow"><input class="fg-in" placeholder="${fe(Q.input.ph||'輸入答案')}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="fg-btn">確定</button></div><div class="fg-fb"></div>`;
     const inp=box.querySelector('.fg-in');const go=()=>{if(!inp.value.trim())return inp.focus();fin(!!Q.input.check(inp.value),inp.value.trim())};box.querySelector('.fg-btn').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>inp.focus({preventScroll:true}),50);return}
    const opts=fshuf(Q.choices);box.innerHTML=`<div class="fg-qq">${Q.q}</div>${Q.hint?`<p class="fg-note">${Q.hint}</p>`:''}<div class="fg-opts">${opts.map((c,k)=>`<button class="fg-opt" data-k="${k}">${fe(c)}</button>`).join('')}</div><div class="fg-fb"></div>`;
@@ -915,12 +917,12 @@ window.FireGame=function(host,o){o=Object.assign({v0:.24,climb:1.25,stars:[30,60
   sc.onTick=t=>{host.querySelector('.fg-ht b').textContent=t.toFixed(1);const m=sc.speedMul(),hs=host.querySelector('.fg-hs');hs.textContent='🔥 ×'+m.toFixed(1);hs.classList.toggle('hot',m>=2)};
   sc.onDie=()=>{over=true;document.onkeydown=null;box.dataset.lock=1;box.classList.add('fg-dead');try{speechSynthesis.cancel()}catch(e){}fireSound()};
   sc.onEnd=t=>{const nb=t>best;if(nb)setBest(+t.toFixed(1));o.onEnd&&o.onEnd(t,ok,log.length);const sn=stars(o.stars,t);const W=log.filter(x=>!x.ok),R=log.filter(x=>x.ok);
-   const row=(x,i)=>`<li class="${x.ok?'r':'w'}"><div class="fg-rq">${x.q}</div>${x.ok?`<div>✔ <b>${x.a}</b></div>`:`<div>你的答案：<s>${x.yours||'（沒作答）'}</s>　正確：<b>${x.a}</b></div>`}${x.why?`<div class="fg-why">${x.why}</div>`:''}</li>`;
+   const row=(x,i)=>`<li class="${x.ok?'r':'w'}"><div class="fg-rq">${x.say?`<button class="fg-say" data-say="${fe(x.say)}" aria-label="再聽一次">🔊</button>`:''}${x.q}</div>${x.ok?`<div>✔ <b>${x.a}</b></div>`:`<div>你的答案：<s>${x.yours||'（沒作答）'}</s>　正確：<b>${x.a}</b></div>`}${x.why?`<div class="fg-why">${x.why}</div>`:''}</li>`;
    host.innerHTML=`<div class="fg-card fg-res"><div class="fg-flame">🔥</div><div class="fg-stars">${'★'.repeat(sn)}${'☆'.repeat(3-sn)}</div><div class="fg-big">撐了 ${t.toFixed(1)} 秒</div><p>答對 <b>${ok}</b> / ${log.length} 題${o.xp?`　+${o.xp(ok)} XP`:''}</p><p class="${nb?'fg-k':'fg-note'}" style="font-weight:800">${nb?'🎉 新紀錄！':'最佳紀錄 '+best.toFixed(1)+' 秒'}</p>
     <div class="fg-acts"><button class="fg-go">🔁 再挑戰一次</button></div></div>
     ${log.length?`<div class="fg-card fg-review"><h3>📋 這一局的題目</h3><div class="fg-tabs"><button class="on" data-t="w">❌ 答錯 ${W.length}</button><button data-t="r">✅ 答對 ${R.length}</button><button data-t="a">全部 ${log.length}</button></div><ol class="fg-list">${log.map(row).join('')}</ol></div>`:''}`;
    const list=host.querySelector('.fg-list');const filt=t=>{if(!list)return;list.className='fg-list show-'+t;host.querySelectorAll('.fg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};filt(W.length?'w':'r');
-   host.querySelectorAll('.fg-tabs button').forEach(b=>b.onclick=()=>filt(b.dataset.t));host.querySelector('.fg-go').onclick=play;fbeep(sn>=2)};
+   host.querySelectorAll('.fg-tabs button').forEach(b=>b.onclick=()=>filt(b.dataset.t));host.querySelectorAll('.fg-say').forEach(b=>b.onclick=()=>fsay(b.dataset.say));host.querySelector('.fg-go').onclick=play;fbeep(sn>=2)};
   stopper=()=>{over=true;sc.stop();document.onkeydown=null};sc.start();nextQ()};
  intro();return{stop:()=>{stopper&&stopper()}}};
 /* ---------- 畫面：沒有盡頭的繩子（鏡頭跟著人往上），火從底下追上來 ---------- */

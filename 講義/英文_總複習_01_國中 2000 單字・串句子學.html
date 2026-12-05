@@ -197,6 +197,8 @@ table.wl .lv{font-size:12px;letter-spacing:1px;color:var(--C)}
 .fg-list s{color:#d23b4e}
 @media(max-width:560px){.fg-game{grid-template-columns:118px minmax(0,1fr);gap:8px}.fg-scene{top:92px;height:58vh;min-height:300px;border-radius:16px}.fg-ht b{font-size:20px}.fg-hs{font-size:11px;padding:1px 6px}.fg-hb{font-size:11px;flex-direction:column;align-items:flex-start}
  .fg-intro{grid-template-columns:96px minmax(0,1fr);gap:10px}.fg-prev{width:96px;height:180px}.fg-q{padding:12px}.fg-opt{font-size:15.5px;min-height:44px;padding:8px 10px}.fg-qq{font-size:16.5px}}
+.fg-say{border:1.5px solid var(--line,#e1ded6);background:var(--paper,#fff);border-radius:50%;width:34px;height:34px;margin-right:8px;cursor:pointer;font-size:15px;vertical-align:middle}
+.fg-say:active{transform:scale(.92)}
 </style></head><body><div class="wrap" id="app"></div><div class="scrim" id="scrim"></div><div class="sheet" id="sheet"></div><div class="toast" id="toast"></div><script>const TOPICS=[];function TOPIC(id,zh,em,raw,rs){TOPICS.push({id,zh,em,raw,rs})}
 TOPIC('people','人物與稱謂','🧑‍🤝‍🧑',`
 adult|n|成人
@@ -3276,7 +3278,7 @@ window.FireGame=function(host,o){o=Object.assign({v0:.24,climb:1.25,stars:[30,60
   const nextQ=()=>{if(over)return;delete box.dataset.lock;box.classList.remove('fg-in');void box.offsetWidth;box.classList.add('fg-in');const Q=o.next();if(!Q){box.innerHTML='<p>沒有題目了。</p>';return}
    if(Q.render)return Q.render(box,answer);
    const fin=(good,yours)=>{if(box.dataset.lock)return;box.dataset.lock=1;const out=box.querySelector('.fg-fb');out.innerHTML=`<b class="${good?'fg-k':'fg-x'}">${good?'答對了！':'答錯了'}</b>　答案：<b>${fe(Q.a)}</b>${Q.why?`<div class="fg-why">${Q.why}</div>`:''}`;if(Q.say)fsay(Q.say);
-    answer(good,{q:Q.q,yours:fe(yours),a:fe(Q.a),why:Q.why||''},good?700:1700)};
+    answer(good,{q:Q.q,yours:fe(yours),a:fe(Q.a),why:Q.why||'',say:Q.say||''},good?700:1700)};
    if(Q.input){box.innerHTML=`<div class="fg-qq">${Q.q}</div>${Q.hint?`<p class="fg-note">${Q.hint}</p>`:''}<div class="fg-inrow"><input class="fg-in" placeholder="${fe(Q.input.ph||'輸入答案')}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="fg-btn">確定</button></div><div class="fg-fb"></div>`;
     const inp=box.querySelector('.fg-in');const go=()=>{if(!inp.value.trim())return inp.focus();fin(!!Q.input.check(inp.value),inp.value.trim())};box.querySelector('.fg-btn').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>inp.focus({preventScroll:true}),50);return}
    const opts=fshuf(Q.choices);box.innerHTML=`<div class="fg-qq">${Q.q}</div>${Q.hint?`<p class="fg-note">${Q.hint}</p>`:''}<div class="fg-opts">${opts.map((c,k)=>`<button class="fg-opt" data-k="${k}">${fe(c)}</button>`).join('')}</div><div class="fg-fb"></div>`;
@@ -3288,12 +3290,12 @@ window.FireGame=function(host,o){o=Object.assign({v0:.24,climb:1.25,stars:[30,60
   sc.onTick=t=>{host.querySelector('.fg-ht b').textContent=t.toFixed(1);const m=sc.speedMul(),hs=host.querySelector('.fg-hs');hs.textContent='🔥 ×'+m.toFixed(1);hs.classList.toggle('hot',m>=2)};
   sc.onDie=()=>{over=true;document.onkeydown=null;box.dataset.lock=1;box.classList.add('fg-dead');try{speechSynthesis.cancel()}catch(e){}fireSound()};
   sc.onEnd=t=>{const nb=t>best;if(nb)setBest(+t.toFixed(1));o.onEnd&&o.onEnd(t,ok,log.length);const sn=stars(o.stars,t);const W=log.filter(x=>!x.ok),R=log.filter(x=>x.ok);
-   const row=(x,i)=>`<li class="${x.ok?'r':'w'}"><div class="fg-rq">${x.q}</div>${x.ok?`<div>✔ <b>${x.a}</b></div>`:`<div>你的答案：<s>${x.yours||'（沒作答）'}</s>　正確：<b>${x.a}</b></div>`}${x.why?`<div class="fg-why">${x.why}</div>`:''}</li>`;
+   const row=(x,i)=>`<li class="${x.ok?'r':'w'}"><div class="fg-rq">${x.say?`<button class="fg-say" data-say="${fe(x.say)}" aria-label="再聽一次">🔊</button>`:''}${x.q}</div>${x.ok?`<div>✔ <b>${x.a}</b></div>`:`<div>你的答案：<s>${x.yours||'（沒作答）'}</s>　正確：<b>${x.a}</b></div>`}${x.why?`<div class="fg-why">${x.why}</div>`:''}</li>`;
    host.innerHTML=`<div class="fg-card fg-res"><div class="fg-flame">🔥</div><div class="fg-stars">${'★'.repeat(sn)}${'☆'.repeat(3-sn)}</div><div class="fg-big">撐了 ${t.toFixed(1)} 秒</div><p>答對 <b>${ok}</b> / ${log.length} 題${o.xp?`　+${o.xp(ok)} XP`:''}</p><p class="${nb?'fg-k':'fg-note'}" style="font-weight:800">${nb?'🎉 新紀錄！':'最佳紀錄 '+best.toFixed(1)+' 秒'}</p>
     <div class="fg-acts"><button class="fg-go">🔁 再挑戰一次</button></div></div>
     ${log.length?`<div class="fg-card fg-review"><h3>📋 這一局的題目</h3><div class="fg-tabs"><button class="on" data-t="w">❌ 答錯 ${W.length}</button><button data-t="r">✅ 答對 ${R.length}</button><button data-t="a">全部 ${log.length}</button></div><ol class="fg-list">${log.map(row).join('')}</ol></div>`:''}`;
    const list=host.querySelector('.fg-list');const filt=t=>{if(!list)return;list.className='fg-list show-'+t;host.querySelectorAll('.fg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};filt(W.length?'w':'r');
-   host.querySelectorAll('.fg-tabs button').forEach(b=>b.onclick=()=>filt(b.dataset.t));host.querySelector('.fg-go').onclick=play;fbeep(sn>=2)};
+   host.querySelectorAll('.fg-tabs button').forEach(b=>b.onclick=()=>filt(b.dataset.t));host.querySelectorAll('.fg-say').forEach(b=>b.onclick=()=>fsay(b.dataset.say));host.querySelector('.fg-go').onclick=play;fbeep(sn>=2)};
   stopper=()=>{over=true;sc.stop();document.onkeydown=null};sc.start();nextQ()};
  intro();return{stop:()=>{stopper&&stopper()}}};
 /* ---------- 畫面：沒有盡頭的繩子（鏡頭跟著人往上），火從底下追上來 ---------- */
@@ -3370,7 +3372,7 @@ const QG={
    $('gpl').onclick=()=>sayE(e);setTimeout(()=>sayE(e),120);
    box.querySelectorAll('.fg-opt').forEach(b=>b.onclick=()=>{if(box.dataset.lock)return;box.dataset.lock=1;const o=opts[+b.dataset.k],good=o.z===e.z;
     box.querySelectorAll('.fg-opt').forEach((x,k)=>{if(opts[k].z===e.z)x.classList.add('ok')});if(!good)b.classList.add('no','fg-shake');
-    $('gfb').innerHTML=wordRev(e);mark(e,good);done(good,{q:`🎧 聽到：<b>${esc(e.w)}</b>`,yours:esc(o.z),a:esc(e.z),why:wordRev(e)},good?650:1300)})}})},
+    $('gfb').innerHTML=wordRev(e);mark(e,good);done(good,{q:`🎧 聽到：<b>${esc(e.w)}</b>`,yours:esc(o.z),a:esc(e.z),why:wordRev(e),say:e.w},good?650:1300)})}})},
  cloze(){const items=clozeItems();if(!items.length)return null;const next=cyc(items);
   return()=>({render(box,done){const{s,gi}=next();const g=s.segs[gi],e=ENT[g.e];const cap=/^[A-Z]/.test(g.s);const fix=w=>cap?w[0].toUpperCase()+w.slice(1):w;
    const others=[],seen=new Set([g.s.toLowerCase()]);const cand=shuffle(deck.sents.flatMap(x=>x.segs.filter(y=>y.e>=0&&ENT[y.e].w!==e.w).map(y=>({sur:y.s,e:ENT[y.e]}))));
@@ -3380,13 +3382,13 @@ const QG={
    box.querySelectorAll('.fg-opt').forEach(b=>b.onclick=()=>{if(box.dataset.lock)return;box.dataset.lock=1;const v=opts[+b.dataset.k],good=v===g.s;
     box.querySelectorAll('.fg-opt').forEach((x,k)=>{if(opts[k]===g.s)x.classList.add('ok')});if(!good)b.classList.add('no','fg-shake');$('gp').textContent=g.s;$('gp').classList.add('pop');
     $('gfb').innerHTML=`<b>${esc(g.s)}</b>${g.s.toLowerCase()!==e.w.toLowerCase()?`（原形 ${esc(e.w)}）`:''}`;sayE(e);mark(e,good);
-    done(good,{q:s.segs.map((x,k)=>k===gi?'＿＿＿':esc(x.x??x.s)).join(''),yours:esc(v),a:esc(g.s),why:wordRev(e)},good?650:1300)})}})},
+    done(good,{q:s.segs.map((x,k)=>k===gi?'＿＿＿':esc(x.x??x.s)).join(''),yours:esc(v),a:esc(g.s),why:wordRev(e),say:s.plain},good?650:1300)})}})},
  spell(){const pool=deck.ents.filter(e=>/^[a-zA-Z]{2,10}$/.test(e.w));if(!pool.length)return null;const next=cyc(pool);
   return()=>({render(box,done){const e=next(),W=e.w.toLowerCase();const extra='aeioustrnl'.split('').filter(c=>!W.includes(c));const letters=shuffle([...W.split(''),...shuffle(extra).slice(0,2)]);const got=[],used=new Set();let fin=false;
    box.innerHTML=`<div class="gprompt"><button class="bigplay gplay" id="gpl" aria-label="再聽一次">🔊</button><p style="margin:6px 0 0"><span class="pos">${POS[e.p]||e.p}</span><b>${esc(e.z)}</b></p></div><div class="spell" id="slots"></div><div class="letters" id="lts"></div><div class="tools" style="justify-content:center;margin-top:8px"><button class="ib" id="bk">⌫ 退格</button><button class="ib" id="skip">不會，跳過</button></div><div class="fg-fb" id="gfb"></div>`;
    const draw=()=>{$('slots').innerHTML=W.split('').map((c,k)=>`<span class="slot${k<got.length?' f':''}">${k<got.length?got[k].c:''}</span>`).join('');$('lts').innerHTML=letters.map((c,k)=>`<button class="lt${used.has(k)?' used':''}" data-k="${k}">${c}</button>`).join('')};
    const finish=good=>{if(fin)return;fin=true;document.onkeydown=null;const yours=got.map(g=>g.c).join('');$('slots').classList.add(good?'pop':'shake');if(!good)$('slots').innerHTML=W.split('').map(c=>`<span class="slot f">${c}</span>`).join('');$('gfb').innerHTML=wordRev(e);sayE(e);mark(e,good);
-    done(good,{q:`🔤 拼出「${esc(e.z)}」`,yours:esc(yours||'（跳過）'),a:esc(e.w),why:wordRev(e)},good?650:1500)};
+    done(good,{q:`🔤 拼出「${esc(e.z)}」`,yours:esc(yours||'（跳過）'),a:esc(e.w),why:wordRev(e),say:e.w},good?650:1500)};
    const put=c=>{if(fin)return;const k=letters.findIndex((x,kk)=>x===c&&!used.has(kk));if(k<0)return;used.add(k);got.push({c,k});draw();if(got.length===W.length)finish(got.map(g=>g.c).join('')===W)};
    $('lts').onclick=ev=>{const b=ev.target.closest('.lt');if(b)put(letters[+b.dataset.k])};$('bk').onclick=()=>{if(fin||!got.length)return;used.delete(got.pop().k);draw()};$('skip').onclick=()=>finish(false);
    document.onkeydown=ev=>{if(!$('lts'))return;if(ev.key==='Backspace'){$('bk').click();ev.preventDefault()}else if(/^[a-zA-Z]$/.test(ev.key))put(ev.key.toLowerCase())};
