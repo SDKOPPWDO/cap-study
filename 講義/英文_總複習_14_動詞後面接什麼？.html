@@ -311,7 +311,7 @@ function Quiz(box,title,gen){let sc=0,tot=0,cur=null,lvSel='r';
   body.querySelector('[data-sh]').onclick=()=>{if(cur.done)return;reveal(false,true,-1);tot--;box.querySelector('[data-tot]').textContent=tot};
   body.querySelector('[data-nx]').onclick=next}
  next()}
-function Sorter(box,bins,items){let q=[],i=0,ok=0;const placed=bins.map(()=>[]);
+function Sorter(box,bins,items){window.SORT_DATA={bins,items};let q=[],i=0,ok=0;const placed=bins.map(()=>[]);
  function start(){q=shuffle(items);i=0;ok=0;placed.forEach(p=>p.length=0);render()}
  function render(){const done=i>=q.length;const it=q[i];
   box.innerHTML=`<div class="qhead"><p class="cap" style="margin:0">第 <span class="n">${Math.min(i+1,q.length)}</span> ／ ${q.length} 個</p><div class="score">答對 <span class="n">${ok}</span></div></div>
@@ -580,131 +580,192 @@ let st=0;try{st=+(localStorage.getItem('eng-tab')||0)}catch(e){}show(st>=0&&st<3
 
 }
 </script>
-<!--MEMINJ--><style>.memm{margin-bottom:8px}
-.memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
-.memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
-.chip.sm{min-height:32px;padding:3px 11px;font-size:13px}
-.mcard{display:flex;flex-direction:column;gap:8px;width:100%;min-height:200px;border:2px solid var(--line);border-radius:20px;background:var(--paper);padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s}
-.mcard:active{transform:scale(.98)}.mcard.flip{border-color:var(--C);background:color-mix(in srgb,var(--C) 6%,var(--paper))}
-.mtag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--A);margin-right:6px;display:inline-block}
-.t-w{background:var(--D)}.t-c{background:var(--B)}.t-j{background:var(--C)}.t-t{background:var(--R)}.t-f{background:var(--A)}
-.msub{font-size:12px;color:var(--soft);font-weight:700}
-.mf{font-size:21px;font-weight:800;line-height:1.5}.mb{font-size:17px;line-height:1.7;border-top:1.5px dashed var(--line);padding-top:10px}
-.mhint{color:var(--soft);font-size:13px;margin-top:auto}
-.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbtn{border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:16px;cursor:pointer}
-.mbtn.show{grid-column:1/-1;background:var(--ink);color:var(--paper)}.mbtn.again{background:color-mix(in srgb,var(--B) 22%,var(--paper));color:var(--ink)}.mbtn.ok{background:var(--C);color:#fff}
-.clz2{padding-left:22px}.clz2 li{padding:9px 0;border-bottom:1px dashed var(--line)}.clz2 .f{font-weight:700;font-size:16px;line-height:1.9}.clz2 .mx{color:var(--soft);font-size:14px;margin-top:3px;line-height:1.9}
-.blk2{border:0;border-bottom:2.5px solid var(--A);background:color-mix(in srgb,var(--A) 12%,transparent);border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer;font:inherit;font-weight:800;color:var(--A)}
-.blk2 span{visibility:hidden}.blk2.rev span{visibility:visible}.blk2.rev{background:var(--hl);color:var(--ink);border-color:var(--B)}
-details.why2{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--paper)}
-details.why2 summary{font-weight:800;cursor:pointer;line-height:1.6;list-style:none}details.why2 summary::-webkit-details-marker{display:none}
-details.why2 summary::after{content:' ▾ 看解答';color:var(--A);font-size:13px}details.why2[open] summary::after{content:' ▴'}
-details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
-.mn{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.6}
-.msub{display:block}
-.mo{display:flex;flex-wrap:wrap;gap:6px}.mo i{font-style:normal;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--paper)}
-.mo i.ok{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 0 0 3px color-mix(in srgb,var(--C) 35%,transparent);animation:pop .35s}
-.mo i.dim{opacity:.45}
-.mb mark,.mcard.flip mark{background:var(--C);color:#fff;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 30%,transparent)}
-.pz{margin:34px -12px 0;padding:0 12px 22px;background:color-mix(in srgb,var(--C) 8%,var(--bg,var(--paper)));border-top:5px solid var(--C);border-radius:0 0 18px 18px}
-.pzb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;margin-bottom:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--C) 45%,transparent)}
-.pzt{background:var(--C);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
-.pzs{color:var(--soft);font-size:13px;font-weight:700}
-.pz h3{margin-top:12px}
-.hotag{display:inline-block;font-size:12px;font-weight:800;color:var(--A);border:1.5px solid var(--A);border-radius:999px;padding:1px 9px}
-.memwrap{margin-top:10px}
-.memwrap h3{font-size:19px;margin:0 0 4px}
-.memwrap .note{font-size:13px;color:var(--soft)}
-.memwrap .ib{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer;color:var(--ink)}
-.memwrap .tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-.memwrap .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.memwrap .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
-.memwrap .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.memwrap .pb{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;display:block}.memwrap .pb i{display:block;height:100%;background:var(--C);border-radius:3px}
-.memwrap .card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
-.memwrap .res{text-align:center}.memwrap .big{font-size:40px;font-weight:800}
-.memwrap mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800}
-.memwrap{--A:light-dark(#2f6fde,#6ea0ff);--B:light-dark(#d97f06,#f3a541);--C:light-dark(#178a52,#4cc98a);--D:light-dark(#7c4ad6,#a98af0);--R:light-dark(#d23b4e,#ff7d8c);--hl:light-dark(#ffe15a,#7a6510);--line:light-dark(#e1ded6,#30343b);--soft:light-dark(#62666e,#a3a8b1);--grid:light-dark(#eeece6,#262a30)}</style><script>(()=>{const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const mk=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};function beep(){}
-/* ========== 記憶練習模組（翻卡自評、重點填空、為什麼卡） ========== */
-/* 需要外部提供：esc、mk、shuffle、beep（mk 支援 [[重點]]） */
-const MEM_T={k:'重點',w:'為什麼',c:'比較',j:'判斷',t:'年代',f:'公式'};
-const strip=s=>String(s).replace(/^小遊戲[：:]\s*/,'').replace(/^翻卡[：:]\s*/,'').replace(/^翻卡複習[：:]\s*/,'');
-function buildDeck(u){const d=[];const add=(f,b,t,sub,n,o,a)=>d.push({f,b,t,sub,n,o,a});
- (u.cards||[]).forEach(([f,b,t])=>add(f,b,t||'w'));
- (u.blocks||[]).forEach(bl=>{
-  if(bl.k==='cards')bl.items.forEach(([f,b])=>add(f,b,'k'));
-  if(bl.k==='sort'){const hq=strip(bl.h);bl.items.forEach(([w,ci,why])=>{const cat=bl.cats[ci];
-   const front=bl.ask?bl.ask(w):/[？?]$/.test(hq)?`「${w}」── ${hq}`:`「${w}」屬於哪一個？（${bl.cats.join('／')}）`;
-   const full=bl.full?bl.full(w,ci,cat):'';
-   if(full)add(front,full,'j',bl.note?strip(bl.note):'',`${cat}${why?'：'+why:''}`);else add(front,`[[${cat}]]${why?'　'+why:''}`,'j',bl.note?strip(bl.note):'')})}
-  if(bl.k==='tl')bl.items.forEach(([y,t,dd])=>add(`「${t}」是哪一年？`,`[[${y}]]　${dd||''}`,'t'));
- });
- (u.quiz||[]).forEach(([q,ch,ai,why])=>{if(/下列|何者|不包括|不是|錯誤|正確|Which/.test(q))return;const a=ch[ai];
-  if(q.includes('___'))add(q.replace('___','＿＿＿'),q.replace('___','[['+a+']]'),'k','選出正確的答案填入空格',why||'',ch,a);
-  else add(q,`[[${a}]]${why?'　'+why:''}`,'k')});
- return d}
-function MEMORY(host,u,key){const deck=buildDeck(u);const SK='mem:'+key;let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}st.known=st.known||{};
- const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};let mode=0;
- const has=t=>deck.some(c=>c.t===t);
- const modes=[['🃏 翻卡自評',1],['✍️ 重點填空',(u.must||[]).some(m=>/\[\[/.test(m[0]+(m[1]||'')))],['💡 想一想為什麼',has('w')||has('c')]].map((m,i)=>[...m,i]).filter(m=>m[1]);
- host.innerHTML=`<div class="chips memm">${modes.map(([l,_,i])=>`<button class="chip${i===mode?' on':''}" data-m="${i}">${l}</button>`).join('')}</div><div class="memb"></div>`;
- const body=host.querySelector('.memb');host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
- const knownN=()=>deck.filter((c,i)=>st.known[i]).length;
- /* ---- 翻卡 ---- */
- let filt='all',queue=null,cur=null,flipped=false,round={ok:0,again:0};
- const pool=()=>deck.map((c,i)=>i).filter(i=>filt==='all'||deck[i].t===filt||(filt==='w'&&deck[i].t==='c'));
- const startQ=(onlyNew)=>{let p=pool();if(onlyNew){const left=p.filter(i=>!st.known[i]);if(left.length)p=left}queue=shuffle(p);round={ok:0,again:0};next()};
- const next=()=>{cur=queue.shift();flipped=false;drawFlash()};
- function drawFlash(){const types=[...new Set(deck.map(c=>c.t==='c'?'w':c.t))];const tot=deck.length,kn=knownN();
-  let h=`<div class="memtop"><div class="memprog"><span>已記住 <b>${kn}</b> / ${tot}</span><span class="pb"><i style="width:${tot?kn/tot*100:0}%"></i></span></div>
-  <div class="chips">${[['all','全部'],...types.map(t=>[t,MEM_T[t]])].map(([k,l])=>`<button class="chip sm${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>`;
-  if(cur===undefined){const all=pool().every(i=>st.known[i]);h+=`<div class="card res"><div class="big">${all?'🎉':'👍'}</div><p>${all?'這一組全部記住了！隔幾天再來複習一次，記得更牢。':`這一輪看完了：記住 ${round.ok} 張，要再看的 ${round.again} 次。`}</p><div class="tools" style="justify-content:center"><button class="ib" data-q="new">只練還沒記住的</button><button class="ib" data-q="all">全部重來</button><button class="ib" data-q="reset">清除記錄</button></div></div>`}
-  else{const c=deck[cur];h+=`<button class="mcard${flipped?' flip':''}" data-flip><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${c.sub?`<span class="msub">${esc(c.sub)}</span>`:''}<span class="mf">${mk(c.f)}</span>${c.o?`<span class="mo">${c.o.map(x=>`<i class="${flipped&&x===c.a?'ok':flipped?'dim':''}">${flipped&&x===c.a?'✓ ':''}${esc(x)}</i>`).join('')}</span>`:''}${flipped?`<span class="mb">${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</span>`:'<span class="mhint">先在心裡想答案，再點卡片翻面</span>'}</button>
-   <div class="mbtns">${flipped?`<button class="mbtn again" data-r="0">😅 再看一次</button><button class="mbtn ok" data-r="1">✅ 記住了</button>`:`<button class="mbtn show" data-flip>翻面看答案</button>`}</div><p class="note" style="text-align:center">這一輪還剩 ${queue.length+1} 張・按「再看一次」的卡等一下會再出現</p>`}
-  body.innerHTML=h;
-  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;startQ(true)});
-  body.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{if(!flipped){flipped=true;drawFlash()}});
-  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';if(ok){st.known[cur]=1;round.ok++;beep(true)}else{delete st.known[cur];round.again++;queue.splice(Math.min(3,queue.length),0,cur)}save();next()});
-  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='reset'){st.known={};save()}startQ(q==='new')})}
- /* ---- 填空 ---- */
- function drawCloze(){let k=0;const blank=s=>mk(s).replace(/<mark>(.*?)<\/mark>/g,(_,x)=>`<button class="blk2" data-b="${k++}"><span>${x}</span></button>`);
-  body.innerHTML=`<div class="tools"><button class="ib" data-all="1">全部揭曉</button><button class="ib" data-all="0">全部遮住</button><button class="ib" data-all="h">隨機遮一半</button></div><p class="note">先說出空格裡的內容，再點一下確認。</p><ol class="clz2">${u.must.map(([a,b])=>`<li><div class="f">${blank(a)}</div>${b?`<div class="mx">${blank(b)}</div>`:''}</li>`).join('')}</ol>`;
-  const bs=[...body.querySelectorAll('.blk2')];bs.forEach(x=>x.onclick=()=>x.classList.toggle('rev'));
-  body.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const v=b.dataset.all;bs.forEach(x=>x.classList.toggle('rev',v==='1'||(v==='h'&&Math.random()<.5)))})}
- /* ---- 為什麼 ---- */
- function drawWhy(){const list=deck.filter(c=>c.t==='w'||c.t==='c');
-  body.innerHTML=`<p class="note">每一題先自己想、說說看，再打開解答比對。</p>${list.map(c=>`<details class="why2"><summary><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${mk(c.f)}</summary><div>${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</div></details>`).join('')}`}
- function draw(){[drawFlash,drawCloze,drawWhy][mode]()}
- queue=shuffle(pool().filter(i=>!st.known[i]));if(!queue.length)queue=shuffle(pool());cur=queue.shift();draw()}
+<!--FGINJ--><style>/* ===== 爬繩火燒挑戰（共用） ===== */
+.fg-card{background:var(--paper,#fff);border:1.5px solid var(--line,#e1ded6);border-radius:18px;padding:16px 18px;color:var(--ink,#1b1d21)}
+.fg-intro{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.fg-prev{width:150px;height:240px;border-radius:16px;display:block;background:#0b1029}
+.fg-tt{font-size:20px;font-weight:900;margin-bottom:4px}
+.fg-rules{margin:6px 0 8px;padding-left:20px;line-height:1.75}
+.fg-k{color:#178a52}.fg-x{color:#d23b4e}
+.fg-note{color:var(--soft,#62666e);font-size:13.5px;margin:6px 0}
+.fg-go,.fg-btn{border:0;border-radius:999px;background:linear-gradient(135deg,#ff7a1a,#d2263b);color:#fff;font:800 17px/1 system-ui,sans-serif;padding:14px 22px;cursor:pointer;width:100%;box-shadow:0 10px 22px -12px #d2263b}
+.fg-btn{width:auto;padding:12px 18px;font-size:16px}
+.fg-game{display:grid;grid-template-columns:minmax(150px,38%) minmax(0,1fr);gap:12px;align-items:start}
+.fg-scene{position:sticky;top:96px;border-radius:20px;overflow:hidden;height:min(64vh,520px);min-height:340px;box-shadow:0 14px 30px -16px rgba(0,0,0,.6);background:#0b1029}
+.fg-scene canvas{width:100%;height:100%;display:block}
+.fg-scene.fg-quake{animation:fgquake .4s}
+@keyframes fgquake{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,1px)}80%{transform:translate(3px,0)}}
+.fg-hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.fg-ht b{font:900 26px/1 system-ui,sans-serif;letter-spacing:-.02em}.fg-ht small{font-size:12px;margin-left:2px;opacity:.85}
+.fg-hs{white-space:nowrap;font-weight:800;font-size:13px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:99px}
+.fg-hs.hot{background:#d23b2e;animation:fghot 1s infinite}
+@keyframes fghot{50%{transform:scale(1.08)}}
+.fg-hb{top:auto;bottom:0;font-size:13px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.fg-hb b{font-size:16px}.fg-cb{color:#ffe15a}
+.fg-flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,60,30,0) 30%,rgba(255,40,20,.55));opacity:0}
+.fg-flash.on{animation:fgfl .6s}
+@keyframes fgfl{0%{opacity:1}100%{opacity:0}}
+.fg-q{min-height:300px}
+.fg-q.fg-in{animation:fgin .28s ease-out}
+@keyframes fgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fg-q.fg-dead{opacity:.45;pointer-events:none;filter:grayscale(.6);transition:all .5s}
+.fg-qq{font-size:18px;font-weight:700;line-height:1.7;margin:2px 0 8px}
+.fg-qq u,.fg-qq .gap{text-decoration:none;display:inline-block;min-width:3.2em;border-bottom:2.5px solid #2f6fde;text-align:center;color:#2f6fde}
+.fg-opts{display:grid;gap:8px;margin-top:8px}
+.fg-opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line,#e1ded6);background:var(--paper,#fff);color:var(--ink,#1b1d21);border-radius:14px;padding:11px 14px;font:600 16.5px/1.5 inherit;font-family:inherit;cursor:pointer;min-height:48px}
+.fg-opt:hover{border-color:#ff7a1a}
+.fg-opt.ok{border-color:#178a52;background:color-mix(in srgb,#178a52 14%,var(--paper,#fff))}
+.fg-opt.no{border-color:#d23b4e;background:color-mix(in srgb,#d23b4e 12%,var(--paper,#fff))}
+.fg-shake{animation:fgsh .35s}
+@keyframes fgsh{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.fg-inrow{display:flex;gap:8px;flex-wrap:wrap}
+.fg-in{flex:1 1 160px;font:600 18px/1.4 inherit;font-family:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line,#e1ded6);background:var(--paper,#fff);color:var(--ink,#1b1d21)}
+.fg-fb{min-height:26px;margin-top:10px;font-size:15px;line-height:1.6}
+.fg-why{font-size:14px;color:var(--soft,#62666e);margin-top:4px}
+.fg-res{text-align:center}
+.fg-flame{font-size:54px;line-height:1;animation:fgin .5s}
+.fg-stars{font-size:28px;color:#f2b705;letter-spacing:4px}
+.fg-big{font-size:34px;font-weight:900;margin:2px 0}
+.fg-acts{max-width:360px;margin:10px auto 0}
+.fg-review{margin-top:12px}
+.fg-review h3{margin:0 0 8px;font-size:18px}
+.fg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.fg-tabs button{border:1.5px solid var(--line,#e1ded6);background:var(--paper,#fff);color:var(--ink,#1b1d21);border-radius:999px;padding:6px 14px;font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer}
+.fg-tabs button.on{background:var(--ink,#1b1d21);color:var(--paper,#fff);border-color:var(--ink,#1b1d21)}
+.fg-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.fg-list li{border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;border-left:5px solid}
+.fg-list li.w{background:color-mix(in srgb,#d23b4e 8%,var(--paper,#fff));border-color:#d23b4e}
+.fg-list li.r{background:color-mix(in srgb,#178a52 8%,var(--paper,#fff));border-color:#178a52}
+.fg-list.show-w li.r,.fg-list.show-r li.w{display:none}
+.fg-rq{font-weight:700;margin-bottom:2px}
+.fg-list s{color:#d23b4e}
+@media(max-width:560px){.fg-game{grid-template-columns:118px minmax(0,1fr);gap:8px}.fg-scene{top:92px;height:58vh;min-height:300px;border-radius:16px}.fg-ht b{font-size:20px}.fg-hs{font-size:11px;padding:1px 6px}.fg-hb{font-size:11px;flex-direction:column;align-items:flex-start}
+ .fg-intro{grid-template-columns:96px minmax(0,1fr);gap:10px}.fg-prev{width:96px;height:180px}.fg-q{padding:12px}.fg-opt{font-size:15.5px;min-height:44px;padding:8px 10px}.fg-qq{font-size:16.5px}}
+.pzb{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:3px dashed #e1ded6;padding-top:14px;margin:8px 0 6px}.pzt{font-weight:900;font-size:18px}.pzs{color:#62666e;font-size:14px}</style><script>/* ========== 爬繩火燒挑戰（共用引擎：英文單字、文法講義都用這個） ==========
+   一個人爬在沒有盡頭的繩子上，底下的火越燒越快。答對往上爬、離火更遠；答錯火燒得更快；火燒到人就結束。
+   結束後列出每一題答對、答錯的內容。
+   用法：FireGame(host,{key,title,v0,climb,stars,next})
+   next() 回傳一題：
+     {q:'題目 HTML', choices:['A','B',...], a:'正確選項文字', why:'解析 HTML', say:'答完要唸的英文', hint:'題目下的小字'}
+     {q, input:{ph:'提示', check:s=>bool}, a, why}
+     {render(box,done)}：自己畫題目，答完呼叫 done(good,{q,yours,a,why}) */
+(function(){
+const fe=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fshuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let fctx=null;const audio=()=>{try{fctx=fctx||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return fctx};
+function fbeep(ok){if(window.FG_MUTE)return;const c=audio();if(!c)return;try{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);const t=c.currentTime;o.type=ok?'triangle':'sawtooth';o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(990,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.2:.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
+function fireSound(){if(window.FG_MUTE)return;const c=audio();if(!c)return;try{const t=c.currentTime,len=1.4;const buf=c.createBuffer(1,c.sampleRate*len,c.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.5);
+ const src=c.createBufferSource();src.buffer=buf;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(200,t+len);const g=c.createGain();g.gain.setValueAtTime(.35,t);src.connect(f);f.connect(g);g.connect(c.destination);src.start(t)}catch(e){}}
+function fsay(t){try{const s=window.speechSynthesis;if(!s||!t)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=s.getVoices().find(v=>/en[-_]US/i.test(v.lang));if(v)u.voice=v;u.rate=.92;s.speak(u)}catch(e){}}
+const BKEY='firegame-best';const bestGet=k=>{try{return(JSON.parse(localStorage.getItem(BKEY)||'{}'))[k]||0}catch(e){return 0}};const bestSet=(k,v)=>{try{const o=JSON.parse(localStorage.getItem(BKEY)||'{}');o[k]=v;localStorage.setItem(BKEY,JSON.stringify(o))}catch(e){}};
+const stars=(S,t)=>t>=S[2]?3:t>=S[1]?2:t>=S[0]?1:0;
+window.FireGame=function(host,o){o=Object.assign({v0:.24,climb:1.25,stars:[30,60,90],title:'爬繩挑戰'},o);
+ const getBest=o.getBest||(()=>bestGet(o.key)),setBest=o.setBest||(t=>bestSet(o.key,t));let stopper=null;
+ const intro=()=>{const best=getBest();
+  host.innerHTML=`<div class="fg-card fg-intro"><canvas class="fg-prev"></canvas><div><div class="fg-tt">🔥 ${fe(o.title)}</div><ul class="fg-rules"><li>繩子<b>沒有盡頭</b>，底下的火會<b>越燒越快</b>。</li><li><b class="fg-k">答對</b>：往上爬，離火更遠；連對爬更多。</li><li><b class="fg-x">答錯</b>：火會燒得<b>更快</b>。</li><li>火燒到你就結束，看你能撐多久！結束後會列出每一題的對錯。</li></ul><p class="fg-note">最佳紀錄：<b>${best?best.toFixed(1)+' 秒':'還沒有'}</b>　★ ${o.stars[0]} 秒　★★ ${o.stars[1]} 秒　★★★ ${o.stars[2]} 秒</p><button class="fg-go">🔥 開始挑戰</button></div></div>`;
+  const pv=new Scene(host.querySelector('.fg-prev'),{preview:true});pv.loop();stopper=()=>pv.stop();
+  host.querySelector('.fg-go').onclick=()=>{pv.stop();play()}};
+ const play=()=>{const best=getBest();
+  host.innerHTML=`<div class="fg-game"><div class="fg-scene"><canvas></canvas><div class="fg-hud"><span class="fg-ht"><b>0.0</b><small>秒</small></span><span class="fg-hs">🔥 ×1.0</span></div><div class="fg-hud fg-hb"><span>答對 <b class="fg-ok">0</b></span><span class="fg-cb"></span></div><div class="fg-flash"></div></div><div class="fg-card fg-q"></div></div>`;
+  const scEl=host.querySelector('.fg-scene'),box=host.querySelector('.fg-q');const sc=new Scene(scEl.querySelector('canvas'),{v0:o.v0});
+  let ok=0,combo=0,over=false;const log=[];
+  const nextQ=()=>{if(over)return;delete box.dataset.lock;box.classList.remove('fg-in');void box.offsetWidth;box.classList.add('fg-in');const Q=o.next();if(!Q){box.innerHTML='<p>沒有題目了。</p>';return}
+   if(Q.render)return Q.render(box,answer);
+   const fin=(good,yours)=>{if(box.dataset.lock)return;box.dataset.lock=1;const out=box.querySelector('.fg-fb');out.innerHTML=`<b class="${good?'fg-k':'fg-x'}">${good?'答對了！':'答錯了'}</b>　答案：<b>${fe(Q.a)}</b>${Q.why?`<div class="fg-why">${Q.why}</div>`:''}`;if(Q.say)fsay(Q.say);
+    answer(good,{q:Q.q,yours:fe(yours),a:fe(Q.a),why:Q.why||''},good?700:1700)};
+   if(Q.input){box.innerHTML=`<div class="fg-qq">${Q.q}</div>${Q.hint?`<p class="fg-note">${Q.hint}</p>`:''}<div class="fg-inrow"><input class="fg-in" placeholder="${fe(Q.input.ph||'輸入答案')}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="fg-btn">確定</button></div><div class="fg-fb"></div>`;
+    const inp=box.querySelector('.fg-in');const go=()=>{if(!inp.value.trim())return inp.focus();fin(!!Q.input.check(inp.value),inp.value.trim())};box.querySelector('.fg-btn').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>inp.focus({preventScroll:true}),50);return}
+   const opts=fshuf(Q.choices);box.innerHTML=`<div class="fg-qq">${Q.q}</div>${Q.hint?`<p class="fg-note">${Q.hint}</p>`:''}<div class="fg-opts">${opts.map((c,k)=>`<button class="fg-opt" data-k="${k}">${fe(c)}</button>`).join('')}</div><div class="fg-fb"></div>`;
+   box.querySelectorAll('.fg-opt').forEach(b=>b.onclick=()=>{if(box.dataset.lock)return;const v=opts[+b.dataset.k],good=v===Q.a;box.querySelectorAll('.fg-opt').forEach((x,k)=>{if(opts[k]===Q.a)x.classList.add('ok')});if(!good)b.classList.add('no','fg-shake');fin(good,v)})};
+  const answer=(good,rev,delay)=>{if(over)return;log.push({...rev,ok:good});fbeep(good);o.onMark&&o.onMark(good,rev);
+   if(good){ok++;combo++;sc.climb(o.climb+.18*Math.min(combo,4));sc.toast(combo>1?`⬆ 往上爬！連對 ${combo}`:'⬆ 往上爬！','#5ee08a')}
+   else{combo=0;sc.burn(1.22);sc.toast('🔥 火燒得更快了！','#ff7a5c');const f=host.querySelector('.fg-flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');scEl.classList.remove('fg-quake');void scEl.offsetWidth;scEl.classList.add('fg-quake')}
+   host.querySelector('.fg-ok').textContent=ok;host.querySelector('.fg-cb').textContent=combo>1?'⚡ 連對 '+combo:'';setTimeout(nextQ,delay??(good?650:1300))};
+  sc.onTick=t=>{host.querySelector('.fg-ht b').textContent=t.toFixed(1);const m=sc.speedMul(),hs=host.querySelector('.fg-hs');hs.textContent='🔥 ×'+m.toFixed(1);hs.classList.toggle('hot',m>=2)};
+  sc.onDie=()=>{over=true;document.onkeydown=null;box.dataset.lock=1;box.classList.add('fg-dead');try{speechSynthesis.cancel()}catch(e){}fireSound()};
+  sc.onEnd=t=>{const nb=t>best;if(nb)setBest(+t.toFixed(1));o.onEnd&&o.onEnd(t,ok,log.length);const sn=stars(o.stars,t);const W=log.filter(x=>!x.ok),R=log.filter(x=>x.ok);
+   const row=(x,i)=>`<li class="${x.ok?'r':'w'}"><div class="fg-rq">${x.q}</div>${x.ok?`<div>✔ <b>${x.a}</b></div>`:`<div>你的答案：<s>${x.yours||'（沒作答）'}</s>　正確：<b>${x.a}</b></div>`}${x.why?`<div class="fg-why">${x.why}</div>`:''}</li>`;
+   host.innerHTML=`<div class="fg-card fg-res"><div class="fg-flame">🔥</div><div class="fg-stars">${'★'.repeat(sn)}${'☆'.repeat(3-sn)}</div><div class="fg-big">撐了 ${t.toFixed(1)} 秒</div><p>答對 <b>${ok}</b> / ${log.length} 題${o.xp?`　+${o.xp(ok)} XP`:''}</p><p class="${nb?'fg-k':'fg-note'}" style="font-weight:800">${nb?'🎉 新紀錄！':'最佳紀錄 '+best.toFixed(1)+' 秒'}</p>
+    <div class="fg-acts"><button class="fg-go">🔁 再挑戰一次</button></div></div>
+    ${log.length?`<div class="fg-card fg-review"><h3>📋 這一局的題目</h3><div class="fg-tabs"><button class="on" data-t="w">❌ 答錯 ${W.length}</button><button data-t="r">✅ 答對 ${R.length}</button><button data-t="a">全部 ${log.length}</button></div><ol class="fg-list">${log.map(row).join('')}</ol></div>`:''}`;
+   const list=host.querySelector('.fg-list');const filt=t=>{if(!list)return;list.className='fg-list show-'+t;host.querySelectorAll('.fg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};filt(W.length?'w':'r');
+   host.querySelectorAll('.fg-tabs button').forEach(b=>b.onclick=()=>filt(b.dataset.t));host.querySelector('.fg-go').onclick=play;fbeep(sn>=2)};
+  stopper=()=>{over=true;sc.stop();document.onkeydown=null};sc.start();nextQ()};
+ intro();return{stop:()=>{stopper&&stopper()}}};
+/* ---------- 畫面：沒有盡頭的繩子（鏡頭跟著人往上），火從底下追上來 ---------- */
+class Scene{
+ constructor(cv,opt){this.cv=cv;this.ctx=cv.getContext('2d');this.preview=!!opt.preview;this.v0=opt.v0||.24;this.P=[];this.T=[];
+  this.stars=[...Array(46)].map(()=>[Math.random(),Math.random(),Math.random()*1.4+.3,Math.random()*6]);
+  this.h=this.hd=6.2;this.f=0;this.mul=1;this.t=0;this.alive=true;this.deadT=0;this.climbT=0;this.fall=0;this.cam=this.hd;this.raf=0;this.resize();
+  try{this.ro=new ResizeObserver(()=>this.resize());this.ro.observe(cv)}catch(e){}}
+ resize(){const W=this.cv.clientWidth||200,H=this.cv.clientHeight||400,dpr=Math.min(2,window.devicePixelRatio||1);this.W=W;this.H=H;this.cv.width=W*dpr;this.cv.height=H*dpr;this.ctx.setTransform(dpr,0,0,dpr,0,0);this.ppm=H/13}
+ start(){this.last=performance.now();this.loop()}
+ loop(){const step=now=>{this.raf=requestAnimationFrame(step);const dt=Math.min(.05,(now-(this.last||now))/1000);this.last=now;this.update(dt);this.draw()};this.raf=requestAnimationFrame(step)}
+ stop(){cancelAnimationFrame(this.raf);try{this.ro.disconnect()}catch(e){}}
+ speedMul(){return(1+this.t/40)*this.mul}
+ climb(d){this.h+=d;this.climbT=.6;const y=this.sy(this.hd);for(let i=0;i<16;i++)this.P.push({x:this.W/2+(Math.random()-.5)*30,y:y-30,vx:(Math.random()-.5)*70,vy:-Math.random()*80-20,l:.8,m:.8,c:'spark'})}
+ burn(k){this.mul*=k;this.burst=.5}
+ toast(t,c){this.T.push({t,c,l:1.4})}
+ /* 世界高度（公尺）→ 螢幕 y；鏡頭讓人停在畫面 58% 高的地方 */
+ sy(m){return this.H*.42-(m-this.cam)*this.ppm}
+ update(dt){const W=this.W;
+  if(this.preview){this.t+=dt;const up=(this.t%2.4)<1.1;this.climbT=up?.3:0;if(up)this.h+=dt*1.2;this.hd=this.h;this.f=this.h-2.7+Math.sin(this.t*.9)*.35}
+  else if(this.alive){this.t+=dt;this.f+=this.v0*this.speedMul()*dt;this.hd+=(this.h-this.hd)*Math.min(1,dt*6);this.climbT=Math.max(0,this.climbT-dt);
+   if(this.f>=this.hd-.05){this.alive=false;this.deadT=0;this.onDie&&this.onDie()}this.onTick&&this.onTick(this.t)}
+  else{this.deadT+=dt;if(this.deadT>1.1)this.fall+=dt*(this.fall*5+.6);const y=this.sy(this.hd)+this.fall*this.ppm*3;for(let i=0;i<4;i++)this.P.push({x:W/2+(Math.random()-.5)*26,y:y-30+(Math.random()-.5)*40,vx:(Math.random()-.5)*30,vy:-60-Math.random()*60,l:1,m:.6,r:5+Math.random()*9,c:'fire'});
+   if(this.deadT>2.8&&!this.ended){this.ended=true;this.stop();this.onEnd&&this.onEnd(this.t)}}
+  this.cam+=(this.hd-this.cam)*Math.min(1,dt*3);this.burst=Math.max(0,(this.burst||0)-dt);
+  const fy=this.sy(this.f);if(fy<this.H+30){const rate=(this.preview?28:26+Math.min(90,this.speedMul()*22))*dt*(this.burst?4:1);for(let i=0;i<rate;i++)this.spawn(fy)}
+  if(Math.random()<dt*6&&fy<this.H+30)this.P.push({x:W/2+(Math.random()-.5)*W*.85,y:fy,vx:(Math.random()-.5)*30,vy:-90-Math.random()*120,l:1,m:2+Math.random(),c:'ember'});
+  this.P.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt/p.m;if(p.c==='fire'){p.vx+=(Math.random()-.5)*80*dt;p.r*=1-dt*.6}else if(p.c==='spark')p.vy+=160*dt});this.P=this.P.filter(p=>p.l>0);if(this.P.length>900)this.P.splice(0,this.P.length-900);
+  this.T.forEach(t=>t.l-=dt);this.T=this.T.filter(t=>t.l>0)}
+ spawn(fy){const W=this.W,sp=Math.min(W*.48,40+W*.3),b=this.burst?1.6:1;this.P.push({x:W/2+(Math.random()-.5)*2*sp*(.4+Math.random()*.6),y:fy+Math.random()*14,vx:(Math.random()-.5)*20,vy:-(40+Math.random()*90)*b*(.8+Math.min(1.5,this.speedMul()*.25)),l:1,m:.7+Math.random()*.7,r:6+Math.random()*12*b,c:'fire'})}
+ draw(){const c=this.ctx,W=this.W,H=this.H,ppm=this.ppm,fy=this.sy(this.f),gap=this.hd-this.f,heat=Math.max(0,Math.min(1,1-(gap-1)/9));
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0b1029');sky.addColorStop(.6,'#24163a');sky.addColorStop(1,`rgb(${60+heat*150|0},${24+heat*30|0},${30-heat*10|0})`);c.fillStyle=sky;c.fillRect(0,0,W,H);
+  /* 星星（慢速視差） */this.stars.forEach(([x,y,r,ph])=>{const yy=((y*H+this.cam*ppm*.15)%H+H)%H;c.globalAlpha=.35+.4*Math.sin(this.t*2+ph);c.fillStyle='#fff';c.fillRect(x*W,yy,r,r)});c.globalAlpha=1;
+  /* 兩側的磚牆（跟著鏡頭捲動，讓人感覺在往上爬） */const bw=Math.max(14,W*.09),bh=ppm*.5;for(const side of[0,1]){const x0=side?W-bw:0;c.fillStyle='#2a2440';c.fillRect(x0,0,bw,H);c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;
+   const off=((this.cam*ppm)%bh+bh)%bh;for(let y=-bh+off;y<H;y+=bh){c.beginPath();c.moveTo(x0,y);c.lineTo(x0+bw,y);c.stroke();const k=Math.round((y-off)/bh)&1;c.beginPath();c.moveTo(x0+(k?bw*.5:bw*.15),y);c.lineTo(x0+(k?bw*.5:bw*.15),y+bh);c.stroke()}}
+  /* 高度刻度 */c.font='700 11px system-ui';c.textAlign='left';const top=this.cam+(H*.42)/ppm,bot=this.cam-(H*.58)/ppm;for(let m=Math.ceil(bot);m<=top;m++){const y=this.sy(m);if(m%2)continue;c.fillStyle='rgba(255,255,255,.28)';c.fillRect(bw,y,8,1.5);if(m%4===0){c.fillStyle='rgba(255,255,255,.55)';c.fillText(m+' m',bw+11,y+4)}}
+  const glow=c.createRadialGradient(W/2,Math.min(fy,H+40),10,W/2,Math.min(fy,H+40),H*.75);glow.addColorStop(0,`rgba(255,140,40,${.2+heat*.45})`);glow.addColorStop(1,'rgba(255,80,20,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
+  /* 繩子：往上無限延伸，火焰附近燒焦 */const rx=W/2,ropeEnd=Math.min(H,fy-4);c.lineCap='round';c.strokeStyle='#b48a55';c.lineWidth=6;c.beginPath();c.moveTo(rx,-10);c.lineTo(rx,ropeEnd);c.stroke();
+  c.strokeStyle='#d9b27a';c.lineWidth=2;c.setLineDash([5,5]);c.lineDashOffset=-this.cam*ppm;c.beginPath();c.moveTo(rx-1.5,-10);c.lineTo(rx-1.5,ropeEnd);c.stroke();c.setLineDash([]);
+  if(fy<H+10){const ch=c.createLinearGradient(0,ropeEnd-34,0,ropeEnd);ch.addColorStop(0,'rgba(40,25,15,0)');ch.addColorStop(1,'rgba(30,18,10,.95)');c.strokeStyle=ch;c.lineWidth=6.5;c.beginPath();c.moveTo(rx,ropeEnd-34);c.lineTo(rx,ropeEnd);c.stroke();c.fillStyle='#ff9a3c';c.globalAlpha=.6+.4*Math.sin(this.t*20);c.beginPath();c.arc(rx,ropeEnd,3.5,0,7);c.fill();c.globalAlpha=1}
+  /* 火海 */if(fy<H+20){const base=c.createLinearGradient(0,fy-10,0,fy+H*.6);base.addColorStop(0,'#ffcc4d');base.addColorStop(.2,'#ff7a1a');base.addColorStop(.6,'#c8261b');base.addColorStop(1,'#5a0d0d');c.fillStyle=base;c.beginPath();c.moveTo(0,H);
+   for(let x=0;x<=W;x+=6){const w=Math.sin(x*.07+this.t*7)*6+Math.sin(x*.19-this.t*11)*4+Math.sin(x*.031+this.t*3)*5;c.lineTo(x,fy+8+w)}c.lineTo(W,H);c.fill()}
+  c.globalCompositeOperation='lighter';this.P.forEach(p=>{if(p.c==='fire'){const a=Math.max(0,p.l),r=Math.max(.5,p.r*(.4+a*.6));c.fillStyle=a>.7?`rgba(255,230,120,${a*.55})`:a>.4?`rgba(255,140,40,${a*.6})`:`rgba(220,50,20,${a*.55})`;c.beginPath();c.arc(p.x,p.y,r,0,7);c.fill()}
+   else if(p.c==='ember'){c.fillStyle=`rgba(255,200,90,${p.l})`;c.fillRect(p.x,p.y,2,2)}else{c.fillStyle=`rgba(120,255,160,${p.l})`;c.fillRect(p.x,p.y,3,3)}});c.globalCompositeOperation='source-over';
+  this.drawMan();
+  /* 火在畫面外：底部顯示距離 */if(!this.preview&&this.alive&&fy>H-6){c.fillStyle='rgba(0,0,0,.45)';const tx=`🔥 火在你下面 ${gap.toFixed(1)} m`;c.font='800 12px system-ui';const tw=c.measureText(tx).width+18;c.beginPath();c.roundRect?c.roundRect(W/2-tw/2,H-52,tw,22,11):c.rect(W/2-tw/2,H-52,tw,22);c.fill();c.fillStyle='#ffb36b';c.textAlign='center';c.fillText(tx,W/2,H-37)}
+  if(!this.preview&&this.alive&&gap<1.6){c.fillStyle=`rgba(255,40,30,${(1.6-gap)/1.6*.35*(.6+.4*Math.sin(this.t*12))})`;c.fillRect(0,0,W,H);c.font='800 13px system-ui';c.textAlign='center';c.fillStyle='#fff';c.fillText('⚠ 快燒到了！',W/2,48)}
+  c.textAlign='center';this.T.forEach((t,i)=>{c.globalAlpha=Math.min(1,t.l*1.5);c.font='800 14px system-ui';c.fillStyle=t.c;c.strokeStyle='rgba(0,0,0,.6)';c.lineWidth=3;const y=this.sy(this.hd)-96-(1.4-t.l)*40-i*18;c.strokeText(t.t,W/2,y);c.fillText(t.t,W/2,y)});c.globalAlpha=1}
+ drawMan(){const c=this.ctx,rx=this.W/2,dead=!this.alive;const fy=this.sy(this.hd)+this.fall*this.ppm*3;const s=Math.min(1.15,Math.max(.75,this.W/210));if(fy>this.H+90)return;
+  const gap=this.hd-this.f,scared=!this.preview&&gap<1.6,moving=this.climbT>0;const ph=moving?Math.sin(this.t*22):Math.sin(this.t*2)*.25;const shake=scared&&!dead?Math.sin(this.t*60)*1.5:0;
+  c.save();c.translate(rx+shake,fy);c.scale(s,s);if(dead&&this.deadT>1.1)c.rotate(Math.min(2.6,(this.deadT-1.1)*3));
+  const burnt=dead?Math.min(1,this.deadT/1.2):0;const mix=(a,b)=>a.map((v,i)=>Math.round(v+(b[i]-v)*burnt));const skin=`rgb(${mix([255,214,170],[40,30,25])})`,shirt=`rgb(${mix([47,111,222],[30,25,25])})`,pants=`rgb(${mix([45,52,70],[20,18,18])})`;
+  c.lineCap='round';c.lineJoin='round';c.strokeStyle=pants;c.lineWidth=7;const k=ph*6;c.beginPath();c.moveTo(0,-34);c.lineTo(-11,-20+k);c.lineTo(-2,-4+k);c.stroke();c.beginPath();c.moveTo(0,-34);c.lineTo(11,-20-k);c.lineTo(2,-4-k);c.stroke();
+  c.fillStyle='#222';c.beginPath();c.ellipse(-3,-3+k,5,3,0,0,7);c.fill();c.beginPath();c.ellipse(3,-3-k,5,3,0,0,7);c.fill();
+  c.strokeStyle=shirt;c.lineWidth=12;c.beginPath();c.moveTo(0,-36);c.lineTo(0,-62);c.stroke();
+  c.strokeStyle=skin;c.lineWidth=5.5;const a=ph*8;c.beginPath();c.moveTo(-3,-60);c.lineTo(-10,-74-a);c.lineTo(-2,-86-a);c.stroke();c.beginPath();c.moveTo(3,-60);c.lineTo(10,-74+a);c.lineTo(2,-86+a);c.stroke();
+  c.fillStyle=skin;c.beginPath();c.arc(-1,-87-a,3.6,0,7);c.fill();c.beginPath();c.arc(1,-87+a,3.6,0,7);c.fill();
+  c.fillStyle=skin;c.beginPath();c.arc(13,-70,10,0,7);c.fill();c.fillStyle=`rgb(${mix([40,30,25],[10,10,10])})`;c.beginPath();c.arc(13,-73,10,Math.PI*1.05,Math.PI*1.95);c.fill();
+  c.fillStyle='#111';if(dead){c.font='bold 8px system-ui';c.textAlign='center';c.fillText('x  x',15,-68)}else{const look=scared?3:1;c.beginPath();c.arc(12,-70+look,1.6,0,7);c.arc(18,-70+look,1.6,0,7);c.fill();c.strokeStyle='#111';c.lineWidth=1.5;c.beginPath();if(scared)c.arc(15,-63,2.6,0,7);else c.arc(15,-66,3,.2*Math.PI,.8*Math.PI);c.stroke()}
+  if(scared&&!dead){c.fillStyle='#8fd3ff';[[4,-80],[25,-76]].forEach(([x,y],i)=>{const d=(this.t*30+i*12)%14;c.beginPath();c.ellipse(x,y+d,1.8,2.8,0,0,7);c.fill()})}
+  c.restore();
+  if(dead&&this.deadT<2.6){c.globalCompositeOperation='lighter';for(let i=0;i<5;i++){c.fillStyle=`rgba(255,${120+Math.random()*100|0},30,.35)`;c.beginPath();c.arc(rx+(Math.random()-.5)*28*s,fy-(20+Math.random()*70)*s,(6+Math.random()*10)*s,0,7);c.fill()}c.globalCompositeOperation='source-over'}}}
+})();
 
-function PZ(inner,sub){return`<div class="pz"><div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">${sub||'講義內容到這裡結束，下面是練習'}</span></div>${inner}</div>`}
-
-const OLD={
-sci:{hide:['quizA','quizH'],panels:{
-'p-h':{must:[['熱量 H = [[M × S × ΔT]]','M 質量（g）、S 比熱（cal/g·°C）、ΔT 溫度變化'],['水的比熱 = [[1 cal/g·°C]]','比熱越大，溫度越不容易改變'],['熱平衡：高溫放出的熱 = [[低溫吸收的熱]]','最後溫度相同'],['熱的傳播：[[傳導]]（固體）、[[對流]]（液體氣體）、[[輻射]]（不需介質）',''],['華氏 = [[攝氏 × 9/5 + 32]]','水的冰點 0 °C = 32 °F，沸點 100 °C = 212 °F']],
- cards:[['熱量公式？','[[H = M × S × ΔT]]','f'],['溫度和熱量有什麼不同？','溫度是冷熱的[[程度]]；熱量是傳遞的[[能量]]。一大鍋溫水的熱量可能比一小杯熱水多。','c'],['為什麼海邊白天吹海風？','水的比熱大，白天陸地升溫快、空氣上升，海上較冷的空氣[[流向陸地]]。','w'],['為什麼用水當汽車冷卻液？','水的[[比熱大]]，吸收很多熱溫度也不會升太快。','w'],['熱平衡時，熱量怎麼流？','由[[高溫]]流向低溫，直到兩邊溫度相同。','k'],['冷氣裝在高處、暖氣放在低處，原因？','利用[[對流]]：冷空氣下沉、熱空氣上升。','w'],['太陽的熱怎麼傳到地球？','[[輻射]]，不需要介質，可以穿過太空真空。','w'],['為什麼鍋子的把手用木頭或塑膠？','它們是[[熱的不良導體]]，不容易燙手。','w'],['保溫瓶怎麼同時防止三種傳熱？','真空層防傳導和對流，鍍銀內壁[[反射]]輻射。','w'],['37 °C 等於多少 °F？','37 × 9/5 + 32 = [[98.6 °F]]','f'],['同質量的水和沙，吸收相同熱量，誰升溫快？','[[沙]]，因為沙的比熱比水小。','c']]},
-'p-a':{must:[['原子由[[原子核]]（質子 + 中子）和核外[[電子]]組成',''],['原子序 = [[質子數]] = 電子數（中性原子）',''],['質量數 = [[質子數 + 中子數]]','電子質量很小，可忽略'],['元素：[[只含一種原子]]；化合物：兩種以上元素以固定比例結合',''],['週期表：同一族（直行）[[化學性質相似]]；同一週期（橫列）電子層數相同','']],
- cards:[['質子、中子、電子的帶電？','質子[[正電]]、中子[[不帶電]]、電子[[負電]]。','k'],['原子為什麼是電中性？','質子數 = [[電子數]]，正負電量抵消。','w'],['原子序由什麼決定？','[[質子數]]。質子數不同就是不同元素。','k'],['質量數怎麼算？','[[質子數 + 中子數]]','f'],['為什麼原子的質量幾乎集中在原子核？','電子的質量只有質子的約 [[1/1840]]，非常小。','w'],['元素和化合物怎麼分？','元素只含[[一種原子]]（O₂、Fe）；化合物由兩種以上元素組成（H₂O、CO₂）。','c'],['化合物和混合物怎麼分？','化合物組成[[固定]]、要用化學方法分解；混合物組成不固定、可以用物理方法分離。','c'],['週期表同一族的元素有什麼共同點？','最外層電子數相同，[[化學性質相似]]。','k'],['惰性氣體（第 18 族）為什麼不容易反應？','最外層電子[[已經填滿]]，結構穩定。','w'],['氧原子（原子序 8、質量數 16）有幾個中子？','16 − 8 = [[8]] 個','f'],['1～20 號元素的前五個？','[[H、He、Li、Be、B]]（氫、氦、鋰、鈹、硼）','k']]}}},
-hist:{hide:['quizA','quizB','quizC','sortA','sortB','sortC'],panels:{
-'p0':{must:[['周朝：[[封建]]（分封諸侯）＋[[宗法]]（嫡長子繼承）',''],['秦朝：皇帝制、[[郡縣制]]（中央派官治理）；統一文字、度量衡、貨幣',''],['漢朝：郡國並行 → 漢武帝[[推恩令]]削弱諸侯；選才用[[察舉]]',''],['魏晉南北朝：[[九品官人法]] → 門第社會；北魏孝文帝[[漢化]]','民族融合'],['隋唐：[[科舉]]考試選才；唐朝文化開放，形成[[東亞文化圈]]','']],
- cards:[['封建和郡縣最大的差別？','封建：土地和權力[[分給諸侯]]世襲；郡縣：中央[[派官]]治理，官員不世襲。','c'],['秦朝為什麼要統一文字和度量衡？','方便[[中央統治]]、政令推行和各地交流貿易。','w'],['漢武帝的推恩令怎麼削弱諸侯？','讓諸侯把封地[[分給所有兒子]]，封國越分越小，無力對抗中央。','w'],['察舉、九品官人法、科舉怎麼選人？','察舉：地方[[推薦]]；九品官人法：[[品評]]人才（後被門第壟斷）；科舉：[[考試]]。','c'],['為什麼科舉比九品官人法公平？','以[[考試成績]]選才，平民也有機會做官，打破門第壟斷。','w'],['北魏孝文帝漢化做了什麼？','遷都洛陽、改漢姓、穿漢服、說漢語、與漢人通婚，促進[[民族融合]]。','k'],['絲路是哪個朝代開通的？','[[漢朝]]（張騫出使西域）。','k'],['東亞文化圈的共同元素？','[[漢字、儒學、佛教、律令制度]]','k'],['唐朝為什麼被稱為文化開放？','胡漢交流頻繁，外國人可以在唐朝[[做官、經商、留學]]。','w']]},
-'p1':{must:[['宋代都市：[[坊市制度]]被打破，可以隨處開店、有夜市',''],['經濟重心南移：[[永嘉之禍]]、[[安史之亂]]、[[靖康之難]]三波北人南遷','南宋時經濟重心完全移到南方'],['宋代經濟：發行紙幣[[交子]]；海外貿易發達，設[[市舶司]]',''],['多國並立：宋與[[遼、西夏、金]]並存','宋以歲幣換取和平'],['元朝：統治者為蒙古人，將人民分為[[四等]]；地方設[[行省]]','']],
- cards:[['唐和宋的城市差在哪？','唐：[[坊市分開]]、夜晚宵禁；宋：坊市界線打破，商店到處開、有夜市。','c'],['經濟重心為什麼南移？','北方戰亂，人口大量南遷，帶去[[勞力與技術]]，開發南方。','w'],['三波北人南遷是哪三次？','[[永嘉之禍]]（西晉）、[[安史之亂]]（唐）、[[靖康之難]]（北宋）。','k'],['世界最早的紙幣？','北宋的[[交子]]（四川）。','k'],['宋朝為什麼要給遼、西夏歲幣？','軍事較弱，用[[錢財換取和平]]。','w'],['元朝的四等人制？','蒙古人、色目人、漢人、南人，[[民族不平等]]。','k'],['行省制度影響到今天的什麼？','中國的「[[省]]」就是從元朝行省而來。','w'],['宋代海外貿易為什麼興盛？','經濟重心南移、造船和[[指南針]]技術進步，設市舶司管理。','w']]},
-'p2':{must:[['明太祖[[廢宰相]]，皇帝直接管六部；清朝設[[軍機處]]','皇權越來越集中'],['朝貢體系：以[[中國皇帝]]為中心，各國朝貢、中國冊封賞賜',''],['明朝鄭和[[下西洋]]；但長期實施[[海禁]]',''],['明末清初傳教士[[利瑪竇]]等傳入西方科學','中西交流'],['晚清：鴉片戰爭→[[南京條約]]（五口通商、割香港）；英法聯軍；[[自強運動]]','']],
- cards:[['明太祖為什麼廢宰相？','怕宰相權力太大威脅皇帝，[[集中皇權]]。','w'],['軍機處的特色？','由皇帝親信組成，[[直接聽命皇帝]]、處理機密，皇權達到頂點。','k'],['朝貢體系是怎麼運作的？','外國派使節[[朝貢]]，中國皇帝[[冊封]]並給予更多賞賜，建立以中國為中心的天下秩序。','w'],['鄭和下西洋的目的？','宣揚國威、建立[[朝貢關係]]（不是為了殖民或貿易擴張）。','w'],['南京條約的內容？','[[五口通商]]、割讓香港、賠款、協定關稅。','k'],['自強運動的口號？為什麼失敗？','「[[中學為體，西學為用]]」；只學技術不改制度，甲午戰敗證明不足。','w'],['利瑪竇帶來了什麼？','西方的[[天文、數學、地理]]知識（如世界地圖）。','k'],['海禁政策的影響？','限制民間海外貿易，[[走私與海盜]]問題變多，也錯失海上發展機會。','w']]}}},
-eng:{hide:['quizG','quizT','quizV','sortG'],panels:{
-'p0':{must:[['want / hope / plan / decide / need + [[to V]]',''],['enjoy / finish / mind / practice / keep + [[V-ing]]',''],['助動詞（can / will / must / should）+ [[原形]]',''],['使役 make / let / have + 受詞 + [[原形]]',''],['介系詞後面 + [[V-ing]]','I\'m good at swimming.']],
- cards:[['want 後面接什麼？','[[to V]]：I want to go.','k'],['enjoy 後面接什麼？','[[V-ing]]：I enjoy reading.','k'],['can 後面接什麼？','[[原形]]：She can swim.','k'],['Let me ___ (help) you.','[[help]]（let + 受詞 + 原形）','k'],['Thank you for ___ (come).','[[coming]]（介系詞 for + V-ing）','k'],['to V 和 V-ing 的大方向？','to V 多半是[[還沒做、要去做]]；V-ing 多半是[[正在做、已經做、習慣]]。','w'],['stop to talk 和 stop talking？','stop to talk：停下來[[去說話]]；stop talking：[[不再說話]]。','c'],['like / love / start 後面接什麼？','[[to V 或 V-ing 都可以]]，意思差不多。','k']]},
-'p1':{must:[['現在簡單式：主詞 + [[V / V(s)]]，表示習慣、事實',''],['現在進行式：[[be + V-ing]]，表示正在進行',''],['過去簡單式：[[V-ed]] / 不規則過去式',''],['未來式：[[will + 原形]] / be going to + 原形',''],['現在完成式：[[have / has + p.p.]]','']],
- cards:[['every day 用什麼時態？','[[現在簡單式]]','k'],['now / Look! 用什麼時態？','[[現在進行式]]','k'],['yesterday / ago 用什麼時態？','[[過去簡單式]]','k'],['tomorrow / next week 用什麼時態？','[[未來式]]','k'],['since / for / already / yet 常用什麼時態？','[[現在完成式]]','k'],['過去進行式什麼時候用？','過去某個時間點[[正在]]做的事：I was sleeping at ten last night.','k'],['判斷時態的第一步？','先看句子裡的[[時間線索]]（yesterday、now、tomorrow…）。','w'],['過去式和現在完成式差在哪？','過去式只說那時候；完成式和[[現在]]有關。','c']]},
-'p2':{must:[['第三人稱單數：一般 + s；s, x, sh, ch, o + [[es]]；子音 + y → [[ies]]',''],['V-ing：不發音 e 去 e；[[短母音 + 單子音]]重複字尾；ie → ying',''],['規則過去式：+ ed；e 結尾 + d；子音 + y → ied；短母音 + 單子音重複字尾','']],
- cards:[['watch 的第三人稱單數？','[[watches]]（ch 結尾加 es）','k'],['study 的第三人稱單數？過去式？','[[studies]]／[[studied]]','k'],['make 的 V-ing？','[[making]]（去 e）','k'],['run 的 V-ing？','[[running]]（短母音 + 單子音，重複 n）','k'],['lie 的 V-ing？','[[lying]]（ie → y）','k'],['stop 的過去式？','[[stopped]]','k'],['visit 為什麼是 visited 不是 visitted？','重音在[[第一音節]]（VIS-it），最後音節不重讀就不重複字尾。','w'],['go / eat / see 的過去式？','[[went / ate / saw]]','k'],['不規則動詞的四種類型？','AAA 三態同形（cut）；ABB 過去式＝過去分詞（buy-bought-bought）；ABA（come-came-come）；ABC 全不同（go-went-gone）。','k']]}}},
-math:{hide:[],panels:{
-'p-q':{must:[['一元二次方程式標準式：[[ax² + bx + c = 0]]（a ≠ 0）',''],['解法：[[因式分解法]]、[[配方法]]、[[公式解]]',''],['公式解：x = [[(−b ± √(b² − 4ac)) ÷ 2a]]',''],['判別式 D = b² − 4ac：D > 0 [[兩相異根]]；D = 0 [[重根]]；D < 0 [[無解]]','']],
- cards:[['公式解？','[[x = (−b ± √(b² − 4ac)) ÷ 2a]]','f'],['判別式是什麼？用來做什麼？','D = [[b² − 4ac]]，判斷有幾個解。','f'],['D > 0、D = 0、D < 0 分別是？','兩相異實根、[[重根]]、[[沒有實數解]]。','k'],['因式分解法的原理？','若 AB = 0，則 [[A = 0 或 B = 0]]。','w'],['配方法的關鍵步驟？','把 x² + bx 加上 [[(b/2)²]]，湊成完全平方。','f'],['x² = 9 的解？','[[x = ±3]]（別忘了負的）','w'],['什麼時候用哪種解法？','能分解就用[[因式分解]]（最快）；不好分解再用公式解。','w'],['x² − 5x + 6 = 0 的解？','(x − 2)(x − 3) = 0 → [[x = 2 或 3]]','f']]},
-'p-s':{must:[['平均數 = [[資料總和 ÷ 資料個數]]',''],['中位數：資料排序後[[最中間]]的數（偶數個取中間兩數平均）',''],['眾數：出現[[次數最多]]的數',''],['全距 = [[最大值 − 最小值]]；四分位距 = Q₃ − Q₁','']],
- cards:[['平均數、中位數、眾數哪個容易受極端值影響？','[[平均數]]','c'],['為什麼薪水常看中位數？','少數高薪會把平均數拉高，[[中位數]]比較能代表一般人。','w'],['中位數怎麼找？','先[[排序]]，奇數個取正中間；偶數個取中間兩數的平均。','k'],['全距的意義？','資料的[[分散程度]]：最大值 − 最小值。','k'],['四分位距是什麼？','[[Q₃ − Q₁]]，中間 50% 資料的範圍，不受極端值影響。','f'],['長條圖、折線圖、圓形圖各適合什麼？','長條：比較[[多少]]；折線：看[[變化趨勢]]；圓形：看[[比例]]。','c'],['累積次數分配表怎麼看中位數？','找累積次數達到[[一半]]的那一組。','k']]}}}};
-
-const C=OLD['eng'];C.hide.forEach(id=>{const e=document.getElementById(id);if(!e)return;let box=e.closest('.sec');if(!box||box.matches('[role=tabpanel]'))box=e;box.style.display='none'});
-Object.entries(C.panels).forEach(([pid,d])=>{const p=document.getElementById(pid);if(!p)return;const s=document.createElement('section');s.className='memwrap';s.innerHTML=PZ('<div class="qslot"></div><h3>🧠 記憶練習</h3><p class="note">翻卡自評、重點填空、想一想為什麼，把這個單元的重點記起來。</p><div class="mh2"></div>');p.querySelectorAll('.box.quiz').forEach(q=>{const h=document.createElement('h3');h.textContent='🔢 計算練習';s.querySelector('.qslot').append(h,q)});p.appendChild(s);MEMORY(s.querySelector('.mh2'),{must:d.must,cards:d.cards,blocks:[],quiz:[]},'old-eng:'+pid)});})();</script><!--/MEMINJ--><div class="wm-end">鍾少華製作</div><div class="wm-cap" aria-hidden="true">鍾少華製作</div><script>(function(){function fit(){document.querySelectorAll(".mapw,svg,canvas").forEach(function(e){if(e.dataset.fit||e.closest(".mapw")&&e.tagName!=="DIV")return;var w=e.getBoundingClientRect().width;if(w>760){e.dataset.fit=1;e.style.maxWidth="760px";e.style.marginLeft="auto";e.style.marginRight="auto";if(e.tagName!=="DIV")e.style.display="block"}})}fit();new MutationObserver(function(){clearTimeout(window.__ft);window.__ft=setTimeout(fit,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden","style"]})})()</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[0];if(t)t.click();})()</script></body>
+(()=>{const hide=['quizG','quizT','quizV','sortG'];hide.forEach(id=>{const e=document.getElementById(id);if(!e)return;let b=e.closest('.sec');if(!b||b.matches('[role=tabpanel]'))b=e;b.style.display='none'});
+ const lvP=()=>{const r=Math.random();return r<.55?1:r<.85?2:3};
+ const fromGen=gen=>()=>{const c=gen(lvP());const q=String(c.q).replace('___','<u>？</u>');const why=[...(c.steps||[]),c.zh?('中文：'+c.zh):''].filter(Boolean).join('<br>');
+  if(c.choices)return{q,choices:c.choices.map(String),a:String(c.a),why,say:String(c.full||'').replace(/<[^>]+>/g,'')};
+  return{q,input:{ph:c.ph||'輸入答案',check:c.check},a:String(c.a),why}};
+ const sortQ=()=>{const D=window.SORT_DATA;if(!D)return null;const[w,ci,why]=D.items[Math.random()*D.items.length|0];return{q:`「${w}」後面接什麼？`,choices:D.bins.slice(),a:D.bins[ci],why}};
+ const P={p0:{t:'動詞後面接什麼',next:()=>Math.random()<.35&&window.SORT_DATA?sortQ():fromGen(genG)(),v0:.17,climb:1.35,stars:[40,80,120]},
+  p1:{t:'時態',next:fromGen(genT),v0:.16,climb:1.35,stars:[40,80,120]},
+  p2:{t:'動詞變化拼字',next:fromGen(genV),v0:.12,climb:1.5,stars:[40,80,120]}};
+ const G={};const mount=pid=>{const host=document.getElementById('fg-'+pid);if(!host)return;const c=P[pid];G[pid]=FireGame(host,{key:'eng:'+pid,title:c.t+'・爬繩挑戰',v0:c.v0,climb:c.climb,stars:c.stars,next:c.next})};
+ Object.keys(P).forEach(pid=>{const p=document.getElementById(pid);if(!p)return;const s=document.createElement('section');s.className='sec fgwrap';s.innerHTML=`<div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">講義內容到這裡結束，下面是練習</span></div><h2>🔥 爬繩挑戰</h2><p class="intro">這個單元的題目隨機出：答對往上爬、答錯火燒得更快。結束後可以看每一題答對、答錯了什麼。</p><div id="fg-${pid}"></div>`;p.appendChild(s)});
+ const cur=()=>{const p=[...document.querySelectorAll('[role=tabpanel]')].find(x=>!x.hidden);return p&&p.id};
+ const sync=()=>{const c=cur();Object.keys(G).forEach(k=>{if(k!==c){G[k].stop();delete G[k]}});if(c&&!G[c])mount(c)};
+ document.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()=>setTimeout(sync,0)));sync()})();</script><!--/FGINJ--><div class="wm-end">鍾少華製作</div><div class="wm-cap" aria-hidden="true">鍾少華製作</div><script>(function(){function fit(){document.querySelectorAll(".mapw,svg,canvas").forEach(function(e){if(e.dataset.fit||e.closest(".mapw")&&e.tagName!=="DIV")return;var w=e.getBoundingClientRect().width;if(w>760){e.dataset.fit=1;e.style.maxWidth="760px";e.style.marginLeft="auto";e.style.marginRight="auto";if(e.tagName!=="DIV")e.style.display="block"}})}fit();new MutationObserver(function(){clearTimeout(window.__ft);window.__ft=setTimeout(fit,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden","style"]})})()</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[0];if(t)t.click();})()</script></body>
 </html>
