@@ -64,9 +64,9 @@ function parseTxt(text, file) {
   const set = { title: '', description: '', feedback: 'end', topics: {}, questions: [], handoutName: '' };
   let sec = '', secLv = 0;
   let q = null, field = null; const errs = [];
-  const KEY = /^(標題|說明|回饋|講義|答案|解析|單元|難度|提示|引導)\s*[：:]\s*(.*)$/;
+  const KEY = /^(標題|說明|回饋|講義|答案|解析|單元|難度|提示|引導|聽力|文章)\s*[：:]\s*(.*)$/;
   const SEC = /^(?:【\s*([^】]+?)\s*】|#+\s*(.+))$/;
-  const SECLV = t => /基礎|基本|簡單/.test(t) ? 1 : /進階|中等|普通/.test(t) ? 2 : /困難|挑戰|難/.test(t) ? 3 : 0;
+  const SECLV = t => /超難|超級|魔王/.test(t) ? 4 : /複習/.test(t) ? 2 : /基礎|基本|簡單/.test(t) ? 1 : /進階|中等|普通/.test(t) ? 2 : /困難|挑戰|難/.test(t) ? 3 : 0;
   const finish = () => {
     if (!q) return;
     let bad = false;
@@ -99,7 +99,9 @@ function parseTxt(text, file) {
       if (k === '答案') q.answer = v.split(/[／｜|，、]/).map(s => s.trim()).filter(Boolean);
       else if (k === '解析') { q.explain = esc(v); field = 'explain'; }
       else if (k === '單元') q.topic = v;
-      else if (k === '難度') q.level = Math.min(3, Math.max(1, parseInt(v) || 1));
+      else if (k === '難度') q.level = Math.min(4, Math.max(1, parseInt(v) || 1));
+      else if (k === '聽力') q.listen = v.trim();
+      else if (k === '文章') q.passage = esc(v).replace(/／／/g, '<br>');
       else if (k === '提示') q.tip = v;
       else if (k === '引導') q.guide = v.split(/[／]/).map(x => esc(x.trim())).filter(Boolean);
       continue;
