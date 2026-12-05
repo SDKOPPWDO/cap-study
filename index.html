@@ -660,6 +660,55 @@ details.hist[open]{padding-bottom:10px;border-bottom:1px dashed var(--line)}
  .smb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .sh2{background:var(--tint);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
  .sh2>b{font:900 24px/1.1 "Inter Tight",sans-serif}.sh2 .wt{font-size:12px}}
+/* ===== 截止時間 ===== */
+.duechip{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--dc) 13%,var(--paper));color:var(--dc);border:1px solid color-mix(in srgb,var(--dc) 35%,transparent)}
+.duecard{display:grid;gap:14px}
+.dkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dk{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--dc) 30%,var(--line));background:color-mix(in srgb,var(--dc) 7%,var(--paper));color:var(--ink);cursor:pointer;font:inherit}
+.dk b{font-size:28px;font-weight:900;color:var(--dc);line-height:1.1}.dk span{font-size:13px;color:var(--soft);font-weight:700}
+.dk.on{border-color:var(--dc);box-shadow:0 0 0 2px var(--dc) inset}
+.duegrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.dcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dc{min-height:78px;border-radius:10px;background:var(--tint);padding:4px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.dc.pad{background:transparent}
+.dc.today{box-shadow:0 0 0 2px var(--ink) inset}
+.dc .dn{font:700 12px/1.2 "Inter Tight",sans-serif;color:var(--soft)}
+.dt{display:block;font-size:11px;font-weight:700;line-height:1.35;padding:1px 4px;border-radius:5px;background:var(--dc);color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt.todo{background:var(--paper);color:var(--soft);border:1px dashed var(--soft)}
+.dmore{font-size:11px;color:var(--soft)}
+.dl{display:inline-flex;align-items:center;gap:4px;margin-right:10px}.dl i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.dlist h3{margin:0 0 8px}
+.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);border-left:5px solid var(--dc);text-decoration:none;color:inherit;margin-bottom:8px;background:var(--paper)}
+.drow .dtt{display:grid}.drow .go{font-weight:800;font-size:14px;color:var(--dc);white-space:nowrap}
+.duea{display:grid;gap:2px}
+.dar{display:grid;grid-template-columns:auto minmax(0,1fr) 230px auto minmax(120px,auto);gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.dar .dat{display:grid}.dar .inp{min-height:42px;padding:6px 10px;font-size:15px}
+.dsts{display:flex;gap:6px;flex-wrap:wrap}.dst{font-size:13px;font-weight:800;color:var(--dc)}
+@media(max-width:860px){.duegrid{grid-template-columns:minmax(0,1fr)}.dkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.dar{grid-template-columns:auto minmax(0,1fr) auto}.dar .inp{grid-column:1/3}.dsts{grid-column:1/-1}}
+@media(max-width:520px){.dc{min-height:58px}.dt{font-size:0;padding:0;height:8px;border-radius:4px}.dt.todo{height:8px}}
+/* ===== 學習時間（熱力圖在上、排行在下） ===== */
+.hmlay{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:22px;align-items:start}
+.hmside{display:grid;gap:10px}
+.hmside .hmsum{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hmside .hmsum>div{background:var(--tint);border-radius:12px;padding:10px 12px;display:grid}
+.hmside .hmsum b{font-size:20px;color:var(--ink)}.hmside .hmsum span{font-size:12.5px}
+.rankcard{margin-top:14px}
+.rankwrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:22px;align-items:end}
+.rankwrap .rlist{margin-top:0}
+@media(max-width:860px){.hmlay,.rankwrap{grid-template-columns:minmax(0,1fr)}.hmside .hmsum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ===== 成績走勢 ===== */
+.trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
+.trc{border-top:5px solid var(--sc)}
+.trh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.trh .sn{font-size:20px;color:var(--sc)}
+.tb{font-weight:800;font-size:14px;padding:3px 12px;border-radius:99px;background:var(--tint)}
+.tb.g{background:color-mix(in srgb,var(--good) 14%,var(--paper));color:var(--good)}.tb.b{background:color-mix(in srgb,var(--bad) 12%,var(--paper));color:var(--bad)}.tb.m{color:var(--mid)}.tb.soft{color:var(--soft);font-weight:600}
+.trs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--soft);margin:4px 0}
+.trs b{color:var(--ink);font-size:16px}
+.trleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:10px;align-items:center}
+.trleg i{display:inline-block;margin-right:5px;vertical-align:-1px}
+.trleg i.c{width:10px;height:10px;border-radius:50%}.trleg i.d{width:9px;height:9px;background:#d2263b;transform:rotate(45deg)}.trleg i.ln{width:18px;border-top:2px dashed var(--ink);opacity:.5}
+@media(max-width:520px){.trends{grid-template-columns:minmax(0,1fr)}}
 
 </style>
 <script src="config.js"></script>
@@ -724,6 +773,8 @@ class LocalStore{
  async getExams(){return JSON.parse(JSON.stringify(this.db.exams||[]))}
  async saveExams(list){this.db.exams=JSON.parse(JSON.stringify(list));this._save()}
  async resetExam(sid,id){const s=this.db.students[sid];if(s&&s.exams)delete s.exams[id];this._save()}
+ async getDue(){return JSON.parse(JSON.stringify(this.db.due||{}))}
+ async saveDue(m){this.db.due=JSON.parse(JSON.stringify(m));this._save()}
  async resetDemo(){localStorage.removeItem(this.KEY);localStorage.removeItem('cap-sid');}
 }
 
@@ -771,6 +822,8 @@ class FirebaseStore{
  async getExams(){const s=await this.F.getDoc(this._ref('meta','exams'));return s.exists()?(s.data().list||[]):[]}
  async saveExams(list){await this.F.setDoc(this._ref('meta','exams'),{list:JSON.parse(JSON.stringify(list)),updated:Date.now()})}
  async resetExam(sid,id){const F=this.F;await F.updateDoc(this._ref('students',sid),new F.FieldPath('exams',id),F.deleteField())}
+ async getDue(){const s=await this.F.getDoc(this._ref('meta','due'));return s.exists()?(s.data().due||{}):{}}
+ async saveDue(m){await this.F.setDoc(this._ref('meta','due'),{due:JSON.parse(JSON.stringify(m)),updated:Date.now()})}
 }
 
 /* ================= config ================= */
@@ -953,8 +1006,8 @@ function partTile(x){const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/
 function groupCard(it,compact){const s=SUBJECTS[subjKey(it.subject)];const total=it.parts.reduce((a,x)=>a+x.count,0);const done=it.parts.filter(x=>(ME.latest||{})[x.id]).length;
  return`<div class="card gset subj${compact?' compact':''}" style="--sc:${s.color}">${compact?'':`<span class="chip c">${s.name}</span>${it.grade?` <span class="chip">${esc(it.grade)}</span>`:''}`}<h3>${esc(it.title)}</h3><div class="meta">共 ${total} 題・已完成 ${done}/${it.parts.length} 段　<span class="cap">選一段開始</span></div><div class="ptiles">${it.parts.map(partTile).join('')}</div></div>`}
 function setRow(x){const k=subjKey(x.subject),s=SUBJECTS[k];const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;const prog=(ME.progress||{})[x.id];
- return`<div class="card set subj" style="--sc:${s.color}" onclick="if(!event.target.closest('a'))location.hash='#/set/${encodeURIComponent(x.id)}'"><div><span class="chip c">${s.name}</span>${x.grade?` <span class="chip">${esc(x.grade)}</span>`:''}${x.date?` <span class="cap">${esc(x.date)}</span>`:''}<h3>${esc(x.title)}</h3><div class="meta">${x.count} 題${x.description?'　'+esc(x.description):''}</div>${p!==null?`<div class="done ${band(p)[0]}">上次 ${p} 分</div>`:prog?'<div class="done m">做到一半，可以繼續</div>':''}</div><a class="btn main" href="#/set/${encodeURIComponent(x.id)}">${p!==null?'再做一次':prog?'繼續':'開始'}</a></div>`}
-async function showPractice(s,g,hid){const I=await getIndex();const sets=pubSets(I);const HS=allHandouts(I);
+ return`<div class="card set subj" style="--sc:${s.color}" onclick="if(!event.target.closest('a'))location.hash='#/set/${encodeURIComponent(x.id)}'"><div><span class="chip c">${s.name}</span>${x.grade?` <span class="chip">${esc(x.grade)}</span>`:''}${x.date?` <span class="cap">${esc(x.date)}</span>`:''}<h3>${esc(x.title)}</h3><div class="meta">${x.count} 題${x.description?'　'+esc(x.description):''}</div>${p!==null?`<div class="done ${band(p)[0]}">上次 ${p} 分</div>`:prog?'<div class="done m">做到一半，可以繼續</div>':''}${dueChip(x.id)}</div><a class="btn main" href="#/set/${encodeURIComponent(x.id)}">${p!==null?'再做一次':prog?'繼續':'開始'}</a></div>`}
+async function showPractice(s,g,hid){const I=await getIndex();await getDueMap();const sets=pubSets(I);const HS=allHandouts(I);
  const linked=x=>[].concat(x.handout||[]).filter(Boolean);
  const unitSets=h=>sets.filter(x=>linked(x).includes(h.id)).sort((a,b)=>a.title.localeCompare(b.title,'zh-Hant',{numeric:true}));
  if(!SUBJECTS[s]){main.innerHTML=`<h1>練習</h1><p class="lede">先選科目，再選單元，最後選要做的試卷。做完會有分析，告訴你哪裡要加強。</p>${subjectTiles('practice',k=>{const n=sets.filter(x=>subjKey(x.subject)===k).length;const w=Object.values(ME.wrong||{}).filter(x=>x.subject===k).length;return`<b>${n}</b> 份試卷${w?`<br><span class="b">${w} 題錯題待訂正</span>`:''}`})}`;return}
@@ -1028,7 +1081,7 @@ async function submit(){saveInput();if(RUN&&RUN.exam)return submitExam(false);co
   R.list.forEach((q,j)=>{const it=items[j];const w=(ME.wrong||{})[it.key];if(it.ok){if(w){ch.push([['wrong',it.key],undefined]);fx++}}else ch.push([['wrong',it.key],{key:it.key,subject:subj,topic:q.topic,title:q._title||R.set.title,q:plain(q.q).slice(0,70),n:(w?w.n:0)+1,t:Date.now()}])});
   att.fixed=fx;if(fx)ch.push([['fixed'],{__inc:fx}]);
   if(R.live){const topics={};const qm={};items.forEach(x=>{topics[x.topic]=topics[x.topic]||[0,0];topics[x.topic][1]++;if(x.ok)topics[x.topic][0]++;qm[x.i]=x.ok?1:0});
-   const qtm={};items.forEach(x=>{qtm[x.i]=x.t});ch.push([['latest',R.set.id],{subject:subj,title:R.set.title,score:att.score,total:att.total,date:att.date,dur,topics,q:qm,qt:qtm}]);ch.push([['progress',R.set.id],undefined])}
+   const qtm={};items.forEach(x=>{qtm[x.i]=x.t});const prevL=(ME.latest||{})[R.set.id];ch.push([['latest',R.set.id],{subject:subj,title:R.set.title,score:att.score,total:att.total,date:att.date,first:prevL?(prevL.first||prevL.date):att.date,dur,topics,q:qm,qt:qtm}]);ch.push([['progress',R.set.id],undefined])}
   main.innerHTML='<p class="cap">儲存成績中…</p>';
   try{await STORE.saveAttempt(att);await patchMe(ch)}catch(e){toast('成績儲存失敗：'+(e.message||''))}
   await flushTime()}
@@ -1128,9 +1181,9 @@ function examCard(x){const st=exStatus(x),r=exRec(x.id),S=SUBJECTS[x.subject];
  const badge={open:'<span class="est open">🟢 開放中</span>',going:'<span class="est going">⏳ 作答中</span>',done:'<span class="est done">✔ 已交卷</span>',expired:'<span class="est done">✔ 已交卷</span>',locked:'<span class="est locked">🔒 尚未開放</span>'}[st];
  const right=st==='done'?`<div class="escore ${band(r.p)[0]}"><b class="n">${r.p}</b><small>分</small></div>`:st==='locked'?'<div class="elock" aria-hidden="true">🔒</div>':`<span class="btn main">${st==='going'?'繼續作答':'開始考試'}</span>`;
  const meta=`${x.count} 題・限時 ${x.minutes} 分鐘${st==='done'?`・答對 ${r.score}/${r.total}・${new Date(r.date).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})}`:st==='going'?`・<b class="b">剩 ${Math.ceil(exLeft(x,r)/60)} 分鐘</b>`:''}`;
- return st==='locked'?`<div class="card ecard locked" style="--sc:${S.color}"><div class="eb"><div class="row" style="gap:6px"><span class="chip c">${S.name}</span>${badge}</div><h3>${esc(x.title)}</h3><div class="meta">${meta}</div></div>${right}</div>`
- :`<a class="card ecard ${st}" style="--sc:${S.color}" href="#/exam/${encodeURIComponent(x.id)}"><div class="eb"><div class="row" style="gap:6px"><span class="chip c">${S.name}</span>${badge}</div><h3>${esc(x.title)}</h3><div class="meta">${meta}</div></div>${right}</a>`}
-async function showExams(s){CTX=null;main.innerHTML='<p class="cap">讀取考試中…</p>';const X=await examList(true);
+ return st==='locked'?`<div class="card ecard locked" style="--sc:${S.color}"><div class="eb"><div class="row" style="gap:6px"><span class="chip c">${S.name}</span>${badge}</div><h3>${esc(x.title)}</h3><div class="meta">${meta}</div>${dueChip(x.id)}</div>${right}</div>`
+ :`<a class="card ecard ${st}" style="--sc:${S.color}" href="#/exam/${encodeURIComponent(x.id)}"><div class="eb"><div class="row" style="gap:6px"><span class="chip c">${S.name}</span>${badge}</div><h3>${esc(x.title)}</h3><div class="meta">${meta}</div>${dueChip(x.id)}</div>${right}</a>`}
+async function showExams(s){CTX=null;main.innerHTML='<p class="cap">讀取考試中…</p>';const X=await examList(true);await getDueMap();
  for(const x of X)if(exStatus(x)==='expired')await finalizeExpired(x);
  const of=k=>X.filter(x=>x.subject===k);const live=st=>['open','going'].includes(st);
  if(!SUBJECTS[s]||s==='chi'){const now=X.filter(x=>live(exStatus(x)));const done=X.filter(x=>exStatus(x)==='done');const avg=done.length?Math.round(done.reduce((a,x)=>a+exRec(x.id).p,0)/done.length):null;
@@ -1257,38 +1310,6 @@ function monthHeat(daily,off){const now=new Date();const d0=new Date(now.getFull
 function dayDetail(k){const o=(ME.daily||{})[k]||{};const E=Object.entries(o).map(([s,v])=>[s,tsum(v)]).filter(e=>e[1]>=30).sort((a,b)=>b[1]-a[1]);const[yy,mm,dd]=k.split('-');
  return`<b>${+mm}/${+dd}</b>　${E.length?E.map(([s,v])=>`<span class="dd"><i style="background:${s==='_'?'var(--line)':SUBJECTS[s].color}"></i>${s==='_'?'其他':SUBJECTS[s].name} ${Math.round(v/60)} 分</span>`).join(''):'<span class="cap">這天沒有學習紀錄</span>'}`}
 function streakDays(){let n=0;const d=new Date();const has=k=>Object.values((ME.daily||{})[k]||{}).some(v=>tsum(v)>=60);if(!has(dkey(d)))d.setDate(d.getDate()-1);while(has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
-async function showHome(){CTX=null;const tot=timeTotals();const all=Object.values(tot).reduce((a,v)=>a+tsum(v),0);const wr=Object.values(ME.wrong||{});
- const rank=Object.keys(SUBJECTS).map(k=>[k,tsum(tot[k])]).sort((a,b)=>b[1]-a[1]);const used=rank.filter(r=>r[1]>0);
- const P=Object.fromEntries(Object.keys(SUBJECTS).map(k=>[k,mastery(k)])),E=Object.fromEntries(Object.keys(SUBJECTS).map(k=>[k,examMastery(k)]));
- const XA=examMastery(null);const PA=mastery(null);
- /* 需要改進：練習＋考試的單元合起來，答對率最低的 */
- const focus=[];Object.keys(SUBJECTS).forEach(k=>{const m={};[...P[k].topics,...E[k].topics].forEach(g=>{const z=m[g.k]=m[g.k]||{k:g.k,s:k,ok:0,n:0};z.ok+=g.ok;z.n+=g.n});Object.values(m).forEach(z=>{if(z.n>=2&&z.ok/z.n<.7)focus.push(z)})});focus.sort((a,b)=>a.ok/a.n-b.ok/b.n);
- const top=used[0];const medal=['🥇','🥈','🥉'];
- const insight=[top&&top[1]>=60?`你花最多時間在 <b style="color:${SUBJECTS[top[0]].color}">${SUBJECTS[top[0]].name}</b>（${hm(top[1])}）`:'',focus[0]?`最需要加強：<b class="b">${SUBJECTS[focus[0].s].name}・${esc(focus[0].k)}</b>（答對 ${Math.round(focus[0].ok/focus[0].n*100)}%）`:'',wr.length?`還有 <b>${wr.length}</b> 題錯題待訂正`:''].filter(Boolean);
- main.innerHTML=`<section class="hero"><div><p class="hi">👋 ${esc(ME.name)}，歡迎回來</p><h1>${insight.length?'今天的重點':'開始今天的學習吧'}</h1>${insight.length?`<ul class="insight">${insight.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p class="lede" style="margin:0">看講義、做練習、參加考試，這裡會自動整理你的學習狀況。</p>'}</div>
-  <div class="hkpi"><div><b class="n">${fmtT(all)}</b><span>累積學習</span></div><div><b class="n">${streakDays()}<small>天</small></b><span>連續學習</span></div><div><b class="n">${PA.p??'—'}${PA.p!==null?'<small>%</small>':''}</b><span>練習答對率</span></div><div><b class="n">${XA.avg??'—'}${XA.avg!==null?'<small>分</small>':''}</b><span>考試平均</span></div><a href="#/mistakes" class="${wr.length?'warn':''}"><b class="n">${wr.length}<small>題</small></b><span>待訂正錯題 →</span></a></div></section>
- ${addHint()}
- <section><div class="dh"><h2>⏱ 學習時間</h2><span class="cap">登入後自動計時，放著不動超過 5 分鐘不算</span></div>
- <div class="timegrid"><div class="card hmcard"><div class="hmhead"><button class="ib2" id="hmPrev" aria-label="上個月">‹</button><b id="hmTitle"></b><button class="ib2" id="hmNext" aria-label="下個月">›</button></div><div id="hmBody"></div>
-  <div class="hmleg"><span>少</span><i style="background:var(--tint)"></i>${[5,20,45,75,120].map(v=>`<i style="background:${heatColor(v)}"></i>`).join('')}<span>多</span><span class="cap">每格一天、數字是分鐘；點一天看各科時間</span></div><div class="hmday" id="hmDay"></div><div class="hmsum" id="hmSum"></div></div>
- <div class="card rankcard"><h3>各科累積時間排行</h3>${used.length?`<div class="podium">${used.slice(0,3).map(([k,v],i)=>`<div class="pd rk${i+1}" style="--sc:${SUBJECTS[k].color}"><span class="md">${medal[i]}</span><span class="pn">第 ${i+1} 名</span><b class="sn">${SUBJECTS[k].name}</b><b class="tv n">${fmtT(v)}</b></div>`).join('')}</div>
-  <div class="rlist">${rank.slice(3).map(([k,v],i)=>`<div class="rl"><span class="ri n">${i+4}</span><span class="dotc" style="background:${SUBJECTS[k].color}"></span><b>${SUBJECTS[k].name}</b><span class="n">${v?fmtT(v):'<span class="cap">0 分</span>'}</span></div>`).join('')}</div>`:'<p class="cap">還沒有學習時間紀錄，去看一份講義吧！</p>'}</div></div></section>
- <section><div class="dh"><h2>💪 各科強弱</h2><span class="cap">練習看每份試卷最近一次；考試看每次考試的成績</span></div>
- <div class="card stcard"><div class="tblwrap"><table class="tbl stbl"><thead><tr><th rowspan="2">科目</th><th colspan="3" class="grp cP">✏️ 練習</th><th colspan="3" class="grp cX">📝 考試</th><th rowspan="2">錯題</th></tr><tr><th class="cP">答對率</th><th class="cP">份數</th><th class="cP">要加強</th><th class="cX">平均</th><th class="cX">次數</th><th class="cX">要加強</th></tr></thead>
- <tbody>${Object.entries(SUBJECTS).map(([k,s])=>{const p=P[k],e=E[k];const w=wr.filter(x=>x.subject===k).length;const pw=p.topics.filter(g=>g.ok/g.n<.6).slice(0,2),ew=e.topics.filter(g=>g.ok/g.n<.6).slice(0,2);
-  const cell=v=>v===null?'<span class="cap">—</span>':`<div class="mbar"><i class="bg-${band(v)[0]}" style="width:${Math.max(v,3)}%"></i></div><b class="${band(v)[0]} n">${v}</b>`;
-  return`<tr style="--sc:${s.color}"><th class="sj"><span class="dotc" style="background:${s.color}"></span>${s.name}</th><td class="cP mc">${cell(p.p)}</td><td class="cP n">${p.sets||'<span class="cap">0</span>'}</td><td class="cP wk">${pw.length?pw.map(g=>`<span class="wt">${esc(g.k)}</span>`).join(''):p.n?'<span class="g">👍 沒有明顯弱點</span>':'<span class="cap">還沒練習</span>'}</td>
-   <td class="cX mc">${k==='chi'?'<span class="cap">—</span>':cell(e.avg)}</td><td class="cX n">${e.n||'<span class="cap">0</span>'}</td><td class="cX wk">${ew.length?ew.map(g=>`<span class="wt">${esc(g.k)}</span>`).join(''):e.n?'<span class="g">👍 沒有明顯弱點</span>':'<span class="cap">'+(k==='chi'?'沒有考試':'還沒考')+'</span>'}</td>
-   <td class="n">${w?`<a class="wlink" href="#/mistakes/${k}">${w} 題</a>`:'<span class="cap">0</span>'}</td></tr>`}).join('')}</tbody></table></div>
- <div class="stm">${Object.entries(SUBJECTS).map(([k,sj])=>{const p=P[k],e=E[k];const w=wr.filter(x=>x.subject===k).length;const pw=p.topics.filter(g=>g.ok/g.n<.6).slice(0,2),ew=e.topics.filter(g=>g.ok/g.n<.6).slice(0,2);
-  const half=(t,v,cnt,unit,weak,none)=>`<div class="sh2"><span class="cap">${t}</span><b class="n ${v===null?'':band(v)[0]}">${v===null?'—':v}</b><span class="cap">${cnt} ${unit}</span>${weak.length?`<div>${weak.map(g=>`<span class="wt">${esc(g.k)}</span>`).join('')}</div>`:`<div class="cap">${none}</div>`}</div>`;
-  return`<div class="smc" style="--sc:${sj.color}"><div class="smh"><b>${sj.name}</b>${w?`<a class="wlink" href="#/mistakes/${k}">錯題 ${w}</a>`:''}</div><div class="smb">${half('✏️ 練習答對率',p.p,p.sets,'份',pw,p.n?'👍 沒有明顯弱點':'還沒練習')}${half('📝 考試平均',k==='chi'?null:e.avg,e.n,'次',ew,k==='chi'?'沒有考試':e.n?'👍 沒有明顯弱點':'還沒考')}</div></div>`}).join('')}</div></div></section>
- ${focus.length?`<section><div class="dh"><h2>🎯 最需要加強的單元</h2><span class="cap">練習＋考試合起來，答對率低於 70% 的單元</span></div><div class="focus">${focus.slice(0,6).map(z=>{const p=Math.round(z.ok/z.n*100);return`<a class="card fcard" style="--sc:${SUBJECTS[z.s].color}" href="#/practice/${z.s}"><span class="chip c">${SUBJECTS[z.s].name}</span><b>${esc(z.k)}</b><span class="fp ${band(p)[0]} n">${p}<small>%</small></span><span class="cap">答對 ${z.ok}/${z.n} 題・去練習 →</span></a>`}).join('')}</div></section>`:''}`;
- const drawHM=()=>{const H=monthHeat(ME.daily,HM_OFF);$('hmTitle').textContent=`${H.y} 年 ${H.m+1} 月`;$('hmBody').innerHTML=H.html;$('hmNext').disabled=HM_OFF>=0;
-  $('hmSum').innerHTML=`<span>這個月 <b class="n">${hm(H.tot)}</b></span><span>有學習 <b class="n">${H.act}</b> 天</span>${H.best?`<span>最認真 <b class="n">${H.m+1}/${H.best.d}</b>（${Math.round(H.best.sec/60)} 分）</span>`:''}`;$('hmDay').innerHTML='';
-  $('hmBody').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{$('hmBody').querySelectorAll('.hc.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('hmDay').innerHTML=dayDetail(b.dataset.d)})};
- $('hmPrev').onclick=()=>{HM_OFF--;drawHM()};$('hmNext').onclick=()=>{if(HM_OFF<0){HM_OFF++;drawHM()}};drawHM()}
-
 /* ================= 錯題（練習、考試分開，依科目、單元分類） ================= */
 async function showMistakes(s){CTX=null;const W=Object.values(ME.wrong||{});const subs=Object.keys(SUBJECTS).filter(k=>W.some(w=>w.subject===k));
  if(!SUBJECTS[s]||!W.some(w=>w.subject===s))s=subs[0]||null;
@@ -1300,17 +1321,111 @@ async function showMistakes(s){CTX=null;const W=Object.values(ME.wrong||{});cons
   const G={};L.forEach(w=>{(G[w.topic]=G[w.topic]||[]).push(w)});const groups=Object.entries(G).sort((a,b)=>b[1].length-a[1].length);
   return`<div class="card mcol"><div class="mh"><h3>${icon} ${label}錯題 <span class="n">${L.length}</span></h3><a class="btn main sbtn" style="--sc:${S.color}" href="#/wrong/${s}/${src}">全部重做（${Math.min(L.length,20)}）</a></div>
   ${groups.map(([t,ws])=>`<details class="mg"${groups.length<=3?' open':''}><summary><b>${esc(t)}</b><span class="mc n">${ws.length} 題</span><a class="btn small" href="#/wrong/${s}/${src}/${encodeURIComponent(t)}" onclick="event.stopPropagation()">重做</a></summary><ul class="mlist">${ws.sort((a,b)=>b.n-a.n||b.t-a.t).map(w=>`<li><span>${esc(w.q)}</span><span class="cap">${esc(w.title)}</span><span class="cnt${w.n>=2?' hot':''}">錯 ${w.n} 次</span></li>`).join('')}</ul></details>`).join('')}</div>`};
- main.innerHTML=head+tabs+`<div class="mwrap" style="--sc:${S.color}"><div class="mtop"><h2 style="color:${S.color};margin:0">${S.name}</h2><span class="cap">共 ${mine.length} 題・${new Set(mine.map(w=>w.topic)).size} 個單元</span></div><div class="mcols">${block('practice','練習','✏️')}${block('exam','考試','📝')}</div></div>`}
+ main.innerHTML=head+focusHTML()+tabs+`<div class="mwrap" style="--sc:${S.color}"><div class="mtop"><h2 style="color:${S.color};margin:0">${S.name}</h2><span class="cap">共 ${mine.length} 題・${new Set(mine.map(w=>w.topic)).size} 個單元</span></div><div class="mcols">${block('practice','練習','✏️')}${block('exam','考試','📝')}</div></div>`}
+
+/* ================= 截止時間（老師設定；學生首頁看準時／遲交／沒完成） ================= */
+let DUE=null,DUE_T=0;
+async function getDueMap(force){if(!DUE||force||Date.now()-DUE_T>30000){try{DUE=await STORE.getDue()}catch(e){DUE=DUE||{}}DUE_T=Date.now()}return DUE}
+function doneAt(id,doc=ME){const r=((doc&&doc.exams)||{})[id];if(r&&r.done)return r.date;const L=((doc&&doc.latest)||{})[id];return L?(L.first||L.date):null}
+function dueStatus(id,due,doc=ME){const d=doneAt(id,doc);if(d)return d<=due?'ontime':'late';return Date.now()>due?'miss':'todo'}
+/* 顏色依老師指定：準時完成＝紅、遲交＝橙、沒完成＝綠；還沒到期＝灰 */
+const DST={ontime:{t:'準時完成',c:'#e0382e',i:'✅'},late:{t:'遲交（過了期限才完成）',c:'#f08a2c',i:'🕒'},miss:{t:'沒有完成',c:'#2fa35a',i:'❌'},todo:{t:'還沒到期、還沒做',c:'#8a8f99',i:'⏳'}};
+const fmtDue=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const leftT=t=>{const s=(t-Date.now())/1000;if(s<=0)return'已過期';const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`剩 ${d} 天 ${h} 小時`:h?`剩 ${h} 小時 ${m} 分`:`剩 ${Math.max(1,m)} 分鐘`};
+async function dueItems(){const[D,I,X]=await Promise.all([getDueMap(true),getIndex(),examList()]);const out=[];
+ pubSets(I).forEach(s=>{if(D[s.id])out.push({id:s.id,kind:'practice',title:s.title,subject:subjKey(s.subject),due:D[s.id],href:'#/set/'+encodeURIComponent(s.id)})});
+ X.forEach(x=>{if(D[x.id])out.push({id:x.id,kind:'exam',title:x.title,subject:x.subject,due:D[x.id],href:'#/exam/'+encodeURIComponent(x.id),locked:!x.open})});
+ return out.sort((a,b)=>a.due-b.due)}
+function dueChip(id){const t=(DUE||{})[id];if(!t)return'';const st=dueStatus(id,t);const c=DST[st];return`<span class="duechip ${st}" style="--dc:${c.c}">📅 截止 ${fmtDue(t)}・${st==='todo'?leftT(t):c.t}</span>`}
+let DUE_OFF=0,DUE_TAB=null;
+function dueSection(items){if(!items.length)return`<section><div class="dh"><h2>📅 作業期限</h2></div><div class="card"><p class="cap" style="margin:0">老師還沒有設定練習或考試的截止時間。</p></div></section>`;
+ return`<section><div class="dh"><h2>📅 作業期限</h2><span class="cap">過了期限還是可以做，但就不算「準時完成」</span></div><div class="card duecard" id="dueCard"></div></section>`}
+function drawDue(items){const box=$('dueCard');if(!box)return;const now=new Date();const d0=new Date(now.getFullYear(),now.getMonth()+DUE_OFF,1);const y=d0.getFullYear(),m=d0.getMonth(),n=new Date(y,m+1,0).getDate();
+ const inM=items.filter(x=>{const d=new Date(x.due);return d.getFullYear()===y&&d.getMonth()===m}).map(x=>({...x,st:dueStatus(x.id,x.due)}));
+ const cnt=k=>inM.filter(x=>x.st===k).length;const order=['todo','miss','late','ontime'];if(!DUE_TAB||!cnt(DUE_TAB))DUE_TAB=order.find(cnt)||'todo';
+ let cells='';for(let i=0;i<d0.getDay();i++)cells+='<div class="dc pad"></div>';
+ for(let d=1;d<=n;d++){const L=inM.filter(x=>new Date(x.due).getDate()===d);const isT=dkey(new Date(y,m,d))===today();
+  cells+=`<div class="dc${isT?' today':''}${L.length?' has':''}"><span class="dn">${d}</span>${L.slice(0,3).map(x=>`<a class="dt ${x.st}" style="--dc:${DST[x.st].c}" href="${x.href}" title="${esc(x.title)}・${DST[x.st].t}・截止 ${fmtDue(x.due)}">${x.kind==='exam'?'📝':'✏️'} ${esc(x.title)}</a>`).join('')}${L.length>3?`<span class="dmore">+${L.length-3}</span>`:''}</div>`}
+ const list=inM.filter(x=>x.st===DUE_TAB).sort((a,b)=>a.due-b.due);
+ box.innerHTML=`<div class="dkpi">${order.map(k=>`<button class="dk ${k}${k===DUE_TAB?' on':''}" data-st="${k}" style="--dc:${DST[k].c}"><b class="n">${cnt(k)}</b><span>${DST[k].i} ${DST[k].t}</span></button>`).join('')}</div>
+ <div class="duegrid"><div><div class="hmhead"><button class="ib2" id="duePrev" aria-label="上個月">‹</button><b>${y} 年 ${m+1} 月</b><button class="ib2" id="dueNext" aria-label="下個月">›</button></div>
+  <div class="dcal">${'日一二三四五六'.split('').map(c=>`<span class="hwd">${c}</span>`).join('')}${cells}</div>
+  <div class="hmleg">${order.slice().reverse().map(k=>`<span class="dl"><i style="background:${DST[k].c}"></i>${DST[k].t}</span>`).join('')}</div></div>
+ <div class="dlist"><h3>${DST[DUE_TAB].i} ${DST[DUE_TAB].t}（${list.length}）</h3>${list.length?list.map(x=>`<a class="drow ${x.st}" style="--dc:${DST[x.st].c};--sc:${SUBJECTS[x.subject].color}" href="${x.href}"><span class="chip c">${SUBJECTS[x.subject].name}</span><span class="dtt"><b>${x.kind==='exam'?'📝 ':'✏️ '}${esc(x.title)}</b><span class="cap">截止 ${fmtDue(x.due)}${x.st==='todo'?'・<b class="b">'+leftT(x.due)+'</b>':''}${x.st==='late'?'・'+fmtDue(doneAt(x.id))+' 才完成':''}${x.st==='ontime'?'・'+fmtDue(doneAt(x.id))+' 完成':''}${x.locked&&x.st!=='ontime'&&x.st!=='late'?'・考試還沒開放':''}</span></span><span class="go">${x.st==='todo'||x.st==='miss'?'去完成 →':'看結果 →'}</span></a>`).join(''):'<p class="cap">這個月沒有。</p>'}</div></div>`;
+ $('duePrev').onclick=()=>{DUE_OFF--;DUE_TAB=null;drawDue(items)};$('dueNext').onclick=()=>{DUE_OFF++;DUE_TAB=null;drawDue(items)};
+ box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{DUE_TAB=b.dataset.st;drawDue(items)})}
+
+/* ================= 首頁 ================= */
+function focusList(){const P=Object.fromEntries(Object.keys(SUBJECTS).map(k=>[k,mastery(k)])),E=Object.fromEntries(Object.keys(SUBJECTS).map(k=>[k,examMastery(k)]));const focus=[];
+ Object.keys(SUBJECTS).forEach(k=>{const m={};[...P[k].topics,...E[k].topics].forEach(g=>{const z=m[g.k]=m[g.k]||{k:g.k,s:k,ok:0,n:0};z.ok+=g.ok;z.n+=g.n});Object.values(m).forEach(z=>{if(z.n>=2&&z.ok/z.n<.7)focus.push(z)})});return focus.sort((a,b)=>a.ok/a.n-b.ok/b.n)}
+function focusHTML(){const F=focusList();if(!F.length)return'';return`<section style="margin-bottom:14px"><div class="dh"><h2>🎯 最需要加強的單元</h2><span class="cap">練習＋考試合起來，答對率低於 70% 的單元</span></div><div class="focus">${F.slice(0,8).map(z=>{const p=Math.round(z.ok/z.n*100);return`<a class="card fcard" style="--sc:${SUBJECTS[z.s].color}" href="#/practice/${z.s}"><span class="chip c">${SUBJECTS[z.s].name}</span><b>${esc(z.k)}</b><span class="fp ${band(p)[0]} n">${p}<small>%</small></span><span class="cap">答對 ${z.ok}/${z.n} 題・去練習 →</span></a>`}).join('')}</div></section>`}
+function subjSeries(A){const S={};A.filter(a=>a.kind!=='exam'&&!a.retry&&!a.wrongbook&&a.total).forEach(a=>{const k=subjKey(a.subject);(S[k]=S[k]||[]).push({t:a.date,p:Math.round(a.score/a.total*100),k:'p',n:a.title})});
+ Object.values(ME.exams||{}).filter(r=>r&&r.done).forEach(r=>{(S[r.subject]=S[r.subject]||[]).push({t:r.date,p:r.p,k:'x',n:r.title})});Object.values(S).forEach(v=>v.sort((a,b)=>a.t-b.t));return S}
+function trendOf(v){const p=v.map(x=>x.p);if(p.length<2)return{d:null,txt:'再多做幾次才看得出走勢',c:'soft'};const k=p.length>=6?3:Math.floor(p.length/2);const a=p.slice(-k),b=p.slice(-2*k,-k);const avg=x=>x.reduce((s,y)=>s+y,0)/x.length;const d=Math.round(avg(a)-avg(b));
+ return d>=5?{d,txt:`📈 進步 ${d} 分`,c:'g'}:d<=-5?{d,txt:`📉 退步 ${-d} 分`,c:'b'}:{d,txt:'➡️ 持平',c:'m'}}
+function trendSVG(v,color){v=v.slice(-30);const W=520,H=180,L=30,R=12,T=14,B=26,n=v.length;const x=i=>L+(W-L-R)*(n<=1?.5:i/(n-1)),y=p=>T+(100-p)/100*(H-T-B);
+ let g='';[0,60,80,100].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t===60?'stroke-dasharray="4 4"':''}/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--soft)">${t}</text>`});
+ if(n>=3){const xs=v.map((_,i)=>i),mx=(n-1)/2,my=v.reduce((s,q)=>s+q.p,0)/n;let num=0,den=0;xs.forEach(i=>{num+=(i-mx)*(v[i].p-my);den+=(i-mx)**2});const sl=den?num/den:0,b0=my-sl*mx;g+=`<line x1="${x(0)}" y1="${y(Math.max(0,Math.min(100,b0)))}" x2="${x(n-1)}" y2="${y(Math.max(0,Math.min(100,b0+sl*(n-1))))}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5" opacity=".45"/>`}
+ if(n>1)g+=`<polyline points="${v.map((q,i)=>`${x(i)},${y(q.p)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ v.forEach((q,i)=>{const cx=x(i),cy=y(q.p);const tt=`<title>${new Date(q.t).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})} ${q.k==='x'?'考試':'練習'}：${esc(q.n)} ${q.p} 分</title>`;
+  g+=q.k==='x'?`<rect x="${cx-6}" y="${cy-6}" width="12" height="12" transform="rotate(45 ${cx} ${cy})" fill="#d2263b" stroke="var(--paper)" stroke-width="2">${tt}</rect>`:`<circle cx="${cx}" cy="${cy}" r="4.5" fill="${color}" stroke="var(--paper)" stroke-width="2">${tt}</circle>`});
+ const last=v[n-1];g+=`<text x="${x(n-1)}" y="${y(last.p)-10}" text-anchor="end" font-size="12" font-weight="800" fill="var(--ink)">${last.p}</text>`;
+ const dl=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()}`};g+=`<text x="${x(0)}" y="${H-6}" font-size="11" fill="var(--soft)" text-anchor="${n>1?'start':'middle'}">${dl(v[0].t)}</text>${n>1?`<text x="${x(n-1)}" y="${H-6}" font-size="11" fill="var(--soft)" text-anchor="end">${dl(last.t)}</text>`:''}`;
+ return`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="成績走勢">${g}</svg>`}
+function trendCards(A){const S=subjSeries(A);const ks=Object.keys(SUBJECTS).filter(k=>S[k]&&S[k].length).sort((a,b)=>S[b][S[b].length-1].t-S[a][S[a].length-1].t);const none=Object.keys(SUBJECTS).filter(k=>!ks.includes(k));
+ if(!ks.length)return'<div class="card"><p style="margin:0">還沒有成績。做完練習或考試後，這裡會畫出每一科的成績走勢。</p></div>';
+ return`<div class="trends">${ks.map(k=>{const v=S[k],t=trendOf(v),s=SUBJECTS[k];const rec=v.slice(-3);const avg=Math.round(rec.reduce((a,b)=>a+b.p,0)/rec.length);
+  return`<div class="card trc" style="--sc:${s.color}"><div class="trh"><b class="sn">${s.name}</b><span class="tb ${t.c}">${t.txt}</span></div><div class="trs"><span>最近 ${rec.length} 次平均 <b class="n">${avg}</b></span><span>最高 <b class="n">${Math.max(...v.map(q=>q.p))}</b></span><span>✏️ 練習 ${v.filter(q=>q.k==='p').length} 次・📝 考試 ${v.filter(q=>q.k==='x').length} 次</span></div>${trendSVG(v,s.color)}</div>`}).join('')}</div>
+ <div class="trleg"><span><i class="c" style="background:var(--math)"></i>練習成績</span><span><i class="d"></i>考試成績</span><span><i class="ln"></i>整體趨勢線</span>${none.length?`<span class="cap">還沒有成績：${none.map(k=>SUBJECTS[k].name).join('、')}</span>`:''}</div>`}
+async function showHome(){CTX=null;const tot=timeTotals();const all=Object.values(tot).reduce((a,v)=>a+tsum(v),0);const wr=Object.values(ME.wrong||{});
+ const rank=Object.keys(SUBJECTS).map(k=>[k,tsum(tot[k])]).sort((a,b)=>b[1]-a[1]);const used=rank.filter(r=>r[1]>0);const medal=['🥇','🥈','🥉'];
+ const XA=examMastery(null),PA=mastery(null);const F=focusList();const top=used[0];
+ main.innerHTML='<p class="cap">讀取中…</p>';let items=[];try{items=await dueItems()}catch(e){}
+ const st=items.map(x=>dueStatus(x.id,x.due));const todo=items.filter((x,i)=>st[i]==='todo');const soon=todo.filter(x=>x.due-Date.now()<3*864e5);
+ const insight=[soon.length?`有 <b class="b">${soon.length}</b> 份作業三天內截止：${soon.slice(0,2).map(x=>`<a href="${x.href}">${esc(x.title)}</a>`).join('、')}`:'',top&&top[1]>=60?`你花最多時間在 <b style="color:${SUBJECTS[top[0]].color}">${SUBJECTS[top[0]].name}</b>（${hm(top[1])}）`:'',F[0]?`最需要加強：<b class="b">${SUBJECTS[F[0].s].name}・${esc(F[0].k)}</b>（答對 ${Math.round(F[0].ok/F[0].n*100)}%）`:'',wr.length?`還有 <b>${wr.length}</b> 題錯題待訂正`:''].filter(Boolean);
+ main.innerHTML=`<section class="hero"><div><p class="hi">👋 ${esc(ME.name)}，歡迎回來</p><h1>${insight.length?'今天的重點':'開始今天的學習吧'}</h1>${insight.length?`<ul class="insight">${insight.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p class="lede" style="margin:0">看講義、做練習、參加考試，這裡會自動整理你的學習狀況。</p>'}</div>
+  <div class="hkpi"><div><b class="n">${fmtT(all)}</b><span>累積學習</span></div><div><b class="n">${streakDays()}<small>天</small></b><span>連續學習</span></div><div><b class="n">${PA.p??'—'}${PA.p!==null?'<small>%</small>':''}</b><span>練習答對率</span></div><div><b class="n">${XA.avg??'—'}${XA.avg!==null?'<small>分</small>':''}</b><span>考試平均</span></div><a href="#/mistakes" class="${wr.length?'warn':''}"><b class="n">${wr.length}<small>題</small></b><span>待訂正錯題 →</span></a></div></section>
+ ${addHint()}
+ ${dueSection(items)}
+ <section><div class="dh"><h2>⏱ 學習時間</h2><span class="cap">登入後自動計時，放著不動超過 5 分鐘不算</span></div>
+ <div class="card hmcard"><div class="hmlay"><div><div class="hmhead"><button class="ib2" id="hmPrev" aria-label="上個月">‹</button><b id="hmTitle"></b><button class="ib2" id="hmNext" aria-label="下個月">›</button></div><div id="hmBody"></div></div>
+  <div class="hmside"><div class="hmsum" id="hmSum"></div><div class="hmleg"><span>少</span><i style="background:var(--tint)"></i>${[5,20,45,75,120].map(v=>`<i style="background:${heatColor(v)}"></i>`).join('')}<span>多</span></div><p class="cap" style="margin:4px 0 0">每格一天、數字是分鐘。越綠用得越少、越紅用得越多。點一天看各科時間。</p><div class="hmday" id="hmDay"></div></div></div></div>
+ <div class="card rankcard"><h3>🏆 各科累積時間排行</h3>${used.length?`<div class="rankwrap"><div class="podium">${used.slice(0,3).map(([k,v],i)=>`<div class="pd rk${i+1}" style="--sc:${SUBJECTS[k].color}"><span class="md">${medal[i]}</span><span class="pn">第 ${i+1} 名</span><b class="sn">${SUBJECTS[k].name}</b><b class="tv n">${fmtT(v)}</b></div>`).join('')}</div>
+  <div class="rlist">${rank.slice(3).map(([k,v],i)=>`<div class="rl"><span class="ri n">${i+4}</span><span class="dotc" style="background:${SUBJECTS[k].color}"></span><b>${SUBJECTS[k].name}</b><span class="n">${v?fmtT(v):'<span class="cap">0 分</span>'}</span></div>`).join('')}</div></div>`:'<p class="cap">還沒有學習時間紀錄，去看一份講義吧！</p>'}</div></section>
+ <section><div class="dh"><h2>📈 各科成績走勢</h2><span class="cap">每一點是一次練習或考試；看最近幾次比之前進步還是退步</span></div><div id="trendBox"><p class="cap">讀取成績中…</p></div><p class="cap" style="margin-top:8px">哪些單元要加強，整理在 <a href="#/mistakes">❌ 錯題</a> 頁。</p></section>`;
+ const drawHM=()=>{const H=monthHeat(ME.daily,HM_OFF);$('hmTitle').textContent=`${H.y} 年 ${H.m+1} 月`;$('hmBody').innerHTML=H.html;$('hmNext').disabled=HM_OFF>=0;
+  $('hmSum').innerHTML=`<div><b class="n">${hm(H.tot)}</b><span>這個月</span></div><div><b class="n">${H.act}</b><span>有學習的天數</span></div>${H.best?`<div><b class="n">${H.m+1}/${H.best.d}</b><span>最認真（${Math.round(H.best.sec/60)} 分）</span></div>`:''}`;$('hmDay').innerHTML='';
+  $('hmBody').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{$('hmBody').querySelectorAll('.hc.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('hmDay').innerHTML=dayDetail(b.dataset.d)})};
+ $('hmPrev').onclick=()=>{HM_OFF--;drawHM()};$('hmNext').onclick=()=>{if(HM_OFF<0){HM_OFF++;drawHM()}};drawHM();drawDue(items);
+ let A=[];try{A=await STORE.myAttempts(200)}catch(e){}if($('trendBox'))$('trendBox').innerHTML=trendCards(A)}
+
+/* ================= 老師後台：截止時間 ================= */
+const toLocal=t=>{if(!t)return'';const d=new Date(t);const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+let ADUE_S='';
+async function admDue(){main.innerHTML=adminNav('due')+'<p class="cap">讀取中…</p>';const[D,I,X,S]=await Promise.all([getDueMap(true),getIndex(true),examList(true),students(true)]);
+ const all=[...X.map(x=>({id:x.id,kind:'exam',title:x.title,subject:x.subject,grade:x.grade})),...pubSets(I).map(s=>({id:s.id,kind:'practice',title:s.title,subject:subjKey(s.subject),grade:s.grade||''}))];
+ const subs=Object.keys(SUBJECTS).filter(k=>all.some(x=>x.subject===k));if(!subs.includes(ADUE_S))ADUE_S=subs.find(k=>all.some(x=>x.subject===k&&D[x.id]))||subs[0]||'';
+ const stat=x=>{const t=D[x.id];if(!t)return'';const c={ontime:0,late:0,miss:0,todo:0};S.forEach(s=>c[dueStatus(x.id,t,s)]++);return['ontime','late','miss','todo'].filter(k=>c[k]).map(k=>`<span class="dst" style="--dc:${DST[k].c}">${DST[k].i} ${c[k]}</span>`).join('')};
+ const L=all.filter(x=>x.subject===ADUE_S).sort((a,b)=>(a.kind===b.kind?0:a.kind==='exam'?-1:1)||GRADES.indexOf(a.grade)-GRADES.indexOf(b.grade)||a.title.localeCompare(b.title,'zh-Hant',{numeric:true}));
+ const set=Object.entries(D).filter(([id])=>all.some(x=>x.id===id)).length;
+ main.innerHTML=adminNav('due')+`<h1>截止時間</h1><p class="lede">替練習或考試設定「必須完成的時間」。過了期限學生還是可以做，但不算準時。學生首頁會用月表顯示：準時完成（紅）、遲交（橙）、沒有完成（綠）。目前設定了 <b>${set}</b> 份。</p>
+ <div class="mtabs">${subs.map(k=>`<button class="mtab${k===ADUE_S?' on':''}" style="--sc:${SUBJECTS[k].color}" data-s="${k}">${SUBJECTS[k].name}<b class="n">${all.filter(x=>x.subject===k&&D[x.id]).length}</b></button>`).join('')}</div>
+ <div class="card"><div class="duea">${L.map(x=>`<div class="dar"><span class="chip ${x.kind==='exam'?'examchip':''}">${x.kind==='exam'?'📝 考試':'✏️ 練習'}</span><span class="dat"><b>${esc(x.title)}</b>${x.grade?`<span class="cap">${esc(x.grade)}</span>`:''}</span><input type="datetime-local" class="inp" data-id="${esc(x.id)}" value="${toLocal(D[x.id])}"><button class="btn small" data-clr="${esc(x.id)}" ${D[x.id]?'':'disabled'}>清除</button><span class="dsts">${stat(x)}</span></div>`).join('')||'<p class="cap">這一科沒有練習或考試。</p>'}</div></div>
+ <p class="cap">改完時間會自動儲存。右邊是全班 ${S.length} 人的狀況：✅ 準時、🕒 遲交、❌ 沒完成、⏳ 還沒到期。</p>`;
+ main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ADUE_S=b.dataset.s;admDue()});
+ const save=async(id,v)=>{try{const M=await STORE.getDue();if(v)M[id]=v;else delete M[id];await STORE.saveDue(M);DUE=M;DUE_T=Date.now();toast(v?'已設定截止時間 '+fmtDue(v):'已清除截止時間');admDue()}catch(e){toast('儲存失敗：'+(e.message||''))}};
+ main.querySelectorAll('input[data-id]').forEach(inp=>inp.onchange=()=>{const v=inp.value?new Date(inp.value).getTime():0;if(inp.value&&isNaN(v))return toast('時間格式不對');save(inp.dataset.id,v)});
+ main.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>save(b.dataset.clr,0))}
 
 /* ================= ADMIN ================= */
 const ADM={students:null};
-function adminNav(cur){const L=[['','👥 學生'],['exams','📝 考試'],['analysis','📊 練習分析'],['sets','✏️ 題目管理'],['handouts','📖 講義管理'],['settings','⚙️ 設定']];
+function adminNav(cur){const L=[['','👥 學生'],['exams','📝 考試'],['due','📅 截止時間'],['analysis','📊 練習分析'],['sets','✏️ 題目管理'],['handouts','📖 講義管理'],['settings','⚙️ 設定']];
  return`<div class="anav">${L.map(([k,t])=>`<a class="${k===cur?'on':''}" href="#/admin/${k}">${t}</a>`).join('')}<a href="#/" class="back">← 回學生畫面</a></div>${STORE.mode==='local'?'<div class="demo">示範模式：資料只存在這台裝置。依 README 設定 Firebase 後，才會變成全班共用的後台。</div>':''}`}
 async function showAdmin(a,b){window.scrollTo(0,0);
  if(STORE.mode==='firebase'&&!STORE.isAdmin()){main.innerHTML=`<div class="login card"><h1>老師後台</h1><p class="lede">請用你在 config.js 裡設定的 Google 帳號登入。</p><button class="btn main" id="glog" style="width:100%">用 Google 帳號登入</button><p class="cap" style="margin-top:12px"><a href="#/">← 回學生畫面</a></p></div>`;
   $('glog').onclick=async()=>{try{await STORE.adminLogin();ADM.students=null;route()}catch(e){toast(e.message||'登入失敗')}};return}
  try{
- if(a==='student')return admStudent(b);if(a==='exams')return b?admExamAnalysis(b):admExams();if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
+ if(a==='student')return admStudent(b);if(a==='exams')return b?admExamAnalysis(b):admExams();if(a==='due')return admDue();if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
  if(a==='handouts')return admHandouts();if(a==='handout')return admHandoutEditor(b);if(a==='settings')return admSettings();return admOverview()}
  catch(e){main.innerHTML=adminNav('')+`<div class="card"><h3 class="err">發生錯誤</h3><p>${esc(e.message||e)}</p><p class="cap">如果是「Missing or insufficient permissions」，請確認 Firestore 規則裡的老師 email 是否正確。</p></div>`}}
 async function students(force){if(!ADM.students||force)ADM.students=await STORE.listStudents();return ADM.students}
