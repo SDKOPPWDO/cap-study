@@ -734,6 +734,67 @@ details.hist[open]{padding-bottom:10px;border-bottom:1px dashed var(--line)}
 .sr .sh{grid-column:1/-1}
 .sr .sh b{font-size:16px}
 @media(max-width:760px){.sr{grid-template-columns:minmax(0,1fr)}}
+/* ===== 老師後台：全班總覽／學生診斷 ===== */
+body.adminmode main{max-width:1240px}
+.ad-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:6px 0 14px}
+.ad-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ad-chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 14px/1 "Noto Sans TC",sans-serif;padding:10px 15px;border-radius:999px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ad-chip:hover{border-color:var(--ink)}.ad-chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ad-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.ad-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px}
+.ad-kpi{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+.ad-kt{font-size:13px;color:var(--soft);font-weight:700}.ad-kv{font-size:28px;font-weight:900;line-height:1.3}.ad-kv small{font-size:14px;color:var(--soft);margin-left:3px}.ad-kd{font-size:13px;font-weight:700}
+.ad-sec{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 18px;min-width:0}
+.ad-pick{padding:14px 16px}
+.ad-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ad-h h2{margin:0 auto 0 0;font-size:21px}
+.ad-q{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--soft);color:var(--soft);font:700 11px/1 "Inter Tight",sans-serif;margin-left:6px;cursor:help;vertical-align:3px}
+.ad-seg{display:flex;background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:3px}
+.ad-seg button{border:0;background:transparent;color:var(--ink);font:700 14px/1 "Noto Sans TC",sans-serif;padding:9px 14px;border-radius:999px;min-height:36px;cursor:pointer}.ad-seg button.on{background:var(--ink);color:var(--paper)}
+.ad-bars{display:flex;flex-direction:column;gap:8px}
+.ad-br{display:grid;grid-template-columns:52px minmax(0,1fr) 150px;gap:12px;align-items:center}.ad-br>span{text-align:right}.ad-br small{font-size:12.5px;font-weight:700;color:var(--soft)}
+.ad-track{position:relative;height:22px;background:var(--tint);border-radius:11px}.ad-track i{display:block;height:100%;border-radius:11px;min-width:2px}.ad-track em{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.ad-dark{background:#1b1d21;color:#f4f3ee;border-color:#1b1d21}.ad-dark h2{color:#f4f3ee}
+.ad-sub{font-size:13px;color:#b9bcc2;margin-right:auto}
+.ad-dt{border:1.5px solid #4a4e55;background:transparent;color:#dfe1e5;font:700 13.5px/1 "Noto Sans TC",sans-serif;padding:9px 13px;border-radius:999px;min-height:38px;cursor:pointer}.ad-dt.on{background:#f4f3ee;color:#1b1d21;border-color:#f4f3ee}
+.ad-dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ad-dc{background:#2a2d33;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c)}
+.ad-dk{font-size:13px;font-weight:800;color:var(--c)}.ad-tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--c);color:#1b1d21}
+.ad-dc b{display:block;font-size:18px;margin:4px 0 6px;color:#f4f3ee}.ad-dc p{margin:0;font-size:14px;line-height:1.65;color:#dfe1e5}.ad-dc .ad-da{margin-top:8px;color:#ffd27a;font-size:13.5px}
+.ad-adv{margin:12px 0 0;font-size:14.5px;color:#ffd27a}
+.ad-search{font-size:15px;min-height:42px;max-width:220px;padding:6px 12px}
+.ad-tbl tbody tr{cursor:pointer}.ad-tbl tbody tr:hover{background:var(--tint)}
+.ad-st{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ad-sel{font:700 15px/1.2 "Noto Sans TC",sans-serif;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:42px;max-width:100%}
+.ad-rng{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--tint);border-radius:14px;padding:4px 8px}.ad-rng .ad-sel{border:0;background:transparent}
+.ad-rng label{font-size:13px;color:var(--soft)}.ad-rng input{font:600 14px "Noto Sans TC",sans-serif;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.ad-ct{margin:4px 0 0;font-size:22px;font-weight:900;line-height:1.4}
+.ad-cv{margin-left:44px}.ad-cin{position:relative;height:236px;touch-action:pan-y}
+.ad-cin svg{position:absolute;left:0;top:0;width:100%;height:206px}
+.ad-we{position:absolute;top:0;height:206px;background:var(--tint)}
+.ad-gl{position:absolute;left:0;right:0;height:1px;background:var(--line);opacity:.6;pointer-events:none}.ad-gl.z{opacity:1;background:var(--soft)}
+.ad-yt{position:absolute;left:-46px;width:40px;text-align:right;font-size:11.5px;color:var(--soft);line-height:14px}
+.ad-pt{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none}
+.ad-hl{position:absolute;top:0;height:206px;border-left:1.5px dashed var(--ink);pointer-events:none}
+.ad-hb{position:absolute;top:212px;background:#1b1d21;color:#fff;font:600 12.5px/1 "Noto Sans TC",sans-serif;padding:6px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:2}
+.ad-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);margin-top:8px}.ad-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ad-note{margin:10px 0 0;font-size:14px;background:var(--tint);border-radius:10px;padding:10px 12px}
+.ad-hs{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:0 0 10px}
+.ad-hw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px}.ad-hy{position:relative;height:240px}.ad-hy span{position:absolute;right:0;font-size:11.5px;color:var(--soft);line-height:14px;white-space:nowrap}
+.ad-hc{position:relative;height:240px}.ad-hg{position:absolute;inset:0;display:grid;gap:3px}
+.ad-hcol{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:240px}
+.ad-hb2{display:block;width:72%;max-width:28px;border-radius:4px 4px 0 0;min-height:1px}
+.ad-hcol span{font-size:10.5px;color:var(--soft);height:18px;line-height:18px}
+.ad-ha{position:absolute;left:4%;right:4%;border-top:2px dashed var(--ink);z-index:1;pointer-events:none}
+.ad-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:0 18px}
+.ad-qd{position:relative;height:300px;border-left:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft)}
+.ad-qd>span{position:absolute;font-size:12.5px;font-weight:800}
+.ad-qv{position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--line)}.ad-qh{position:absolute;top:50%;left:0;right:0;border-top:1px dashed var(--line)}
+.ad-qp{position:absolute;transform:translate(-7px,7px);display:flex;align-items:center;gap:4px}.ad-qp i{display:block;width:14px;height:14px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ad-qp b{font-size:12.5px;white-space:nowrap;background:color-mix(in srgb,var(--paper) 85%,transparent);padding:0 4px;border-radius:4px}
+.ad-qx{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:4px}
+.ad-hm{display:grid;grid-template-columns:30px repeat(6,minmax(0,1fr));gap:4px;font-size:12px}
+.ad-hh{display:grid;place-items:center;color:var(--soft)}.ad-hcell{height:34px;border-radius:6px;display:grid;place-items:center;font:700 12px "Inter Tight",sans-serif}
+@media (max-width:720px){.ad-br{grid-template-columns:42px minmax(0,1fr) 96px;gap:8px}.ad-two{grid-template-columns:1fr}.ad-ct{font-size:18px}.ad-cv{margin-left:40px}}
 
 </style>
 <script src="config.js"></script>
@@ -933,14 +994,14 @@ async function patchMe(changes){if(!ME)return;changes.forEach(([p,v])=>applyPatc
 let CTX=null;let lastAct=Date.now();const bump=()=>{lastAct=Date.now()};
 ['pointerdown','keydown','scroll','touchstart','wheel'].forEach(e=>addEventListener(e,bump,{passive:true,capture:true}));
 let pend={};const TICK=10;
-setInterval(()=>{if(!ME||document.body.classList.contains('adminmode')||document.visibilityState!=='visible'||Date.now()-lastAct>300000)return;const s=CTX?CTX.subj:'_',k=CTX&&CTX.kind==='practice'?'p':'r';const d=today();
- pend[d]=pend[d]||{};pend[d][s]=pend[d][s]||{r:0,p:0};pend[d][s][k]+=TICK;applyPatch(ME,['daily',d,s,k],{__inc:TICK})},TICK*1000);
-async function flushTime(){const P=pend;pend={};const ch=[];Object.entries(P).forEach(([d,o])=>Object.entries(o).forEach(([s,v])=>['r','p'].forEach(k=>{if(v[k])ch.push([['daily',d,s,k],{__inc:v[k]}])})));
- if(ch.length&&STORE&&STORE.sid){try{await STORE.patchMe(ch)}catch(e){Object.entries(P).forEach(([d,o])=>Object.entries(o).forEach(([s,v])=>{pend[d]=pend[d]||{};pend[d][s]=pend[d][s]||{r:0,p:0};pend[d][s].r+=v.r;pend[d][s].p+=v.p}))}}}
+setInterval(()=>{if(!ME||document.body.classList.contains('adminmode')||document.visibilityState!=='visible'||Date.now()-lastAct>300000)return;const s=CTX?CTX.subj:'_',k=CTX&&CTX.kind==='practice'?'p':CTX&&CTX.kind==='exam'?'x':'r';const d=today();
+ pend[d]=pend[d]||{};pend[d][s]=pend[d][s]||{r:0,p:0,x:0};pend[d][s][k]+=TICK;applyPatch(ME,['daily',d,s,k],{__inc:TICK})},TICK*1000);
+async function flushTime(){const P=pend;pend={};const ch=[];Object.entries(P).forEach(([d,o])=>Object.entries(o).forEach(([s,v])=>['r','p','x'].forEach(k=>{if(v[k])ch.push([['daily',d,s,k],{__inc:v[k]}])})));
+ if(ch.length&&STORE&&STORE.sid){try{await STORE.patchMe(ch)}catch(e){Object.entries(P).forEach(([d,o])=>Object.entries(o).forEach(([s,v])=>{pend[d]=pend[d]||{};pend[d][s]=pend[d][s]||{r:0,p:0,x:0};pend[d][s].r+=v.r||0;pend[d][s].p+=v.p||0;pend[d][s].x+=v.x||0}))}}}
 setInterval(flushTime,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushTime()});addEventListener('pagehide',flushTime);
 function timeTotals(days,doc=ME){const out={};Object.keys(SUBJECTS).concat('_').forEach(s=>out[s]={r:0,p:0});const D=(doc&&doc.daily)||{};const now=Date.now();
- Object.entries(D).forEach(([k,o])=>{if(days&&(now-new Date(k+'T00:00:00'))/864e5>=days)return;Object.entries(o).forEach(([s,v])=>{if(out[s]){out[s].r+=v.r||0;out[s].p+=v.p||0}})});return out}
-const tsum=v=>(v.r||0)+(v.p||0);
+ Object.entries(D).forEach(([k,o])=>{if(days&&(now-new Date(k+'T00:00:00'))/864e5>=days)return;Object.entries(o).forEach(([s,v])=>{if(out[s]){out[s].r+=v.r||0;out[s].p+=(v.p||0)+(v.x||0)}})});return out}
+const tsum=v=>(v.r||0)+(v.p||0)+(v.x||0);
 
 /* ================= router ================= */
 function setNav(r){document.querySelectorAll('.nav a,.tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.r===r))}
@@ -1237,7 +1298,7 @@ async function openExam(id){main.innerHTML='<p class="cap">讀取考卷中…</p
   list=prepare(set);r={start:Date.now(),title:x.title,subject:x.subject,order:list.map(q=>({i:q._i,ord:q._ord||null})),ans:list.map(()=>null),idx:0,qt:list.map(()=>0)};
   await patchMe([[['exams',id],r]])}
  else list=examQList(set,r);
- CTX={subj:x.subject,kind:'practice'};
+ CTX={subj:x.subject,kind:'exam'};
  const R=RUN={active:true,set:{...set,title:x.title},list,lv:new Set(list.map(q=>q.level||1)).size>1,ans:(r.ans||[]).length===list.length?r.ans.slice():list.map(()=>null),locked:list.map(()=>false),idx:Math.min(r.idx||0,list.length-1),start:r.start,preview:false,retry:null,wrongbook:false,each:false,sc:SUBJECTS[x.subject].color,live:false,exam:x,examRec:r,qt:(r.qt||[]).length===list.length?r.qt.slice():list.map(()=>0)};
  const warned={};R.tick=setInterval(()=>{if(RUN!==R||!R.active){clearInterval(R.tick);return}const left=exLeft(x,r);const el=$('etimer');if(el){el.textContent=examClock(R);el.classList.toggle('warn',left<=300);el.classList.toggle('crit',left<=60)}
   if(left<=300&&!warned[5]){warned[5]=1;if(left>60)toast('⏰ 剩 5 分鐘')}if(left<=60&&!warned[1]){warned[1]=1;toast('⏰ 剩 1 分鐘！')}if(left<=0){clearInterval(R.tick);submitExam(true)}},1000);
@@ -1474,48 +1535,19 @@ async function admDue(){main.innerHTML=adminNav('due')+'<p class="cap">讀取中
 
 /* ================= ADMIN ================= */
 const ADM={students:null};
-function adminNav(cur){const L=[['','👥 學生'],['exams','📝 考試'],['due','📅 開放與截止'],['analysis','📊 練習分析'],['sets','✏️ 題目管理'],['handouts','📖 講義管理'],['settings','⚙️ 設定']];
+function adminNav(cur){const L=[['','👥 學生'],['exams','📝 考試'],['due','📅 開放與截止'],['analysis','📊 練習分析'],['sets','✏️ 題目管理'],['settings','⚙️ 設定']];
  return`<div class="anav">${L.map(([k,t])=>`<a class="${k===cur?'on':''}" href="#/admin/${k}">${t}</a>`).join('')}<a href="#/" class="back">← 回學生畫面</a></div>${STORE.mode==='local'?'<div class="demo">示範模式：資料只存在這台裝置。依 README 設定 Firebase 後，才會變成全班共用的後台。</div>':''}`}
 async function showAdmin(a,b){window.scrollTo(0,0);
  if(STORE.mode==='firebase'&&!STORE.isAdmin()){main.innerHTML=`<div class="login card"><h1>老師後台</h1><p class="lede">請用你在 config.js 裡設定的 Google 帳號登入。</p><button class="btn main" id="glog" style="width:100%">用 Google 帳號登入</button><p class="cap" style="margin-top:12px"><a href="#/">← 回學生畫面</a></p></div>`;
   $('glog').onclick=async()=>{try{await STORE.adminLogin();ADM.students=null;route()}catch(e){toast(e.message||'登入失敗')}};return}
  try{
  if(a==='student')return admStudent(b);if(a==='exams')return b?admExamAnalysis(b):admExams();if(a==='due')return admDue();if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
- if(a==='handouts')return admHandouts();if(a==='handout')return admHandoutEditor(b);if(a==='settings')return admSettings();return admOverview()}
+ if(a==='settings')return admSettings();return admOverview()}
  catch(e){main.innerHTML=adminNav('')+`<div class="card"><h3 class="err">發生錯誤</h3><p>${esc(e.message||e)}</p><p class="cap">如果是「Missing or insufficient permissions」，請確認 Firestore 規則裡的老師 email 是否正確。</p></div>`}}
 async function students(force){if(!ADM.students||force)ADM.students=await STORE.listStudents();return ADM.students}
 function sStats(s){const t=timeTotals(0,s),w=timeTotals(7,s);const all=Object.values(t).reduce((a,v)=>a+tsum(v),0),wk=Object.values(w).reduce((a,v)=>a+tsum(v),0);const L=Object.values(s.latest||{});const avg=L.length?Math.round(L.reduce((a,x)=>a+x.score/x.total,0)/L.length*100):null;const M=mastery(null,s);
  return{all,wk,sets:L.length,avg,wrong:Object.keys(s.wrong||{}).length,weak:M.topics.filter(g=>g.ok/g.n<.6).slice(0,2).map(g=>g.k),today:s.lastSeen&&dkey(new Date(s.lastSeen))===today()}}
-function sumDaily(list){const D={};list.forEach(s=>Object.entries(s.daily||{}).forEach(([d,o])=>Object.entries(o).forEach(([k,v])=>{D[d]=D[d]||{};D[d][k]=D[d][k]||{r:0,p:0};D[d][k].r+=v.r||0;D[d][k].p+=v.p||0})));return D}
-async function admOverview(){main.innerHTML=adminNav('')+'<p class="cap">讀取學生資料中…</p>';const S=await students(true);const st=S.map(s=>({s,...sStats(s)}));
- const wkAll=st.reduce((a,x)=>a+x.wk,0),avgs=st.filter(x=>x.avg!==null);const classAvg=avgs.length?Math.round(avgs.reduce((a,x)=>a+x.avg,0)/avgs.length):null;
- const D=sumDaily(S);const agg={daily:{},latest:{}};let n=0;S.forEach(s=>Object.values(s.latest||{}).forEach(x=>{agg.latest['x'+(n++)]=x}));
- const used=Object.keys(SUBJECTS).filter(k=>mastery(k,agg).n);
- let sort=ADM.sort||'wk',q='';
- const draw=()=>{const rows=st.filter(x=>!q||x.s.name.includes(q)).sort((a,b)=>sort==='name'?a.s.name.localeCompare(b.s.name,'zh-Hant'):sort==='seen'?(b.s.lastSeen||0)-(a.s.lastSeen||0):sort==='avg'?((a.avg??999)-(b.avg??999)):sort==='wrong'?b.wrong-a.wrong:(b[sort]||0)-(a[sort]||0));
-  $('stbl').innerHTML=`<thead><tr>${[['name','名字'],['seen','最後上線'],['wk','7 天時間'],['all','累積時間'],['sets','完成題組'],['avg','平均分數'],['wrong','錯題'],['','最弱單元']].map(([k,t])=>`<th>${k?`<button class="th${sort===k?' on':''}" data-s="${k}">${t}${sort===k?' ▾':''}</button>`:t}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr data-sid="${esc(x.s.sid)}"><td><b>${esc(x.s.name)}</b>${x.today?' <span class="live">今天上線</span>':''}</td><td>${ago(x.s.lastSeen)}</td><td>${hm(x.wk)}</td><td>${hm(x.all)}</td><td>${x.sets}</td><td>${x.avg===null?'—':`<b class="${band(x.avg)[0]}">${x.avg}</b>`}</td><td>${x.wrong?`<b class="b">${x.wrong}</b>`:'0'}</td><td>${x.weak.map(esc).join('、')||'—'}</td></tr>`).join('')||'<tr><td colspan="8" class="cap">還沒有學生登入。</td></tr>'}</tbody>`;
-  $('stbl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sort=ADM.sort=b.dataset.s;draw()});$('stbl').querySelectorAll('[data-sid]').forEach(r=>r.onclick=()=>location.hash='#/admin/student/'+encodeURIComponent(r.dataset.sid))};
- main.innerHTML=adminNav('')+`<h1>學生總覽</h1>
- <div class="kpis"><div class="kpi"><b>學生數</b><span>${S.length} 人</span></div><div class="kpi"><b>今天上線</b><span>${st.filter(x=>x.today).length} 人</span></div><div class="kpi"><b>全班 7 天學習</b><span>${hm(wkAll)}</span></div><div class="kpi"><b>平均分數</b><span>${classAvg===null?'—':classAvg}</span></div></div>
- <div class="two"><div class="card"><h3>全班最近 14 天學習時間（分鐘）</h3>${weekChart(D,14)}<div class="legend">${Object.entries(SUBJECTS).map(([k,s])=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div></div>
- <div class="card"><h3>全班累積時間</h3><div class="tt">${donut(timeTotals(0,{daily:D}))}<div class="ttl">${timeTable(timeTotals(0,{daily:D}))}</div></div></div></div>
- <h2>全班各科強弱</h2>${used.length?strengthCards(used,null,agg):'<div class="card"><p class="cap" style="margin:0">還沒有學生完成練習。</p></div>'}
- <h2>每位學生</h2><div class="row" style="margin-bottom:10px"><input class="inp" id="sq" placeholder="搜尋名字" style="max-width:260px"><span class="cap">點一列看詳細資料；點欄位名稱可以排序。</span></div>
- <div class="tblwrap"><table class="tbl" id="stbl"></table></div>`;
- $('sq').oninput=e=>{q=e.target.value.trim();draw()};draw()}
-async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀取中…</p>';const S=await students();let s=S.find(x=>x.sid===sid);if(!s){ADM.students=null;const S2=await students();s=S2.find(x=>x.sid===sid)}if(!s){main.innerHTML=adminNav('')+'<p>找不到這位學生。</p>';return}
- const A=await STORE.studentAttempts(sid,100);const x=sStats(s);const tot=timeTotals(0,s);const wr=Object.values(s.wrong||{});const used=Object.keys(SUBJECTS).filter(k=>mastery(k,s).n);
- main.innerHTML=adminNav('')+`${crumbs([['學生總覽','#/admin'],[esc(s.name),'']])}<div class="row" style="justify-content:space-between"><h1>${esc(s.name)}</h1><div class="row"><button class="btn small" id="ren">改名</button><button class="btn small" id="rst">重設紀錄</button><button class="btn small danger" id="del">刪除學生</button></div></div>
- <p class="cap">第一次登入：${s.created?new Date(s.created).toLocaleDateString('zh-TW'):'—'}・最後上線：${ago(s.lastSeen)}</p>
- <div class="kpis"><div class="kpi"><b>累積學習</b><span>${hm(x.all)}</span></div><div class="kpi"><b>最近 7 天</b><span>${hm(x.wk)}</span></div><div class="kpi"><b>完成題組</b><span>${x.sets} 份</span></div><div class="kpi"><b>平均分數</b><span>${x.avg??'—'}</span></div><div class="kpi ${wr.length?'warn':''}"><b>待訂正錯題</b><span>${wr.length} 題</span></div></div>
- <div class="two"><div class="card"><h3>最近 14 天學習時間（分鐘）</h3>${weekChart(s.daily,14)}</div><div class="card"><h3>累積時間</h3><div class="tt">${donut(tot)}<div class="ttl">${timeTable(tot)}</div></div></div></div>
- <h2>各科強弱</h2>${used.length?strengthCards(used,null,s):'<div class="card"><p class="cap" style="margin:0">還沒有練習紀錄。</p></div>'}
- ${wr.length?`<h2>待訂正錯題（${wr.length}）</h2><div class="card"><ul class="wl">${wr.sort((a,b)=>b.n-a.n).map(w=>`<li><span class="dotc" style="background:${SUBJECTS[w.subject].color}"></span><span><b>${esc(w.q)}</b><br><span class="cap">${SUBJECTS[w.subject].name}・${esc(w.topic)}・${esc(w.title)}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></div>`:''}
- ${(()=>{const E=Object.entries(s.exams||{}).filter(([,r])=>r&&r.done).sort((a,b)=>b[1].date-a[1].date);return E.length?`<h2>考試成績</h2><div class="card">${E.map(([id,r])=>`<a class="arow" href="#/admin/exams/${encodeURIComponent(id)}"><span><b>${esc(r.title||id)}</b><br><span class="cap">${SUBJECTS[r.subject]?SUBJECTS[r.subject].name:''}・${new Date(r.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・用時 ${mmss(r.dur||0)}${r.auto?'・時間到自動交卷':''}</span></span><span class="cap">${Object.entries(r.topics||{}).filter(([,v])=>v[0]/v[1]<.6).map(([t])=>esc(t)).slice(0,3).join('、')||''}</span><b class="${band(r.p)[0]}">${r.score}/${r.total}（${r.p}）</b></a>`).join('')}</div>`:''})()}
- <h2>作答歷程</h2><p class="cap">點開每一筆，可以看每一題花了多少時間。</p><div class="card">${A.length?A.map((a,i)=>{const pp=Math.round(a.score/a.total*100);return`<details class="att"><summary><span><b>${esc(a.title)}</b>${a.kind==='exam'?' <span class="chip examchip">📝 考試</span>':''}${a.retry?' <span class="chip">錯題再練</span>':''}${a.wrongbook?' <span class="chip">錯題本</span>':''}<br><span class="cap">${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・用時 ${mmss(a.dur)}</span></span><b class="${band(pp)[0]}">${a.score}/${a.total}（${pp}）</b></summary>${timeHTML(a.items||[],true)}<div class="atd">${(a.items||[]).map((it,j)=>`<span class="ai ${it.ok?'ok':'no'}" title="${esc(it.topic)}">${j+1}. ${it.ok?'✔':'✘'} ${esc(it.topic)}${it.t!=null?` <small>⏱${it.t}秒</small>`:''}${it.ok?'':` <small>（答：${it.a===null?'未作答':esc(typeof it.a==='number'?'選項'+'ABCDEFGH'[it.a]+'（原順序）':it.a)}）</small>`}</span>`).join('')}</div></details>`}).join(''):'<p class="cap" style="margin:0">還沒有練習。</p>'}</div>`;
- $('ren').onclick=async()=>{const r=await modal(`<h3>改名</h3><input class="inp" style="width:100%" value="${esc(s.name)}">`,[{t:'取消'},{t:'儲存',main:1}]);if(r.i===1&&r.v.trim()){await STORE.renameStudent(sid,r.v.trim());ADM.students=null;admStudent(sid)}};
- $('rst').onclick=async()=>{if(await confirmBox(`重設 ${esc(s.name)} 的所有紀錄？`,'學習時間、成績、錯題都會清空，名字保留。無法復原。','重設',true)){await STORE.resetStudent(sid);ADM.students=null;toast('已重設');admStudent(sid)}};
- $('del').onclick=async()=>{if(await confirmBox(`刪除 ${esc(s.name)}？`,'這位學生和所有紀錄都會刪除，無法復原。','刪除',true)){await STORE.deleteStudent(sid);ADM.students=null;location.hash='#/admin'}}}
+function sumDaily(list){const D={};list.forEach(s=>Object.entries(s.daily||{}).forEach(([d,o])=>Object.entries(o).forEach(([k,v])=>{D[d]=D[d]||{};D[d][k]=D[d][k]||{r:0,p:0,x:0};D[d][k].r+=v.r||0;D[d][k].p+=v.p||0;D[d][k].x+=v.x||0})));return D}
 /* ----- set analytics ----- */
 async function admAnalysisList(){main.innerHTML=adminNav('analysis')+'<p class="cap">讀取中…</p>';const[I,S]=await Promise.all([getIndex(true),students(true)]);
  const rows=I.sets.map(m=>{const L=S.map(s=>(s.latest||{})[m.id]).filter(Boolean);return{m,n:L.length,avg:L.length?Math.round(L.reduce((a,x)=>a+x.score/x.total,0)/L.length*100):null}}).sort((a,b)=>b.n-a.n);
@@ -1653,6 +1685,228 @@ async function admSettings(){const fb=STORE.mode==='firebase';
  const show=html=>{if(document.getElementById('inst'))return;const d=document.createElement('div');d.id='inst';d.className='inst';d.innerHTML=html+'<button class="ib x" aria-label="關閉">✕</button>';document.body.appendChild(d);d.querySelector('.x').onclick=()=>{d.remove();try{localStorage.setItem('installHint','no')}catch(e){}};const b=d.querySelector('[data-inst]');if(b)b.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;d.remove()}};
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show('<div><b>📲 把會考複習站裝到主畫面</b><span>像 App 一樣，一點就開</span></div><button class="btn main small" data-inst>安裝</button>')});
  if(ios&&location.protocol==='https:')setTimeout(()=>show('<div><b>📲 加到主畫面，像 App 一樣使用</b><span>點下方 <b>分享</b> 按鈕 <span class="shr">⬆︎</span>，再選「<b>加入主畫面</b>」</span></div>'),1500);})();
+
+/* ================= 老師後台：全班總覽／學生診斷 ================= */
+const AK={r:'📖 講義',p:'✏️ 練習',x:'📝 考試'},AKC={r:'#2f6fde',p:'#e0901f',x:'#7a3ce0'},AKN={r:'講義',p:'練習',x:'考試'};
+const ADAY=864e5,WK='日一二三四五六';
+const ad_md=k=>{const d=typeof k==='string'?new Date(k+'T00:00:00'):new Date(k);return(d.getMonth()+1)+'/'+d.getDate()};
+const ad_wd=k=>WK[new Date(k+'T00:00:00').getDay()];
+const ad_h=s=>{const h=s/3600;return h>=10?Math.round(h)+' h':h>=1?(Math.round(h*10)/10)+' h':Math.round(s/60)+' 分'};
+const ad_pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+const ad_avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const ad_sn=k=>SUBJECTS[k]?SUBJECTS[k].name:k;
+let AD_EX=null;
+async function adExams(){if(!AD_EX){try{AD_EX=await examList()}catch(e){AD_EX=[]}}return AD_EX}
+
+/* 每天 × 科目 × 講義/練習/考試（秒）。舊紀錄的考試時間記在「練習」裡，用考試的作答時間搬過去 */
+function adDaily(s){if(s._ad)return s._ad;const D={};Object.entries(s.daily||{}).forEach(([d,o])=>{D[d]={};Object.entries(o).forEach(([k,v])=>{D[d][k]={r:v.r||0,p:v.p||0,x:v.x||0}})});
+ Object.values(s.exams||{}).forEach(r=>{if(!r||!r.done||!r.dur||!r.subject)return;const d=dkey(new Date(r.start||r.date));const o=D[d]&&D[d][r.subject];if(!o||o.x)return;const mv=Math.min(o.p,r.dur);o.p-=mv;o.x+=mv});
+ Object.defineProperty(s,'_ad',{value:D,enumerable:false});return D}
+function adSum(s,from,to,subj,kind){let t=0;Object.entries(adDaily(s)).forEach(([d,o])=>{if(d<from||d>to)return;Object.entries(o).forEach(([k,v])=>{if(k==='_'&&subj)return;if(subj&&k!==subj)return;t+=kind?v[kind]:v.r+v.p+v.x})});return t}
+function adRange(i){const n=new Date();let d0;if(i===0){d0=new Date(n);d0.setDate(d0.getDate()-6)}else if(i===1)d0=new Date(n.getFullYear(),n.getMonth(),1);else if(i===2){const m=n.getMonth();d0=m>=7?new Date(n.getFullYear(),7,1):m<1?new Date(n.getFullYear()-1,7,1):new Date(n.getFullYear(),1,1)}else d0=new Date(2024,0,1);
+ const from=dkey(d0),to=dkey(n);const len=Math.round((new Date(to+'T00:00:00')-d0)/ADAY)+1;const p1=new Date(d0);p1.setDate(p1.getDate()-1);const p0=new Date(d0);p0.setDate(p0.getDate()-len);return{from,to,len,pfrom:i===3?null:dkey(p0),pto:dkey(p1)}}
+
+/* 練習（第一次作答）與考試的逐題紀錄 */
+function adRecs(s){if(s._rc)return s._rc;const out=[];
+ Object.entries(s.latest||{}).forEach(([id,L])=>{if(!L||!L.total)return;const qs=(FILESETS[id]&&FILESETS[id].questions)||[];const q=L.q||{};
+  out.push({kind:'p',id,subject:subjKey(L.subject),title:L.title||id,date:L.first||L.date,p:Math.round(L.score/L.total*100),score:L.score,total:L.total,dur:L.dur||0,tp:L.topics||{},
+   items:Object.keys(q).map(i=>({i:+i,ok:!!q[i],t:L.qt&&L.qt[i]!=null?+L.qt[i]:null,topic:(qs[+i]||{}).topic||''})).sort((a,b)=>a.i-b.i)})});
+ Object.entries(s.exams||{}).forEach(([id,r])=>{if(!r||!r.done||!r.total)return;const x=(AD_EX||[]).find(e=>e.id===id);const qs=(x&&FILESETS[x.src]&&FILESETS[x.src].questions)||[];const q=r.q||{};
+  out.push({kind:'x',id,subject:subjKey(r.subject),title:r.title||(x&&x.title)||id,date:r.date,p:r.p,score:r.score,total:r.total,dur:r.dur||0,tp:r.topics||{},
+   items:Object.keys(q).map(i=>({i:+i,ok:!!q[i],t:r.qts&&r.qts[i]!=null?+r.qts[i]:null,topic:(qs[+i]||{}).topic||''})).sort((a,b)=>a.i-b.i)})});
+ out.sort((a,b)=>a.date-b.date);Object.defineProperty(s,'_rc',{value:out,enumerable:false});return out}
+/* 單元統計：{topic:{ok,n,t,tn}} */
+function adTopics(recs){const T={};recs.forEach(r=>{const full=r.items.length&&r.items.every(it=>it.topic);
+ if(full)r.items.forEach(it=>{const g=T[it.topic]=T[it.topic]||{k:it.topic,ok:0,n:0,t:0,tn:0};g.n++;if(it.ok)g.ok++;if(it.t>0){g.t+=it.t;g.tn++}});
+ else Object.entries(r.tp||{}).forEach(([k,[a,b]])=>{const g=T[k]=T[k]||{k,ok:0,n:0,t:0,tn:0};g.ok+=a;g.n+=b})});
+ return Object.values(T).map(g=>({...g,acc:g.n?Math.round(g.ok/g.n*100):0,sec:g.tn?Math.round(g.t/g.tn):null}))}
+const adItems=recs=>recs.flatMap(r=>r.items.map(it=>({...it,kind:r.kind,date:r.date,subject:r.subject})));
+const adSec=recs=>{const T=adItems(recs).filter(i=>i.t>0);return T.length?Math.round(ad_avg(T.map(i=>i.t))):null};
+function adInfo(s){if(s._in)return s._in;const R=adRecs(s);const P=R.map(r=>r.p);const avg=P.length?Math.round(ad_avg(P)):null;
+ const wk=adRange(0);const wkT=adSum(s,wk.from,wk.to);const days=(Date.now()-(s.lastSeen||0))/ADAY;
+ const f3=R.slice(0,3).map(r=>r.p),l3=R.slice(-3).map(r=>r.p);const up=R.length>=5?ad_avg(l3)-ad_avg(f3):0;
+ const weak=adTopics(R).filter(g=>g.n>=2&&g.acc<60).sort((a,b)=>a.acc-b.acc).slice(0,2).map(g=>g.k);
+ const tag=days>7?'很少上線':(avg!==null&&avg<60)||(wkT<600&&days<=7&&R.length>0&&avg<70)?'需要關心':up>=8?'進步中':'穩定';
+ const o={avg,sec:adSec(R),weak,tag,n:R.length,up};Object.defineProperty(s,'_in',{value:o,enumerable:false});return o}
+const AD_TAG={'需要關心':['#fde3e3','#a51d1d'],'進步中':['#e3f5ea','#18864a'],'很少上線':['#fff1d6','#8a5600'],'穩定':['var(--tint)','var(--soft)']};
+const adScore=v=>v===null?'':v>=80?'#18864a':v>=60?'#b87500':'#d7261e';
+function adSubjUsed(S){const set=new Set();S.forEach(s=>{adRecs(s).forEach(r=>set.add(r.subject));Object.values(adDaily(s)).forEach(o=>Object.keys(o).forEach(k=>{if(k!=='_'&&SUBJECTS[k])set.add(k)}))});return Object.keys(SUBJECTS).filter(k=>set.has(k))}
+const adBtn=(on,t,attr)=>`<button class="ad-chip${on?' on':''}" ${attr}>${t}</button>`;
+const adSeg=(cur,attr)=>`<div class="ad-seg" role="group">${['r','p','x'].map(k=>`<button class="${k===cur?'on':''}" ${attr}="${k}">${AK[k]}</button>`).join('')}</div>`;
+const adCard=(c,k,t,d,a)=>`<div class="ad-dc" style="--c:${c}"><div class="ad-dk">${k}</div><b>${esc(t)}</b><p>${esc(d)}</p>${a?`<p class="ad-da">建議：${esc(a)}</p>`:''}</div>`;
+
+/* ---------- 全班診斷（每科） ---------- */
+function adClassFind(k,S,rg){const F=[];const recs=S.flatMap(s=>adRecs(s).filter(r=>r.subject===k));const T=adTopics(recs).filter(g=>g.n>=4);const sec=adSec(recs);
+ T.filter(g=>g.acc<60).sort((a,b)=>a.acc-b.acc).slice(0,2).forEach(g=>F.push([g.acc<50?0:1,`「${g.k}」全班卡關`,`答對率只有 ${g.acc}%（${g.n} 題次）${g.sec&&sec?`，每題平均 ${g.sec} 秒（這科平均 ${sec} 秒）`:''}。`,`上課再講一次「${g.k}」，再請大家到錯題本重寫。`]));
+ const slow=T.filter(g=>g.sec&&sec&&g.sec>=sec*1.6).sort((a,b)=>b.sec-a.sec)[0];if(slow&&!F.some(f=>f[1].includes(slow.k)))F.push([1,`「${slow.k}」寫很久`,`每題平均 ${slow.sec} 秒，是這科平均的 ${(slow.sec/sec).toFixed(1)} 倍；答對率 ${slow.acc}%。`,slow.acc>=70?'會寫但不熟，可以多給幾題同類型的練習。':'多半是不會，先講解再練習。']);
+ const fast=S.filter(s=>{const I=adItems(adRecs(s).filter(r=>r.subject===k)).filter(i=>i.t>0&&i.t<8);return I.length>=3&&I.filter(i=>i.ok).length/I.length<.5});
+ if(fast.length)F.push([1,`${fast.length} 位學生「很快就答錯」`,`這些人很多題 8 秒內就作答，答對率不到一半，像是沒看完就猜：${fast.slice(0,5).map(s=>s.name).join('、')}${fast.length>5?' 等':''}。`,'提醒題目和選項看完再作答。']);
+ const r=S.reduce((a,s)=>a+adSum(s,rg.from,rg.to,k,'r'),0),p=S.reduce((a,s)=>a+adSum(s,rg.from,rg.to,k,'p'),0);const pAvg=ad_avg(recs.filter(x=>x.kind==='p').map(x=>x.p));
+ if(p>600&&r<p*.5)F.push([1,'講義看很少',`這段時間講義 ${ad_h(r)}、練習 ${ad_h(p)}：大多直接寫練習，沒先讀講義。`,'先讀講義的範例再寫練習。']);
+ else if(r>600&&r>p*2&&pAvg!==null&&pAvg<65)F.push([1,'講義看很多、練習很少',`講義 ${ad_h(r)}、練習 ${ad_h(p)}，練習平均只有 ${Math.round(pAvg)} 分。`,'每看完一個單元就寫一份練習。']);
+ const xs=recs.filter(x=>x.kind==='x').map(x=>x.p);if(xs.length>=3&&pAvg!==null){const d=Math.round(ad_avg(xs)-pAvg);if(d<=-10)F.push([1,`考試比練習少 ${-d} 分`,`練習平均 ${Math.round(pAvg)}、考試平均 ${Math.round(ad_avg(xs))}：限時或不能重來時就掉分。`,'練習時也設時間，模擬考試。'])}
+ if(rg.pfrom){const now=S.reduce((a,s)=>a+adSum(s,rg.from,rg.to,k),0),pre=S.reduce((a,s)=>a+adSum(s,rg.pfrom,rg.pto,k),0);const c=ad_pct(now,pre);if(c!==null&&c>=10&&now>1800)F.push([2,`${ad_sn(k)}時間 ↑ ${c}%`,`這段時間全班共 ${ad_h(now)}，上一段 ${ad_h(pre)}。`,'']);else if(c!==null&&c<=-25&&pre>1800)F.push([1,`${ad_sn(k)}時間 ↓ ${-c}%`,`這段時間全班共 ${ad_h(now)}，上一段 ${ad_h(pre)}。`,'看看是不是沒有新的練習可以寫。'])}
+ const good=T.filter(g=>g.acc>=85&&g.n>=6).sort((a,b)=>b.acc-a.acc)[0];if(good)F.push([2,`「${good.k}」很穩`,`答對率 ${good.acc}%。`,'可以出難一點的題目。']);
+ if(!F.length)F.push([3,recs.length?'目前沒有明顯問題':'資料還不夠',recs.length?`共 ${recs.length} 份作答紀錄，各單元答對率都在 60% 以上。`:'這科還沒有練習或考試紀錄。','']);
+ const TG=[['嚴重','#ff6b61'],['注意','#ffc04d'],['好消息','#4fd18a'],['說明','#86a8ff']];
+ return F.sort((a,b)=>a[0]-b[0]).slice(0,6).map(([v,t,d,a])=>`<div class="ad-dc" style="--c:${TG[v][1]}"><div class="ad-dk"><span class="ad-tag">${TG[v][0]}</span></div><b>${esc(t)}</b><p>${esc(d)}</p>${a?`<p class="ad-da">建議：${esc(a)}</p>`:''}</div>`).join('')}
+
+/* ================= 全班總覽 ================= */
+const ADV={range:1,seg:'r',dt:null,sort:'name',q:''};
+async function admOverview(){main.innerHTML=adminNav('')+'<p class="cap">讀取學生資料中…</p>';const[S]=await Promise.all([students(true),adExams(),getIndex(true),getDueMap(true)]);
+ const used=adSubjUsed(S);if(!ADV.dt||!used.includes(ADV.dt))ADV.dt=used[0]||'math';
+ const draw=()=>{const rg=adRange(ADV.range);const n=S.length||1;
+  const tot=S.reduce((a,s)=>a+adSum(s,rg.from,rg.to),0),pre=rg.pfrom?S.reduce((a,s)=>a+adSum(s,rg.pfrom,rg.pto),0):null;const ch=pre?ad_pct(tot,pre):null;
+  const per=tot/n/rg.len/60;const low=S.filter(s=>adSum(s,rg.from,rg.to)/rg.len<600).length;
+  const now=Date.now();let on=0,all=0,miss=new Set();Object.entries(DUE||{}).forEach(([id,due])=>{if(due>now||!released(id))return;S.forEach(s=>{const st=dueStatus(id,due,s);all++;if(st==='ontime')on++;if(st==='miss')miss.add(s.sid)})});
+  const XS=S.flatMap(s=>adRecs(s).filter(r=>r.kind==='x'&&dkey(new Date(r.date))>=rg.from).map(r=>r.p)).sort((a,b)=>a-b);const xa=XS.length?Math.round(ad_avg(XS)):null;const med=XS.length?XS[Math.floor(XS.length/2)]:null;
+  const kp=[['全班學習時間',(tot/3600).toFixed(tot>=36000?0:1),'小時',ch===null?'':`比上一段 ${ch>=0?'↑':'↓'} ${Math.abs(ch)}%`,ch===null?'var(--soft)':ch>=0?'#18864a':'#d7261e'],
+   ['平均每人每天',Math.round(per),'分鐘',low?`有 ${low} 人每天不到 10 分鐘`:'每個人都有在讀',low?'#d7261e':'#18864a'],
+   ['練習準時完成率',all?Math.round(on/all*100):'—',all?'%':'',all?(miss.size?`${miss.size} 人有過期沒完成`:'都完成了'):'還沒有到期的練習',miss.size?'#b87500':'var(--soft)'],
+   ['考試平均',xa??'—',xa===null?'':'分',xa===null?'這段時間沒有考試':`中位數 ${med}・共 ${XS.length} 份`,'var(--soft)']];
+  const segV=used.map(k=>{const v=S.reduce((a,s)=>a+adSum(s,rg.from,rg.to,k,ADV.seg),0)/n,pv=rg.pfrom?S.reduce((a,s)=>a+adSum(s,rg.pfrom,rg.pto,k,ADV.seg),0)/n:null;return{k,v,c:pv?ad_pct(v,pv):null}}).sort((a,b)=>b.v-a.v);const mx=Math.max(1,...segV.map(x=>x.v));
+  const rows=S.map(s=>({s,r:adSum(s,rg.from,rg.to,null,'r'),p:adSum(s,rg.from,rg.to,null,'p'),x:adSum(s,rg.from,rg.to,null,'x'),...adInfo(s)}));
+  const q=ADV.q;const R=rows.filter(x=>!q||x.s.name.includes(q));const so=ADV.sort;const ord={'需要關心':0,'很少上線':1,'穩定':2,'進步中':3};
+  R.sort((a,b)=>so==='name'?a.s.name.localeCompare(b.s.name,'zh-Hant'):so==='tag'?ord[a.tag]-ord[b.tag]:so==='avg'?(a.avg??-1)-(b.avg??-1):so==='sec'?(b.sec??-1)-(a.sec??-1):b[so]-a[so]);
+  const th=(k,t)=>`<th><button class="th${so===k?' on':''}" data-s="${k}">${t}${so===k?' ▾':''}</button></th>`;
+  main.innerHTML=adminNav('')+`<div class="ad-top"><div><p class="cap" style="margin:0;font-weight:700">${S.length} 位學生・${ad_md(rg.from)}～${ad_md(rg.to)}</p><h1 style="margin:2px 0 0">全班總覽</h1></div><div class="ad-row">${['本週','本月','本學期','全部'].map((l,i)=>adBtn(i===ADV.range,l,`data-rg="${i}"`)).join('')}</div></div>
+  <div class="ad-kpis">${kp.map(([t,v,u,d,c])=>`<div class="ad-kpi"><div class="ad-kt">${t}</div><div class="n ad-kv">${v}<small>${u}</small></div><div class="ad-kd" style="color:${c}">${d}</div></div>`).join('')}</div>
+  <section class="ad-sec"><div class="ad-h"><h2>⏱ 各科學習時間<span class="ad-q" title="講義＝看講義；練習＝寫練習卷；考試＝寫考卷。放著不動超過 5 分鐘不算。">?</span></h2>${adSeg(ADV.seg,'data-sg')}</div>
+  ${segV.length?`<div class="ad-bars">${segV.map(x=>`<div class="ad-br"><b>${ad_sn(x.k)}</b><div class="ad-track"><i style="width:${x.v/mx*100}%;background:${AKC[ADV.seg]}"></i></div><span class="n"><b>${ad_h(x.v)}</b> <small style="color:${x.c===null?'var(--soft)':x.c>0?'#18864a':x.c<0?'#d7261e':'var(--soft)'}">${x.c===null||!x.v?'':x.c>0?'↑ '+x.c+'%':x.c<0?'↓ '+(-x.c)+'%':'持平'}</small></span></div>`).join('')}</div><p class="cap" style="margin:10px 0 0">全班平均每人；右邊是和上一段同樣長度的時間比較。</p>`:'<p class="cap">還沒有學習時間紀錄。</p>'}</section>
+  <section class="ad-sec ad-dark"><div class="ad-h"><h2 style="margin-right:0">🔍 全班診斷</h2><span class="ad-sub">從作答紀錄自動找出問題，嚴重的排前面</span>${used.map(k=>`<button class="ad-dt${k===ADV.dt?' on':''}" data-dt="${k}">${ad_sn(k)}</button>`).join('')}</div>
+  <div class="ad-dgrid">${adClassFind(ADV.dt,S,rg)}</div></section>
+  <section class="ad-sec"><div class="ad-h"><h2>👥 每位學生</h2><input class="inp ad-search" id="sq" placeholder="搜尋名字" value="${esc(q)}"></div><p class="cap" style="margin:-6px 0 8px">點一列看這位學生的完整診斷；點欄位名稱可以排序。時間是上面選的那段期間。</p>
+  <div class="tblwrap"><table class="tbl ad-tbl"><thead><tr>${th('name','學生')}${th('r','📖 講義')}${th('p','✏️ 練習')}${th('x','📝 考試')}${th('avg','平均分數')}${th('sec','每題平均秒數')}<th>最弱單元</th>${th('tag','狀態')}</tr></thead>
+  <tbody>${R.map(x=>`<tr data-sid="${esc(x.s.sid)}"><td><b>${esc(x.s.name)}</b>${x.s.lastSeen&&dkey(new Date(x.s.lastSeen))===today()?' <span class="live">今天上線</span>':''}</td><td class="n">${ad_h(x.r)}</td><td class="n">${ad_h(x.p)}</td><td class="n">${ad_h(x.x)}</td><td class="n" style="font-weight:800;color:${adScore(x.avg)}">${x.avg??'—'}</td><td class="n">${x.sec?x.sec+' 秒':'—'}</td><td>${x.weak.map(esc).join('、')||'—'}</td><td><span class="ad-st" style="background:${AD_TAG[x.tag][0]};color:${AD_TAG[x.tag][1]}">${x.tag}</span></td></tr>`).join('')||'<tr><td colspan="8" class="cap">還沒有學生登入。</td></tr>'}</tbody></table></div></section>`;
+  main.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{ADV.range=+b.dataset.rg;draw()});main.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{ADV.seg=b.dataset.sg;draw()});
+  main.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{ADV.dt=b.dataset.dt;draw()});main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ADV.sort=b.dataset.s;draw()});
+  main.querySelectorAll('tr[data-sid]').forEach(r=>r.onclick=()=>location.hash='#/admin/student/'+encodeURIComponent(r.dataset.sid));
+  const sq=$('sq');sq.oninput=()=>{ADV.q=sq.value.trim();const p=sq.selectionStart;draw();const n2=$('sq');n2.focus();n2.setSelectionRange(p,p)}};
+ draw()}
+
+/* ================= 學生診斷 ================= */
+const ADS={dt:null,cs:'all',cc:'all',rp:'56',from:'',to:'',seg:'r',hs:null,hk:'p',hp:null,qs:null};
+function adStudentFind(k,s,S){const R=adRecs(s).filter(r=>r.subject===k);const T=adTopics(R);const sec=adSec(R);const cards=[];
+ const CT={};adTopics(S.flatMap(x=>adRecs(x).filter(r=>r.subject===k))).forEach(g=>CT[g.k]=g);
+ const w=T.filter(g=>g.n>=2).sort((a,b)=>a.acc-b.acc)[0];
+ cards.push(['最弱的地方','#ff6b61',w?w.k:'資料還不夠',w?`答對率 ${w.acc}%${CT[w.k]?`（全班 ${CT[w.k].acc}%）`:''}，共 ${w.n} 題次。`:'這科寫的題目還太少，看不出弱點。']);
+ const sl=T.filter(g=>g.sec).sort((a,b)=>b.sec-a.sec)[0];
+ cards.push(['花最多時間','#ffc04d',sl?sl.k:'資料還不夠',sl?`每題平均 ${sl.sec} 秒${sec?`，是這科平均的 ${(sl.sec/sec).toFixed(1)} 倍`:''}；答對率 ${sl.acc}%。${sl.acc>=75?'慢但會寫。':'慢又常錯，可能觀念不清楚。'}`:'還沒有每題時間的紀錄。']);
+ /* 你可能沒發現 */
+ let hid=null;const I=adItems(R).filter(i=>i.t>0);const F=I.filter(i=>i.t<8);
+ if(F.length>=3&&F.filter(i=>i.ok).length/F.length<.5)hid=['很快就答錯',`有 ${F.length} 題在 8 秒內就作答，答對率只有 ${Math.round(F.filter(i=>i.ok).length/F.length*100)}%，像是沒看完就猜。`];
+ if(!hid){const late=R.filter(r=>new Date(r.date).getHours()>=22),day=R.filter(r=>new Date(r.date).getHours()<22);if(late.length>=2&&day.length>=2){const a=ad_avg(late.map(r=>r.p)),b=ad_avg(day.map(r=>r.p));if(b-a>=15)hid=['晚上 10 點後錯更多',`22 點以後寫的平均 ${Math.round(a)} 分，其他時段 ${Math.round(b)} 分。`]}}
+ if(!hid){const all=adRange(3);const r=adSum(s,all.from,all.to,k,'r'),p=adSum(s,all.from,all.to,k,'p');const cr=ad_avg(S.map(x=>adSum(x,all.from,all.to,k,'r')))||0;
+  if(p>600&&r<cr*.5)hid=['講義看很少',`${ad_sn(k)}講義只有 ${ad_h(r)}，不到全班平均（${ad_h(cr)}）的一半，練習卻有 ${ad_h(p)}：在用練習代替讀講義。`];
+  else if(r>1200&&p<r*.25)hid=['只看講義不太練習',`${ad_sn(k)}講義 ${ad_h(r)}、練習只有 ${ad_h(p)}。`]}
+ if(!hid){const lv=adItems(R).filter(i=>i.t>0);const ok=lv.filter(i=>i.ok),no=lv.filter(i=>!i.ok);if(ok.length>=3&&no.length>=3){const a=ad_avg(no.map(i=>i.t)),b=ad_avg(ok.map(i=>i.t));hid=a>b*1.4?['錯的題目都想很久',`答錯的題目平均 ${Math.round(a)} 秒、答對的 ${Math.round(b)} 秒：卡住時會一直想，不會先跳過。`]:a<b*.7?['錯的題目反而寫很快',`答錯的平均 ${Math.round(a)} 秒、答對的 ${Math.round(b)} 秒：錯的多半是太快、粗心。`]:null}}
+ cards.push(['你可能沒發現','#86a8ff',...(hid||['沒有特別異常','作答速度、時段、講義和練習的比例都正常。'])]);
+ /* 進步 */
+ let gd=null;if(R.length>=4){const h=Math.floor(R.length/2);const tA=adTopics(R.slice(0,h)),tB=adTopics(R.slice(h));tB.forEach(g=>{const o=tA.find(x=>x.k===g.k);if(o&&o.n>=2&&g.n>=2&&g.acc-o.acc>=10&&(!gd||g.acc-o.acc>gd.d))gd={k:g.k,a:o.acc,b:g.acc,d:g.acc-o.acc}});
+  if(!gd){const a=ad_avg(R.slice(0,h).map(r=>r.p)),b=ad_avg(R.slice(h).map(r=>r.p));if(b-a>=5)gd={k:'整體',a:Math.round(a),b:Math.round(b),d:Math.round(b-a)}}}
+ cards.push(['進步','#4fd18a',gd?`${gd.k} ${gd.a} → ${gd.b}`:'（還沒有）',gd?`前半段答對率 ${gd.a}%，最近 ${gd.b}%，進步 ${gd.d} 分。`:R.length<4?'這科做過的卷子還不到 4 份，看不出變化。':'最近的答對率和之前差不多。']);
+ /* 常犯的錯 */
+ const W=Object.values(s.wrong||{}).filter(x=>x.subject===k);const WT={};W.forEach(x=>{const g=WT[x.topic||'其他']=WT[x.topic||'其他']||{n:0,rep:0};g.n++;if(x.n>=2)g.rep++});const wt=Object.entries(WT).sort((a,b)=>b[1].n-a[1].n)[0];
+ cards.push(['常犯的錯','#ff8fc7',wt?wt[0]:'沒有待訂正的錯題',wt?`錯題本裡有 ${wt[1].n} 題是這個單元${wt[1].rep?`，其中 ${wt[1].rep} 題錯了 2 次以上`:''}。`:'這科的錯題都訂正完了。']);
+ /* 練習和考試 */
+ const P=R.filter(r=>r.kind==='p').map(r=>r.p),X=R.filter(r=>r.kind==='x').map(r=>r.p);let px;
+ if(!X.length)px=['還沒有考試紀錄',P.length?`練習平均 ${Math.round(ad_avg(P))} 分；還沒考過這科。`:'這科還沒有練習和考試。'];
+ else if(!P.length)px=['還沒有練習紀錄',`考試平均 ${Math.round(ad_avg(X))} 分。`];
+ else{const d=Math.round(ad_avg(X)-ad_avg(P));px=[Math.abs(d)<5?'差不多':d<0?`考試少 ${-d} 分`:`考試多 ${d} 分`,`練習平均 ${Math.round(ad_avg(P))} 分、考試平均 ${Math.round(ad_avg(X))} 分（${X.length} 次考試）。${d<=-10?'限時或只能寫一次時就掉分。':''}`]}
+ cards.push(['練習和考試差很多','#5ed4c8',...px]);
+ const adv=w&&w.acc<70?`先複習「${w.k}」的講義範例，再到錯題本把 ${ad_sn(k)}的錯題重寫一次。`:hid&&hid[0]==='很快就答錯'?'寫題目時先把題目和選項看完再作答。':sl&&sl.acc<75?`「${sl.k}」寫很久又常錯，先講解觀念再練習。`:R.length?'表現穩定，可以開難一點的練習。':`還沒寫過${ad_sn(k)}的練習，可以先開一份基礎練習。`;
+ return{html:cards.map(c=>adCard(c[1],c[0],c[2],c[3])).join(''),adv}}
+
+async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀取中…</p>';const[S]=await Promise.all([students(),adExams(),getIndex()]);let s=S.find(x=>x.sid===sid);
+ if(!s){ADM.students=null;const S2=await students();s=S2.find(x=>x.sid===sid)}if(!s){main.innerHTML=adminNav('')+'<p>找不到這位學生。</p>';return}
+ const A=await STORE.studentAttempts(sid,200);const R=adRecs(s);const used=adSubjUsed([s]);const usedAll=adSubjUsed(S);
+ if(!ADS.dt||!used.includes(ADS.dt))ADS.dt=used[0]||'math';const today0=today();if(!ADS.to||ADS.rp!=='c'){ADS.to=today0;const d=new Date();d.setDate(d.getDate()-(+ADS.rp||56)+1);ADS.from=dkey(d)}
+ const rsub=[...new Set(R.map(r=>r.subject))];if(!ADS.hs||!rsub.includes(ADS.hs))ADS.hs=rsub[rsub.length-1]||'math';if(!ADS.qs||!rsub.includes(ADS.qs))ADS.qs=ADS.hs;
+ const mon=adRange(1);const info=adInfo(s);const wr=Object.values(s.wrong||{});const mT=adSum(s,mon.from,mon.to);const days=Object.entries(adDaily(s)).filter(([d,o])=>d>=mon.from&&Object.values(o).some(v=>v.r+v.p+v.x>=60)).length;
+ const sel=(id,opts,v)=>`<select id="${id}" class="ad-sel">${opts.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('')}</select>`;
+ main.innerHTML=adminNav('')+`${crumbs([['全班總覽','#/admin'],[esc(s.name),'']])}
+ <section class="ad-sec ad-pick"><div class="ad-h" style="margin-bottom:8px"><b>選擇學生</b><span class="cap">紅點＝需要關心・綠點＝進步中</span></div><div class="ad-row">${S.slice().sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant')).map(x=>{const t=adInfo(x).tag;return`<a class="ad-chip${x.sid===sid?' on':''}" href="#/admin/student/${encodeURIComponent(x.sid)}"><i class="ad-dot" style="background:${t==='需要關心'||t==='很少上線'?'#d64545':t==='進步中'?'#3f9d57':'transparent'}"></i>${esc(x.name)}</a>`}).join('')}</div></section>
+ <div class="ad-top"><div><h1 style="margin:0">${esc(s.name)} 的學習診斷</h1><p class="cap" style="margin:2px 0 0">最後上線 ${ago(s.lastSeen)}・本月有學習 ${days} 天・第一次登入 ${s.created?new Date(s.created).toLocaleDateString('zh-TW'):'—'}</p></div>
+ <div class="ad-row"><button class="btn small" id="ren">改名</button><button class="btn small" id="rst">重設紀錄</button><button class="btn small danger" id="del">刪除學生</button></div></div>
+ <div class="ad-kpis">${[['本月學習',ad_h(mT)],['平均分數',info.avg??'—'],['每題平均',info.sec?info.sec+' 秒':'—'],['待訂正錯題',wr.length+' 題']].map(([t,v])=>`<div class="ad-kpi"><div class="ad-kt">${t}</div><div class="n ad-kv">${v}</div></div>`).join('')}</div>
+ <section class="ad-sec ad-dark"><div class="ad-h"><h2>🔍 全面診斷</h2>${(used.length?used:['math']).map(k=>`<button class="ad-dt${k===ADS.dt?' on':''}" data-dt="${k}">${ad_sn(k)}</button>`).join('')}</div><div id="sdiag"></div></section>
+ <section class="ad-sec"><div class="ad-h"><h2>📈 學習曲線<span class="ad-q" title="每一點是一天花的分鐘數。標題比較的是最近 7 天和前 7 天的平均。">?</span></h2>
+ ${sel('ccs',[['all','全部科目'],...usedAll.map(k=>[k,ad_sn(k)])],ADS.cs)}${sel('ccc',[['all','講義＋練習＋考試'],['r','只看講義'],['p','只看練習'],['x','只看考試']],ADS.cc)}
+ <div class="ad-rng">${sel('crp',[['14','最近 2 週'],['28','最近 4 週'],['56','最近 8 週'],['91','最近 3 個月'],['120','最近 4 個月'],['c','自訂日期']],ADS.rp)}<label>從 <input type="date" id="cfr" value="${ADS.from}"></label><label>到 <input type="date" id="cto" value="${ADS.to}"></label></div></div><div id="scurve"></div></section>
+ <section class="ad-sec"><div class="ad-h"><h2>⏱ 各科花的時間（本月）</h2><span id="tseg"></span></div><div id="tbars"></div></section>
+ <section class="ad-sec"><div class="ad-h"><h2>📊 每一題花的時間<span class="ad-q" title="X 軸是題號、Y 軸是秒數。綠色答對、紅色答錯；虛線是全班這一題的平均；紫框＝花了全班平均兩倍以上。練習算第一次作答。">?</span></h2><span id="hsel"></span></div><div id="hist"></div></section>
+ <div class="ad-two"><section class="ad-sec"><div class="ad-h"><h2>🎯 單元四象限<span class="ad-q" title="每個點是一個單元。往右＝每題花比較久，往上＝答對率比較高。中間的直線是這科每題平均秒數，橫線是 60%。">?</span></h2>${rsub.length?sel('qsub',rsub.map(k=>[k,ad_sn(k)]),ADS.qs):''}</div><div id="quad"></div></section>
+ <section class="ad-sec"><div class="ad-h"><h2>🕘 什麼時候寫、寫得好不好<span class="ad-q" title="星期 × 時段，依交卷時間計算。顏色越深＝寫越久；格子裡是那個時段的答對率；紅框＝低於 60%。">?</span></h2></div><div id="heat"></div></section></div>
+ ${wr.length?`<h2>待訂正錯題（${wr.length}）</h2><div class="card"><ul class="wl">${wr.sort((a,b)=>b.n-a.n).map(w=>`<li><span class="dotc" style="background:${SUBJECTS[w.subject].color}"></span><span><b>${esc(w.q)}</b><br><span class="cap">${SUBJECTS[w.subject].name}・${esc(w.topic)}・${esc(w.title)}${w.src==='exam'?'・📝 考試':''}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></div>`:''}
+ <h2>作答歷程</h2><p class="cap">點開每一筆看每題的對錯和時間。</p><div class="card">${A.length?A.map(a=>{const pp=Math.round(a.score/a.total*100);return`<details class="att"><summary><span><b>${esc(a.title)}</b>${a.kind==='exam'?' <span class="chip examchip">📝 考試</span>':''}${a.retry?' <span class="chip">錯題再練</span>':''}${a.wrongbook?' <span class="chip">錯題本</span>':''}<br><span class="cap">${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・用時 ${mmss(a.dur)}</span></span><b class="${band(pp)[0]}">${a.score}/${a.total}（${pp}）</b></summary>${timeHTML(a.items||[],true)}<div class="atd">${(a.items||[]).map((it,j)=>`<span class="ai ${it.ok?'ok':'no'}" title="${esc(it.topic)}">${j+1}. ${it.ok?'✔':'✘'} ${esc(it.topic)}${it.t!=null?` <small>⏱${it.t}秒</small>`:''}</span>`).join('')}</div></details>`}).join(''):'<p class="cap" style="margin:0">還沒有作答紀錄。</p>'}</div>`;
+
+ const drawDiag=()=>{const d=adStudentFind(ADS.dt,s,S);$('sdiag').innerHTML=`<div class="ad-dgrid">${d.html}</div><p class="ad-adv">💡 建議：${esc(d.adv)}</p>`;main.querySelectorAll('[data-dt]').forEach(b=>b.classList.toggle('on',b.dataset.dt===ADS.dt))};
+ main.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{ADS.dt=b.dataset.dt;drawDiag()});drawDiag();
+
+ /* 學習曲線（每天一點） */
+ const drawCurve=()=>{let f=ADS.from,t=ADS.to;if(f>t)[f,t]=[t,f];const days=[];for(let d=new Date(f+'T00:00:00');dkey(d)<=t&&days.length<400;d.setDate(d.getDate()+1))days.push(dkey(d));const N=days.length;
+  const subj=ADS.cs==='all'?null:ADS.cs,kind=ADS.cc==='all'?null:ADS.cc;const val=k=>Math.round(adSum(s,k,k,subj,kind)/60);const V=days.map(val);
+  const prevDays=[];for(let i=1;i<=7;i++){const d=new Date(t+'T00:00:00');d.setDate(d.getDate()-6-i);prevDays.push(dkey(d))}
+  const l7=[];for(let i=0;i<7;i++){const d=new Date(t+'T00:00:00');d.setDate(d.getDate()-i);l7.push(dkey(d))}const a7=ad_avg(l7.map(val)),p7=ad_avg(prevDays.map(val));const c7=p7?Math.round((a7-p7)/p7*100):null;
+  const step=Math.max(...V)>200?60:20;const mx=Math.max(step,Math.ceil(Math.max(...V)/step)*step);const H=206,Y=v=>H-v/mx*(H-8),xp=i=>(i+.5)/N;
+  const pts=V.map((v,i)=>`${(xp(i)*1000).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');const ds=N>70?6:N>35?8:10;const tot=V.reduce((a,b)=>a+b,0);
+  const nm=(subj?ad_sn(subj):'全部科目')+'・'+(kind?AKN[kind]:'合計');const last=V[N-1]||0,prev=V[N-2]||0;
+  const ticks=[];for(let v=0;v<=mx;v+=step)ticks.push(v);
+  $('scurve').innerHTML=`<p class="ad-ct">${nm}：${ad_md(t)} 學了 ${last} 分鐘 <span style="color:${c7===null?'var(--soft)':c7>=0?'#18864a':'#d7261e'}">最近 7 天平均 ${Math.round(a7)} 分／天${c7===null?'':`，${c7>=0?'↑':'↓'} ${Math.abs(c7)}%（${a7-p7>=0?'+':'−'}${Math.abs(Math.round(a7-p7))} 分鐘，和前 7 天比）`}</span></p>
+  <p class="cap" style="margin:2px 0 10px">${ad_md(f)}～${ad_md(t)}，共 ${N} 天、${Math.round(tot/6)/10} 小時；有學習 ${V.filter(v=>v>0).length} 天、沒學習 ${V.filter(v=>!v).length} 天；${ad_md(t)} 比前一天 ${last-prev>=0?'+':'−'}${Math.abs(last-prev)} 分鐘</p>
+  <div class="ad-cv"><div class="ad-cin" id="cin">${days.map((k,i)=>{const w=new Date(k+'T00:00:00').getDay();return w===0||w===6?`<i class="ad-we" style="left:${i/N*100}%;width:${100/N}%"></i>`:''}).join('')}
+  ${ticks.map(v=>`<i class="ad-gl${v?'':' z'}" style="top:${Y(v)}px"></i><span class="n ad-yt" style="top:${Y(v)-7}px">${v?v+' 分':'0'}</span>`).join('')}
+  <svg viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${(xp(0)*1000).toFixed(1)},${H} ${pts} ${(xp(N-1)*1000).toFixed(1)},${H}" fill="rgba(47,111,222,.12)"/><polyline points="${pts}" fill="none" stroke="#2f6fde" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+  ${V.map((v,i)=>`<i class="ad-pt" style="left:${xp(i)*100}%;top:${Y(v)}px;width:${i===N-1?ds+4:ds}px;height:${i===N-1?ds+4:ds}px;background:${v?'#2f6fde':'#c9c8c0'};border-width:${ds>6?2:1.5}px"></i>`).join('')}
+  <i class="ad-hl" id="chl" hidden></i><div class="ad-hb" id="chb" hidden></div></div></div>
+  <div class="ad-leg"><span><i style="background:var(--tint);border:1px solid var(--line)"></i>週六、週日</span><span><i style="background:#c9c8c0;border-radius:50%"></i>這天沒學習</span><span>滑鼠移到圖上，會出現那一天的垂直虛線和日期</span></div>`;
+  const cin=$('cin'),hl=$('chl'),hb=$('chb');const mv=e=>{const r=cin.getBoundingClientRect();const i=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));const x=xp(i)*100;
+   hl.hidden=hb.hidden=false;hl.style.left=x+'%';hb.style.left=x+'%';hb.style.transform=`translateX(${i<2?'-10%':i>N-3?'-90%':'-50%'})`;const k=days[i];hb.innerHTML=`<b>${ad_md(k)}（${ad_wd(k)}）</b>　${V[i]?V[i]+' 分鐘':'沒學習'}${i?`，比前一天 ${V[i]-V[i-1]>=0?'+':'−'}${Math.abs(V[i]-V[i-1])}`:''}`};
+  cin.onpointermove=mv;cin.onpointerdown=mv;cin.onpointerleave=()=>{hl.hidden=hb.hidden=true}};
+ $('ccs').onchange=e=>{ADS.cs=e.target.value;drawCurve()};$('ccc').onchange=e=>{ADS.cc=e.target.value;drawCurve()};
+ $('crp').onchange=e=>{ADS.rp=e.target.value;if(ADS.rp!=='c'){ADS.to=today();const d=new Date();d.setDate(d.getDate()-(+ADS.rp)+1);ADS.from=dkey(d);$('cfr').value=ADS.from;$('cto').value=ADS.to}drawCurve()};
+ $('cfr').onchange=e=>{if(!e.target.value)return;ADS.from=e.target.value;ADS.rp='c';$('crp').value='c';drawCurve()};$('cto').onchange=e=>{if(!e.target.value)return;ADS.to=e.target.value;ADS.rp='c';$('crp').value='c';drawCurve()};drawCurve();
+
+ /* 各科花的時間（本月） */
+ const drawT=()=>{$('tseg').innerHTML=adSeg(ADS.seg,'data-ts');const L=usedAll.map(k=>({k,v:adSum(s,mon.from,mon.to,k,ADS.seg),c:ad_avg(S.map(x=>adSum(x,mon.from,mon.to,k,ADS.seg)))||0})).filter(x=>x.v||x.c).sort((a,b)=>b.v-a.v);const mx=Math.max(1,...L.map(x=>Math.max(x.v,x.c)));
+  $('tbars').innerHTML=L.length?`<div class="ad-bars">${L.map(x=>`<div class="ad-br"><b>${ad_sn(x.k)}</b><div class="ad-track"><i style="width:${x.v/mx*100}%;background:${AKC[ADS.seg]}"></i><em style="left:${x.c/mx*100}%" title="全班平均"></em></div><span class="n"><b>${ad_h(x.v)}</b> <small>班 ${ad_h(x.c)}</small></span></div>`).join('')}</div><p class="cap" style="margin:10px 0 0">黑色直線＝全班平均。</p>`:'<p class="cap">本月還沒有紀錄。</p>';
+  main.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{ADS.seg=b.dataset.ts;drawT()})};drawT();
+
+ /* 每一題花的時間 */
+ const drawH=()=>{const P=R.filter(r=>r.subject===ADS.hs&&r.kind===ADS.hk).slice().reverse();if(!P.some(r=>r.id===ADS.hp))ADS.hp=P[0]?P[0].id:null;
+  $('hsel').innerHTML=`${sel('hs',(rsub.length?rsub:['math']).map(k=>[k,ad_sn(k)]),ADS.hs)}${sel('hk',[['p','練習'],['x','考試']],ADS.hk)}${sel('hp',P.length?P.map(r=>[r.id,`${r.title}（${ad_md(r.date)}）`]):[['','（沒有）']],ADS.hp||'')}`;
+  $('hs').onchange=e=>{ADS.hs=e.target.value;ADS.hp=null;drawH()};$('hk').onchange=e=>{ADS.hk=e.target.value;ADS.hp=null;drawH()};$('hp').onchange=e=>{ADS.hp=e.target.value;drawH()};
+  const r=P.find(x=>x.id===ADS.hp);if(!r){$('hist').innerHTML=`<p class="cap">${ad_sn(ADS.hs)}還沒有${AKN[ADS.hk]}紀錄。</p>`;return}
+  const others=S.filter(x=>x.sid!==s.sid).map(x=>adRecs(x).find(y=>y.kind===r.kind&&y.id===r.id)).filter(Boolean);const avgOf=i=>{const v=others.map(o=>(o.items.find(it=>it.i===i)||{}).t).filter(t=>t>0);return v.length?ad_avg(v):null};
+  const B=r.items.map((it,j)=>({n:j+1,i:it.i,t:it.t,ok:it.ok,topic:it.topic,a:avgOf(it.i)}));const hasT=B.some(b=>b.t>0);
+  if(!hasT){$('hist').innerHTML=`<p class="cap">這份是舊的紀錄，沒有每一題的時間（之後寫的都會有）。分數 ${r.score}/${r.total}。</p>`;return}
+  const mxv=Math.max(30,...B.map(b=>b.t||0),...B.map(b=>b.a||0));const st=mxv>240?60:30;const mx=Math.ceil(mxv/st)*st;const H=222;const tot=B.reduce((a,b)=>a+(b.t||0),0);const slow=B.slice().sort((a,b)=>(b.t||0)-(a.t||0))[0];
+  const ok=B.filter(b=>b.ok&&b.t>0),no=B.filter(b=>!b.ok&&b.t>0);const dbl=B.filter(b=>b.a&&b.t>=b.a*2);const ticks=[];for(let v=0;v<=mx;v+=st)ticks.push(v);
+  const note=[`第 ${slow.n} 題花最久（${slow.t} 秒${slow.a?`，全班平均 ${Math.round(slow.a)} 秒`:''}${slow.topic?`，${slow.topic}`:''}），${slow.ok?'有答對':'而且答錯'}。`,ok.length&&no.length?`答錯的題目平均 ${Math.round(ad_avg(no.map(b=>b.t)))} 秒、答對的 ${Math.round(ad_avg(ok.map(b=>b.t)))} 秒。`:'',dbl.length?`有 ${dbl.length} 題花了全班平均兩倍以上（第 ${dbl.map(b=>b.n).join('、')} 題）。`:others.length?'沒有特別比全班慢的題目。':'全班還沒有其他人寫這份，沒有平均可以比。'].join('');
+  $('hist').innerHTML=`<div class="ad-hs"><span>總時間 <b class="n">${mmss(tot)}</b></span><span>平均每題 <b class="n">${Math.round(tot/B.length)} 秒</b></span><span>分數 <b class="n">${r.score}/${r.total}（${r.p}）</b></span><span>最久：<b class="n">第 ${slow.n} 題 ${slow.t} 秒</b></span></div>
+  <div class="ad-hw"><div class="ad-hy">${ticks.map(v=>`<span class="n" style="bottom:${v/mx*H+18-7}px">${v?v+(v===mx?' 秒':''):'0'}</span>`).join('')}</div><div class="ad-hc">${ticks.map(v=>`<i class="ad-gl${v?'':' z'}" style="bottom:${v/mx*H+18}px;top:auto"></i>`).join('')}
+  <div class="ad-hg" style="grid-template-columns:repeat(${B.length},minmax(0,1fr))">${B.map(b=>`<div class="ad-hcol" title="第 ${b.n} 題${b.topic?'・'+esc(b.topic):''}：${b.t||0} 秒・${b.ok?'答對':'答錯'}${b.a?`・全班平均 ${Math.round(b.a)} 秒`:''}">${b.a?`<i class="ad-ha" style="bottom:${b.a/mx*H+18}px"></i>`:''}<i class="ad-hb2" style="height:${(b.t||0)/mx*H}px;background:${b.ok?'#3f9d57':'#d64545'};${b.a&&b.t>=b.a*2?'outline:2.5px solid #7a3ce0;outline-offset:1px;':''}"></i><span class="n">${b.n}</span></div>`).join('')}</div></div></div>
+  <div class="ad-leg"><span><i style="background:#3f9d57"></i>答對</span><span><i style="background:#d64545"></i>答錯</span><span><i style="border-top:2px dashed var(--ink);height:0;width:16px"></i>全班這題平均</span><span><i style="outline:2px solid #7a3ce0"></i>花了全班兩倍以上</span></div><p class="ad-note">📌 ${esc(note)}</p>`};drawH();
+
+ /* 四象限 */
+ const drawQ=()=>{if(!rsub.length){$('quad').innerHTML='<p class="cap">還沒有練習或考試紀錄。</p>';return}const RR=R.filter(r=>r.subject===ADS.qs);const T=adTopics(RR).filter(g=>g.sec&&g.n>=1);const sec=adSec(RR);
+  if(!T.length||!sec){$('quad').innerHTML='<p class="cap">這科還沒有每題時間的紀錄。</p>';return}
+  const col=g=>g.acc>=60?(g.sec<=sec?'#3f9d57':'#e0901f'):(g.sec<=sec?'#b87500':'#d64545');
+  $('quad').innerHTML=`<div class="ad-qd"><i class="ad-qv"></i><i class="ad-qh"></i><span style="left:8px;top:6px;color:#18864a">快又對：熟練</span><span style="right:8px;top:6px;color:#b87500">慢但對：要再熟練</span><span style="left:8px;bottom:6px;color:#8a5600">快又錯：粗心／亂猜</span><span style="right:8px;bottom:6px;color:#d7261e">慢又錯：觀念不懂</span>
+  ${T.map(g=>`<div class="ad-qp" style="left:${Math.max(3,Math.min(88,g.sec/(sec*2)*100))}%;bottom:${Math.max(3,Math.min(94,g.acc<=60?g.acc/60*50:50+(g.acc-60)/40*50))}%" title="${esc(g.k)}：每題平均 ${g.sec} 秒・答對率 ${g.acc}%（${g.n} 題次）"><i style="background:${col(g)}"></i><b>${esc(g.k)}</b></div>`).join('')}</div>
+  <div class="ad-qx"><span>每題平均秒數 →（快）</span><span>中線 ${sec} 秒</span><span>（慢）</span></div>`};
+ if($('qsub'))$('qsub').onchange=e=>{ADS.qs=e.target.value;drawQ()};drawQ();
+
+ /* 星期 × 時段 */
+ (()=>{const SL=[[6,9,'6–9'],[9,12,'9–12'],[12,15,'12–15'],[15,18,'15–18'],[18,21,'18–21'],[21,30,'21 後']];const slot=h=>{h=h<6?h+24:h;return SL.findIndex(x=>h>=x[0]&&h<x[1])};
+  const G=[...Array(7)].map(()=>SL.map(()=>({m:0,ok:0,n:0})));A.forEach(a=>{const d=new Date(a.date);const r=(d.getDay()+6)%7,c=slot(d.getHours());if(c<0)return;const g=G[r][c];g.m+=(a.dur||0)/60;g.ok+=a.score||0;g.n+=a.total||0});
+  const mx=Math.max(1,...G.flat().map(g=>g.m));let best=null,low=0;G.forEach((row,r)=>row.forEach((g,c)=>{const p=g.n?Math.round(g.ok/g.n*100):null;g.p=p;if(p!==null&&g.n>=5){if(!best||p>best.p)best={p,r,c};if(p<60)low++}}));
+  $('heat').innerHTML=A.length?`<div class="ad-hm"><span></span>${SL.map(x=>`<span class="ad-hh">${x[2]}</span>`).join('')}${G.map((row,r)=>`<span class="ad-hh" style="font-weight:700">${'一二三四五六日'[r]}</span>${row.map(g=>{const a=g.m/mx;return`<div class="ad-hcell" style="background:${g.m?`rgba(47,111,222,${(.12+a*.75).toFixed(2)})`:'var(--tint)'};color:${a>.55?'#fff':'var(--ink)'};${g.p!==null&&g.p<60?'outline:2px solid #d64545;outline-offset:-2px;':''}" title="${Math.round(g.m)} 分鐘${g.p!==null?`・答對率 ${g.p}%`:''}">${g.p!==null?g.p:''}</div>`}).join('')}`).join('')}</div>
+  <p class="ad-note">📌 ${best?`答對率最高的是星期${'一二三四五六日'[best.r]} ${SL[best.c][2]} 點（${best.p}%）。`:''}${low?`有 ${low} 個時段答對率低於 60%（紅框）。`:'各時段的答對率沒有明顯偏低。'}</p>`:'<p class="cap">還沒有作答紀錄。</p>'})();
+
+ $('ren').onclick=async()=>{const r=await modal(`<h3>改名</h3><input class="inp" style="width:100%" value="${esc(s.name)}">`,[{t:'取消'},{t:'儲存',main:1}]);if(r.i===1&&r.v.trim()){await STORE.renameStudent(sid,r.v.trim());ADM.students=null;admStudent(sid)}};
+ $('rst').onclick=async()=>{if(await confirmBox(`重設 ${esc(s.name)} 的所有紀錄？`,'學習時間、成績、錯題都會清空，名字保留。無法復原。','重設',true)){await STORE.resetStudent(sid);ADM.students=null;toast('已重設');admStudent(sid)}};
+ $('del').onclick=async()=>{if(await confirmBox(`刪除 ${esc(s.name)}？`,'這位學生和所有紀錄都會刪除，無法復原。','刪除',true)){await STORE.deleteStudent(sid);ADM.students=null;location.hash='#/admin'}}}
 
 
 }
