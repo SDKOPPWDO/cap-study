@@ -1,28 +1,28 @@
 標題：英文練習 1｜人物與稱謂・be 動詞與現在簡單式＋名詞
-說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。單字主題「人物與稱謂」；文法「be 動詞與現在簡單式」＋「名詞、冠詞與代名詞」。
+說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。範圍：單字主題「人物與稱謂」＋文法「be 動詞與現在簡單式」「名詞、冠詞與代名詞」（第 1 份，五份題目都不一樣）。
 回饋：最後
 講義：文法 1｜be 動詞與現在簡單式
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：Every teenager needs a partner to share youth with.
-A. 每個青少年都需要一個夥伴一起分享青春。
-B. 「先生，不好意思。」「是的，女士？」「林醫生在嗎？」
-C. 一大群人站在公園裡；每個人都很開心。
-D. 這一組的每個人都是學校社團的成員。
+聽力：My best friend is a member of the school band.
+A. 我最好的朋友是學校樂隊的成員。
+B. 我的表哥是青少年，他喜歡打籃球。
+C. 門旁邊那個男人是我們的新鄰居。
+D. 兩個女人和一個小孩在等公車。
 答案：A
-解析：聽到的句子：Every teenager needs a partner to share youth with.
+解析：聽到的句子：My best friend is a member of the school band.
 單元：聽力・辨識句意
 
 2. 請聽句子，選出最符合的中文意思。
-聽力：A baby is not an adult, but every adult was once a baby.
-A. 嬰兒不是成人，但每個成人都曾經是嬰兒。
-B. 那個男孩和女孩是同班同學，也是好朋友。
-C. 「先生，不好意思。」「是的，女士？」「林醫生在嗎？」
-D. 每個青少年都需要一個夥伴一起分享青春。
+聽力：The man next to the door is our new neighbor.
+A. 門旁邊那個男人是我們的新鄰居。
+B. 我們的英文老師只用英文跟我們說話。
+C. 那些人是你的親戚還是朋友？
+D. 我的表哥是青少年，他喜歡打籃球。
 答案：A
-解析：聽到的句子：A baby is not an adult, but every adult was once a baby.
+解析：聽到的句子：The man next to the door is our new neighbor.
 單元：聽力・辨識句意
 
 3. 請聽問句，選出最適當的回應。
@@ -57,22 +57,22 @@ D. 男生的同班同學
 
 【單字】
 
-1. 依照中文意思，選出最適當的字。「先生，不好意思。」「是的，女士？」「林醫生在嗎？」　"Excuse me, sir." "Yes, madam?" "Is ____ Lin here?"
-A. Dr.
-B. kid
-C. girl
-D. gentleman
+1. 依照中文意思，選出最適當的字。陳小姐單身，而李女士不告訴別人她是否結婚。　____ Chen is single, and Ms. Lee doesn't tell people if she is married.
+A. Miss
+B. lady
+C. gentleman
+D. guest
 答案：A
-解析：Dr.（n）：醫生；博士。完整句子："Excuse me, sir." "Yes, madam?" "Is Dr. Lin here?"
+解析：Miss（n）：小姐。完整句子：Miss Chen is single, and Ms. Lee doesn't tell people if she is married.
 單元：單字・人物與稱謂
 
-2. 依照中文意思，選出最適當的字。派對上，主人向每位客人打招呼，連陌生人也是。　At the party, the ____ said hello to every guest, even a stranger.
-A. host
+2. 依照中文意思，選出最適當的字。那個男孩和女孩是同班同學，也是好朋友。　The boy and the ____ are classmates, and they are also good friends.
+A. girl
 B. woman
 C. youth
-D. children
+D. gentleman
 答案：A
-解析：host（n）：主人。完整句子：At the party, the host said hello to every guest, even a stranger.
+解析：girl（n）：女孩。完整句子：The boy and the girl are classmates, and they are also good friends.
 單元：單字・人物與稱謂
 
 3. 「夥伴」的英文是哪一個？
@@ -104,22 +104,22 @@ D. take care of
 解析：Nice to meet you. 很高興認識你（初次見面）。
 單元：片語與慣用語
 
-2. Lily and I go to the same school. We ___ in the same class.
-A. are
-B. is
-C. am
-D. be
-答案：A
-解析：主詞 Lily and I 是複數 → are。
-單元：片語與慣用語
-
-3. Mike is ___ the soccer team. He plays every day.
+2. Mike is ___ the soccer team. He plays every day.
 A. on
 B. at
 C. under
 D. of
 答案：A
-解析：be on the team 是隊上的一員。
+解析：be on the team：是隊上的一員。
+單元：片語與慣用語
+
+3. Ben comes ___ Japan. He speaks Japanese.
+A. from
+B. to
+C. at
+D. of
+答案：A
+解析：come from + 地方：來自某地。
 單元：片語與慣用語
 
 【高頻文法句型】
@@ -133,67 +133,67 @@ D. is drink
 解析：my mom 單數 → drinks
 單元：文法・be 動詞與現在簡單式
 
-2. I ___ not hungry.
-A. am
-B. is
-C. are
-D. do
+2. Mr. Wang ___ English at our school.
+A. teaches
+B. teach
+C. teachs
+D. teaching
 答案：A
-解析：I 用 am
+解析：第三人稱單數，ch 結尾加 es → teaches
 單元：文法・be 動詞與現在簡單式
 
-3. He ___ TV every evening.
-A. watches
-B. watch
-C. watchs
-D. watching
+3. My neighbor ___ not have a car.
+A. does
+B. do
+C. is
+D. are
 答案：A
-解析：第三人稱單數；ch 結尾加 es
+解析：一般動詞的否定：第三人稱單數用 does not + 原形
 單元：文法・be 動詞與現在簡單式
 
-4. The sun ___ in the east.
-A. rises
-B. rise
-C. rising
-D. is rise
+4. She ___ two cats.
+A. has
+B. have
+C. haves
+D. is
 答案：A
-解析：事實用現在簡單式；the sun 單數
+解析：have 的第三人稱單數是 has
 單元：文法・be 動詞與現在簡單式
 
-5. I love my parents, and they love ___.
-A. me
-B. I
-C. my
-D. mine
+5. ___ cat is cute. Look at ___ tail.
+A. The / its
+B. A / it's
+C. The / it's
+D. An / its
 答案：A
-解析：動詞後面用受格
+解析：its = 牠的；it's = it is
 單元：文法・名詞
 
-6. Tom hurt ___ when he fell.
-A. himself
-B. him
-C. his
-D. he
+6. They play ___ basketball after school.
+A. ／
+B. the
+C. a
+D. an
 答案：A
-解析：主詞自己 → 反身代名詞
+解析：運動前不加冠詞
 單元：文法・名詞
 
-7. He goes to ___ university in Taipei.
+7. She is ___ honest girl.
+A. an
+B. a
+C. the
+D. ／
+答案：A
+解析：honest 的 h 不發音
+單元：文法・名詞
+
+8. He goes to ___ university in Taipei.
 A. a
 B. an
 C. the
 D. ／
 答案：A
 解析：university 讀 /ju/，子音開頭
-單元：文法・名詞
-
-8. This is not my pen. It is ___.
-A. yours
-B. your
-C. you
-D. yourself
-答案：A
-解析：所有格代名詞 = 你的（東西）
 單元：文法・名詞
 
 【閱讀】
@@ -225,7 +225,7 @@ B. Math.
 C. Cooking.
 D. Music.
 答案：A
-解析：Nina likes math, but I like English.
+解析：She likes math, but I like English.
 單元：閱讀理解
 
 4. What is Jenny's mom's job?

@@ -1,249 +1,249 @@
-標題：英文練習 5｜家庭・現在完成式＋被動語態
-說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。單字主題「家庭」；文法「現在完成式」＋「被動語態」。
+標題：英文練習 5｜人物與稱謂・be 動詞與現在簡單式＋名詞
+說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。範圍：單字主題「人物與稱謂」＋文法「be 動詞與現在簡單式」「名詞、冠詞與代名詞」（第 5 份，五份題目都不一樣）。
 回饋：最後
-講義：文法 9｜現在完成式
+講義：文法 1｜be 動詞與現在簡單式
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：They were married in 2010; they married young.
-A. 他們在 2010 年結婚；他們很年輕就結婚了。
-B. 過年時，所有親戚都回家。
-C. 陳先生是陳太太的丈夫，她是他的妻子。
-D. 我有一個兄弟和兩個姊妹；我姊妹是雙胞胎。
+聽力：Our English teacher speaks to us in English only.
+A. 我們的英文老師只用英文跟我們說話。
+B. 兩個女人和一個小孩在等公車。
+C. 那個嬰兒每天睡十二個小時。
+D. 我的表哥是青少年，他喜歡打籃球。
 答案：A
-解析：聽到的句子：They were married in 2010; they married young.
+解析：聽到的句子：Our English teacher speaks to us in English only.
 單元：聽力・辨識句意
 
 2. 請聽句子，選出最符合的中文意思。
-聽力：On Chinese New Year, all our relatives come home.
-A. 過年時，所有親戚都回家。
-B. 爺爺奶奶和我們住在一起，是個大家庭。
-C. 陳先生是陳太太的丈夫，她是他的妻子。
-D. 我有一個兄弟和兩個姊妹；我姊妹是雙胞胎。
+聽力：Two women and a child are waiting for the bus.
+A. 兩個女人和一個小孩在等公車。
+B. 李太太有兩個小孩，一男一女。
+C. 那位女士不是老師，她是醫生。
+D. 我的表哥是青少年，他喜歡打籃球。
 答案：A
-解析：聽到的句子：On Chinese New Year, all our relatives come home.
+解析：聽到的句子：Two women and a child are waiting for the bus.
 單元：聽力・辨識句意
 
 3. 請聽問句，選出最適當的回應。
-聽力：What did you do with your family last weekend?
-A. We went to the beach.
-B. We go to the beach.
-C. We will go to the beach.
-D. We are at the beach.
+聽力：Is everyone here today?
+A. No, Tom is absent.
+B. Yes, I am.
+C. No, it isn't.
+D. Here you are.
 答案：A
-解析：問句：What did you do with your family last weekend?　最適當的回應：We went to the beach.
+解析：問句：Is everyone here today?　最適當的回應：No, Tom is absent.
 單元：聽力・基本問答
 
 4. 請聽問句，選出最適當的回應。
-聽力：Will your grandparents visit you tomorrow?
-A. Yes, they will.
-B. Yes, they did.
-C. Yes, they do.
-D. No, they aren't.
+聽力：Who are those people at the door?
+A. They're our new neighbors.
+B. They're at the door.
+C. Yes, they are.
+D. It's my house.
 答案：A
-解析：問句：Will your grandparents visit you tomorrow?　最適當的回應：Yes, they will.
+解析：問句：Who are those people at the door?　最適當的回應：They're our new neighbors.
 單元：聽力・基本問答
 
-5. 請聽對話，回答問題：男生昨晚七點在做什麼？
-聽力：W: Where were you at seven last night? I called you. M: I was having dinner with my uncle and aunt. My cousins were there, too. W: Sounds fun. Question: What was the man doing at seven last night?
-A. 和親戚吃晚餐
-B. 打電話給女生
-C. 做功課
-D. 在睡覺
+5. 請聽對話，回答問題：新同學從哪裡來？
+聽力：W: Our class has a new member today. M: Really? Is it a boy or a girl? W: A boy. His name is Ken, and he is from Tainan. M: Great. Let's say hello to him. Question: Where is Ken from?
+A. 台南
+B. 台北
+C. 台中
+D. 高雄
 答案：A
-解析：對話內容：W: Where were you at seven last night? I called you. M: I was having dinner with my uncle and aunt. My cousins were there, too. W: Sounds fun. Question: What was the man doing at seven last night?
+解析：對話內容：W: Our class has a new member today. M: Really? Is it a boy or a girl? W: A boy. His name is Ken, and he is from Tainan. M: Great. Let's say hello to him. Question: Where is Ken from?
 單元：聽力・言談理解
 
 【單字】
 
-1. 依照中文意思，選出最適當的字。我的祖父母很愛他們的孫子。　My grandfather and grandmother love their ____.
-A. grandchild
-B. mom
-C. grandma
-D. mother
+1. 依照中文意思，選出最適當的字。派對上，主人向每位客人打招呼，連陌生人也是。　At the party, the host said hello to every guest, even a ____.
+A. stranger
+B. classmate
+C. teenager
+D. Ms.
 答案：A
-解析：grandchild（n）：孫子（女）。完整句子：My grandfather and grandmother love their grandchild.
-單元：單字・家庭
+解析：stranger（n）：陌生人。完整句子：At the party, the host said hello to every guest, even a stranger.
+單元：單字・人物與稱謂
 
-2. 依照中文意思，選出最適當的字。他們在 2010 年結婚；他們很年輕就結婚了。　They were ____ in 2010; they married young.
-A. married
-B. family
-C. grandchild
-D. son
+2. 依照中文意思，選出最適當的字。這一組的每個人都是學校社團的成員。　Everybody in the ____ is a member of the school club.
+A. group
+B. person
+C. boy
+D. children
 答案：A
-解析：married（adj）：已婚的。完整句子：They were married in 2010; they married young.
-單元：單字・家庭
+解析：group（n）：團體；組。完整句子：Everybody in the group is a member of the school club.
+單元：單字・人物與稱謂
 
-3. 「女兒」的英文是哪一個？
-A. daughter
-B. parent
-C. sister
-D. mother
+3. 「小孩們」的英文是哪一個？
+A. children
+B. classmate
+C. guest
+D. member
 答案：A
-解析：daughter（n）：女兒
-單元：單字・家庭
+解析：children（n）：小孩們（child 的複數）
+單元：單字・人物與稱謂
 
-4. grandmother 的意思是什麼？
-A. 祖母；外婆
-B. 爸爸
-C. 兒子
-D. 孫子（女）
+4. everyone 的意思是什麼？
+A. 每個人
+B. 青年；青春
+C. 女人們（woman 的複數）
+D. 紳士
 答案：A
-解析：grandmother（n）：祖母；外婆
-單元：單字・家庭
+解析：everyone（pron）：每個人
+單元：單字・人物與稱謂
 
 【片語】
 
-1. My parents and I ___ care of my grandma when she was sick.
-A. took
-B. take
-C. taken
-D. taking
+1. Thanks ___ your help, Mr. Chen.
+A. for
+B. to
+C. of
+D. with
 答案：A
-解析：take care of 照顧；說過去的事用 took。
+解析：thanks for + 事情：謝謝你的…。
 單元：片語與慣用語
 
-2. I'm going to visit my uncle ___ two days.
-A. in
-B. for
-C. at
-D. ago
+2. Hello, everyone. Let me ___ myself. I'm Lily.
+A. introduce
+B. introduces
+C. introducing
+D. to introduce
 答案：A
-解析：in + 時間：（從現在算起）……之後。
+解析：Let me introduce myself.：讓我自我介紹。let + 人 + 原形動詞。
 單元：片語與慣用語
 
-3. Lucy gets ___ well with her sister. They never fight.
-A. along
-B. up
-C. off
-D. back
+3. My parents ___ care of my grandpa every weekend.
+A. take
+B. make
+C. do
+D. have
 答案：A
-解析：get along with 和……相處融洽。
+解析：take care of：照顧。
 單元：片語與慣用語
 
 【高頻文法句型】
 
-1. Have you ever ___ to Japan?
-A. been
-B. gone
-C. went
-D. go
+1. It ___ a lot in summer here.
+A. rains
+B. rain
+C. raining
+D. is rain
 答案：A
-解析：去過（經驗）→ been
-單元：文法・現在完成式
+解析：it 第三人稱單數 → rains
+單元：文法・be 動詞與現在簡單式
 
-2. How long ___ you studied English?
-A. have
-B. did
+2. Everyone in my class ___ the new teacher.
+A. likes
+B. like
+C. liking
+D. are like
+答案：A
+解析：everyone 視為單數 → likes
+單元：文法・be 動詞與現在簡單式
+
+3. I ___ not hungry.
+A. am
+B. is
+C. are
+D. do
+答案：A
+解析：I 用 am
+單元：文法・be 動詞與現在簡單式
+
+4. Where ___ the kids? They are in the park.
+A. are
+B. is
 C. do
-D. are
+D. does
 答案：A
-解析：How long + 現在完成式
-單元：文法・現在完成式
+解析：the kids 是複數，問「在哪裡」用 be 動詞 → are
+單元：文法・be 動詞與現在簡單式
 
-3. They haven't eaten lunch ___.
-A. yet
-B. already
-C. ever
-D. since
+5. This is not my pen. It is ___.
+A. yours
+B. your
+C. you
+D. yourself
 答案：A
-解析：否定句「還沒」→ yet
-單元：文法・現在完成式
+解析：所有格代名詞 = 你的（東西）
+單元：文法・名詞
 
-4. She has worked here since she ___ college.
-A. finished
-B. has finished
-C. finishes
-D. finish
+6. My sister plays ___ piano.
+A. the
+B. a
+C. an
+D. ／
 答案：A
-解析：since + 過去式子句
-單元：文法・現在完成式
+解析：樂器前加 the
+單元：文法・名詞
 
-5. This bridge ___ in 1990.
-A. was built
-B. built
-C. is built
-D. has built
+7. This is Amy, and that is ___ brother.
+A. her
+B. she
+C. hers
+D. herself
 答案：A
-解析：過去 + 被動
-單元：文法・被動語態
+解析：名詞前面用所有格 her
+單元：文法・名詞
 
-6. The homework must ___ today.
-A. be finished
-B. finish
-C. finished
-D. be finish
+8. Tom hurt ___ when he fell.
+A. himself
+B. him
+C. his
+D. he
 答案：A
-解析：must + be + p.p.
-單元：文法・被動語態
-
-7. ___ this letter written by your sister?
-A. Was
-B. Did
-C. Has
-D. Does
-答案：A
-解析：被動疑問：Be 動詞開頭
-單元：文法・被動語態
-
-8. Many people ___ by the earthquake.
-A. were hurt
-B. hurt
-C. was hurt
-D. are hurting
-答案：A
-解析：many people 複數過去被動
-單元：文法・被動語態
+解析：主詞自己 → 反身代名詞
+單元：文法・名詞
 
 【閱讀】
 
-1. Why did the family have a party?
-文章：Last summer, my family had a big party for my grandpa's eightieth birthday. My aunt flew back from Japan, and my uncle drove from Tainan with his wife and two kids. My mom cooked many dishes, and my dad bought a big cake. While the adults were talking in the living room, we kids were watching old family photos. In one picture, Grandpa was a young man holding my dad, a baby! Everyone laughed. Next year, Grandma will be eighty, too. We are going to take a trip together to Hualien.
-A. It was Grandpa's birthday.
-B. Grandma came back from Japan.
-C. The kids finished school.
-D. It was a holiday.
+1. Whose birthday is it?
+文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
+A. Grandma's.
+B. The uncle's.
+C. The baby cousin's.
+D. The writer's.
 答案：A
-解析：for my grandpa's eightieth birthday
+解析：Today is my grandma's seventieth birthday.
 單元：閱讀理解
 
-2. How did the uncle come to the party?
-文章：Last summer, my family had a big party for my grandpa's eightieth birthday. My aunt flew back from Japan, and my uncle drove from Tainan with his wife and two kids. My mom cooked many dishes, and my dad bought a big cake. While the adults were talking in the living room, we kids were watching old family photos. In one picture, Grandpa was a young man holding my dad, a baby! Everyone laughed. Next year, Grandma will be eighty, too. We are going to take a trip together to Hualien.
-A. He drove.
-B. He flew.
-C. He took a train.
-D. He walked.
+2. Who is the host of the party?
+文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
+A. The writer's uncle.
+B. Grandma.
+C. The gentleman in a black suit.
+D. The writer.
 答案：A
-解析：my uncle drove from Tainan
+解析：The party is at my uncle's house, and he is the host.
 單元：閱讀理解
 
-3. What were the kids doing while the adults were talking?
-文章：Last summer, my family had a big party for my grandpa's eightieth birthday. My aunt flew back from Japan, and my uncle drove from Tainan with his wife and two kids. My mom cooked many dishes, and my dad bought a big cake. While the adults were talking in the living room, we kids were watching old family photos. In one picture, Grandpa was a young man holding my dad, a baby! Everyone laughed. Next year, Grandma will be eighty, too. We are going to take a trip together to Hualien.
-A. Watching old family photos.
-B. Cooking dishes.
-C. Buying a cake.
-D. Playing outside.
+3. How many guests are there?
+文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
+A. About thirty.
+B. About thirteen.
+C. About seventy.
+D. About three.
 答案：A
-解析：we kids were watching old family photos
+解析：There are about thirty guests.
 單元：閱讀理解
 
-4. Who was the baby in the picture?
-文章：Last summer, my family had a big party for my grandpa's eightieth birthday. My aunt flew back from Japan, and my uncle drove from Tainan with his wife and two kids. My mom cooked many dishes, and my dad bought a big cake. While the adults were talking in the living room, we kids were watching old family photos. In one picture, Grandpa was a young man holding my dad, a baby! Everyone laughed. Next year, Grandma will be eighty, too. We are going to take a trip together to Hualien.
-A. The writer's dad.
-B. The writer.
-C. Grandpa.
-D. The writer's cousin.
+4. Who is the gentleman in a black suit?
+文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
+A. Grandma's high school classmate.
+B. The writer's uncle.
+C. A stranger.
+D. The host.
 答案：A
-解析：Grandpa was a young man holding my dad, a baby!
+解析：He is her classmate from high school!
 單元：閱讀理解
 
-5. What will the family do next year?
-文章：Last summer, my family had a big party for my grandpa's eightieth birthday. My aunt flew back from Japan, and my uncle drove from Tainan with his wife and two kids. My mom cooked many dishes, and my dad bought a big cake. While the adults were talking in the living room, we kids were watching old family photos. In one picture, Grandpa was a young man holding my dad, a baby! Everyone laughed. Next year, Grandma will be eighty, too. We are going to take a trip together to Hualien.
-A. Take a trip to Hualien.
-B. Fly to Japan.
-C. Have Grandpa's party again.
-D. Move to Tainan.
+5. What does Grandma think is the best gift?
+文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
+A. Family and friends.
+B. A black suit.
+C. A birthday cake.
+D. Money.
 答案：A
-解析：We are going to take a trip together to Hualien.
+解析：Family and friends are the best gift.
 單元：閱讀理解

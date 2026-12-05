@@ -1,249 +1,249 @@
-標題：英文練習 2｜個性與外表・現在進行式＋疑問句與否定句
-說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。單字主題「個性與外表」；文法「現在進行式、There is / are、祈使句與 can」＋「疑問句與否定句」。
+標題：英文練習 2｜人物與稱謂・be 動詞與現在簡單式＋名詞
+說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。範圍：單字主題「人物與稱謂」＋文法「be 動詞與現在簡單式」「名詞、冠詞與代名詞」（第 2 份，五份題目都不一樣）。
 回饋：最後
-講義：文法 3｜現在進行式、There is － are、祈使句與 can
+講義：文法 1｜be 動詞與現在簡單式
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：Be careful! Don't be careless on the test.
-A. 小心！考試時別粗心。
-B. 我對科學有興趣，因為它很有趣。
-C. 一位勇敢強壯的男子幫助了那位虛弱又可憐的老太太。
-D. 我先是驚訝，接著高興，最後非常快樂。
+聽力：Mrs. Lee has two kids, a boy and a girl.
+A. 李太太有兩個小孩，一男一女。
+B. 那位女士不是老師，她是醫生。
+C. 我們的英文老師只用英文跟我們說話。
+D. 那個嬰兒每天睡十二個小時。
 答案：A
-解析：聽到的句子：Be careful! Don't be careless on the test.
+解析：聽到的句子：Mrs. Lee has two kids, a boy and a girl.
 單元：聽力・辨識句意
 
 2. 請聽句子，選出最符合的中文意思。
-聽力：Our kind, gentle and patient teacher is never angry.
-A. 我們親切、溫和又有耐心的老師從不生氣。
-B. 小心！考試時別粗心。
-C. 聰明的學生在生活中不一定精明，但有智慧的人會從錯誤中學習。
-D. 別驕傲；要謙虛。
+聽力：Everyone in my family gets up early on weekdays.
+A. 我家每個人平日都很早起床。
+B. 那些人是你的親戚還是朋友？
+C. 李太太有兩個小孩，一男一女。
+D. 我們的英文老師只用英文跟我們說話。
 答案：A
-解析：聽到的句子：Our kind, gentle and patient teacher is never angry.
+解析：聽到的句子：Everyone in my family gets up early on weekdays.
 單元：聽力・辨識句意
 
 3. 請聽問句，選出最適當的回應。
-聽力：What does your sister look like?
-A. She is tall and has long hair.
-B. She likes music.
-C. She is a nurse.
-D. She looks at me.
+聽力：How old is your little brother?
+A. He is eight.
+B. He is tall.
+C. He is my brother.
+D. Yes, he is.
 答案：A
-解析：問句：What does your sister look like?　最適當的回應：She is tall and has long hair.
+解析：問句：How old is your little brother?　最適當的回應：He is eight.
 單元：聽力・基本問答
 
 4. 請聽問句，選出最適當的回應。
-聽力：Is your brother shy?
-A. No, he's very friendly.
-B. No, I'm not.
-C. Yes, he does.
-D. He is my brother.
+聽力：Is Ms. Chen your English teacher?
+A. Yes, she is.
+B. Yes, he is.
+C. No, I'm not.
+D. Yes, I do.
 答案：A
-解析：問句：Is your brother shy?　最適當的回應：No, he's very friendly.
+解析：問句：Is Ms. Chen your English teacher?　最適當的回應：Yes, she is.
 單元：聽力・基本問答
 
-5. 請聽對話，回答問題：女生的表姊妹是哪一個？
-聽力：M: Look at the girl with short hair. Is she your cousin? W: No. My cousin is the girl wearing glasses. She is very smart and kind. Question: Which girl is the woman's cousin?
-A. 戴眼鏡的女生
-B. 短頭髮的女生
-C. 長頭髮的女生
-D. 穿裙子的女生
+5. 請聽對話，回答問題：Amy 是幾年級？
+聽力：M: Hi, Lisa. Who is the girl with long hair? W: That's my cousin, Amy. She's a junior high student. M: Is she in Grade 8? W: No, she's in Grade 7. Question: What grade is Amy in?
+A. 七年級
+B. 八年級
+C. 九年級
+D. 高中一年級
 答案：A
-解析：對話內容：M: Look at the girl with short hair. Is she your cousin? W: No. My cousin is the girl wearing glasses. She is very smart and kind. Question: Which girl is the woman's cousin?
+解析：對話內容：M: Hi, Lisa. Who is the girl with long hair? W: That's my cousin, Amy. She's a junior high student. M: Is she in Grade 8? W: No, she's in Grade 7. Question: What grade is Amy in?
 單元：聽力・言談理解
 
 【單字】
 
-1. 依照中文意思，選出最適當的字。那個頑皮的男孩嫉妒他開朗的姊姊。　The naughty boy was ____ of his cheerful sister.
-A. jealous
-B. strong
-C. brave
-D. careless
+1. 依照中文意思，選出最適當的字。每個青少年都需要一個夥伴一起分享青春。　Every teenager needs a partner to share ____ with.
+A. youth
+B. kid
+C. friend
+D. adult
 答案：A
-解析：jealous（adj）：嫉妒的。完整句子：The naughty boy was jealous of his cheerful sister.
-單元：單字・個性與外表
+解析：youth（n）：青年；青春。完整句子：Every teenager needs a partner to share youth with.
+單元：單字・人物與稱謂
 
-2. 依照中文意思，選出最適當的字。那隻胖貓很重、很懶，而且總是想睡覺。　The fat cat is heavy, lazy and always ____.
-A. sleepy
-B. angry
-C. serious
-D. gentle
+2. 依照中文意思，選出最適當的字。那個人是王先生，他旁邊那位女士是王太太。　That person is ____ Wang, and the lady next to him is Mrs. Wang.
+A. Mr.
+B. woman
+C. crowd
+D. children
 答案：A
-解析：sleepy（adj）：想睡的。完整句子：The fat cat is heavy, lazy and always sleepy.
-單元：單字・個性與外表
+解析：Mr.（n）：先生。完整句子：That person is Mr. Wang, and the lady next to him is Mrs. Wang.
+單元：單字・人物與稱謂
 
-3. 「勤勉的」的英文是哪一個？
-A. diligent
-B. interested
-C. honest
-D. cute
+3. 「先生」的英文是哪一個？
+A. sir
+B. Miss
+C. group
+D. gentleman
 答案：A
-解析：diligent（adj）：勤勉的
-單元：單字・個性與外表
+解析：sir（n）：先生（尊稱）
+單元：單字・人物與稱謂
 
-4. busy 的意思是什麼？
-A. 忙碌的
-B. 聰明的
-C. 慷慨的
-D. 粗心的
+4. crowd 的意思是什麼？
+A. 人群
+B. 女人
+C. 小孩們（child 的複數）
+D. 夥伴
 答案：A
-解析：busy（adj）：忙碌的
-單元：單字・個性與外表
+解析：crowd（n）：人群
+單元：單字・人物與稱謂
 
 【片語】
 
-1. My brother looks ___ my father. They both have big eyes.
-A. like
+1. Please say hello ___ your parents for me.
+A. to
 B. at
-C. for
-D. after
-答案：A
-解析：look like 看起來像（外表相像）。
-單元：片語與慣用語
-
-2. Don't be afraid ___ making mistakes.
-A. of
-B. to
 C. with
-D. about to
+D. on
 答案：A
-解析：be afraid of + N／V-ing 害怕……。
+解析：say hello to + 人：替我向某人問好。
 單元：片語與慣用語
 
-3. Tina is good ___ drawing. Her pictures are beautiful.
-A. at
-B. in
-C. for
+2. Please take care ___ your little sister.
+A. of
+B. for
+C. with
+D. to
+答案：A
+解析：take care of：照顧。
+單元：片語與慣用語
+
+3. My grandma lives ___ her own, but she is never lonely.
+A. on
+B. by
+C. in
 D. with
 答案：A
-解析：be good at + N／V-ing 擅長……。
+解析：on one's own：獨自；靠自己。
 單元：片語與慣用語
 
 【高頻文法句型】
 
-1. Listen! Someone ___ at the door.
-A. is knocking
-B. knocks
-C. knock
-D. knocking
+1. He ___ TV every evening.
+A. watches
+B. watch
+C. watchs
+D. watching
 答案：A
-解析：Listen! → 正在發生
-單元：文法・現在進行式
+解析：第三人稱單數；ch 結尾加 es
+單元：文法・be 動詞與現在簡單式
 
-2. ___ late for school.
-A. Don't be
-B. Not be
-C. Don't
-D. Be not
+2. The sun ___ in the east.
+A. rises
+B. rise
+C. rising
+D. is rise
 答案：A
-解析：否定祈使句 Don't + 原形
-單元：文法・現在進行式
+解析：事實用現在簡單式；the sun 單數
+單元：文法・be 動詞與現在簡單式
 
-3. Mom is ___ a cake.
-A. making
-B. makeing
-C. make
-D. makes
+3. Which is correct?
+A. He is always busy.
+B. He always is busy.
+C. He busy always is.
+D. Always he busy is.
 答案：A
-解析：去 e 加 ing
-單元：文法・現在進行式
+解析：頻率副詞放在 be 動詞之後
+單元：文法・be 動詞與現在簡單式
 
-4. The baby is ___ on the bed.
-A. lying
-B. lieing
-C. lies
-D. lie
-答案：A
-解析：ie → ying
-單元：文法・現在進行式
-
-5. ___ she like ice cream?
-A. Does
-B. Do
-C. Is
-D. Are
-答案：A
-解析：she 第三人稱單數 → Does
-單元：文法・疑問句與否定句
-
-6. ___ pens do you have?
-A. How many
-B. How much
-C. How often
-D. How old
-答案：A
-解析：pens 可數
-單元：文法・疑問句與否定句
-
-7. ___ your parents at home?
-A. Are
-B. Is
+4. ___ your cousin a high school student?
+A. Is
+B. Are
 C. Do
 D. Does
 答案：A
-解析：be 動詞句，your parents 複數
-單元：文法・疑問句與否定句
+解析：後面是名詞（a high school student），用 be 動詞；your cousin 單數 → Is
+單元：文法・be 動詞與現在簡單式
 
-8. ___ do you play tennis? Twice a week.
-A. How often
-B. How long
-C. How many
-D. When
+5. I saw ___ elephant at the zoo.
+A. an
+B. a
+C. the
+D. ／
 答案：A
-解析：問頻率
-單元：文法・疑問句與否定句
+解析：elephant 母音開頭
+單元：文法・名詞
+
+6. Two ___ are playing in the park.
+A. children
+B. childs
+C. child
+D. childrens
+答案：A
+解析：不規則複數
+單元：文法・名詞
+
+7. There are three ___ in the box.
+A. knives
+B. knifes
+C. knife
+D. knifies
+答案：A
+解析：fe → ves
+單元：文法・名詞
+
+8. There are many ___ in the park on Sundays.
+A. people
+B. peoples
+C. person
+D. a people
+答案：A
+解析：「很多人」用 people（person 的複數）
+單元：文法・名詞
 
 【閱讀】
 
-1. Who are Andy and Joe?
-文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
-A. The writer's cousins.
-B. The writer's brothers.
-C. The writer's classmates.
-D. The writer's teachers.
+1. What do Mr. and Mrs. Chang do?
+文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
+A. They are doctors.
+B. They are teachers.
+C. They are cooks.
+D. They are students.
 答案：A
-解析：Let me tell you about my two cousins, Andy and Joe.
+解析：Mr. and Mrs. Chang are both doctors.
 單元：閱讀理解
 
-2. What does Joe look like?
-文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
-A. He wears glasses.
-B. He is tall and thin.
-C. He has long hair.
-D. He is the tallest.
+2. How old is Ella?
+文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
+A. Thirteen.
+B. Five.
+C. Fifteen.
+D. Twelve.
 答案：A
-解析：Joe is a little shorter and heavier. He wears glasses.
+解析：Ella is thirteen.
 單元：閱讀理解
 
-3. Which word is TRUE about Andy?
-文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
-A. Outgoing.
-B. Quiet.
-C. Shy.
-D. Lazy.
+3. Who goes to kindergarten?
+文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
+A. Sam.
+B. Ella.
+C. Kevin.
+D. Mr. Chang.
 答案：A
-解析：He is outgoing and loves to talk with people.
+解析：Sam is only five, so he goes to kindergarten.
 單元：閱讀理解
 
-4. When the writer needs help with homework, who does he ask?
-文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
-A. Joe.
-B. Andy.
-C. His teacher.
-D. His parents.
+4. What do Kevin and Ella do on weekends?
+文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
+A. They ride bikes together.
+B. They walk the dog.
+C. They cook dinner.
+D. They go to kindergarten.
 答案：A
-解析：When I need help with my homework, I ask Joe.
+解析：On weekends, Ella and I ride bikes together.
 單元：閱讀理解
 
-5. What is the main idea of this passage?
-文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
-A. The twins look and act differently.
-B. The twins look the same.
-C. The writer is good at math.
-D. The writer has no cousins.
+5. How does Kevin feel about his neighbors?
+文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
+A. He is happy.
+B. He is angry.
+C. He is afraid.
+D. He is bored.
 答案：A
-解析：全文在說雙胞胎外表、個性不一樣。
+解析：I'm happy to have such nice neighbors.
 單元：閱讀理解

@@ -1,249 +1,249 @@
-標題：英文練習 3｜身體部位・過去式＋比較級
-說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。單字主題「身體部位」；文法「過去式、過去進行式與未來式」＋「比較級、最高級與副詞」。
+標題：英文練習 3｜人物與稱謂・be 動詞與現在簡單式＋名詞
+說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。範圍：單字主題「人物與稱謂」＋文法「be 動詞與現在簡單式」「名詞、冠詞與代名詞」（第 3 份，五份題目都不一樣）。
 回饋：最後
-講義：文法 5｜過去式、過去進行式與未來式
+講義：文法 1｜be 動詞與現在簡單式
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：I have two hands, ten fingers and two thumbs.
-A. 我有兩隻手、十根手指和兩根大拇指。
-B. 鳥有兩隻翅膀，狗有一條尾巴。
-C. 你的大腦在頭裡面，骨頭在皮膚下面。
-D. 她有一頭長髮、小下巴和長脖子。
+聽力：That lady is not a teacher; she is a doctor.
+A. 那位女士不是老師，她是醫生。
+B. 我的表哥是青少年，他喜歡打籃球。
+C. 那些人是你的親戚還是朋友？
+D. 我家每個人平日都很早起床。
 答案：A
-解析：聽到的句子：I have two hands, ten fingers and two thumbs.
+解析：聽到的句子：That lady is not a teacher; she is a doctor.
 單元：聽力・辨識句意
 
 2. 請聽句子，選出最符合的中文意思。
-聽力：My back hurts, and my stomach feels bad, so I put a hand on my waist.
-A. 我的背在痛，肚子也不舒服，所以我把手放在腰上。
-B. 你的心臟把血液送到全身。
-C. 張開嘴，讓我看看你的舌頭、嘴唇和喉嚨。
-D. 她有一頭長髮、小下巴和長脖子。
+聽力：My cousin is a teenager, and he likes playing basketball.
+A. 我的表哥是青少年，他喜歡打籃球。
+B. 那個嬰兒每天睡十二個小時。
+C. 那些人是你的親戚還是朋友？
+D. 李太太有兩個小孩，一男一女。
 答案：A
-解析：聽到的句子：My back hurts, and my stomach feels bad, so I put a hand on my waist.
+解析：聽到的句子：My cousin is a teenager, and he likes playing basketball.
 單元：聽力・辨識句意
 
 3. 請聽問句，選出最適當的回應。
-聽力：What's wrong with your leg?
-A. I fell down and hurt my knee.
-B. I can run fast.
-C. My legs are long.
-D. I'm walking to school.
+聽力：Who is the man in the blue shirt?
+A. He's my uncle.
+B. It's blue.
+C. He's fine, thanks.
+D. Yes, he is.
 答案：A
-解析：問句：What's wrong with your leg?　最適當的回應：I fell down and hurt my knee.
+解析：問句：Who is the man in the blue shirt?　最適當的回應：He's my uncle.
 單元：聽力・基本問答
 
 4. 請聽問句，選出最適當的回應。
-聽力：Can you touch your toes?
-A. Yes, I can.
-B. Yes, I do.
-C. No, I don't.
-D. I'm touching it.
+聽力：Where does your best friend live?
+A. She lives near my school.
+B. She is fourteen.
+C. She likes music.
+D. Yes, she does.
 答案：A
-解析：問句：Can you touch your toes?　最適當的回應：Yes, I can.
+解析：問句：Where does your best friend live?　最適當的回應：She lives near my school.
 單元：聽力・基本問答
 
-5. 請聽對話，回答問題：Tom 現在在做什麼？
-聽力：W: Look! Tom is standing on one leg. M: He is practicing for the dance show. He can't move his arms, but he is smiling. Question: What is Tom doing now?
-A. 單腳站著練習跳舞
-B. 揮動手臂
-C. 坐著休息
-D. 在表演唱歌
+5. 請聽對話，回答問題：女生要找誰？
+聽力：W: Excuse me, are you Mr. Lin? M: No, I'm not. I'm Mr. Wang. Mr. Lin is the man by the window. W: Thank you, sir. Question: Who is the woman looking for?
+A. 林先生
+B. 王先生
+C. 窗邊的女士
+D. 她的老師
 答案：A
-解析：對話內容：W: Look! Tom is standing on one leg. M: He is practicing for the dance show. He can't move his arms, but he is smiling. Question: What is Tom doing now?
+解析：對話內容：W: Excuse me, are you Mr. Lin? M: No, I'm not. I'm Mr. Wang. Mr. Lin is the man by the window. W: Thank you, sir. Question: Who is the woman looking for?
 單元：聽力・言談理解
 
 【單字】
 
-1. 依照中文意思，選出最適當的字。你的心臟把血液送到全身。　Your heart sends blood to your whole ____.
-A. body
-B. ear
-C. tail
-D. toe
+1. 依照中文意思，選出最適當的字。嬰兒不是成人，但每個成人都曾經是嬰兒。　A ____ is not an adult, but every adult was once a baby.
+A. baby
+B. kid
+C. madam
+D. woman
 答案：A
-解析：body（n）：身體。完整句子：Your heart sends blood to your whole body.
-單元：單字・身體部位
+解析：baby（n）：嬰兒。完整句子：A baby is not an adult, but every adult was once a baby.
+單元：單字・人物與稱謂
 
-2. 依照中文意思，選出最適當的字。我每天晚上刷牙；我去年掉了一顆牙。　I brush my teeth every night; I lost a ____ last year.
-A. tooth
-B. hair
-C. mouth
-D. finger
+2. 依照中文意思，選出最適當的字。我們的鄰居有三個小孩；最小的孩子才五歲。　Our neighbor has three children; the youngest ____ is a child of five.
+A. kid
+B. stranger
+C. Ms.
+D. boy
 答案：A
-解析：tooth（n）：牙齒。完整句子：I brush my teeth every night; I lost a tooth last year.
-單元：單字・身體部位
+解析：kid（n）：小孩。完整句子：Our neighbor has three children; the youngest kid is a child of five.
+單元：單字・人物與稱謂
 
-3. 「腳」的英文是哪一個？
-A. feet
-B. bone
-C. skin
-D. ear
+3. 「人們」的英文是哪一個？
+A. people
+B. Miss
+C. partner
+D. baby
 答案：A
-解析：feet（n）：腳（foot 的複數）
-單元：單字・身體部位
+解析：people（n）：人們
+單元：單字・人物與稱謂
 
-4. nose 的意思是什麼？
-A. 鼻子
-B. 嘴唇
-C. 耳朵
-D. 腳
+4. man 的意思是什麼？
+A. 男人
+B. 嬰兒
+C. 女人
+D. 小孩們（child 的複數）
 答案：A
-解析：nose（n）：鼻子
-單元：單字・身體部位
+解析：man（n）：男人
+單元：單字・人物與稱謂
 
 【片語】
 
-1. Please ___ your hand before you speak in class.
-A. raise
-B. rise
-C. close
-D. shake
+1. Our teacher is always kind ___ us.
+A. to
+B. at
+C. in
+D. on
 答案：A
-解析：raise your hand 舉手。
+解析：be kind to + 人：對某人很好。
 單元：片語與慣用語
 
-2. Look ___! A ball is coming!
-A. out
-B. up
-C. at
-D. for
+2. I'm proud ___ my parents.
+A. of
+B. at
+C. for
+D. with
 答案：A
-解析：Look out! 小心！
+解析：be proud of：以…為榮。
 單元：片語與慣用語
 
-3. There ___ a cut on my finger, and it hurts.
-A. is
-B. are
-C. be
-D. has
+3. My brother and I look ___ each other, so people think we are twins.
+A. like
+B. at
+C. for
+D. after
 答案：A
-解析：There is + 單數名詞。
+解析：look like：長得像。
 單元：片語與慣用語
 
 【高頻文法句型】
 
-1. I was sleeping when the phone ___.
-A. rang
-B. rings
-C. was ringing
-D. ring
+1. My brother ___ English every day.
+A. studies
+B. studys
+C. study
+D. studying
 答案：A
-解析：when + 短動作過去式
-單元：文法・過去式
+解析：子音 + y → ies
+單元：文法・be 動詞與現在簡單式
 
-2. I ___ at home last night.
-A. was
-B. were
+2. ___ your parents live in Kaohsiung?
+A. Do
+B. Does
+C. Are
+D. Is
+答案：A
+解析：一般動詞 live 的問句；your parents 複數 → Do
+單元：文法・be 動詞與現在簡單式
+
+3. My uncle often ___ us on weekends.
+A. visits
+B. visit
+C. visiting
+D. is visit
+答案：A
+解析：頻率副詞 often＋現在簡單式；第三人稱單數 → visits
+單元：文法・be 動詞與現在簡單式
+
+4. Tom and I ___ good friends.
+A. are
+B. is
 C. am
-D. did
+D. be
 答案：A
-解析：I 的過去 be 動詞 → was
-單元：文法・過去式
+解析：Tom and I 是複數 → are
+單元：文法・be 動詞與現在簡單式
 
-3. They ___ in Tainan two years ago.
-A. were
-B. was
-C. are
-D. did
+5. Is this bag ___ or Tom's?
+A. yours
+B. your
+C. you
+D. yourself
 答案：A
-解析：they → were
-單元：文法・過去式
+解析：後面沒有名詞，用所有格代名詞 yours（＝your bag）
+單元：文法・名詞
 
-4. I ___ visit my grandma tomorrow.
-A. am going to
-B. went to
-C. was going
-D. visited
+6. I love my parents, and they love ___.
+A. me
+B. I
+C. my
+D. mine
 答案：A
-解析：tomorrow → 未來
-單元：文法・過去式
+解析：動詞後面用受格
+單元：文法・名詞
 
-5. I am as ___ as my brother.
-A. tall
-B. taller
-C. tallest
-D. more tall
+7. ___ man next to Ms. Lee is her husband.
+A. The
+B. A
+C. An
+D. ／
 答案：A
-解析：as + 原級 + as
-單元：文法・比較級
+解析：特定的那個人（在李老師旁邊的）→ The
+單元：文法・名詞
 
-6. Taipei 101 is ___ than this building.
-A. taller
-B. tall
-C. tallest
-D. more tall
+8. He is ___ old friend of mine.
+A. an
+B. a
+C. the
+D. ／
 答案：A
-解析：than → 比較級
-單元：文法・比較級
-
-7. This is the ___ day of the year.
-A. hottest
-B. hoter
-C. hotter
-D. most hot
-答案：A
-解析：the + 最高級；hot 重複 t
-單元：文法・比較級
-
-8. Please drive ___.
-A. carefully
-B. careful
-C. more careful
-D. care
-答案：A
-解析：修飾動詞 drive → 副詞
-單元：文法・比較級
+解析：old 是母音開頭 → an
+單元：文法・名詞
 
 【閱讀】
 
-1. Where are the students?
-文章：It's Saturday morning. The children in Class 8 are at the park for P.E. class. Some students are running around the lake. A few boys are playing soccer. Linda is not playing. She is sitting under a tree because her ankle hurts. Mr. Wang, the P.E. teacher, is looking at her foot. "Don't move your foot," he says. "I can carry your bag. Let's go see the school nurse." Linda's friend Ruby is holding her hand. There are many people in the park, but everyone is careful and kind.
-A. At the park.
-B. In the classroom.
-C. At the hospital.
-D. At home.
+1. Who is writing this letter?
+文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
+A. Yuki.
+B. Mei.
+C. A pen pal.
+D. Yuki's father.
 答案：A
-解析：The children in Class 8 are at the park for P.E. class.
+解析：信最後的署名是 Yuki。
 單元：閱讀理解
 
-2. Why is Linda sitting under a tree?
-文章：It's Saturday morning. The children in Class 8 are at the park for P.E. class. Some students are running around the lake. A few boys are playing soccer. Linda is not playing. She is sitting under a tree because her ankle hurts. Mr. Wang, the P.E. teacher, is looking at her foot. "Don't move your foot," he says. "I can carry your bag. Let's go see the school nurse." Linda's friend Ruby is holding her hand. There are many people in the park, but everyone is careful and kind.
-A. Her ankle hurts.
-B. She is tired of soccer.
-C. She is reading.
-D. She is eating lunch.
+2. How many people are there in Yuki's family?
+文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
+A. Five.
+B. Four.
+C. Six.
+D. Three.
 答案：A
-解析：because her ankle hurts
+解析：There are five people in my family.
 單元：閱讀理解
 
-3. What does Mr. Wang tell Linda?
-文章：It's Saturday morning. The children in Class 8 are at the park for P.E. class. Some students are running around the lake. A few boys are playing soccer. Linda is not playing. She is sitting under a tree because her ankle hurts. Mr. Wang, the P.E. teacher, is looking at her foot. "Don't move your foot," he says. "I can carry your bag. Let's go see the school nurse." Linda's friend Ruby is holding her hand. There are many people in the park, but everyone is careful and kind.
-A. Don't move your foot.
-B. Run around the lake.
-C. Play soccer with the boys.
-D. Go home now.
+3. What does Yuki's grandpa do every morning?
+文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
+A. He takes a walk.
+B. He works in a bank.
+C. He teaches art.
+D. He writes letters.
 答案：A
-解析："Don't move your foot," he says.
+解析：He gets up at five and takes a walk every morning.
 單元：閱讀理解
 
-4. What is Ruby doing?
-文章：It's Saturday morning. The children in Class 8 are at the park for P.E. class. Some students are running around the lake. A few boys are playing soccer. Linda is not playing. She is sitting under a tree because her ankle hurts. Mr. Wang, the P.E. teacher, is looking at her foot. "Don't move your foot," he says. "I can carry your bag. Let's go see the school nurse." Linda's friend Ruby is holding her hand. There are many people in the park, but everyone is careful and kind.
-A. Holding Linda's hand.
-B. Carrying Linda's bag.
-C. Playing soccer.
-D. Running around the lake.
+4. What is Yuki's mother's job?
+文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
+A. She is an art teacher.
+B. She works in a bank.
+C. She is a vet.
+D. She is a student.
 答案：A
-解析：Linda's friend Ruby is holding her hand.
+解析：my mother is an art teacher.
 單元：閱讀理解
 
-5. Who will they see next?
-文章：It's Saturday morning. The children in Class 8 are at the park for P.E. class. Some students are running around the lake. A few boys are playing soccer. Linda is not playing. She is sitting under a tree because her ankle hurts. Mr. Wang, the P.E. teacher, is looking at her foot. "Don't move your foot," he says. "I can carry your bag. Let's go see the school nurse." Linda's friend Ruby is holding her hand. There are many people in the park, but everyone is careful and kind.
-A. The school nurse.
-B. Linda's mom.
-C. A doctor at a hospital.
-D. The soccer team.
+5. What does Mei want to be?
+文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
+A. A vet.
+B. An art teacher.
+C. A doctor.
+D. A banker.
 答案：A
-解析：Let's go see the school nurse.
+解析：She loves animals and wants to be a vet.
 單元：閱讀理解

@@ -1,249 +1,249 @@
-標題：英文練習 4｜健康・助動詞＋連接詞
-說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。單字主題「健康」；文法「助動詞、感官動詞與使役動詞」＋「連接詞、if 條件句與不定詞／動名詞入門」。
+標題：英文練習 4｜人物與稱謂・be 動詞與現在簡單式＋名詞
+說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。範圍：單字主題「人物與稱謂」＋文法「be 動詞與現在簡單式」「名詞、冠詞與代名詞」（第 4 份，五份題目都不一樣）。
 回饋：最後
-講義：文法 7｜助動詞、感官動詞與使役動詞
+講義：文法 1｜be 動詞與現在簡單式
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：Exercise is good for your health; it keeps you healthy and controls your weight.
-A. 運動對健康有益；它讓你保持健康並控制體重。
-B. 我的腿在痛；只是有點痠痛。
-C. 我吃太多糖，所以牙痛去看牙醫。
-D. 吃太多冰淇淋讓我胃痛；痛得要命。
+聽力：Are those people your relatives or your friends?
+A. 那些人是你的親戚還是朋友？
+B. 那個嬰兒每天睡十二個小時。
+C. 李太太有兩個小孩，一男一女。
+D. 我們的英文老師只用英文跟我們說話。
 答案：A
-解析：聽到的句子：Exercise is good for your health; it keeps you healthy and controls your weight.
+解析：聽到的句子：Are those people your relatives or your friends?
 單元：聽力・辨識句意
 
 2. 請聽句子，選出最符合的中文意思。
-聽力：I ate too much candy, so I got a toothache and went to the dentist.
-A. 我吃太多糖，所以牙痛去看牙醫。
-B. 爺爺去年生病了，但現在沒事了。
-C. 醫院裡的護士照顧每一位病人。
-D. 魚還活著，但鳥死了；鳥和魚也會死。
+聽力：The baby sleeps for twelve hours every day.
+A. 那個嬰兒每天睡十二個小時。
+B. 李太太有兩個小孩，一男一女。
+C. 我們的英文老師只用英文跟我們說話。
+D. 我家每個人平日都很早起床。
 答案：A
-解析：聽到的句子：I ate too much candy, so I got a toothache and went to the dentist.
+解析：聽到的句子：The baby sleeps for twelve hours every day.
 單元：聽力・辨識句意
 
 3. 請聽問句，選出最適當的回應。
-聽力：Do you feel better today?
-A. Yes, I do. Thank you.
-B. Yes, I am.
-C. No, it doesn't.
-D. I feel at home.
+聽力：Do your parents work in Taipei?
+A. Yes, they do.
+B. Yes, they are.
+C. No, we don't.
+D. Yes, I do.
 答案：A
-解析：問句：Do you feel better today?　最適當的回應：Yes, I do. Thank you.
+解析：問句：Do your parents work in Taipei?　最適當的回應：Yes, they do.
 單元：聽力・基本問答
 
 4. 請聽問句，選出最適當的回應。
-聽力：How often do you exercise?
-A. Three times a week.
-B. For two hours.
-C. At the gym.
-D. Yes, I often do.
+聽力：What does your sister do?
+A. She's a nurse.
+B. She's twenty.
+C. She's fine.
+D. Yes, she does.
 答案：A
-解析：問句：How often do you exercise?　最適當的回應：Three times a week.
+解析：問句：What does your sister do?　最適當的回應：She's a nurse.
 單元：聽力・基本問答
 
-5. 請聽對話，回答問題：女生怎麼了？
-聽力：M: You look pale. Do you have a fever? W: No, I don't. But I have a terrible headache. I didn't sleep well last night. M: You should go home and take a rest. Question: What is wrong with the woman?
-A. 頭很痛
-B. 發燒
-C. 肚子痛
-D. 腳受傷
+5. 請聽對話，回答問題：Kate 的哥哥幾歲？
+聽力：M: Do you have any brothers or sisters, Kate? W: Yes, I have one brother. He's a teenager. He's fifteen years old. M: Does he go to our school? W: No, he goes to Ming-Hua Junior High. Question: How old is Kate's brother?
+A. 十五歲
+B. 十四歲
+C. 十三歲
+D. 十六歲
 答案：A
-解析：對話內容：M: You look pale. Do you have a fever? W: No, I don't. But I have a terrible headache. I didn't sleep well last night. M: You should go home and take a rest. Question: What is wrong with the woman?
+解析：對話內容：M: Do you have any brothers or sisters, Kate? W: Yes, I have one brother. He's a teenager. He's fifteen years old. M: Does he go to our school? W: No, he goes to Ming-Hua Junior High. Question: How old is Kate's brother?
 單元：聽力・言談理解
 
 【單字】
 
-1. 依照中文意思，選出最適當的字。吃這個藥、多休息，你很快就會康復。　Take this medicine and get some rest, and you will ____ soon.
-A. recover
-B. die
-C. sneeze
-D. hurt
+1. 依照中文意思，選出最適當的字。「先生，不好意思。」「是的，女士？」「林醫生在嗎？」　"Excuse me, sir." "Yes, madam?" "Is ____ Lin here?"
+A. Dr.
+B. friend
+C. boy
+D. adult
 答案：A
-解析：recover（v）：恢復。完整句子：Take this medicine and get some rest, and you will recover soon.
-單元：單字・健康
+解析：Dr.（n）：醫生；博士。完整句子："Excuse me, sir." "Yes, madam?" "Is Dr. Lin here?"
+單元：單字・人物與稱謂
 
-2. 依照中文意思，選出最適當的字。吃太多冰淇淋讓我胃痛；痛得要命。　Too much ice cream gave me a stomachache; the ____ was terrible.
-A. pain
-B. patient
-C. dentist
-D. weight
+2. 依照中文意思，選出最適當的字。兩男兩女走進來：一位男士、一位女士、一位紳士和一位淑女。　Two men and two women came in: a man, a woman, a gentleman and a ____.
+A. lady
+B. kid
+C. partner
+D. neighbor
 答案：A
-解析：pain（n）：疼痛。完整句子：Too much ice cream gave me a stomachache; the pain was terrible.
-單元：單字・健康
+解析：lady（n）：女士。完整句子：Two men and two women came in: a man, a woman, a gentleman and a lady.
+單元：單字・人物與稱謂
 
-3. 「疼痛」的英文是哪一個？
-A. ache
-B. nurse
-C. rest
-D. toothache
+3. 「每個人」的英文是哪一個？
+A. everybody
+B. teenager
+C. kid
+D. sir
 答案：A
-解析：ache（n）：疼痛
-單元：單字・健康
+解析：everybody（pron）：每個人
+單元：單字・人物與稱謂
 
-4. doctor 的意思是什麼？
-A. 醫生
-B. 疼痛
-C. 牙痛
-D. 死亡
+4. gentleman 的意思是什麼？
+A. 紳士
+B. 男孩
+C. 人
+D. 先生（尊稱）
 答案：A
-解析：doctor（n）：醫生
-單元：單字・健康
+解析：gentleman（n）：紳士
+單元：單字・人物與稱謂
 
 【片語】
 
-1. I have a cold. I need to ___ some medicine.
-A. take
-B. eat up
-C. drink up
+1. The baby is very cute. Everyone likes to play ___ her.
+A. with
+B. to
+C. at
+D. on
+答案：A
+解析：play with + 人：和某人玩。
+單元：片語與慣用語
+
+2. Ms. Wu is ___ charge of our class this year.
+A. in
+B. on
+C. at
+D. for
+答案：A
+解析：in charge of：負責、掌管。
+單元：片語與慣用語
+
+3. We ___ a lot in common. We both like music and sports.
+A. have
+B. are
+C. do
 D. make
 答案：A
-解析：take medicine 吃藥。
-單元：片語與慣用語
-
-2. You should ___ up smoking. It's bad for your health.
-A. give
-B. get
-C. look
-D. put
-答案：A
-解析：give up 放棄、戒除。
-單元：片語與慣用語
-
-3. Exercise is good ___ our body.
-A. for
-B. at
-C. to
-D. with
-答案：A
-解析：be good for 對……有益。
+解析：have a lot in common：有很多共同點。
 單元：片語與慣用語
 
 【高頻文法句型】
 
-1. You look tired. You ___ go to bed.
-A. should
-B. shouldn't
-C. mustn't
-D. can't
+1. They ___ to school by bus.
+A. go
+B. goes
+C. going
+D. is go
 答案：A
-解析：建議 → should
-單元：文法・助動詞
+解析：they 是複數，用原形
+單元：文法・be 動詞與現在簡單式
 
-2. She ___ take care of her brother yesterday.
-A. had to
-B. has to
-C. must
-D. have to
+2. Amy ___ her homework after dinner.
+A. does
+B. do
+C. dos
+D. doing
 答案：A
-解析：過去 → had to
-單元：文法・助動詞
+解析：do 第三人稱單數 → does
+單元：文法・be 動詞與現在簡單式
 
-3. It's Sunday. You ___ get up early.
-A. don't have to
-B. mustn't
-C. must
-D. have to
-答案：A
-解析：星期天 → 不需要早起
-單元：文法・助動詞
-
-4. This flower smells ___.
-A. nice
-B. nicely
-C. to be nice
-D. niceness
-答案：A
-解析：smell + 形容詞
-單元：文法・助動詞
-
-5. I ___ you when I arrive.
-A. will call
-B. call
-C. called
-D. am call
-答案：A
-解析：主要句用未來式
-單元：文法・連接詞
-
-6. If it ___ sunny tomorrow, we will go to the beach.
-A. is
-B. will be
-C. was
+3. Your grandparents ___ very kind.
+A. are
+B. is
+C. am
 D. be
 答案：A
-解析：if 子句用現在式
-單元：文法・連接詞
+解析：grandparents 是複數 → are
+單元：文法・be 動詞與現在簡單式
 
-7. ___ it was raining, we went hiking.
-A. Though
-B. Because
-C. So
-D. If
+4. My sister ___ a nurse.
+A. is
+B. are
+C. am
+D. be
 答案：A
-解析：語意轉折 → 雖然
-單元：文法・連接詞
+解析：my sister 是第三人稱單數 → is
+單元：文法・be 動詞與現在簡單式
 
-8. ___ is good for your health.
-A. Swimming
-B. Swim
-C. Swims
-D. Swam
+5. Both of my ___ are teachers.
+A. brothers
+B. brother
+C. brother's
+D. brotheres
 答案：A
-解析：動名詞當主詞
-單元：文法・連接詞
+解析：both of + 複數名詞 → brothers
+單元：文法・名詞
+
+6. Can I have a glass of ___?
+A. water
+B. waters
+C. a water
+D. the waters
+答案：A
+解析：water 不可數
+單元：文法・名詞
+
+7. We enjoyed ___ at the party.
+A. ourselves
+B. us
+C. our
+D. ours
+答案：A
+解析：enjoy oneself：玩得愉快；主詞 we → ourselves
+單元：文法・名詞
+
+8. Three ___ are talking under the tree.
+A. women
+B. woman
+C. womans
+D. womens
+答案：A
+解析：woman 的複數是不規則變化 women
+單元：文法・名詞
 
 【閱讀】
 
-1. Who is this passage for?
-文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
-A. Students.
-B. Doctors.
-C. Parents.
-D. Teachers.
+1. Who is Grace?
+文章：Class 802 has a new class leader this year. Her name is Grace. Grace is not the tallest girl in the class, but everyone listens to her. She always comes to school early and helps the teacher.／／When a classmate is sick, she brings him or her the homework. Grace is also a member of the school choir. She practices singing every Tuesday and Thursday after school.／／Our teacher, Mr. Ho, says Grace is honest and kind. We all agree.
+A. The class leader of Class 802.
+B. The teacher of Class 802.
+C. A new student.
+D. Mr. Ho's daughter.
 答案：A
-解析：標題 Health Tips for Students。
+解析：Class 802 has a new class leader this year. Her name is Grace.
 單元：閱讀理解
 
-2. How long should students sleep every night?
-文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
-A. At least eight hours.
-B. Thirty minutes.
-C. Less than six hours.
-D. One month.
+2. What does Grace do when a classmate is sick?
+文章：Class 802 has a new class leader this year. Her name is Grace. Grace is not the tallest girl in the class, but everyone listens to her. She always comes to school early and helps the teacher.／／When a classmate is sick, she brings him or her the homework. Grace is also a member of the school choir. She practices singing every Tuesday and Thursday after school.／／Our teacher, Mr. Ho, says Grace is honest and kind. We all agree.
+A. She brings the homework to him or her.
+B. She calls the teacher.
+C. She sings for him or her.
+D. She goes home early.
 答案：A
-解析：Sleep at least eight hours every night.
+解析：When a classmate is sick, she brings him or her the homework.
 單元：閱讀理解
 
-3. Which is NOT a tip in the passage?
-文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
-A. Go to a gym every day.
-B. Eat breakfast.
-C. Drink water.
-D. Wash your hands.
+3. When does Grace practice singing?
+文章：Class 802 has a new class leader this year. Her name is Grace. Grace is not the tallest girl in the class, but everyone listens to her. She always comes to school early and helps the teacher.／／When a classmate is sick, she brings him or her the homework. Grace is also a member of the school choir. She practices singing every Tuesday and Thursday after school.／／Our teacher, Mr. Ho, says Grace is honest and kind. We all agree.
+A. On Tuesdays and Thursdays.
+B. Every day.
+C. On weekends.
+D. Every morning.
 答案：A
-解析：原文說 You don't have to go to a gym。
+解析：She practices singing every Tuesday and Thursday after school.
 單元：閱讀理解
 
-4. Why shouldn't students drink much soda?
-文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
-A. It has too much sugar.
-B. It is too cold.
-C. It costs too much.
-D. It makes people sleepy.
+4. Who is Mr. Ho?
+文章：Class 802 has a new class leader this year. Her name is Grace. Grace is not the tallest girl in the class, but everyone listens to her. She always comes to school early and helps the teacher.／／When a classmate is sick, she brings him or her the homework. Grace is also a member of the school choir. She practices singing every Tuesday and Thursday after school.／／Our teacher, Mr. Ho, says Grace is honest and kind. We all agree.
+A. The class teacher.
+B. Grace's father.
+C. The choir teacher.
+D. A class leader.
 答案：A
-解析：Soda has too much sugar.
+解析：Our teacher, Mr. Ho, …
 單元：閱讀理解
 
-5. What does "stop colds" mean here?
-文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
-A. 不容易感冒
-B. 停止運動
-C. 不要喝冷飲
-D. 停止洗手
+5. Which word best describes Grace?
+文章：Class 802 has a new class leader this year. Her name is Grace. Grace is not the tallest girl in the class, but everyone listens to her. She always comes to school early and helps the teacher.／／When a classmate is sick, she brings him or her the homework. Grace is also a member of the school choir. She practices singing every Tuesday and Thursday after school.／／Our teacher, Mr. Ho, says Grace is honest and kind. We all agree.
+A. Helpful.
+B. Lazy.
+C. Shy.
+D. Rude.
 答案：A
-解析：洗手可以預防感冒。
+解析：她早到幫老師、幫生病的同學帶作業 → 樂於助人（helpful）。
 單元：閱讀理解
