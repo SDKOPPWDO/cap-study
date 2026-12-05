@@ -113,27 +113,28 @@ function parseTxt(text, file) {
   if (!set.questions.length) errs.push('沒有可以用的題目（題目要用「1.」「2.」開頭，每題都要有「答案：」），整份先不會出現');
   if (!set.title) set.title = path.basename(file).replace(/\.[^.]+$/, '').split('_').slice(2).join('_');
   set.questions.forEach(q => { if (!q.topic) q.topic = set.title; if (!set.topics[q.topic]) set.topics[q.topic] = {}; });
-  errs.forEach(e => warnings.push(`練習/${file}：${e}`));
+  errs.forEach(e => warnings.push(`${file}：${e}`));
   return set;
 }
-const sets = [];
+const sets = [], exams = [];
 const SECLVG = t => /基礎|基本|簡單/.test(t) ? 1 : /進階|中等|普通/.test(t) ? 2 : /困難|挑戰|難/.test(t) ? 3 : 0;
-for (const f of listFiles('練習')) {
+function scanSets(DIR, sets) {
+for (const f of listFiles(DIR)) {
   const ext = path.extname(f).toLowerCase();
-  if (!['.txt', '.json'].includes(ext)) { warnings.push(`練習/${f}：不支援的檔案類型（可以用 .txt 或 .json）`); continue; }
+  if (!['.txt', '.json'].includes(ext)) { warnings.push(`${DIR}/${f}：不支援的檔案類型（可以用 .txt 或 .json）`); continue; }
   const n = parseName(f);
-  if (n.error) { warnings.push(`練習/${f}：${n.error}`); continue; }
-  const text = fs.readFileSync(path.join(ROOT, '練習', f), 'utf8');
+  if (n.error) { warnings.push(`${DIR}/${f}：${n.error}`); continue; }
+  const text = fs.readFileSync(path.join(ROOT, DIR, f), 'utf8');
   let s;
-  if (ext === '.json') { try { s = JSON.parse(text); } catch (e) { warnings.push(`練習/${f}：JSON 格式錯誤`); continue; } }
-  else s = parseTxt(text, f);
+  if (ext === '.json') { try { s = JSON.parse(text); } catch (e) { warnings.push(`${DIR}/${f}：JSON 格式錯誤`); continue; } }
+  else s = parseTxt(text, DIR + "/" + f);
   if (!s.questions || !s.questions.length) continue;
-  Object.assign(s, { id: idOf('p', f), subject: n.subjectName, grade: n.grade, title: s.title || n.title, published: true, fromFile: true, file: '練習/' + f, order: n.order });
+  Object.assign(s, { id: idOf(DIR === '考試' ? 'e' : 'p', f), subject: n.subjectName, grade: n.grade, title: s.title || n.title, published: true, fromFile: true, file: DIR + '/' + f, order: n.order });
   // 對應講義：檔頭「講義：」優先，否則用標題開頭比對同科同學期的講義
   const same = handouts.filter(h => h.subject === n.subject);
   let h = null;
   if (s.handoutName) { h = same.find(x => x.title === s.handoutName) || same.find(x => x.title.includes(s.handoutName) || s.handoutName.includes(x.title));
-    if (!h) warnings.push(`練習/${f}：找不到講義「${s.handoutName}」，這份練習會放在${n.subjectName}${n.grade}底下`); }
+    if (!h) warnings.push(`${DIR}/${f}：找不到講義「${s.handoutName}」，這份練習會放在${n.subjectName}${n.grade}底下`); }
   if (!h) h = same.filter(x => x.grades.includes(n.grade) && s.title.startsWith(x.title)).sort((a, b) => b.title.length - a.title.length)[0] || null;
   if (h) s.handout = h.id;
   delete s.handoutName;
@@ -146,6 +147,9 @@ for (const f of listFiles('練習')) {
   s.description = s.description || `共 ${s.count} 題`;
   sets.push(s);
 }
-const out = { generated: new Date().toISOString(), handouts, sets, warnings };
+}
+scanSets('練習', sets);
+scanSets('考試', exams);
+const out = { generated: new Date().toISOString(), handouts, sets, exams, warnings };
 fs.writeFileSync(path.join(ROOT, 'content.json'), JSON.stringify(out));
-console.log(`講義 ${handouts.length} 份、練習 ${sets.length} 份` + (warnings.length ? `\n⚠ 需要注意：\n- ${warnings.join('\n- ')}` : ''));
+console.log(`講義 ${handouts.length} 份、練習 ${sets.length} 份、考試題目 ${exams.length} 份` + (warnings.length ? `\n⚠ 需要注意：\n- ${warnings.join('\n- ')}` : ''));
