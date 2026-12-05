@@ -810,6 +810,31 @@ body.adminmode main{max-width:1240px}
 .bd-ed{min-height:180px;padding:14px 16px;border:1.5px solid var(--line);border-radius:0 0 14px 14px;background:var(--paper);outline:none}.bd-ed:focus{border-color:var(--ink)}
 .bd-ed:empty:before{content:attr(data-ph);color:var(--soft)}
 .bd-item{padding:14px 0;border-top:1px dashed var(--line)}.bd-item:first-child{border-top:0;padding-top:0}
+/* ===== 我的紀錄 ===== */
+.rc-h{margin:18px 0 8px;font-size:18px}
+.rc-list{padding:6px 14px}
+.rc-row{display:grid;grid-template-columns:minmax(0,1fr) 140px 64px 40px;gap:12px;align-items:center;padding:12px 4px;border-top:1px dashed var(--line);text-decoration:none;color:inherit}
+.rc-row:first-child{border-top:0}.rc-row:hover{background:var(--tint)}
+.rc-t{display:flex;flex-direction:column;min-width:0}.rc-t b{overflow-wrap:anywhere}
+.rc-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.rc-bar i{display:block;height:100%}
+.rc-p{text-align:right;font:900 17px "Inter Tight",sans-serif}.rc-go{color:var(--soft);font-weight:700;font-size:14px}
+.rc-tries{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.rc-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rc-qs{display:flex;flex-direction:column;gap:12px}.rc-qs.f-no .rc-q.ok,.rc-qs.f-ok .rc-q.no{display:none}
+.rc-q{background:var(--paper);border:1.5px solid var(--line);border-left:6px solid #3f9d57;border-radius:14px;padding:14px 16px}.rc-q.no{border-left-color:#d64545}
+.rc-q header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rc-no{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tint);font-weight:900}
+.rc-st{font-weight:800}.rc-q.ok .rc-st{color:#18864a}.rc-q.no .rc-st{color:#d7261e}
+.rc-time{font:700 14px "Inter Tight","Noto Sans TC",sans-serif;padding:3px 10px;border-radius:999px;background:var(--tint)}.rc-time.slow{background:#f1e6ff;color:#5b27b5}
+.rc-qq{font-size:18px;line-height:1.7;margin:4px 0 8px}
+.rc-opts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:4px}.rc-opts li{padding:6px 10px;border-radius:10px;border:1.5px solid var(--line)}
+.rc-opts li.mine{border-color:var(--ink);font-weight:700}.rc-q.no .rc-opts li.mine{border-color:#d64545;background:color-mix(in srgb,#d64545 8%,var(--paper))}.rc-q.ok .rc-opts li.mine{border-color:#3f9d57;background:color-mix(in srgb,#3f9d57 8%,var(--paper))}
+.rc-opts em{font-style:normal;font-size:13px;color:var(--soft);margin-left:6px}
+.rc-mine{margin:0 0 10px}
+.rc-ans{position:relative;border-radius:12px;background:var(--tint);padding:12px 14px;cursor:pointer;min-height:54px}
+.rc-in{filter:blur(7px);user-select:none;transition:filter .25s}.rc-ans.open .rc-in{filter:none;user-select:auto}.rc-ans.open{cursor:default}
+.rc-cover{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--tint) 55%,transparent);border-radius:12px}.rc-ans.open .rc-cover{display:none}
+@media (max-width:720px){.rc-row{grid-template-columns:minmax(0,1fr) 56px;gap:6px 10px}.rc-bar{grid-column:1/-1;grid-row:2}.rc-go{display:none}}
 
 </style>
 <script src="config.js"></script>
@@ -1035,7 +1060,7 @@ async function route(){const h=location.hash.replace(/^#\/?/,'');const[p,a,b,c]=
  if(p==='practice'){setNav('practice');return showPractice(a,b,c)}
  if(p==='set'){setNav('practice');return startSet(a)}
  if(p==='wrong'){setNav('mistakes');return startWrong(a,b,c)}
- if(p==='record'){setNav('record');return showRecord()}
+ if(p==='record'){setNav('record');return showRecord(a,b)}
  if(p==='exam'){setNav('exam');return a&&!SUBJECTS[a]?openExam(a):showExams(a)}
  if(p==='mistakes'){setNav('mistakes');return showMistakes(a)}
  setNav('home');showHome()}
@@ -1184,7 +1209,7 @@ function saveInput(){const inp=$('qin');if(inp&&RUN&&!RUN.locked[RUN.idx])RUN.an
 async function submit(){saveInput();if(RUN&&RUN.exam)return submitExam(false);const R=RUN;const left=R.ans.filter(x=>x===null||x==='').length;
  if(left){const r=await modal(`<h3>還有 ${left} 題沒寫</h3><p class="cap">沒寫的題目會算錯。確定要交卷嗎？</p>`,[{t:'回去寫'},{t:'確定交卷',main:1}]);if(r.i===0)return}
  clearTimeout(persistT);qtStamp(R);const QT=qtSec(R);const dur=Math.round((Date.now()-R.start)/1000);const subj=subjKey(R.set.subject);
- const items=R.list.map((q,j)=>({i:q._i,topic:q.topic,level:q.level||0,ok:isRight(q,R.ans[j]),a:R.ans[j]??null,key:q._key||`${R.set.id}#${q._i}`,t:QT[j]||0}));
+ const items=R.list.map((q,j)=>({i:q._i,topic:q.topic,level:q.level||0,ok:isRight(q,R.ans[j]),a:R.ans[j]??null,key:q._key||`${R.set.id}#${q._i}`,t:QT[j]||0,o:q._ord||null}));
  const att={setId:R.set.id,title:R.set.title,subject:subj,date:Date.now(),score:items.filter(x=>x.ok).length,total:items.length,dur,items,retry:!!R.retry,wrongbook:R.wrongbook,fixed:0};
  R.active=false;
  if(!R.preview&&ME){const ch=[];let fx=0;
@@ -1255,11 +1280,7 @@ function bindReview(R,set){main.querySelectorAll('[data-lsp]').forEach(b=>b.oncl
  })}
 
 /* ================= record ================= */
-async function showRecord(){main.innerHTML='<p class="cap">讀取紀錄中…</p>';let A=[];try{A=await STORE.myAttempts(80)}catch(e){}
- const subs=Object.keys(SUBJECTS).filter(k=>mastery(k).n);
- main.innerHTML=`<h1>我的學習紀錄</h1><p class="lede">每一次練習和考試的成績、每一題花的時間、各科熟練度。老師也看得到這些紀錄。</p>
- ${subs.length?subs.map(k=>{const M=mastery(k);return`<div style="--sc:${SUBJECTS[k].color}"><h2><span class="chip c" style="font-size:16px">${SUBJECTS[k].name}</span>　答對率 <span class="${band(M.p)[0]}">${M.p}%</span>　<span class="cap">（${M.sets} 份題組、${M.n} 題）</span></h2><div class="card">${bars(M.topics)}</div></div>`}).join(''):'<div class="card"><p style="margin:0">還沒有練習紀錄。</p></div>'}
- ${A.length?`<h2>作答歷程</h2><p class="cap">點一筆可以看每一題花了多少時間。</p><div class="card">${A.map(a=>{const pp=Math.round(a.score/a.total*100);return`<details class="att hist"><summary><span class="tbar" style="flex:1;border:0;padding:0"><span class="nm">${esc(a.title)}${a.kind==='exam'?' <span class="chip examchip">📝 考試</span>':''}${a.retry?' <span class="chip">錯題再練</span>':''}<br><span class="cap">${SUBJECTS[a.subject]?SUBJECTS[a.subject].name:''}・${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・用時 ${mmss(a.dur||0)}</span></span><span class="tr"><i class="bg-${band(pp)[0]}" style="width:${Math.max(pp,3)}%"></i></span><span class="pc ${band(pp)[0]}">${pp} 分</span></span></summary>${timeHTML(a.items||[],true)||'<p class="cap">這一次沒有每題時間的紀錄（舊紀錄）。</p>'}</details>`}).join('')}</div>`:''}`}
+/* showRecord 移到 app9.js */
 
 /* ================= 每題時間分析（練習、考試、紀錄、後台共用） ================= */
 const secT=s=>{s=Math.round(s||0);return s<60?`${s} 秒`:`${Math.floor(s/60)} 分 ${s%60} 秒`};
@@ -1323,7 +1344,7 @@ async function openExam(id){main.innerHTML='<p class="cap">讀取考卷中…</p
   if(left<=300&&!warned[5]){warned[5]=1;if(left>60)toast('⏰ 剩 5 分鐘')}if(left<=60&&!warned[1]){warned[1]=1;toast('⏰ 剩 1 分鐘！')}if(left<=0){clearInterval(R.tick);submitExam(true)}},1000);
  drawQ()}
 function gradeExam(x,set,rec,list,ans,qt,auto){const QT=(qt||[]).map(ms=>Math.round((ms||0)/1000));
- const items=list.map((q,j)=>({i:q._i,topic:q.topic,level:q.level||0,ok:isRight(q,ans[j]),a:ans[j]??null,key:`${x.src}#${q._i}`,t:QT[j]||0}));
+ const items=list.map((q,j)=>({i:q._i,topic:q.topic,level:q.level||0,ok:isRight(q,ans[j]),a:ans[j]??null,key:`${x.src}#${q._i}`,t:QT[j]||0,o:q._ord||null}));
  const score=items.filter(i=>i.ok).length,total=items.length,dur=Math.min(Math.round((Date.now()-rec.start)/1000),x.minutes*60);
  const topics={},qm={},qtm={},am={};items.forEach(it=>{const g=topics[it.topic]=topics[it.topic]||[0,0];g[1]++;if(it.ok)g[0]++;qm[it.i]=it.ok?1:0;qtm[it.i]=it.t;if(it.a!==null&&it.a!=='')am[it.i]=it.a});
  const res={...rec,ans,qt:qt||[],done:true,auto:!!auto,score,total,p:Math.round(score/total*100),dur,date:Date.now(),topics,q:qm,qts:qtm,a:am,subject:x.subject,title:x.title};
@@ -1424,14 +1445,14 @@ function streakDays(){let n=0;const d=new Date();const has=k=>Object.values((ME.
 async function showMistakes(s){CTX=null;const W=Object.values(ME.wrong||{});const subs=Object.keys(SUBJECTS).filter(k=>W.some(w=>w.subject===k));
  if(!SUBJECTS[s]||!W.some(w=>w.subject===s))s=subs[0]||null;
  const tabs=`<div class="mtabs">${subs.map(k=>`<a class="mtab${k===s?' on':''}" style="--sc:${SUBJECTS[k].color}" href="#/mistakes/${k}">${SUBJECTS[k].name}<b class="n">${W.filter(w=>w.subject===k).length}</b></a>`).join('')}</div>`;
- const head=`<h1>錯題</h1><p class="lede">練習和考試答錯的題目都會收在這裡，依科目、單元分好類。重做答對一次，就會從這裡移除。${ME.fixed?`　<b class="g">已經訂正 ${ME.fixed} 題 👏</b>`:''}</p>`;
+ const head=`<h1>錯題</h1><p class="lede">這裡只放<b>還沒訂正</b>的題目（練習和考試答錯的），依科目、單元分好類。重做答對一次，就會從這裡移除。想看寫過的整份試卷，到 <a href="#/record">📊 紀錄</a>。${ME.fixed?`　<b class="g">已經訂正 ${ME.fixed} 題 👏</b>`:''}</p>`;
  if(!s){main.innerHTML=head+`<div class="card"><p style="margin:0">🎉 目前沒有待訂正的錯題！做練習或考試時答錯的題目會自動收進來。</p></div>`;return}
  const S=SUBJECTS[s];const mine=W.filter(w=>w.subject===s);
  const block=(src,label,icon)=>{const L=mine.filter(w=>(w.src||'practice')===src);if(!L.length)return`<div class="card mcol empty"><h3>${icon} ${label}錯題</h3><p class="cap" style="margin:0">沒有${label}錯題。</p></div>`;
   const G={};L.forEach(w=>{(G[w.topic]=G[w.topic]||[]).push(w)});const groups=Object.entries(G).sort((a,b)=>b[1].length-a[1].length);
   return`<div class="card mcol"><div class="mh"><h3>${icon} ${label}錯題 <span class="n">${L.length}</span></h3><a class="btn main sbtn" style="--sc:${S.color}" href="#/wrong/${s}/${src}">全部重做（${Math.min(L.length,20)}）</a></div>
   ${groups.map(([t,ws])=>`<details class="mg"${groups.length<=3?' open':''}><summary><b>${esc(t)}</b><span class="mc n">${ws.length} 題</span><a class="btn small" href="#/wrong/${s}/${src}/${encodeURIComponent(t)}" onclick="event.stopPropagation()">重做</a></summary><ul class="mlist">${ws.sort((a,b)=>b.n-a.n||b.t-a.t).map(w=>`<li><span>${esc(w.q)}</span><span class="cap">${esc(w.title)}</span><span class="cnt${w.n>=2?' hot':''}">錯 ${w.n} 次</span></li>`).join('')}</ul></details>`).join('')}</div>`};
- main.innerHTML=head+focusHTML()+tabs+`<div class="mwrap" style="--sc:${S.color}"><div class="mtop"><h2 style="color:${S.color};margin:0">${S.name}</h2><span class="cap">共 ${mine.length} 題・${new Set(mine.map(w=>w.topic)).size} 個單元</span></div><div class="mcols">${block('practice','練習','✏️')}${block('exam','考試','📝')}</div></div>`}
+ main.innerHTML=head+tabs+`<div class="mwrap" style="--sc:${S.color}"><div class="mtop"><h2 style="color:${S.color};margin:0">${S.name}</h2><span class="cap">共 ${mine.length} 題・${new Set(mine.map(w=>w.topic)).size} 個單元</span></div><div class="mcols">${block('practice','練習','✏️')}${block('exam','考試','📝')}</div></div>`}
 
 /* ================= 英文朗讀（聽力題） ================= */
 let EN_VOICE=null;function pickEN(){const vs=window.speechSynthesis?speechSynthesis.getVoices():[];EN_VOICE=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google US|Aria|Jenny|Ava|Allison|Zira/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
@@ -1973,6 +1994,67 @@ async function admBoard(editId){main.innerHTML=adminNav('board')+'<p class="cap"
   const tgt=to==='all'?'all':[...to];$('bdSend').disabled=true;$('bdMsg').textContent='儲存中…';
   try{const cur=await STORE.getBoard();if(ed){const i=cur.findIndex(m=>m.id===ed.id);if(i<0)cur.unshift({id:ed.id,to:tgt,html,t:ed.t||Date.now()});else cur[i]={...cur[i],to:tgt,html,e:Date.now()}}else cur.unshift({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:tgt,html,t:Date.now()});
    await STORE.saveBoard(cur);toast(ed?'已儲存修改':'已發佈');if(ed)location.hash='#/admin/board';else admBoard()}catch(e){$('bdMsg').innerHTML=`<span class="err">儲存失敗：${esc(e.message||'')}</span>`;$('bdSend').disabled=false}}}
+
+/* ================= 爬繩挑戰全班排行榜（講義 iframe 透過 parent.FIRE_LB 呼叫） ================= */
+const lbKey=k=>String(k||'x').replace(/[^A-Za-z0-9_-]/g,'_').slice(0,80);
+let LB_CACHE=null,LB_T=0;
+async function lbStudents(force){if(!LB_CACHE||force||Date.now()-LB_T>30000){LB_CACHE=await STORE.listStudents();LB_T=Date.now()}return LB_CACHE}
+window.FIRE_LB={
+ me(){return ME?ME.name:null},
+ async top(key){const k=lbKey(key);const S=await lbStudents();const me=STORE.sid;
+  return S.map(s=>{const r=(s.fire||{})[k];return r&&r.t>0?{name:s.name,t:+r.t,d:r.d||0,me:s.sid===me}:null}).filter(Boolean).sort((a,b)=>b.t-a.t||a.d-b.d).slice(0,3)},
+ async submit(key,t){if(!ME||!STORE.sid||!(t>0))return;const k=lbKey(key);t=Math.round(t*10)/10;const cur=(ME.fire||{})[k];
+  if(cur&&cur.t>=t)return;await patchMe([[['fire',k],{t,d:Date.now()}]]);if(LB_CACHE){const me=LB_CACHE.find(s=>s.sid===STORE.sid);if(me){me.fire=me.fire||{};me.fire[k]={t,d:Date.now()}}else LB_T=0}}
+};
+
+/* ================= 我的紀錄：依科目 → 試卷 → 每題對錯與時間（答案先蓋著） ================= */
+let REC_A=null,REC_T=0;
+async function recAttempts(force){if(!REC_A||force||Date.now()-REC_T>20000){try{REC_A=await STORE.myAttempts(300)}catch(e){REC_A=REC_A||[]}REC_T=Date.now()}return REC_A}
+function recPapers(A){const P={};A.forEach(a=>{if(a.retry||a.wrongbook||!a.total)return;const ex=a.kind==='exam';const key=ex?'x:'+(a.examId||a.setId):'p:'+a.setId;if(!a.setId&&!a.examId)return;
+ const g=P[key]=P[key]||{key,ex,id:ex?(a.examId||a.setId):a.setId,setId:a.setId,title:a.title,subject:subjKey(a.subject),list:[]};g.list.push(a);g.title=a.title||g.title});
+ return Object.values(P).map(g=>{g.list.sort((x,y)=>x.date-y.date);g.last=g.list[g.list.length-1];g.first=g.list[0];return g}).sort((x,y)=>y.last.date-x.last.date)}
+const recPct=a=>Math.round(a.score/a.total*100);
+/* 選項顯示順序：用學生當時看到的順序（舊紀錄沒有存，就用固定的亂數排，避免答案總是 A） */
+function recOrd(n,it,seed){if(Array.isArray(it.o)&&it.o.length===n)return it.o;let x=(Math.floor(seed/1000)+(it.i||0)*7919)%2147483647||7;const r=()=>(x=x*48271%2147483647)/2147483647;const o=[...Array(n).keys()];for(let k=n-1;k>0;k--){const j=Math.floor(r()*(k+1));[o[k],o[j]]=[o[j],o[k]]}return o}
+async function showRecord(subj,key){CTX=null;main.innerHTML='<p class="cap">讀取紀錄中…</p>';const A=await recAttempts(true);const P=recPapers(A);
+ const subs=Object.keys(SUBJECTS).filter(k=>P.some(g=>g.subject===k));
+ if(key)return recPaper(P.find(g=>g.key===decodeURIComponent(key)),subj);
+ if(!SUBJECTS[subj]||!subs.includes(subj))subj=subs[0]||null;
+ const head=`<h1>我的紀錄</h1><p class="lede">寫過的每一份練習和考試都在這裡。先點科目，再點一份試卷，就能看每一題的對錯和花的時間，也可以再寫一次。</p>`;
+ if(!subj){main.innerHTML=head+`<div class="card"><p style="margin:0">還沒有寫過練習。去 <a href="#/practice">✏️ 練習</a> 寫一份吧！</p></div>`;return}
+ const S=SUBJECTS[subj],mine=P.filter(g=>g.subject===subj),pr=mine.filter(g=>!g.ex),ex=mine.filter(g=>g.ex);const M=mastery(subj);
+ const row=g=>{const l=g.last,p=recPct(l),f=recPct(g.first);return`<a class="rc-row" href="#/record/${subj}/${encodeURIComponent(g.key)}"><span class="rc-t"><b>${esc(g.title)}</b><span class="cap">${g.ex?'📝 考試':'✏️ 練習'}・寫過 ${g.list.length} 次・最近 ${new Date(l.date).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})}${g.list.length>1?`・第一次 ${f} 分`:''}</span></span><span class="rc-bar"><i class="bg-${band(p)[0]}" style="width:${Math.max(p,3)}%"></i></span><b class="rc-p ${band(p)[0]}">${l.score}/${l.total}</b><span class="rc-go">看 →</span></a>`};
+ main.innerHTML=head+`<div class="mtabs">${subs.map(k=>`<a class="mtab${k===subj?' on':''}" style="--sc:${SUBJECTS[k].color}" href="#/record/${k}">${SUBJECTS[k].name}<b class="n">${P.filter(g=>g.subject===k).length}</b></a>`).join('')}</div>
+ <div class="rc-wrap" style="--sc:${S.color}"><div class="mtop"><h2 style="color:${S.color};margin:0">${S.name}</h2><span class="cap">${pr.length} 份練習${ex.length?`、${ex.length} 份考試`:''}${M.n?`・答對率 ${M.p}%`:''}</span></div>
+ ${pr.length?`<h3 class="rc-h">✏️ 練習（點一份看詳細，可以再寫一次）</h3><div class="card rc-list">${pr.map(row).join('')}</div>`:''}
+ ${ex.length?`<h3 class="rc-h">📝 考試（只能看，不能重考）</h3><div class="card rc-list">${ex.map(row).join('')}</div>`:''}</div>`}
+
+async function recPaper(g,subj){if(!g){location.hash='#/record/'+(subj||'');return}const S=SUBJECTS[g.subject];let set=null;try{set=await getSetAny(g.setId)}catch(e){}
+ let pick=g.list.length-1;
+ const draw=()=>{const a=g.list[pick],p=recPct(a);const items=a.items||[];const tt=items.filter(x=>x.t>0);const avg=tt.length?Math.round(tt.reduce((s,x)=>s+x.t,0)/tt.length):null;const slow=tt.slice().sort((x,y)=>y.t-x.t)[0];const wrong=items.filter(x=>!x.ok).length;
+  const qcard=(it,j)=>{const q=set&&it.i!=null?set.questions[it.i]:null;const type=q?(q.type||'choice'):null;
+   const ord=q&&type==='choice'?recOrd(q.options.length,it,a.date||0):null;
+   const yours=it.a===null||it.a===undefined||it.a===''?'<i>沒有作答</i>':esc(String(it.a));
+   const right=q?(type==='choice'?`(${ABC[ord.indexOf(ansIndex(q.answer))]}) ${fmt(q.options[ansIndex(q.answer)])}`:esc([].concat(q.answer)[0])):'';
+   const tcls=avg&&it.t>=avg*1.8?' slow':'';
+   return`<article class="rc-q ${it.ok?'ok':'no'}"><header><span class="rc-no n">${j+1}</span><span class="rc-st">${it.ok?'✔ 答對':'✘ 答錯'}</span><span class="rc-time${tcls}">⏱ ${it.t!=null?it.t+' 秒':'—'}</span>${it.topic?`<span class="chip">${esc(it.topic)}</span>`:''}</header>
+   ${q?`${q.passage?`<details class="rvpass"><summary>📄 看文章</summary><div class="passage">${q.passage}</div></details>`:''}${q.listen?`<div class="lscript"><button class="btn small" data-lsp="${esc(q.listen)}">🔊 聽一次</button></div>`:''}<div class="rc-qq">${fmt(q.q)}</div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="題目圖片">`:''}
+   ${type==='choice'?`<ol class="rc-opts">${ord.map((o,k)=>`<li class="${it.a===o?'mine':''}"><b>(${ABC[k]})</b> ${fmt(q.options[o])}${it.a===o?' <em>你選的</em>':''}</li>`).join('')}${it.a===null||it.a===undefined?'<li class="rc-none">（這題沒有作答）</li>':''}</ol>`:`<div class="rc-mine">你的答案：<b>${yours}</b></div>`}
+   <div class="rc-ans" tabindex="0" role="button" aria-label="點一下看答案"><div class="rc-in"><div><span class="albl">正確答案</span> <span class="key">${right}</span></div>${q.explain?`<div class="aex">${fmt(q.explain)}</div>`:''}</div><div class="rc-cover">🔒 答案先蓋著，點一下才打開</div></div>`:'<p class="cap">（這一題的題目已經改過或刪掉了，看不到內容。）</p>'}</article>`};
+  main.innerHTML=`<div class="row" style="margin-bottom:6px"><a class="btn small" href="#/record/${g.subject}">← ${S.name}紀錄</a></div>
+  <div style="--sc:${S.color}"><span class="chip c">${S.name}・${g.ex?'考試':'練習'}</span><h1>${esc(g.title)}</h1>
+  ${g.list.length>1?`<div class="rc-tries"><span class="cap">第幾次：</span>${g.list.map((x,i)=>`<button class="ad-chip${i===pick?' on':''}" data-pk="${i}">第 ${i+1} 次・${recPct(x)} 分</button>`).join('')}</div>`:''}
+  <div class="kpis"><div class="kpi"><b>分數</b><span class="${band(p)[0]}">${a.score}/${a.total}（${p}）</span></div><div class="kpi"><b>總時間</b><span>${mmss(a.dur||0)}</span></div><div class="kpi"><b>平均每題</b><span>${avg?avg+' 秒':'—'}</span></div><div class="kpi ${wrong?'warn':''}"><b>答錯</b><span>${wrong} 題</span></div></div>
+  <p class="cap">${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 寫的${slow?`・花最久的是第 ${items.indexOf(slow)+1} 題（${slow.t} 秒）`:''}</p>
+  ${g.ex?'':`<div class="row" style="margin:10px 0 4px"><a class="btn main sbtn" style="--sc:${S.color}" href="#/set/${encodeURIComponent(g.setId)}">🔁 再寫一次這份</a>${wrong?`<span class="cap">答錯的題目也在「❌ 錯題」裡，可以只重寫錯的。</span>`:''}</div>`}
+  ${timeHTML(items,true)?`<h2>每一題花的時間</h2><div class="card">${timeHTML(items,true)}</div>`:''}
+  <h2>每一題的對錯</h2><div class="rc-filter"><button class="ad-chip on" data-f="all">全部 ${items.length}</button><button class="ad-chip" data-f="no">✘ 答錯 ${wrong}</button><button class="ad-chip" data-f="ok">✔ 答對 ${items.length-wrong}</button></div>
+  ${set?'':'<p class="cap">這份題目已經從網站拿掉了，只能看對錯和時間。</p>'}<div class="rc-qs" id="rcqs">${items.map(qcard).join('')}</div></div>`;
+  main.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{pick=+b.dataset.pk;draw();window.scrollTo(0,0)});
+  main.querySelectorAll('[data-lsp]').forEach(b=>b.onclick=()=>speakEN(b.dataset.lsp,.9));
+  main.querySelectorAll('.rc-ans').forEach(el=>{const op=()=>el.classList.add('open');el.onclick=op;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();op()}}});
+  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{main.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));$('rcqs').className='rc-qs f-'+b.dataset.f})};
+ draw()}
 
 
 }
