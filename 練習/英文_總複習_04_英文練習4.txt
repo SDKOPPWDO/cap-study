@@ -1,17 +1,69 @@
 標題：英文練習 4｜健康・助動詞＋連接詞
-說明：共 25 題。單字主題「健康」10 題、文法「助動詞、感官動詞與使役動詞」8 題、文法「連接詞、if 條件句與不定詞／動名詞入門」7 題。
+說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。單字主題「健康」；文法「助動詞、感官動詞與使役動詞」＋「連接詞、if 條件句與不定詞／動名詞入門」。
 回饋：最後
 講義：文法 7｜助動詞、感官動詞與使役動詞
 
+【聽力】
+
+1. 請聽句子，選出最符合的中文意思。
+聽力：Exercise is good for your health; it keeps you healthy and controls your weight.
+A. 運動對健康有益；它讓你保持健康並控制體重。
+B. 我的腿在痛；只是有點痠痛。
+C. 我吃太多糖，所以牙痛去看牙醫。
+D. 吃太多冰淇淋讓我胃痛；痛得要命。
+答案：A
+解析：聽到的句子：Exercise is good for your health; it keeps you healthy and controls your weight.
+單元：聽力・辨識句意
+
+2. 請聽句子，選出最符合的中文意思。
+聽力：I ate too much candy, so I got a toothache and went to the dentist.
+A. 我吃太多糖，所以牙痛去看牙醫。
+B. 爺爺去年生病了，但現在沒事了。
+C. 醫院裡的護士照顧每一位病人。
+D. 魚還活著，但鳥死了；鳥和魚也會死。
+答案：A
+解析：聽到的句子：I ate too much candy, so I got a toothache and went to the dentist.
+單元：聽力・辨識句意
+
+3. 請聽問句，選出最適當的回應。
+聽力：Do you feel better today?
+A. Yes, I do. Thank you.
+B. Yes, I am.
+C. No, it doesn't.
+D. I feel at home.
+答案：A
+解析：問句：Do you feel better today?　最適當的回應：Yes, I do. Thank you.
+單元：聽力・基本問答
+
+4. 請聽問句，選出最適當的回應。
+聽力：How often do you exercise?
+A. Three times a week.
+B. For two hours.
+C. At the gym.
+D. Yes, I often do.
+答案：A
+解析：問句：How often do you exercise?　最適當的回應：Three times a week.
+單元：聽力・基本問答
+
+5. 請聽對話，回答問題：女生怎麼了？
+聽力：M: You look pale. Do you have a fever? W: No, I don't. But I have a terrible headache. I didn't sleep well last night. M: You should go home and take a rest. Question: What is wrong with the woman?
+A. 頭很痛
+B. 發燒
+C. 肚子痛
+D. 腳受傷
+答案：A
+解析：對話內容：M: You look pale. Do you have a fever? W: No, I don't. But I have a terrible headache. I didn't sleep well last night. M: You should go home and take a rest. Question: What is wrong with the woman?
+單元：聽力・言談理解
+
 【單字】
 
-1. 依照中文意思，選出最適當的字。運動對健康有益；它讓你保持健康並控制體重。　Exercise is good for your health; it keeps you healthy and controls your ____.
-A. weight
-B. fever
-C. rest
-D. medicine
+1. 依照中文意思，選出最適當的字。吃這個藥、多休息，你很快就會康復。　Take this medicine and get some rest, and you will ____ soon.
+A. recover
+B. die
+C. sneeze
+D. hurt
 答案：A
-解析：weight（n）：體重。完整句子：Exercise is good for your health; it keeps you healthy and controls your weight.
+解析：recover（v）：恢復。完整句子：Take this medicine and get some rest, and you will recover soon.
 單元：單字・健康
 
 2. 依照中文意思，選出最適當的字。吃太多冰淇淋讓我胃痛；痛得要命。　Too much ice cream gave me a stomachache; the ____ was terrible.
@@ -23,96 +75,71 @@ D. weight
 解析：pain（n）：疼痛。完整句子：Too much ice cream gave me a stomachache; the pain was terrible.
 單元：單字・健康
 
-3. 依照中文意思，選出最適當的字。我生病了：感冒、發燒又頭痛，還一直咳嗽、打噴嚏。　I'm ____: I have a cold, a fever and a headache, and I can't stop to cough and sneeze.
-A. sick
-B. alive
-C. healthy
-D. dead
+3. 「疼痛」的英文是哪一個？
+A. ache
+B. nurse
+C. rest
+D. toothache
 答案：A
-解析：sick（adj）：生病的。完整句子：I'm sick: I have a cold, a fever and a headache, and I can't stop to cough and sneeze.
+解析：ache（n）：疼痛
 單元：單字・健康
 
-4. 依照中文意思，選出最適當的字。爺爺去年生病了，但現在沒事了。　Grandpa was ____ last year, but now he is fine.
-A. ill
-B. alive
-C. dead
-D. healthy
-答案：A
-解析：ill（adj）：生病的。完整句子：Grandpa was ill last year, but now he is fine.
-單元：單字・健康
-
-5. 依照中文意思，選出最適當的字。醫生說是流感，不是嚴重的疾病。　The doctor said it was the flu, not a serious ____.
-A. disease
-B. headache
-C. dentist
-D. life
-答案：A
-解析：disease（n）：疾病。完整句子：The doctor said it was the flu, not a serious disease.
-單元：單字・健康
-
-6. 「護士」的英文是哪一個？
-A. nurse
-B. death
-C. medicine
-D. hospital
-答案：A
-解析：nurse（n）：護士
-單元：單字・健康
-
-7. health 的意思是什麼？
-A. 健康
-B. 發燒
-C. 醫院
-D. 護士
-答案：A
-解析：health（n）：健康
-單元：單字・健康
-
-8. 「休息」的英文是哪一個？
-A. rest
-B. life
-C. dentist
-D. death
-答案：A
-解析：rest（n）：休息
-單元：單字・健康
-
-9. flu 的意思是什麼？
-A. 流行性感冒
+4. doctor 的意思是什麼？
+A. 醫生
 B. 疼痛
-C. 藥
-D. 疾病
+C. 牙痛
+D. 死亡
 答案：A
-解析：flu（n）：流行性感冒
+解析：doctor（n）：醫生
 單元：單字・健康
 
-10. 「咳嗽」的英文是哪一個？
-A. cough
-B. hurt
-C. recover
-D. die
-答案：A
-解析：cough（v）：咳嗽
-單元：單字・健康
+【片語】
 
-【文法：助動詞、感官動詞與使役動詞】
-
-1. He can ___ three languages.
-A. speak
-B. speaks
-C. speaking
-D. to speak
+1. I have a cold. I need to ___ some medicine.
+A. take
+B. eat up
+C. drink up
+D. make
 答案：A
-解析：can + 原形
+解析：take medicine 吃藥。
+單元：片語與慣用語
+
+2. You should ___ up smoking. It's bad for your health.
+A. give
+B. get
+C. look
+D. put
+答案：A
+解析：give up 放棄、戒除。
+單元：片語與慣用語
+
+3. Exercise is good ___ our body.
+A. for
+B. at
+C. to
+D. with
+答案：A
+解析：be good for 對……有益。
+單元：片語與慣用語
+
+【高頻文法句型】
+
+1. You look tired. You ___ go to bed.
+A. should
+B. shouldn't
+C. mustn't
+D. can't
+答案：A
+解析：建議 → should
 單元：文法・助動詞
 
-2. My mom made me ___ my room.
-A. clean
-B. to clean
-C. cleaning
-D. cleaned
+2. She ___ take care of her brother yesterday.
+A. had to
+B. has to
+C. must
+D. have to
 答案：A
-解析：make + 受詞 + 原形
+解析：過去 → had to
 單元：文法・助動詞
 
 3. It's Sunday. You ___ get up early.
@@ -133,80 +160,6 @@ D. niceness
 解析：smell + 形容詞
 單元：文法・助動詞
 
-5. She ___ take care of her brother yesterday.
-A. had to
-B. has to
-C. must
-D. have to
-答案：A
-解析：過去 → had to
-單元：文法・助動詞
-
-6. I saw a man ___ into the bank just now.
-A. run
-B. to run
-C. ran
-D. runs
-答案：A
-解析：see + 受詞 + 原形
-單元：文法・助動詞
-
-7. ___ I borrow your pen? Sure.
-A. May
-B. Must
-C. Should
-D. Have
-答案：A
-解析：請求許可 → May / Can
-單元：文法・助動詞
-
-8. You look tired. You ___ go to bed.
-A. should
-B. shouldn't
-C. mustn't
-D. can't
-答案：A
-解析：建議 → should
-單元：文法・助動詞
-
-【文法：連接詞、if 條件句與不定詞／動名詞入門】
-
-1. Hurry up, ___ you will miss the bus.
-A. or
-B. and
-C. so
-D. because
-答案：A
-解析：否則 → or
-單元：文法・連接詞
-
-2. He finished ___ his homework at nine.
-A. doing
-B. to do
-C. do
-D. did
-答案：A
-解析：finish + V-ing
-單元：文法・連接詞
-
-3. We decided ___ a picnic.
-A. to have
-B. having
-C. have
-D. had
-答案：A
-解析：decide + to V
-單元：文法・連接詞
-
-4. Because he was sick, ___.
-A. he stayed home
-B. so he stayed home
-C. but he stayed home
-D. and he stayed home
-答案：A
-解析：because 和 so 不能同時用
-單元：文法・連接詞
-
 5. I ___ you when I arrive.
 A. will call
 B. call
@@ -216,16 +169,25 @@ D. am call
 解析：主要句用未來式
 單元：文法・連接詞
 
-6. I was hungry, ___ I ate a sandwich.
-A. so
-B. because
-C. but
-D. or
+6. If it ___ sunny tomorrow, we will go to the beach.
+A. is
+B. will be
+C. was
+D. be
 答案：A
-解析：結果 → so
+解析：if 子句用現在式
 單元：文法・連接詞
 
-7. ___ is good for your health.
+7. ___ it was raining, we went hiking.
+A. Though
+B. Because
+C. So
+D. If
+答案：A
+解析：語意轉折 → 雖然
+單元：文法・連接詞
+
+8. ___ is good for your health.
 A. Swimming
 B. Swim
 C. Swims
@@ -233,3 +195,55 @@ D. Swam
 答案：A
 解析：動名詞當主詞
 單元：文法・連接詞
+
+【閱讀】
+
+1. Who is this passage for?
+文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
+A. Students.
+B. Doctors.
+C. Parents.
+D. Teachers.
+答案：A
+解析：標題 Health Tips for Students。
+單元：閱讀理解
+
+2. How long should students sleep every night?
+文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
+A. At least eight hours.
+B. Thirty minutes.
+C. Less than six hours.
+D. One month.
+答案：A
+解析：Sleep at least eight hours every night.
+單元：閱讀理解
+
+3. Which is NOT a tip in the passage?
+文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
+A. Go to a gym every day.
+B. Eat breakfast.
+C. Drink water.
+D. Wash your hands.
+答案：A
+解析：原文說 You don't have to go to a gym。
+單元：閱讀理解
+
+4. Why shouldn't students drink much soda?
+文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
+A. It has too much sugar.
+B. It is too cold.
+C. It costs too much.
+D. It makes people sleepy.
+答案：A
+解析：Soda has too much sugar.
+單元：閱讀理解
+
+5. What does "stop colds" mean here?
+文章：Health Tips for Students／／Do you often feel tired in class? Here are some ways to stay healthy.／／1. Sleep at least eight hours every night. Don't use your phone in bed.／／2. Eat breakfast. Students who don't eat breakfast can't think clearly in the morning.／／3. Drink water, not soda. Soda has too much sugar.／／4. Exercise for thirty minutes a day. You don't have to go to a gym. Walking or riding a bike is fine.／／5. Wash your hands before you eat. It's an easy way to stop colds.／／Try these tips for one month. Do you feel any different?
+A. 不容易感冒
+B. 停止運動
+C. 不要喝冷飲
+D. 停止洗手
+答案：A
+解析：洗手可以預防感冒。
+單元：閱讀理解

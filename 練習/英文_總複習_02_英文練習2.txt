@@ -1,103 +1,139 @@
 標題：英文練習 2｜個性與外表・現在進行式＋疑問句與否定句
-說明：共 25 題。單字主題「個性與外表」10 題、文法「現在進行式、There is / are、祈使句與 can」8 題、文法「疑問句與否定句」7 題。
+說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。單字主題「個性與外表」；文法「現在進行式、There is / are、祈使句與 can」＋「疑問句與否定句」。
 回饋：最後
 講義：文法 3｜現在進行式、There is － are、祈使句與 can
 
+【聽力】
+
+1. 請聽句子，選出最符合的中文意思。
+聽力：Be careful! Don't be careless on the test.
+A. 小心！考試時別粗心。
+B. 我對科學有興趣，因為它很有趣。
+C. 一位勇敢強壯的男子幫助了那位虛弱又可憐的老太太。
+D. 我先是驚訝，接著高興，最後非常快樂。
+答案：A
+解析：聽到的句子：Be careful! Don't be careless on the test.
+單元：聽力・辨識句意
+
+2. 請聽句子，選出最符合的中文意思。
+聽力：Our kind, gentle and patient teacher is never angry.
+A. 我們親切、溫和又有耐心的老師從不生氣。
+B. 小心！考試時別粗心。
+C. 聰明的學生在生活中不一定精明，但有智慧的人會從錯誤中學習。
+D. 別驕傲；要謙虛。
+答案：A
+解析：聽到的句子：Our kind, gentle and patient teacher is never angry.
+單元：聽力・辨識句意
+
+3. 請聽問句，選出最適當的回應。
+聽力：What does your sister look like?
+A. She is tall and has long hair.
+B. She likes music.
+C. She is a nurse.
+D. She looks at me.
+答案：A
+解析：問句：What does your sister look like?　最適當的回應：She is tall and has long hair.
+單元：聽力・基本問答
+
+4. 請聽問句，選出最適當的回應。
+聽力：Is your brother shy?
+A. No, he's very friendly.
+B. No, I'm not.
+C. Yes, he does.
+D. He is my brother.
+答案：A
+解析：問句：Is your brother shy?　最適當的回應：No, he's very friendly.
+單元：聽力・基本問答
+
+5. 請聽對話，回答問題：女生的表姊妹是哪一個？
+聽力：M: Look at the girl with short hair. Is she your cousin? W: No. My cousin is the girl wearing glasses. She is very smart and kind. Question: Which girl is the woman's cousin?
+A. 戴眼鏡的女生
+B. 短頭髮的女生
+C. 長頭髮的女生
+D. 穿裙子的女生
+答案：A
+解析：對話內容：M: Look at the girl with short hair. Is she your cousin? W: No. My cousin is the girl wearing glasses. She is very smart and kind. Question: Which girl is the woman's cousin?
+單元：聽力・言談理解
+
 【單字】
 
-1. 依照中文意思，選出最適當的字。那場重要的考試讓我緊張、擔心，然後心煩。　The serious test made me nervous and worried, and then ____.
-A. upset
-B. shy
+1. 依照中文意思，選出最適當的字。那個頑皮的男孩嫉妒他開朗的姊姊。　The naughty boy was ____ of his cheerful sister.
+A. jealous
+B. strong
 C. brave
-D. short
+D. careless
 答案：A
-解析：upset（adj）：心煩的。完整句子：The serious test made me nervous and worried, and then upset.
+解析：jealous（adj）：嫉妒的。完整句子：The naughty boy was jealous of his cheerful sister.
 單元：單字・個性與外表
 
-2. 依照中文意思，選出最適當的字。生氣的時候別做傻事、蠢事。　Don't do silly, stupid or foolish things when you are ____.
-A. mad
-B. nervous
-C. modest
-D. old
-答案：A
-解析：mad（adj）：生氣的；瘋狂的。完整句子：Don't do silly, stupid or foolish things when you are mad.
-單元：單字・個性與外表
-
-3. 依照中文意思，選出最適當的字。別驕傲；要謙虛。　Don't be ____; be modest.
-A. proud
-B. generous
-C. busy
-D. successful
-答案：A
-解析：proud（adj）：驕傲的。完整句子：Don't be proud; be modest.
-單元：單字・個性與外表
-
-4. 依照中文意思，選出最適當的字。那隻胖貓很重、很懶，而且總是想睡覺。　The ____ cat is heavy, lazy and always sleepy.
-A. fat
-B. afraid
-C. handsome
-D. selfish
-答案：A
-解析：fat（adj）：胖的。完整句子：The fat cat is heavy, lazy and always sleepy.
-單元：單字・個性與外表
-
-5. 依照中文意思，選出最適當的字。那位老人怕那隻醜狗嗎？不，那隻狗很乖，不壞。　Is the old man ____ of the ugly dog? No, the dog is good, not bad.
-A. afraid
-B. shy
-C. handsome
-D. angry
-答案：A
-解析：afraid（adj）：害怕的。完整句子：Is the old man afraid of the ugly dog? No, the dog is good, not bad.
-單元：單字・個性與外表
-
-6. 「努力的」的英文是哪一個？
-A. hard-working
-B. wise
-C. confident
-D. nervous
-答案：A
-解析：hard-working（adj）：努力的
-單元：單字・個性與外表
-
-7. confident 的意思是什麼？
-A. 有自信的
-B. 勇敢的
-C. 有幫助的；樂於助人的
-D. 嫉妒的
-答案：A
-解析：confident（adj）：有自信的
-單元：單字・個性與外表
-
-8. 「苗條的」的英文是哪一個？
-A. slim
-B. weak
-C. pretty
+2. 依照中文意思，選出最適當的字。那隻胖貓很重、很懶，而且總是想睡覺。　The fat cat is heavy, lazy and always ____.
+A. sleepy
+B. angry
+C. serious
 D. gentle
 答案：A
-解析：slim（adj）：苗條的
+解析：sleepy（adj）：想睡的。完整句子：The fat cat is heavy, lazy and always sleepy.
 單元：單字・個性與外表
 
-9. polite 的意思是什麼？
-A. 有禮貌的
-B. 溫和的
-C. 想睡的
-D. 好的；親切的
+3. 「勤勉的」的英文是哪一個？
+A. diligent
+B. interested
+C. honest
+D. cute
 答案：A
-解析：polite（adj）：有禮貌的
+解析：diligent（adj）：勤勉的
 單元：單字・個性與外表
 
-10. 「哭」的英文是哪一個？
-A. cry
-B. laugh
-C. humble
-D. old
+4. busy 的意思是什麼？
+A. 忙碌的
+B. 聰明的
+C. 慷慨的
+D. 粗心的
 答案：A
-解析：cry（v）：哭
+解析：busy（adj）：忙碌的
 單元：單字・個性與外表
 
-【文法：現在進行式、There is / are、祈使句與 can】
+【片語】
 
-1. ___ late for school.
+1. My brother looks ___ my father. They both have big eyes.
+A. like
+B. at
+C. for
+D. after
+答案：A
+解析：look like 看起來像（外表相像）。
+單元：片語與慣用語
+
+2. Don't be afraid ___ making mistakes.
+A. of
+B. to
+C. with
+D. about to
+答案：A
+解析：be afraid of + N／V-ing 害怕……。
+單元：片語與慣用語
+
+3. Tina is good ___ drawing. Her pictures are beautiful.
+A. at
+B. in
+C. for
+D. with
+答案：A
+解析：be good at + N／V-ing 擅長……。
+單元：片語與慣用語
+
+【高頻文法句型】
+
+1. Listen! Someone ___ at the door.
+A. is knocking
+B. knocks
+C. knock
+D. knocking
+答案：A
+解析：Listen! → 正在發生
+單元：文法・現在進行式
+
+2. ___ late for school.
 A. Don't be
 B. Not be
 C. Don't
@@ -106,52 +142,7 @@ D. Be not
 解析：否定祈使句 Don't + 原形
 單元：文法・現在進行式
 
-2. The baby is ___ on the bed.
-A. lying
-B. lieing
-C. lies
-D. lie
-答案：A
-解析：ie → ying
-單元：文法・現在進行式
-
-3. ___ you ride a bike? Yes, I can.
-A. Can
-B. Do
-C. Are
-D. Is
-答案：A
-解析：回答用 can
-單元：文法・現在進行式
-
-4. There ___ a pencil and three erasers.
-A. is
-B. are
-C. has
-D. have
-答案：A
-解析：就近原則：a pencil → is
-單元：文法・現在進行式
-
-5. Let's ___ basketball.
-A. play
-B. to play
-C. playing
-D. plays
-答案：A
-解析：Let's + 原形
-單元：文法・現在進行式
-
-6. Look! The birds ___ in the sky.
-A. are flying
-B. is flying
-C. fly
-D. flies
-答案：A
-解析：the birds 複數 + 正在
-單元：文法・現在進行式
-
-7. Mom is ___ a cake.
+3. Mom is ___ a cake.
 A. making
 B. makeing
 C. make
@@ -160,18 +151,43 @@ D. makes
 解析：去 e 加 ing
 單元：文法・現在進行式
 
-8. The kids are ___ in the pool now.
-A. swimming
-B. swiming
-C. swim
-D. swims
+4. The baby is ___ on the bed.
+A. lying
+B. lieing
+C. lies
+D. lie
 答案：A
-解析：短母音 + 單子音 → 重複 m
+解析：ie → ying
 單元：文法・現在進行式
 
-【文法：疑問句與否定句】
+5. ___ she like ice cream?
+A. Does
+B. Do
+C. Is
+D. Are
+答案：A
+解析：she 第三人稱單數 → Does
+單元：文法・疑問句與否定句
 
-1. ___ do you play tennis? Twice a week.
+6. ___ pens do you have?
+A. How many
+B. How much
+C. How often
+D. How old
+答案：A
+解析：pens 可數
+單元：文法・疑問句與否定句
+
+7. ___ your parents at home?
+A. Are
+B. Is
+C. Do
+D. Does
+答案：A
+解析：be 動詞句，your parents 複數
+單元：文法・疑問句與否定句
+
+8. ___ do you play tennis? Twice a week.
 A. How often
 B. How long
 C. How many
@@ -180,56 +196,54 @@ D. When
 解析：問頻率
 單元：文法・疑問句與否定句
 
-2. ___ do you go to school? By bus.
-A. How
-B. What
-C. Where
-D. Who
-答案：A
-解析：By bus 是方法
-單元：文法・疑問句與否定句
+【閱讀】
 
-3. ___ is this cap? It's Tom's.
-A. Whose
-B. Who
-C. Which
-D. What
+1. Who are Andy and Joe?
+文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
+A. The writer's cousins.
+B. The writer's brothers.
+C. The writer's classmates.
+D. The writer's teachers.
 答案：A
-解析：問所有者
-單元：文法・疑問句與否定句
+解析：Let me tell you about my two cousins, Andy and Joe.
+單元：閱讀理解
 
-4. He doesn't ___ meat.
-A. eat
-B. eats
-C. eating
-D. ate
+2. What does Joe look like?
+文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
+A. He wears glasses.
+B. He is tall and thin.
+C. He has long hair.
+D. He is the tallest.
 答案：A
-解析：doesn't + 原形
-單元：文法・疑問句與否定句
+解析：Joe is a little shorter and heavier. He wears glasses.
+單元：閱讀理解
 
-5. ___ is your birthday? It's in May.
-A. When
-B. Where
-C. What
-D. How
+3. Which word is TRUE about Andy?
+文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
+A. Outgoing.
+B. Quiet.
+C. Shy.
+D. Lazy.
 答案：A
-解析：問時間
-單元：文法・疑問句與否定句
+解析：He is outgoing and loves to talk with people.
+單元：閱讀理解
 
-6. Do you like music? Yes, I ___.
-A. do
-B. am
-C. like
-D. does
+4. When the writer needs help with homework, who does he ask?
+文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
+A. Joe.
+B. Andy.
+C. His teacher.
+D. His parents.
 答案：A
-解析：Do 問、do 答
-單元：文法・疑問句與否定句
+解析：When I need help with my homework, I ask Joe.
+單元：閱讀理解
 
-7. ___ pens do you have?
-A. How many
-B. How much
-C. How often
-D. How old
+5. What is the main idea of this passage?
+文章：Hello, everyone. Let me tell you about my two cousins, Andy and Joe. They are twins, but they are very different. Andy is tall and thin. He has short, black hair. He is outgoing and loves to talk with people. Joe is a little shorter and heavier. He wears glasses. He is quiet, but he is very smart. He can solve hard math problems in a few minutes. Andy is friendly, and Joe is honest. When I have problems, I talk to Andy first. When I need help with my homework, I ask Joe. I love them both.
+A. The twins look and act differently.
+B. The twins look the same.
+C. The writer is good at math.
+D. The writer has no cousins.
 答案：A
-解析：pens 可數
-單元：文法・疑問句與否定句
+解析：全文在說雙胞胎外表、個性不一樣。
+單元：閱讀理解
