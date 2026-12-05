@@ -795,6 +795,21 @@ body.adminmode main{max-width:1240px}
 .ad-hm{display:grid;grid-template-columns:30px repeat(6,minmax(0,1fr));gap:4px;font-size:12px}
 .ad-hh{display:grid;place-items:center;color:var(--soft)}.ad-hcell{height:34px;border-radius:6px;display:grid;place-items:center;font:700 12px "Inter Tight",sans-serif}
 @media (max-width:720px){.ad-br{grid-template-columns:42px minmax(0,1fr) 96px;gap:8px}.ad-two{grid-template-columns:1fr}.ad-ct{font-size:18px}.ad-cv{margin-left:40px}}
+/* ===== 留言板 ===== */
+.bd-list{display:flex;flex-direction:column;gap:10px}
+.bd-msg{border-left:5px solid #1f56d8}.bd-msg.bd-me{border-left-color:#7a3ce0}
+.bd-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.bd-to{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--tint)}
+.bd-body{font-size:17px;line-height:1.75;overflow-wrap:anywhere}.bd-body h3{font-size:21px;margin:6px 0 4px}.bd-body h2{font-size:23px;margin:6px 0 4px}.bd-body p,.bd-body div{margin:0}
+@media (prefers-color-scheme:dark){.bd-body [style*="color: rgb(27, 29, 33)"],.bd-body [style*="#1b1d21"]{color:var(--ink)!important}}
+.bd-to-pick{margin-bottom:12px}.bd-to-pick b{display:block;margin-bottom:6px}
+.bd-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;border:1.5px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:var(--tint)}
+.bd-tools button{min-height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px "Noto Sans TC",sans-serif;cursor:pointer}.bd-tools button:hover{border-color:var(--ink)}
+.bd-tools .bd-sw{padding:0;width:34px;min-width:34px;min-height:34px;border-radius:50%;background:var(--c);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--line)}
+.bd-sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+.bd-ed{min-height:180px;padding:14px 16px;border:1.5px solid var(--line);border-radius:0 0 14px 14px;background:var(--paper);outline:none}.bd-ed:focus{border-color:var(--ink)}
+.bd-ed:empty:before{content:attr(data-ph);color:var(--soft)}
+.bd-item{padding:14px 0;border-top:1px dashed var(--line)}.bd-item:first-child{border-top:0;padding-top:0}
 
 </style>
 <script src="config.js"></script>
@@ -859,6 +874,8 @@ class LocalStore{
  async getExams(){return JSON.parse(JSON.stringify(this.db.exams||[]))}
  async saveExams(list){this.db.exams=JSON.parse(JSON.stringify(list));this._save()}
  async resetExam(sid,id){const s=this.db.students[sid];if(s&&s.exams)delete s.exams[id];this._save()}
+ async getBoard(){return JSON.parse(JSON.stringify(this.db.board||[]))}
+ async saveBoard(list){this.db.board=JSON.parse(JSON.stringify(list));this._save()}
  async getSched(){return{due:JSON.parse(JSON.stringify(this.db.due||{})),open:JSON.parse(JSON.stringify(this.db.open||{}))}}
  async saveSched(x){this.db.due=JSON.parse(JSON.stringify(x.due||{}));this.db.open=JSON.parse(JSON.stringify(x.open||{}));this._save()}
  async getDue(){return(await this.getSched()).due}
@@ -910,6 +927,8 @@ class FirebaseStore{
  async getExams(){const s=await this.F.getDoc(this._ref('meta','exams'));return s.exists()?(s.data().list||[]):[]}
  async saveExams(list){await this.F.setDoc(this._ref('meta','exams'),{list:JSON.parse(JSON.stringify(list)),updated:Date.now()})}
  async resetExam(sid,id){const F=this.F;await F.updateDoc(this._ref('students',sid),new F.FieldPath('exams',id),F.deleteField())}
+ async getBoard(){const s=await this.F.getDoc(this._ref('meta','board'));return s.exists()?(s.data().list||[]):[]}
+ async saveBoard(list){await this.F.setDoc(this._ref('meta','board'),{list:JSON.parse(JSON.stringify(list)),updated:Date.now()})}
  async getSched(){const s=await this.F.getDoc(this._ref('meta','due'));const d=s.exists()?s.data():{};return{due:d.due||{},open:d.open||{}}}
  async saveSched(x){await this.F.setDoc(this._ref('meta','due'),{due:JSON.parse(JSON.stringify(x.due||{})),open:JSON.parse(JSON.stringify(x.open||{})),updated:Date.now()})}
  async getDue(){return(await this.getSched()).due}
@@ -1489,6 +1508,7 @@ async function showHome(){CTX=null;const tot=timeTotals();const all=Object.value
   <div class="hkpi"><div><b class="n">${fmtT(all)}</b><span>累積學習</span></div><div><b class="n">${streakDays()}<small>天</small></b><span>連續學習</span></div><a href="#/mistakes" class="${wr.length?'warn':''}"><b class="n">${wr.length}<small>題</small></b><span>待訂正錯題 →</span></a></div></section>
  ${pendingCard(items)}
  ${addHint()}
+ <section id="boardSec" hidden></section>
  ${dueSection(items)}
  <section><div class="dh"><h2>⏱ 學習時間</h2><span class="cap">登入後自動計時，放著不動超過 5 分鐘不算</span></div>
  <div class="card hmcard"><div class="hmlay"><div><div class="hmhead"><button class="ib2" id="hmPrev" aria-label="上個月">‹</button><b id="hmTitle"></b><button class="ib2" id="hmNext" aria-label="下個月">›</button></div><div id="hmBody"></div></div>
@@ -1500,6 +1520,7 @@ async function showHome(){CTX=null;const tot=timeTotals();const all=Object.value
   $('hmSum').innerHTML=`<div><b class="n">${hm(H.tot)}</b><span>這個月</span></div><div><b class="n">${H.act}</b><span>有學習的天數</span></div>${H.best?`<div><b class="n">${H.m+1}/${H.best.d}</b><span>最認真（${Math.round(H.best.sec/60)} 分）</span></div>`:''}`;$('hmDay').innerHTML='';
   $('hmBody').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{$('hmBody').querySelectorAll('.hc.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('hmDay').innerHTML=dayDetail(b.dataset.d)})};
  $('hmPrev').onclick=()=>{HM_OFF--;drawHM()};$('hmNext').onclick=()=>{if(HM_OFF<0){HM_OFF++;drawHM()}};drawHM();drawDue(items);
+ boardHome();
  let A=[];try{A=await STORE.myAttempts(200)}catch(e){}if($('trendBox'))$('trendBox').innerHTML=trendCards(A)}
 
 /* ================= 老師後台：開放與截止 ================= */
@@ -1535,14 +1556,14 @@ async function admDue(){main.innerHTML=adminNav('due')+'<p class="cap">讀取中
 
 /* ================= ADMIN ================= */
 const ADM={students:null};
-function adminNav(cur){const L=[['','👥 學生'],['exams','📝 考試'],['due','📅 開放與截止'],['analysis','📊 練習分析'],['sets','✏️ 題目管理'],['settings','⚙️ 設定']];
+function adminNav(cur){const L=[['','👥 學生'],['board','💬 留言板'],['exams','📝 考試'],['due','📅 開放與截止'],['analysis','📊 練習分析'],['sets','✏️ 題目管理'],['settings','⚙️ 設定']];
  return`<div class="anav">${L.map(([k,t])=>`<a class="${k===cur?'on':''}" href="#/admin/${k}">${t}</a>`).join('')}<a href="#/" class="back">← 回學生畫面</a></div>${STORE.mode==='local'?'<div class="demo">示範模式：資料只存在這台裝置。依 README 設定 Firebase 後，才會變成全班共用的後台。</div>':''}`}
 async function showAdmin(a,b){window.scrollTo(0,0);
  if(STORE.mode==='firebase'&&!STORE.isAdmin()){main.innerHTML=`<div class="login card"><h1>老師後台</h1><p class="lede">請用你在 config.js 裡設定的 Google 帳號登入。</p><button class="btn main" id="glog" style="width:100%">用 Google 帳號登入</button><p class="cap" style="margin-top:12px"><a href="#/">← 回學生畫面</a></p></div>`;
   $('glog').onclick=async()=>{try{await STORE.adminLogin();ADM.students=null;route()}catch(e){toast(e.message||'登入失敗')}};return}
  try{
  if(a==='student')return admStudent(b);if(a==='exams')return b?admExamAnalysis(b):admExams();if(a==='due')return admDue();if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
- if(a==='settings')return admSettings();return admOverview()}
+ if(a==='board')return admBoard(b);if(a==='settings')return admSettings();return admOverview()}
  catch(e){main.innerHTML=adminNav('')+`<div class="card"><h3 class="err">發生錯誤</h3><p>${esc(e.message||e)}</p><p class="cap">如果是「Missing or insufficient permissions」，請確認 Firestore 規則裡的老師 email 是否正確。</p></div>`}}
 async function students(force){if(!ADM.students||force)ADM.students=await STORE.listStudents();return ADM.students}
 function sStats(s){const t=timeTotals(0,s),w=timeTotals(7,s);const all=Object.values(t).reduce((a,v)=>a+tsum(v),0),wk=Object.values(w).reduce((a,v)=>a+tsum(v),0);const L=Object.values(s.latest||{});const avg=L.length?Math.round(L.reduce((a,x)=>a+x.score/x.total,0)/L.length*100):null;const M=mastery(null,s);
@@ -1907,6 +1928,51 @@ async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀�
  $('ren').onclick=async()=>{const r=await modal(`<h3>改名</h3><input class="inp" style="width:100%" value="${esc(s.name)}">`,[{t:'取消'},{t:'儲存',main:1}]);if(r.i===1&&r.v.trim()){await STORE.renameStudent(sid,r.v.trim());ADM.students=null;admStudent(sid)}};
  $('rst').onclick=async()=>{if(await confirmBox(`重設 ${esc(s.name)} 的所有紀錄？`,'學習時間、成績、錯題都會清空，名字保留。無法復原。','重設',true)){await STORE.resetStudent(sid);ADM.students=null;toast('已重設');admStudent(sid)}};
  $('del').onclick=async()=>{if(await confirmBox(`刪除 ${esc(s.name)}？`,'這位學生和所有紀錄都會刪除，無法復原。','刪除',true)){await STORE.deleteStudent(sid);ADM.students=null;location.hash='#/admin'}}}
+
+/* ================= 留言板（老師寫、學生首頁看） ================= */
+const BD_COLORS=['#1b1d21','#d7261e','#e0701f','#18864a','#1f56d8','#7a3ce0'];
+function bdClean(html){const t=document.createElement('template');t.innerHTML=String(html||'');const OK=new Set(['B','STRONG','U','I','EM','H2','H3','P','DIV','BR','SPAN','UL','OL','LI']);
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1){c.remove();return}walk(c);
+  let tag=c.tagName;let color=(c.style&&c.style.color)||(tag==='FONT'?c.getAttribute('color'):'');const bold=c.style&&/bold|[6-9]00/.test(c.style.fontWeight||''),und=c.style&&/underline/.test(c.style.textDecoration||c.style.textDecorationLine||'');
+  if(!OK.has(tag)){if(tag==='FONT'||tag==='SPAN'){const sp=document.createElement('span');while(c.firstChild)sp.appendChild(c.firstChild);c.replaceWith(sp);c=sp;tag='SPAN'}else{c.replaceWith(...c.childNodes);return}}
+  [...c.attributes].forEach(a=>c.removeAttribute(a.name));if(color&&/^(#[0-9a-f]{3,8}|rgb\([\d ,.]+\)|[a-z]+)$/i.test(color.trim()))c.style.color=color.trim();if(bold)c.style.fontWeight='800';if(und)c.style.textDecoration='underline'})};
+ walk(t.content);return t.innerHTML.trim()}
+const bdEmpty=h=>!bdClean(h).replace(/<br\s*\/?>|<[^>]+>|&nbsp;|\s/g,'');
+const bdTime=t=>new Date(t).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+function bdFor(list,sid){return(list||[]).filter(m=>m.to==='all'||(Array.isArray(m.to)&&m.to.includes(sid))).sort((a,b)=>(b.t||0)-(a.t||0))}
+
+/* 學生首頁 */
+let BD_POLL=null,BD_SIG='';
+async function boardHome(){clearInterval(BD_POLL);const draw=async()=>{const sec=$('boardSec');if(!sec||!ME){clearInterval(BD_POLL);return}let L=[];try{L=bdFor(await STORE.getBoard(),STORE.sid)}catch(e){return}
+  const sig=JSON.stringify(L.map(m=>[m.id,m.t,m.e]));if(sig===BD_SIG&&!sec.hidden===!!L.length)return;BD_SIG=sig;sec.hidden=!L.length;
+  sec.innerHTML=`<div class="dh"><h2>💬 老師留言</h2><span class="cap">老師寫給你的話</span></div><div class="bd-list">${L.map(m=>`<article class="card bd-msg${m.to==='all'?'':' bd-me'}"><div class="bd-meta"><span class="bd-to">${m.to==='all'?'📣 給全班':'✉️ 給你'}</span><span class="cap">${bdTime(m.t)}${m.e?'（已修改）':''}</span></div><div class="bd-body">${bdClean(m.html)}</div></article>`).join('')}</div>`};
+ BD_SIG='';await draw();BD_POLL=setInterval(()=>{if(!$('boardSec')){clearInterval(BD_POLL);return}if(document.visibilityState==='visible')draw()},20000)}
+
+/* 老師後台 */
+async function admBoard(editId){main.innerHTML=adminNav('board')+'<p class="cap">讀取中…</p>';const[S,L0]=await Promise.all([students(true),STORE.getBoard()]);let L=L0;
+ const SS=S.slice().sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));const nameOf=sid=>(S.find(x=>x.sid===sid)||{name:sid}).name;
+ const ed=editId?L.find(m=>m.id===editId):null;let to=ed?(ed.to==='all'?'all':new Set(ed.to)):'all';let filt='';
+ const toLabel=m=>m.to==='all'?'📣 全班':'✉️ '+m.to.map(nameOf).join('、');
+ main.innerHTML=adminNav('board')+`<h1>留言板</h1><p class="lede">寫給全班或指定的學生，會出現在學生首頁「作業期限」上面。學生只能看，不能回覆；改了或刪了，學生那邊約 20 秒內就會更新。</p>
+ <section class="ad-sec"><div class="ad-h"><h2>${ed?'✏️ 修改留言':'✍️ 寫新留言'}</h2></div>
+ <div class="bd-to-pick"><b>給誰：</b><div class="ad-row" id="bdTo"></div><p class="cap" style="margin:4px 0 0">點「全班」或點一個、多個學生名字。</p></div>
+ <div class="bd-tools" role="toolbar"><button data-c="bold" title="粗體"><b>B</b></button><button data-c="underline" title="底線"><u>U</u></button><button data-c="h3" title="標題">標題</button><button data-c="p" title="一般文字">一般</button><span class="bd-sep"></span>${BD_COLORS.map(c=>`<button class="bd-sw" data-color="${c}" title="文字顏色" style="--c:${c}"></button>`).join('')}<span class="bd-sep"></span><button data-c="clear" title="清除格式">清除格式</button></div>
+ <div class="bd-ed bd-body" id="bdEd" contenteditable="true" data-ph="在這裡打字…選取文字後按上面的按鈕，可以加粗、加底線、變成標題或換顏色。">${ed?bdClean(ed.html):''}</div>
+ <div class="row" style="margin-top:12px"><button class="btn main" id="bdSend">${ed?'💾 儲存修改':'📨 發佈留言'}</button>${ed?'<a class="btn" href="#/admin/board">取消</a>':''}<span class="cap" id="bdMsg"></span></div></section>
+ <section class="ad-sec"><div class="ad-h"><h2>📋 已發佈的留言</h2><select class="ad-sel" id="bdFilt"><option value="">全部留言</option><option value="all">只看給全班的</option>${SS.map(s=>`<option value="${esc(s.sid)}">${esc(s.name)} 看得到的</option>`).join('')}</select></div><div id="bdList"></div></section>`;
+ const drawTo=()=>{$('bdTo').innerHTML=adBtn(to==='all','📣 全班','data-to="all"')+SS.map(s=>adBtn(to!=='all'&&to.has(s.sid),esc(s.name),`data-to="${esc(s.sid)}"`)).join('');
+  $('bdTo').querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{const v=b.dataset.to;if(v==='all')to='all';else{if(to==='all')to=new Set();to.has(v)?to.delete(v):to.add(v);if(!to.size)to='all'}drawTo()})};drawTo();
+ const drawList=()=>{const M=(filt===''?L:filt==='all'?L.filter(m=>m.to==='all'):bdFor(L,filt)).slice().sort((a,b)=>(b.t||0)-(a.t||0));
+  $('bdList').innerHTML=M.length?M.map(m=>`<article class="bd-item"><div class="bd-meta"><span class="bd-to">${esc(toLabel(m))}</span><span class="cap">${bdTime(m.t)}${m.e?'（已修改）':''}</span><span class="row" style="margin-left:auto"><a class="btn small" href="#/admin/board/${encodeURIComponent(m.id)}">編輯</a><button class="btn small danger" data-del="${esc(m.id)}">刪除</button></span></div><div class="bd-body">${bdClean(m.html)}</div></article>`).join(''):'<p class="cap" style="margin:0">還沒有留言。</p>';
+  $('bdList').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!await confirmBox('刪除這則留言？','學生那邊也會跟著消失，無法復原。','刪除',true))return;try{L=(await STORE.getBoard()).filter(m=>m.id!==b.dataset.del);await STORE.saveBoard(L);toast('已刪除');drawList()}catch(e){toast('刪除失敗：'+(e.message||''))}})};drawList();
+ $('bdFilt').onchange=e=>{filt=e.target.value;drawList()};
+ const E=$('bdEd');try{document.execCommand('styleWithCSS',false,true)}catch(e){}
+ main.querySelectorAll('.bd-tools button').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{E.focus();const c=b.dataset.c;
+  if(b.dataset.color)document.execCommand('foreColor',false,b.dataset.color);else if(c==='h3')document.execCommand('formatBlock',false,'H3');else if(c==='p')document.execCommand('formatBlock',false,'DIV');else if(c==='clear'){document.execCommand('removeFormat');document.execCommand('formatBlock',false,'DIV')}else document.execCommand(c)}});
+ $('bdSend').onclick=async()=>{const html=bdClean(E.innerHTML);if(bdEmpty(html)){$('bdMsg').textContent='還沒有打字。';E.focus();return}
+  const tgt=to==='all'?'all':[...to];$('bdSend').disabled=true;$('bdMsg').textContent='儲存中…';
+  try{const cur=await STORE.getBoard();if(ed){const i=cur.findIndex(m=>m.id===ed.id);if(i<0)cur.unshift({id:ed.id,to:tgt,html,t:ed.t||Date.now()});else cur[i]={...cur[i],to:tgt,html,e:Date.now()}}else cur.unshift({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:tgt,html,t:Date.now()});
+   await STORE.saveBoard(cur);toast(ed?'已儲存修改':'已發佈');if(ed)location.hash='#/admin/board';else admBoard()}catch(e){$('bdMsg').innerHTML=`<span class="err">儲存失敗：${esc(e.message||'')}</span>`;$('bdSend').disabled=false}}}
 
 
 }
