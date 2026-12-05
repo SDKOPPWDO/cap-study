@@ -199,6 +199,16 @@ table.wl .lv{font-size:12px;letter-spacing:1px;color:var(--C)}
  .fg-intro{grid-template-columns:96px minmax(0,1fr);gap:10px}.fg-prev{width:96px;height:180px}.fg-q{padding:12px}.fg-opt{font-size:15.5px;min-height:44px;padding:8px 10px}.fg-qq{font-size:16.5px}}
 .fg-say{border:1.5px solid var(--line,#e1ded6);background:var(--paper,#fff);border-radius:50%;width:34px;height:34px;margin-right:8px;cursor:pointer;font-size:15px;vertical-align:middle}
 .fg-say:active{transform:scale(.92)}
+.fg-lb{margin:12px 0 4px;border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,#fff4c8,#ffe08a);border:2px solid #e6b800;color:#3b2a00;text-align:left}
+.fg-lbh{font-weight:900;font-size:17px;margin-bottom:6px}
+.fg-lbl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fg-lbl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;background:rgba(255,255,255,.75);border-radius:12px;padding:7px 10px}
+.fg-lbl .fg-md{font-size:24px;line-height:1}.fg-lbl .fg-nm{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fg-lbl .fg-tv{font:900 18px "Inter Tight","Noto Sans TC",sans-serif}
+.fg-lbl .fg-r1{background:#fff;box-shadow:0 0 0 2px #e6b800 inset}.fg-lbl .fg-r1 .fg-nm,.fg-lbl .fg-r1 .fg-tv{font-size:19px}
+.fg-lbl .fg-me{outline:3px solid #d7261e;outline-offset:-3px}
+.fg-lbl .fg-new{animation:fgpop .6s ease 2}@keyframes fgpop{50%{transform:scale(1.04)}}
+.fg-lbe{margin:4px 0 0;font-size:14px;font-weight:700}
+.fg-res .fg-lb{max-width:460px;margin:12px auto 4px}
 </style></head><body><div class="wrap" id="app"></div><div class="scrim" id="scrim"></div><div class="sheet" id="sheet"></div><div class="toast" id="toast"></div><script>const TOPICS=[];function TOPIC(id,zh,em,raw,rs){TOPICS.push({id,zh,em,raw,rs})}
 TOPIC('people','人物與稱謂','🧑‍🤝‍🧑',`
 adult|n|成人
@@ -3265,10 +3275,14 @@ function fireSound(){if(window.FG_MUTE)return;const c=audio();if(!c)return;try{c
 function fsay(t){try{const s=window.speechSynthesis;if(!s||!t)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=s.getVoices().find(v=>/en[-_]US/i.test(v.lang));if(v)u.voice=v;u.rate=.92;s.speak(u)}catch(e){}}
 const BKEY='firegame-best';const bestGet=k=>{try{return(JSON.parse(localStorage.getItem(BKEY)||'{}'))[k]||0}catch(e){return 0}};const bestSet=(k,v)=>{try{const o=JSON.parse(localStorage.getItem(BKEY)||'{}');o[k]=v;localStorage.setItem(BKEY,JSON.stringify(o))}catch(e){}};
 const stars=(S,t)=>t>=S[2]?3:t>=S[1]?2:t>=S[0]?1:0;
+/* 全班排行榜：講義放在網站裡時，由外層網站提供 window.FIRE_LB（存在學生自己的紀錄裡） */
+const fireLB=()=>{try{return window.parent!==window&&window.parent.FIRE_LB||window.FIRE_LB||null}catch(e){return window.FIRE_LB||null}};
+const lbHTML=(L,meName,hl)=>{const M=['🥇','🥈','🥉'];return`<div class="fg-lb"><div class="fg-lbh">🏆 全班歷史前三名</div>${L.length?`<ol class="fg-lbl">${[0,1,2].map(i=>{const x=L[i];return`<li class="fg-r${i+1}${x&&x.me?' fg-me':''}${x&&hl&&x.me?' fg-new':''}"><span class="fg-md">${M[i]}</span><b class="fg-nm">${x?fe(x.name)+(x.me?'（你）':''):'—'}</b><span class="fg-tv">${x?x.t.toFixed(1)+' 秒':''}</span></li>`}).join('')}</ol>`:'<p class="fg-lbe">還沒有人上榜，快來搶第一名！</p>'}${meName===null?'<p class="fg-lbe">登入後，你的成績才會登記到排行榜。</p>':''}</div>`};
+const lbFill=async(host,key,hl)=>{const LB=fireLB();const box=host.querySelector('[data-lb]');if(!LB||!box)return;try{const L=await LB.top(key);if(box.isConnected)box.innerHTML=lbHTML(L,LB.me(),hl)}catch(e){box.innerHTML=''}};
 window.FireGame=function(host,o){o=Object.assign({v0:.24,climb:1.25,stars:[30,60,90],title:'爬繩挑戰'},o);
  const getBest=o.getBest||(()=>bestGet(o.key)),setBest=o.setBest||(t=>bestSet(o.key,t));let stopper=null;
  const intro=()=>{const best=getBest();
-  host.innerHTML=`<div class="fg-card fg-intro"><canvas class="fg-prev"></canvas><div><div class="fg-tt">🔥 ${fe(o.title)}</div><ul class="fg-rules"><li>繩子<b>沒有盡頭</b>，底下的火會<b>越燒越快</b>。</li><li><b class="fg-k">答對</b>：往上爬，離火更遠；連對爬更多。</li><li><b class="fg-x">答錯</b>：火會燒得<b>更快</b>。</li><li>火燒到你就結束，看你能撐多久！結束後會列出每一題的對錯。</li></ul><p class="fg-note">最佳紀錄：<b>${best?best.toFixed(1)+' 秒':'還沒有'}</b>　★ ${o.stars[0]} 秒　★★ ${o.stars[1]} 秒　★★★ ${o.stars[2]} 秒</p><button class="fg-go">🔥 開始挑戰</button></div></div>`;
+  host.innerHTML=`<div class="fg-card fg-intro"><canvas class="fg-prev"></canvas><div><div class="fg-tt">🔥 ${fe(o.title)}</div><ul class="fg-rules"><li>繩子<b>沒有盡頭</b>，底下的火會<b>越燒越快</b>。</li><li><b class="fg-k">答對</b>：往上爬，離火更遠；連對爬更多。</li><li><b class="fg-x">答錯</b>：火會燒得<b>更快</b>。</li><li>火燒到你就結束，看你能撐多久！結束後會列出每一題的對錯。</li></ul><p class="fg-note">最佳紀錄：<b>${best?best.toFixed(1)+' 秒':'還沒有'}</b>　★ ${o.stars[0]} 秒　★★ ${o.stars[1]} 秒　★★★ ${o.stars[2]} 秒</p><button class="fg-go">🔥 開始挑戰</button></div></div><div data-lb></div>`;lbFill(host,o.key);
   const pv=new Scene(host.querySelector('.fg-prev'),{preview:true});pv.loop();stopper=()=>pv.stop();
   host.querySelector('.fg-go').onclick=()=>{pv.stop();play()}};
  const play=()=>{const best=getBest();
@@ -3292,10 +3306,10 @@ window.FireGame=function(host,o){o=Object.assign({v0:.24,climb:1.25,stars:[30,60
   sc.onEnd=t=>{const nb=t>best;if(nb)setBest(+t.toFixed(1));o.onEnd&&o.onEnd(t,ok,log.length);const sn=stars(o.stars,t);const W=log.filter(x=>!x.ok),R=log.filter(x=>x.ok);
    const row=(x,i)=>`<li class="${x.ok?'r':'w'}"><div class="fg-rq">${x.say?`<button class="fg-say" data-say="${fe(x.say)}" aria-label="再聽一次">🔊</button>`:''}${x.q}</div>${x.ok?`<div>✔ <b>${x.a}</b></div>`:`<div>你的答案：<s>${x.yours||'（沒作答）'}</s>　正確：<b>${x.a}</b></div>`}${x.why?`<div class="fg-why">${x.why}</div>`:''}</li>`;
    host.innerHTML=`<div class="fg-card fg-res"><div class="fg-flame">🔥</div><div class="fg-stars">${'★'.repeat(sn)}${'☆'.repeat(3-sn)}</div><div class="fg-big">撐了 ${t.toFixed(1)} 秒</div><p>答對 <b>${ok}</b> / ${log.length} 題${o.xp?`　+${o.xp(ok)} XP`:''}</p><p class="${nb?'fg-k':'fg-note'}" style="font-weight:800">${nb?'🎉 新紀錄！':'最佳紀錄 '+best.toFixed(1)+' 秒'}</p>
-    <div class="fg-acts"><button class="fg-go">🔁 再挑戰一次</button></div></div>
+    <div data-lb></div><div class="fg-acts"><button class="fg-go">🔁 再挑戰一次</button></div></div>
     ${log.length?`<div class="fg-card fg-review"><h3>📋 這一局的題目</h3><div class="fg-tabs"><button class="on" data-t="w">❌ 答錯 ${W.length}</button><button data-t="r">✅ 答對 ${R.length}</button><button data-t="a">全部 ${log.length}</button></div><ol class="fg-list">${log.map(row).join('')}</ol></div>`:''}`;
    const list=host.querySelector('.fg-list');const filt=t=>{if(!list)return;list.className='fg-list show-'+t;host.querySelectorAll('.fg-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};filt(W.length?'w':'r');
-   host.querySelectorAll('.fg-tabs button').forEach(b=>b.onclick=()=>filt(b.dataset.t));host.querySelectorAll('.fg-say').forEach(b=>b.onclick=()=>fsay(b.dataset.say));host.querySelector('.fg-go').onclick=play;fbeep(sn>=2)};
+   host.querySelectorAll('.fg-tabs button').forEach(b=>b.onclick=()=>filt(b.dataset.t));host.querySelectorAll('.fg-say').forEach(b=>b.onclick=()=>fsay(b.dataset.say));host.querySelector('.fg-go').onclick=play;fbeep(sn>=2);const LB=fireLB();if(LB){const p=LB.submit(o.key,t);Promise.resolve(p).catch(()=>{}).then(()=>lbFill(host,o.key,true))}};
   stopper=()=>{over=true;sc.stop();document.onkeydown=null};sc.start();nextQ()};
  intro();return{stop:()=>{stopper&&stopper()}}};
 /* ---------- 畫面：沒有盡頭的繩子（鏡頭跟著人往上），火從底下追上來 ---------- */
