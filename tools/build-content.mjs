@@ -5,7 +5,7 @@ import path from 'path';
 import crypto from 'crypto';
 
 const ROOT = process.argv[2] || '.';
-const SUBJ = { 國文: 'chi', 英文: 'eng', 數學: 'math', 地科: 'earth', 理化: 'sci', 生物: 'bio', 歷史: 'hist', 地理: 'geo', 公民: 'civ' };
+const SUBJ = { 國文: 'chi', 英文: 'eng', 數學: 'math', 地科: 'earth', 理化: 'sci', 生物: 'bio', 歷史: 'hist', 地理: 'geo', 公民: 'civ', 社會: 'soc' };
 const GRADES = ['國一上', '國一下', '國二上', '國二下', '國三上', '國三下', '總複習'];
 const warnings = [];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
