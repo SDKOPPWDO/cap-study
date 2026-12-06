@@ -2174,19 +2174,6 @@ async function admDue(){main.innerHTML=adminNav('due')+'<p class="cap">讀取中
    if(!v||!v.n)return;const L2=slPresets();L2.push({name:v.n.trim(),ot:SL.ot,dm:SL.dm==='date'?'+0':SL.dm,dt:SL.dt,wd:v.wd?wd:null});slSavePresets(L2);toast('已存成常用時段');draw()}};
  draw()}
 
-/* ================= 講義挑戰遊戲（games/game.html 以全螢幕 iframe 開啟） ================= */
-let GAME_IDX=null;
-async function gameIdx(){if(!GAME_IDX){try{GAME_IDX=await (await fetch('games/index.json',{cache:'no-cache'})).json()}catch(e){GAME_IDX={}}}return GAME_IDX}
-function openGame(id,g){closeGame();const ov=document.createElement('div');ov.id='gameov';ov.className='gameov';
- const u=`games/game.html?b=${encodeURIComponent(g.b)}&t=${encodeURIComponent(g.t)}&h=${encodeURIComponent(id)}&g=${g.grid?1:0}`;
- ov.innerHTML=`<iframe src="${u}" title="挑戰遊戲" allow="autoplay"></iframe>`;document.body.appendChild(ov);document.body.style.overflow='hidden'}
-function closeGame(){const o=document.getElementById('gameov');if(o){o.remove();document.body.style.overflow=''}}
-window.addEventListener('message',e=>{if(e.data&&e.data.type==='close-game')closeGame()});
-window.addEventListener('hashchange',closeGame);
-const _showReader=showReader;
-showReader=async function(id){await _showReader(id);try{const G=await gameIdx();const g=G[id];const rh=document.getElementById('rhead');
- if(g&&rh&&!rh.querySelector('.gbtn')&&location.hash.startsWith('#/read')){const b=document.createElement('button');b.className='btn small gbtn';b.innerHTML='🎮 挑戰遊戲';b.onclick=()=>openGame(id,g);const t=document.getElementById('ptoggle');rh.insertBefore(b,t)}}catch(e){}};
-
 
 }
 </script>
