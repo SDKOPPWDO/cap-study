@@ -1,249 +1,329 @@
-標題：英文練習 5｜人物與稱謂・be 動詞與現在簡單式＋名詞
-說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。範圍：單字主題「人物與稱謂」＋文法「be 動詞與現在簡單式」「名詞、冠詞與代名詞」（第 5 份，五份題目都不一樣）。
+標題：英文練習 5｜人物與稱謂＋個性與外表・文法 1＋文法 2
+說明：仿會考題型，共 30 題：聽力 7（基礎 2、進階 2、困難 3）、文法 10（基礎 3、進階 3、困難 4）、閱讀 8（兩個題組：進階、困難）、單字與片語 5（困難）。範圍：單字主題「人物與稱謂」「個性與外表」＋文法 1「be 動詞與現在簡單式」＋文法 2「名詞、冠詞與代名詞」。
 回饋：最後
 講義：文法 1｜be 動詞與現在簡單式
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：Our English teacher speaks to us in English only.
-A. 我們的英文老師只用英文跟我們說話。
-B. 兩個女人和一個小孩在等公車。
-C. 那個嬰兒每天睡十二個小時。
-D. 我的表哥是青少年，他喜歡打籃球。
+聽力：My uncle is a funny man. He tells jokes all the time.
+A. 我叔叔是個風趣的人，總是在說笑話。
+B. 我叔叔是個嚴肅的人，很少說話。
+C. 我阿姨很會煮飯，常請我們吃飯。
+D. 我叔叔是老師，在學校教書。
 答案：A
-解析：聽到的句子：Our English teacher speaks to us in English only.
+難度：1
+解析：聽到的內容：My uncle is a funny man. He tells jokes all the time.　funny 風趣的；tells jokes 說笑話。
 單元：聽力・辨識句意
 
-2. 請聽句子，選出最符合的中文意思。
-聽力：Two women and a child are waiting for the bus.
-A. 兩個女人和一個小孩在等公車。
-B. 李太太有兩個小孩，一男一女。
-C. 那位女士不是老師，她是醫生。
-D. 我的表哥是青少年，他喜歡打籃球。
+2. 請聽問句，選出最適當的回應。
+聽力：Do you have any brothers or sisters?
+A. Yes, I have an older sister.
+B. Yes, I am.
+C. No, she doesn't.
+D. I like my sister.
 答案：A
-解析：聽到的句子：Two women and a child are waiting for the bus.
-單元：聽力・辨識句意
+難度：1
+解析：聽到的內容：Do you have any brothers or sisters?　Do you have...? 回答有沒有，Yes, I have...
+單元：聽力・基本問答
 
 3. 請聽問句，選出最適當的回應。
-聽力：Is everyone here today?
-A. No, Tom is absent.
-B. Yes, I am.
-C. No, it isn't.
-D. Here you are.
+聽力：How does your grandma go to the park every morning?
+A. She walks there.
+B. She is seventy.
+C. She is kind.
+D. Yes, she does.
 答案：A
-解析：問句：Is everyone here today?　最適當的回應：No, Tom is absent.
+難度：2
+解析：聽到的內容：How does your grandma go to the park every morning?　How 問方式：走路去 She walks there.
 單元：聽力・基本問答
 
-4. 請聽問句，選出最適當的回應。
-聽力：Who are those people at the door?
-A. They're our new neighbors.
-B. They're at the door.
-C. Yes, they are.
-D. It's my house.
+4. 請聽對話與問題，選出最適當的答案。
+聽力：W: Your cousin Peter is so tall! Does he play basketball? M: No, he doesn't like sports at all. He's a bookworm. He reads all the time. Question: What does Peter like to do?
+A. Read books.
+B. Play basketball.
+C. Play sports.
+D. Sleep.
 答案：A
-解析：問句：Who are those people at the door?　最適當的回應：They're our new neighbors.
-單元：聽力・基本問答
-
-5. 請聽對話，回答問題：新同學從哪裡來？
-聽力：W: Our class has a new member today. M: Really? Is it a boy or a girl? W: A boy. His name is Ken, and he is from Tainan. M: Great. Let's say hello to him. Question: Where is Ken from?
-A. 台南
-B. 台北
-C. 台中
-D. 高雄
-答案：A
-解析：對話內容：W: Our class has a new member today. M: Really? Is it a boy or a girl? W: A boy. His name is Ken, and he is from Tainan. M: Great. Let's say hello to him. Question: Where is Ken from?
+難度：2
+解析：聽到的內容：W: Your cousin Peter is so tall! Does he play basketball? M: No, he doesn't like sports at all. He's a bookworm. He reads all the time. Question: What does Peter like to do?　He's a bookworm. He reads all the time.
 單元：聽力・言談理解
 
-【單字】
-
-1. 依照中文意思，選出最適當的字。派對上，主人向每位客人打招呼，連陌生人也是。　At the party, the host said hello to every guest, even a ____.
-A. stranger
-B. classmate
-C. teenager
-D. Ms.
+5. 請聽對話與問題，選出最適當的答案。
+聽力：M: Is Mrs. Brown your new neighbor? W: Yes. She looks serious, but she's really warm. Yesterday she brought us some cookies. M: That's nice. Does she live alone? W: No, she lives with her son and her two grandchildren. Question: How many people live in Mrs. Brown's house?
+A. Four.
+B. Three.
+C. Two.
+D. Five.
 答案：A
-解析：stranger（n）：陌生人。完整句子：At the party, the host said hello to every guest, even a stranger.
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：M: Is Mrs. Brown your new neighbor? W: Yes. She looks serious, but she's really warm. Yesterday she brought us some cookies. M: That's nice. Does she live alone? W: No, she lives with her son and her two grandchildren. Question: How many people live in Mrs. Brown's house?　Mrs. Brown＋兒子＋兩個孫子＝4 人。
+單元：聽力・言談理解
 
-2. 依照中文意思，選出最適當的字。這一組的每個人都是學校社團的成員。　Everybody in the ____ is a member of the school club.
-A. group
-B. person
-C. boy
-D. children
+6. 請聽對話與問題，選出最適當的答案。
+聽力：M: Today's guest is Dr. Tina Ho. She is a doctor, a mother of three, and a marathon runner. She gets up at five every morning and runs ten kilometers before work. Her kids say she is the busiest and happiest mom in the world. Question: Which is NOT true about Tina Ho?
+A. She has two children.
+B. She is a doctor.
+C. She gets up at five.
+D. She runs before work.
 答案：A
-解析：group（n）：團體；組。完整句子：Everybody in the group is a member of the school club.
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：M: Today's guest is Dr. Tina Ho. She is a doctor, a mother of three, and a marathon runner. She gets up at five every morning and runs ten kilometers before work. Her kids say she is the busiest and happiest mom in the world. Question: Which is NOT true about Tina Ho?　a mother of three——她有三個孩子。
+單元：聽力・言談理解
 
-3. 「小孩們」的英文是哪一個？
-A. children
-B. classmate
-C. guest
-D. member
+7. 請聽對話與問題，選出最適當的答案。
+聽力：W: Why is your little sister crying? M: Our cousin took her doll again. W: Again? M: Yes. He never asks before he takes other people's things. Question: What is the cousin like?
+A. Rude.
+B. Polite.
+C. Generous.
+D. Shy.
 答案：A
-解析：children（n）：小孩們（child 的複數）
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：W: Why is your little sister crying? M: Our cousin took her doll again. W: Again? M: Yes. He never asks before he takes other people's things. Question: What is the cousin like?　從不問就拿別人東西——沒禮貌 rude。
+單元：聽力・言談理解
 
-4. everyone 的意思是什麼？
-A. 每個人
-B. 青年；青春
-C. 女人們（woman 的複數）
-D. 紳士
-答案：A
-解析：everyone（pron）：每個人
-單元：單字・人物與稱謂
+【文法】
 
-【片語】
-
-1. Thanks ___ your help, Mr. Chen.
-A. for
-B. to
-C. of
-D. with
-答案：A
-解析：thanks for + 事情：謝謝你的…。
-單元：片語與慣用語
-
-2. Hello, everyone. Let me ___ myself. I'm Lily.
-A. introduce
-B. introduces
-C. introducing
-D. to introduce
-答案：A
-解析：Let me introduce myself.：讓我自我介紹。let + 人 + 原形動詞。
-單元：片語與慣用語
-
-3. My parents ___ care of my grandpa every weekend.
-A. take
-B. make
-C. do
-D. have
-答案：A
-解析：take care of：照顧。
-單元：片語與慣用語
-
-【高頻文法句型】
-
-1. It ___ a lot in summer here.
-A. rains
-B. rain
-C. raining
-D. is rain
-答案：A
-解析：it 第三人稱單數 → rains
-單元：文法・be 動詞與現在簡單式
-
-2. Everyone in my class ___ the new teacher.
-A. likes
-B. like
-C. liking
-D. are like
-答案：A
-解析：everyone 視為單數 → likes
-單元：文法・be 動詞與現在簡單式
-
-3. I ___ not hungry.
-A. am
-B. is
-C. are
-D. do
-答案：A
-解析：I 用 am
-單元：文法・be 動詞與現在簡單式
-
-4. Where ___ the kids? They are in the park.
+1. My parents ____ teachers. They teach at a junior high school.
 A. are
 B. is
-C. do
-D. does
+C. am
+D. be
 答案：A
-解析：the kids 是複數，問「在哪裡」用 be 動詞 → are
+難度：1
+解析：主詞 My parents 是複數，be 動詞用 are。
 單元：文法・be 動詞與現在簡單式
 
-5. This is not my pen. It is ___.
-A. yours
-B. your
-C. you
-D. yourself
+2. Jack ____ glasses. He can't see well without them.
+A. wears
+B. wear
+C. wearing
+D. is wear
 答案：A
-解析：所有格代名詞 = 你的（東西）
-單元：文法・名詞
+難度：1
+解析：Jack 是第三人稱單數，動詞加 s：wears。
+單元：文法・be 動詞與現在簡單式
 
-6. My sister plays ___ piano.
-A. the
-B. a
-C. an
-D. ／
+3. My ____ name is Max. He is a cute little puppy.
+A. dog's
+B. dogs
+C. dog
+D. dogs'
 答案：A
-解析：樂器前加 the
-單元：文法・名詞
+難度：1
+解析：「我的狗的名字」用所有格 dog's。
+單元：文法・名詞、冠詞與代名詞
 
-7. This is Amy, and that is ___ brother.
-A. her
-B. she
-C. hers
-D. herself
+4. My grandmother ____ TV in the evening. She goes to bed at eight.
+A. doesn't watch
+B. don't watch
+C. isn't watch
+D. not watch
 答案：A
-解析：名詞前面用所有格 her
-單元：文法・名詞
+難度：2
+解析：第三人稱單數的否定：doesn't＋原形動詞。
+單元：文法・be 動詞與現在簡單式
 
-8. Tom hurt ___ when he fell.
-A. himself
-B. him
-C. his
-D. he
+5. A: ____ your sister like spicy food?
+B: No. She ____ sweet things.
+A. Does; likes
+B. Is; likes
+C. Does; like
+D. Do; likes
 答案：A
-解析：主詞自己 → 反身代名詞
-單元：文法・名詞
+難度：2
+解析：一般動詞疑問句用 Does＋原形；肯定句第三人稱單數加 s：likes。
+單元：文法・be 動詞與現在簡單式
+
+6. Both of my ____ are kind to me. They give me presents on my birthday.
+A. uncles
+B. uncle
+C. uncle's
+D. uncles'
+答案：A
+難度：2
+解析：Both of my 後面接複數名詞 uncles。
+單元：文法・名詞、冠詞與代名詞
+
+7. Ann and her husband ____ in Taichung, but their daughter ____ in Taipei now.
+A. live; studies
+B. lives; study
+C. live; study
+D. living; studies
+答案：A
+難度：3
+解析：Ann and her husband 為複數用 live；their daughter 為單數，study 改 y 為 i 加 es：studies。
+單元：文法・be 動詞與現在簡單式
+
+8. A: Is this your family photo?
+B: No, it isn't ____. It's ____. Look, that's Amy's dad.
+A. mine; Amy's
+B. my; Amy
+C. mine; Amys
+D. me; Amy's
+答案：A
+難度：3
+解析：後面沒有名詞，用所有格代名詞 mine；「Amy 的」用 Amy's。
+單元：文法・名詞、冠詞與代名詞
+
+9. Every student in my class ____ a nickname. Mine is "Smiley" because I always smile.
+A. has
+B. have
+C. are
+D. is having
+答案：A
+難度：3
+解析：Every＋單數名詞，動詞用單數：has。
+單元：文法・be 動詞與現在簡單式
+
+10. My cousin Tony is a nurse. He ____ care of sick people, and the patients all say ____ is gentle and patient.
+A. takes; he
+B. take; he
+C. takes; him
+D. take; his
+答案：A
+難度：3
+解析：He 為第三人稱單數，用 takes；子句中當主詞用 he。
+單元：文法・be 動詞與現在簡單式
 
 【閱讀】
 
-1. Whose birthday is it?
-文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
-A. Grandma's.
-B. The uncle's.
-C. The baby cousin's.
-D. The writer's.
+1. Where will the families have lunch?
+文章：Sunny Junior High — Family Day／／Date: Saturday, May 18　Time: 9:00 a.m. – 3:00 p.m.／／Time｜Activity｜Place／／9:00｜Welcome speech by the principal｜Gym／／10:00｜"My Family" drawing contest (Grades 7–8 only)｜Art Room／／12:00｜Lunch party (Please bring one dish from home.)｜Playground／／1:30｜Family game: Who looks more like Dad?｜Gym／／Each student can bring up to FOUR family members. Pets are not allowed.
+A. On the playground.
+B. In the gym.
+C. In the art room.
+D. At home.
 答案：A
-解析：Today is my grandma's seventieth birthday.
-單元：閱讀理解
+難度：2
+解析：Lunch party｜Playground。
+單元：閱讀・圖表閱讀
 
-2. Who is the host of the party?
-文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
-A. The writer's uncle.
-B. Grandma.
-C. The gentleman in a black suit.
-D. The writer.
+2. What should each family bring for lunch?
+文章：Sunny Junior High — Family Day／／Date: Saturday, May 18　Time: 9:00 a.m. – 3:00 p.m.／／Time｜Activity｜Place／／9:00｜Welcome speech by the principal｜Gym／／10:00｜"My Family" drawing contest (Grades 7–8 only)｜Art Room／／12:00｜Lunch party (Please bring one dish from home.)｜Playground／／1:30｜Family game: Who looks more like Dad?｜Gym／／Each student can bring up to FOUR family members. Pets are not allowed.
+A. One dish of food.
+B. A drawing.
+C. Their pets.
+D. Nothing.
 答案：A
-解析：The party is at my uncle's house, and he is the host.
-單元：閱讀理解
+難度：2
+解析：Please bring one dish from home.
+單元：閱讀・圖表閱讀
 
-3. How many guests are there?
-文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
-A. About thirty.
-B. About thirteen.
-C. About seventy.
-D. About three.
+3. Mia is a ninth grader. Which activity can she NOT join?
+文章：Sunny Junior High — Family Day／／Date: Saturday, May 18　Time: 9:00 a.m. – 3:00 p.m.／／Time｜Activity｜Place／／9:00｜Welcome speech by the principal｜Gym／／10:00｜"My Family" drawing contest (Grades 7–8 only)｜Art Room／／12:00｜Lunch party (Please bring one dish from home.)｜Playground／／1:30｜Family game: Who looks more like Dad?｜Gym／／Each student can bring up to FOUR family members. Pets are not allowed.
+A. The drawing contest.
+B. The welcome speech.
+C. The lunch party.
+D. The family game.
 答案：A
-解析：There are about thirty guests.
-單元：閱讀理解
+難度：2
+解析：繪畫比賽只限七、八年級。
+單元：閱讀・圖表閱讀
 
-4. Who is the gentleman in a black suit?
-文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
-A. Grandma's high school classmate.
-B. The writer's uncle.
-C. A stranger.
-D. The host.
+4. Tom wants to bring his parents, his grandparents, and his two little sisters. What is the problem?
+文章：Sunny Junior High — Family Day／／Date: Saturday, May 18　Time: 9:00 a.m. – 3:00 p.m.／／Time｜Activity｜Place／／9:00｜Welcome speech by the principal｜Gym／／10:00｜"My Family" drawing contest (Grades 7–8 only)｜Art Room／／12:00｜Lunch party (Please bring one dish from home.)｜Playground／／1:30｜Family game: Who looks more like Dad?｜Gym／／Each student can bring up to FOUR family members. Pets are not allowed.
+A. He can bring only four family members.
+B. His sisters are too young.
+C. Grandparents can't come.
+D. He has to bring a pet.
 答案：A
-解析：He is her classmate from high school!
-單元：閱讀理解
+難度：2
+解析：他想帶 6 人，但每位學生最多只能帶 4 位家人。
+單元：閱讀・圖表閱讀
 
-5. What does Grandma think is the best gift?
-文章：Today is my grandma's seventieth birthday. The party is at my uncle's house, and he is the host. There are about thirty guests. Some are our relatives, and some are Grandma's old friends.／／A gentleman in a black suit is talking to Grandma. He is her classmate from high school! Two kids are playing with my baby cousin, and the adults are chatting in the living room.／／Grandma is very happy. She says, "Family and friends are the best gift."
-A. Family and friends.
-B. A black suit.
-C. A birthday cake.
-D. Money.
+5. Why did the children call him "Grandpa Letter"?
+文章：Grandpa Chen was a mailman in a small mountain town for forty years. Every day, he rode his old green bike up and down the hills. Everyone in town knew him, and the children called him "Grandpa Letter." He was not tall or strong, but he never missed a day of work, not even on typhoon days.／／When he retired, the townspeople gave him a party. An old woman held his hands and said, "For many years, my son worked in another country. Your bike brought me his letters, and those letters brought me hope." Grandpa just smiled and nodded. He is a man of few words.／／Now Grandpa Chen is eighty. He doesn't ride his bike anymore, but every morning he still walks to the post office to say hello to the new mailman.
+A. Because he brought letters to people in town.
+B. Because he wrote many letters.
+C. Because his name was Letter.
+D. Because he taught children to write.
 答案：A
-解析：Family and friends are the best gift.
-單元：閱讀理解
+難度：3
+解析：他當了四十年郵差，負責送信。
+單元：閱讀・文章閱讀
+
+6. What does "a man of few words" mean?
+文章：Grandpa Chen was a mailman in a small mountain town for forty years. Every day, he rode his old green bike up and down the hills. Everyone in town knew him, and the children called him "Grandpa Letter." He was not tall or strong, but he never missed a day of work, not even on typhoon days.／／When he retired, the townspeople gave him a party. An old woman held his hands and said, "For many years, my son worked in another country. Your bike brought me his letters, and those letters brought me hope." Grandpa just smiled and nodded. He is a man of few words.／／Now Grandpa Chen is eighty. He doesn't ride his bike anymore, but every morning he still walks to the post office to say hello to the new mailman.
+A. He doesn't talk much.
+B. He can't read words.
+C. He writes short letters.
+D. He forgets words easily.
+答案：A
+難度：3
+解析：a man of few words＝話不多的人。
+單元：閱讀・文章閱讀
+
+7. What kind of person is Grandpa Chen?
+文章：Grandpa Chen was a mailman in a small mountain town for forty years. Every day, he rode his old green bike up and down the hills. Everyone in town knew him, and the children called him "Grandpa Letter." He was not tall or strong, but he never missed a day of work, not even on typhoon days.／／When he retired, the townspeople gave him a party. An old woman held his hands and said, "For many years, my son worked in another country. Your bike brought me his letters, and those letters brought me hope." Grandpa just smiled and nodded. He is a man of few words.／／Now Grandpa Chen is eighty. He doesn't ride his bike anymore, but every morning he still walks to the post office to say hello to the new mailman.
+A. Hard-working and responsible.
+B. Lazy and careless.
+C. Rude and selfish.
+D. Tall and strong.
+答案：A
+難度：3
+解析：四十年從不缺勤，颱風天也照常送信。
+單元：閱讀・文章閱讀
+
+8. What can we learn about the old woman?
+文章：Grandpa Chen was a mailman in a small mountain town for forty years. Every day, he rode his old green bike up and down the hills. Everyone in town knew him, and the children called him "Grandpa Letter." He was not tall or strong, but he never missed a day of work, not even on typhoon days.／／When he retired, the townspeople gave him a party. An old woman held his hands and said, "For many years, my son worked in another country. Your bike brought me his letters, and those letters brought me hope." Grandpa just smiled and nodded. He is a man of few words.／／Now Grandpa Chen is eighty. He doesn't ride his bike anymore, but every morning he still walks to the post office to say hello to the new mailman.
+A. She missed her son and was glad to get his letters.
+B. She was Grandpa Chen's sister.
+C. She worked in another country.
+D. She gave Grandpa Chen a bike.
+答案：A
+難度：3
+解析：兒子在國外工作，信件帶給她希望。
+單元：閱讀・文章閱讀
+
+【單字與片語】
+
+1. My aunt's daughter is two years older than me. She is my ____.
+A. cousin
+B. niece
+C. nephew
+D. aunt
+答案：A
+難度：3
+解析：阿姨的女兒是表姊 cousin。
+單元：單字・人物與稱謂
+
+2. Mr. and Mrs. Lin are ____ and wife. They got married ten years ago.
+A. husband
+B. brother
+C. uncle
+D. son
+答案：A
+難度：3
+解析：husband and wife 夫妻。
+單元：單字・人物與稱謂
+
+3. Tina is always ____. She smiles, laughs, and always sees the good side of things.
+A. cheerful
+B. jealous
+C. upset
+D. lonely
+答案：A
+難度：3
+解析：常笑、看事情的好的一面——開朗 cheerful。
+單元：單字・個性與外表
+
+4. My little brother ____ my dad. They have the same eyes and the same smile.
+A. takes after
+B. takes care of
+C. gets along with
+D. is proud of
+答案：A
+難度：3
+解析：take after 長得像（長輩）。
+單元：片語
+
+5. Kevin's grandparents ____ him because he studies hard and always helps others.
+A. are proud of
+B. are afraid of
+C. are tired of
+D. are bored with
+答案：A
+難度：3
+解析：be proud of 以……為榮。
+單元：片語

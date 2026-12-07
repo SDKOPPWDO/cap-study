@@ -1,249 +1,330 @@
-標題：英文練習 2｜人物與稱謂・be 動詞與現在簡單式＋名詞
-說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。範圍：單字主題「人物與稱謂」＋文法「be 動詞與現在簡單式」「名詞、冠詞與代名詞」（第 2 份，五份題目都不一樣）。
+標題：英文練習 2｜人物與稱謂・文法 1＋文法 2
+說明：仿會考題型，共 30 題：聽力 7（基礎 2、進階 2、困難 3）、文法 10（基礎 3、進階 3、困難 4）、閱讀 8（兩個題組：進階、困難）、單字與片語 5（困難）。範圍：單字主題「人物與稱謂」＋文法 1「be 動詞與現在簡單式」＋文法 2「名詞、冠詞與代名詞」。
 回饋：最後
 講義：文法 1｜be 動詞與現在簡單式
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：Mrs. Lee has two kids, a boy and a girl.
-A. 李太太有兩個小孩，一男一女。
-B. 那位女士不是老師，她是醫生。
-C. 我們的英文老師只用英文跟我們說話。
-D. 那個嬰兒每天睡十二個小時。
+聽力：My aunt is my mother's younger sister.
+A. 我的阿姨是我媽媽的妹妹。
+B. 我的叔叔是我爸爸的弟弟。
+C. 我的表姊住在我家隔壁。
+D. 我的奶奶今年八十歲。
 答案：A
-解析：聽到的句子：Mrs. Lee has two kids, a boy and a girl.
+難度：1
+解析：聽到的內容：My aunt is my mother's younger sister.　aunt 阿姨／姑姑；mother's younger sister 媽媽的妹妹。
 單元：聽力・辨識句意
 
-2. 請聽句子，選出最符合的中文意思。
-聽力：Everyone in my family gets up early on weekdays.
-A. 我家每個人平日都很早起床。
-B. 那些人是你的親戚還是朋友？
-C. 李太太有兩個小孩，一男一女。
-D. 我們的英文老師只用英文跟我們說話。
+2. 請聽問句，選出最適當的回應。
+聽力：Who is that tall man at the door?
+A. He is my uncle.
+B. He is tall.
+C. Yes, he is.
+D. I'm fine, thank you.
 答案：A
-解析：聽到的句子：Everyone in my family gets up early on weekdays.
-單元：聽力・辨識句意
+難度：1
+解析：聽到的內容：Who is that tall man at the door?　問「那位高個子男人是誰」，回答身分：He is my uncle.
+單元：聽力・基本問答
 
 3. 請聽問句，選出最適當的回應。
-聽力：How old is your little brother?
-A. He is eight.
-B. He is tall.
-C. He is my brother.
-D. Yes, he is.
+聽力：Does your cousin live in Taipei?
+A. No, she lives in Tainan.
+B. Yes, I do.
+C. No, she isn't.
+D. She is a nurse.
 答案：A
-解析：問句：How old is your little brother?　最適當的回應：He is eight.
+難度：2
+解析：聽到的內容：Does your cousin live in Taipei?　Does 開頭的問句要用 does／doesn't 回答，或直接說明住在哪裡。
 單元：聽力・基本問答
 
-4. 請聽問句，選出最適當的回應。
-聽力：Is Ms. Chen your English teacher?
-A. Yes, she is.
-B. Yes, he is.
-C. No, I'm not.
-D. Yes, I do.
+4. 請聽對話與問題，選出最適當的答案。
+聽力：W: Is this your family photo, Tom? M: Yes. This is my dad, and the woman next to him is my mom. W: Who are the two boys? M: The one in the cap is me, and the other one is my cousin Ben. Question: Who is wearing a cap?
+A. Tom.
+B. Ben.
+C. Tom's dad.
+D. Tom's mom.
 答案：A
-解析：問句：Is Ms. Chen your English teacher?　最適當的回應：Yes, she is.
-單元：聽力・基本問答
-
-5. 請聽對話，回答問題：Amy 是幾年級？
-聽力：M: Hi, Lisa. Who is the girl with long hair? W: That's my cousin, Amy. She's a junior high student. M: Is she in Grade 8? W: No, she's in Grade 7. Question: What grade is Amy in?
-A. 七年級
-B. 八年級
-C. 九年級
-D. 高中一年級
-答案：A
-解析：對話內容：M: Hi, Lisa. Who is the girl with long hair? W: That's my cousin, Amy. She's a junior high student. M: Is she in Grade 8? W: No, she's in Grade 7. Question: What grade is Amy in?
+難度：2
+解析：聽到的內容：W: Is this your family photo, Tom? M: Yes. This is my dad, and the woman next to him is my mom. W: Who are the two boys? M: The one in the cap is me, and the other one is my cousin Ben. Question: Who is wearing a cap?　The one in the cap is me——戴帽子的是 Tom 自己。
 單元：聽力・言談理解
 
-【單字】
-
-1. 依照中文意思，選出最適當的字。每個青少年都需要一個夥伴一起分享青春。　Every teenager needs a partner to share ____ with.
-A. youth
-B. kid
-C. friend
-D. adult
+5. 請聽對話與問題，選出最適當的答案。
+聽力：M: Excuse me, are you Ms. Wang, the new math teacher? W: No, I'm Ms. Lin. I teach music. Ms. Wang is over there, the woman with glasses. M: Oh, thank you. Question: Which is true?
+A. The man thinks the woman is the math teacher at first.
+B. Ms. Lin teaches math.
+C. Ms. Wang doesn't wear glasses.
+D. The man is Ms. Lin's son.
 答案：A
-解析：youth（n）：青年；青春。完整句子：Every teenager needs a partner to share youth with.
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：M: Excuse me, are you Ms. Wang, the new math teacher? W: No, I'm Ms. Lin. I teach music. Ms. Wang is over there, the woman with glasses. M: Oh, thank you. Question: Which is true?　男生一開始以為她是數學老師 Ms. Wang；其實她是音樂老師 Ms. Lin。
+單元：聽力・言談理解
 
-2. 依照中文意思，選出最適當的字。那個人是王先生，他旁邊那位女士是王太太。　That person is ____ Wang, and the lady next to him is Mrs. Wang.
-A. Mr.
-B. woman
-C. crowd
-D. children
+6. 請聽對話與問題，選出最適當的答案。
+聽力：W: Good morning, everyone. This Saturday is Family Day at our school. You can bring your parents, grandparents, brothers and sisters. The show starts at ten in the gym. Please don't bring your pets. Thank you. Question: Who can NOT come to Family Day?
+A. A student's dog.
+B. A student's grandparents.
+C. A student's parents.
+D. A student's little sister.
 答案：A
-解析：Mr.（n）：先生。完整句子：That person is Mr. Wang, and the lady next to him is Mrs. Wang.
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：W: Good morning, everyone. This Saturday is Family Day at our school. You can bring your parents, grandparents, brothers and sisters. The show starts at ten in the gym. Please don't bring your pets. Thank you. Question: Who can NOT come to Family Day?　Please don't bring your pets.——寵物不能來。
+單元：聽力・言談理解
 
-3. 「先生」的英文是哪一個？
-A. sir
-B. Miss
-C. group
-D. gentleman
+7. 請聽對話與問題，選出最適當的答案。
+聽力：M: Mom, Uncle Jack is coming tomorrow, right? W: No, he's coming next Sunday. Tomorrow your Aunt Mary and her twin daughters are visiting us. M: Great! I can play with them. Question: Who is visiting tomorrow?
+A. Aunt Mary and her two daughters.
+B. Uncle Jack.
+C. Uncle Jack and his daughters.
+D. Only Aunt Mary.
 答案：A
-解析：sir（n）：先生（尊稱）
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：M: Mom, Uncle Jack is coming tomorrow, right? W: No, he's coming next Sunday. Tomorrow your Aunt Mary and her twin daughters are visiting us. M: Great! I can play with them. Question: Who is visiting tomorrow?　明天來的是 Aunt Mary 和她的雙胞胎女兒；Uncle Jack 下週日才來。
+單元：聽力・言談理解
 
-4. crowd 的意思是什麼？
-A. 人群
-B. 女人
-C. 小孩們（child 的複數）
-D. 夥伴
+【文法】
+
+1. My grandparents ____ in the country. They have a big farm there.
+A. live
+B. lives
+C. is
+D. are
 答案：A
-解析：crowd（n）：人群
-單元：單字・人物與稱謂
-
-【片語】
-
-1. Please say hello ___ your parents for me.
-A. to
-B. at
-C. with
-D. on
-答案：A
-解析：say hello to + 人：替我向某人問好。
-單元：片語與慣用語
-
-2. Please take care ___ your little sister.
-A. of
-B. for
-C. with
-D. to
-答案：A
-解析：take care of：照顧。
-單元：片語與慣用語
-
-3. My grandma lives ___ her own, but she is never lonely.
-A. on
-B. by
-C. in
-D. with
-答案：A
-解析：on one's own：獨自；靠自己。
-單元：片語與慣用語
-
-【高頻文法句型】
-
-1. He ___ TV every evening.
-A. watches
-B. watch
-C. watchs
-D. watching
-答案：A
-解析：第三人稱單數；ch 結尾加 es
+難度：1
+解析：主詞 grandparents 是複數，現在簡單式動詞用原形 live。
 單元：文法・be 動詞與現在簡單式
 
-2. The sun ___ in the east.
-A. rises
-B. rise
-C. rising
-D. is rise
+2. Look at the baby in the photo. ____ name is Lily.
+A. Her
+B. She
+C. Hers
+D. Herself
 答案：A
-解析：事實用現在簡單式；the sun 單數
-單元：文法・be 動詞與現在簡單式
+難度：1
+解析：名詞 name 前面要用所有格 Her。
+單元：文法・名詞、冠詞與代名詞
 
-3. Which is correct?
-A. He is always busy.
-B. He always is busy.
-C. He busy always is.
-D. Always he busy is.
-答案：A
-解析：頻率副詞放在 be 動詞之後
-單元：文法・be 動詞與現在簡單式
-
-4. ___ your cousin a high school student?
-A. Is
-B. Are
-C. Do
-D. Does
-答案：A
-解析：後面是名詞（a high school student），用 be 動詞；your cousin 單數 → Is
-單元：文法・be 動詞與現在簡單式
-
-5. I saw ___ elephant at the zoo.
+3. I see ____ old man at the door. He is our neighbor, Mr. Chen.
 A. an
 B. a
-C. the
-D. ／
+C. two
+D. many
 答案：A
-解析：elephant 母音開頭
-單元：文法・名詞
+難度：1
+解析：old 以母音開頭，用 an；man 是單數，不能用 two、many。
+單元：文法・名詞、冠詞與代名詞
 
-6. Two ___ are playing in the park.
-A. children
-B. childs
-C. child
-D. childrens
+4. A: Is Mr. Chen your uncle?
+B: No, he ____. He is my father's friend.
+A. isn't
+B. doesn't
+C. aren't
+D. don't
 答案：A
-解析：不規則複數
-單元：文法・名詞
+難度：2
+解析：Is 開頭的問句，用 be 動詞回答：No, he isn't.
+單元：文法・be 動詞與現在簡單式
 
-7. There are three ___ in the box.
-A. knives
-B. knifes
-C. knife
-D. knifies
+5. My sister and I ____ the same bedroom, but we are very different.
+A. share
+B. shares
+C. sharing
+D. is share
 答案：A
-解析：fe → ves
-單元：文法・名詞
+難度：2
+解析：主詞 My sister and I 是複數，動詞用原形 share。
+單元：文法・be 動詞與現在簡單式
 
-8. There are many ___ in the park on Sundays.
-A. people
-B. peoples
-C. person
-D. a people
+6. Those ____ are my cousins' friends. They often come to our house.
+A. women
+B. woman
+C. womans
+D. womens
 答案：A
-解析：「很多人」用 people（person 的複數）
-單元：文法・名詞
+難度：2
+解析：Those 後面接複數名詞；woman 的複數是 women。
+單元：文法・名詞、冠詞與代名詞
+
+7. A: Whose bike is this? Is it Amy's?
+B: No, it's not ____. Hers is red. This one is ____.
+A. hers; mine
+B. her; my
+C. she; I
+D. hers; me
+答案：A
+難度：3
+解析：空格後面沒有名詞，要用所有格代名詞：hers（她的）、mine（我的）。
+單元：文法・名詞、冠詞與代名詞
+
+8. My uncle ____ in a hospital. He ____ a doctor; he is a nurse.
+A. works; isn't
+B. work; doesn't
+C. works; doesn't
+D. is work; isn't
+答案：A
+難度：3
+解析：he 為第三人稱單數，動詞加 s：works；後句否定身分用 be 動詞 isn't。
+單元：文法・be 動詞與現在簡單式
+
+9. Ben's parents are both teachers. ____ teach at the same school, and Ben often sees ____ at lunchtime.
+A. They; them
+B. Them; they
+C. Their; them
+D. They; their
+答案：A
+難度：3
+解析：第一格當主詞用 They；第二格在動詞 sees 後面當受詞，用 them。
+單元：文法・名詞、冠詞與代名詞
+
+10. A: Do your brothers often help with the housework?
+B: Well, Tom ____, but Sam never ____.
+A. does; does
+B. do; does
+C. does; do
+D. is; is
+答案：A
+難度：3
+解析：Tom、Sam 都是第三人稱單數，用 does 代替前面的動詞 help。
+單元：文法・be 動詞與現在簡單式
 
 【閱讀】
 
-1. What do Mr. and Mrs. Chang do?
-文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
-A. They are doctors.
-B. They are teachers.
-C. They are cooks.
-D. They are students.
+1. Who has no brothers or sisters?
+文章：Pen Pal Club — Find a friend from another country!／／Name｜Age｜Family｜Likes／／Nina｜13｜lives with her grandparents and a little brother｜cooking, drawing／／Kenji｜14｜has two older sisters｜basketball, comics／／Paula｜12｜is an only child; her parents are both pilots｜reading, swimming／／Omar｜13｜has a twin brother, Ali｜soccer, music／／Write to us at penpal@club.com and tell us about yourself!
+A. Paula.
+B. Nina.
+C. Kenji.
+D. Omar.
 答案：A
-解析：Mr. and Mrs. Chang are both doctors.
-單元：閱讀理解
+難度：2
+解析：Paula is an only child.——獨生女，沒有兄弟姊妹。
+單元：閱讀・圖表閱讀
 
-2. How old is Ella?
-文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
-A. Thirteen.
-B. Five.
-C. Fifteen.
-D. Twelve.
+2. Leo has three sisters, and he loves basketball. He wants a pen pal who can talk with him about sisters and basketball. Who is the best pen pal for him?
+文章：Pen Pal Club — Find a friend from another country!／／Name｜Age｜Family｜Likes／／Nina｜13｜lives with her grandparents and a little brother｜cooking, drawing／／Kenji｜14｜has two older sisters｜basketball, comics／／Paula｜12｜is an only child; her parents are both pilots｜reading, swimming／／Omar｜13｜has a twin brother, Ali｜soccer, music／／Write to us at penpal@club.com and tell us about yourself!
+A. Kenji.
+B. Nina.
+C. Paula.
+D. Omar.
 答案：A
-解析：Ella is thirteen.
-單元：閱讀理解
+難度：2
+解析：Kenji 有兩個姊姊，又喜歡籃球。
+單元：閱讀・圖表閱讀
 
-3. Who goes to kindergarten?
-文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
-A. Sam.
-B. Ella.
-C. Kevin.
-D. Mr. Chang.
+3. Which is true?
+文章：Pen Pal Club — Find a friend from another country!／／Name｜Age｜Family｜Likes／／Nina｜13｜lives with her grandparents and a little brother｜cooking, drawing／／Kenji｜14｜has two older sisters｜basketball, comics／／Paula｜12｜is an only child; her parents are both pilots｜reading, swimming／／Omar｜13｜has a twin brother, Ali｜soccer, music／／Write to us at penpal@club.com and tell us about yourself!
+A. Omar and Ali are the same age.
+B. Nina lives with her parents.
+C. Kenji's sisters are younger than him.
+D. Paula's mother is a teacher.
 答案：A
-解析：Sam is only five, so he goes to kindergarten.
-單元：閱讀理解
+難度：2
+解析：Omar 和 Ali 是雙胞胎，所以同年紀。
+單元：閱讀・圖表閱讀
 
-4. What do Kevin and Ella do on weekends?
-文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
-A. They ride bikes together.
-B. They walk the dog.
-C. They cook dinner.
-D. They go to kindergarten.
+4. What does "only child" mean?
+文章：Pen Pal Club — Find a friend from another country!／／Name｜Age｜Family｜Likes／／Nina｜13｜lives with her grandparents and a little brother｜cooking, drawing／／Kenji｜14｜has two older sisters｜basketball, comics／／Paula｜12｜is an only child; her parents are both pilots｜reading, swimming／／Omar｜13｜has a twin brother, Ali｜soccer, music／／Write to us at penpal@club.com and tell us about yourself!
+A. A child with no brothers or sisters.
+B. The youngest child in a family.
+C. The oldest child in a family.
+D. A child who lives alone.
 答案：A
-解析：On weekends, Ella and I ride bikes together.
-單元：閱讀理解
+難度：2
+解析：only child＝獨生子女。
+單元：閱讀・圖表閱讀
 
-5. How does Kevin feel about his neighbors?
-文章：Hi, I'm Kevin. Last month, a new family moved in next door. Mr. and Mrs. Chang are both doctors, and they are very friendly.／／They have two children, Ella and Sam. Ella is thirteen, and she is in my class now. Sam is only five, so he goes to kindergarten. Every evening, Mr. Chang walks their dog in the park.／／On weekends, Ella and I ride bikes together. Mrs. Chang is a great cook. Sometimes she invites my family to dinner. I'm happy to have such nice neighbors.
-A. He is happy.
-B. He is angry.
-C. He is afraid.
-D. He is bored.
+5. If Aunt Rose is twenty-five now, how old is the writer?
+文章：People often ask me, "Who is the woman in the photo with you? Is she your sister?" They are surprised when I answer, "No, she's my aunt." Aunt Rose is only five years older than me. She is my grandparents' youngest child, and my mother is their oldest. When my mother got married, Aunt Rose was only six.／／Aunt Rose and I grew up together like sisters. We went to the same schools, and we still share clothes and secrets. Now she is a nurse in a big hospital, and I am a college student. She often calls me "little sis," and I call her "Rosie," not "Aunt Rose." My grandma always says, "In this family, age is just a number."
+A. Twenty.
+B. Thirty.
+C. Twenty-five.
+D. Six.
 答案：A
-解析：I'm happy to have such nice neighbors.
-單元：閱讀理解
+難度：3
+解析：Aunt Rose is only five years older than me.——作者比阿姨小五歲，25－5＝20。
+單元：閱讀・文章閱讀
+
+6. Who is the oldest child of the writer's grandparents?
+文章：People often ask me, "Who is the woman in the photo with you? Is she your sister?" They are surprised when I answer, "No, she's my aunt." Aunt Rose is only five years older than me. She is my grandparents' youngest child, and my mother is their oldest. When my mother got married, Aunt Rose was only six.／／Aunt Rose and I grew up together like sisters. We went to the same schools, and we still share clothes and secrets. Now she is a nurse in a big hospital, and I am a college student. She often calls me "little sis," and I call her "Rosie," not "Aunt Rose." My grandma always says, "In this family, age is just a number."
+A. The writer's mother.
+B. Aunt Rose.
+C. The writer.
+D. The writer's grandma.
+答案：A
+難度：3
+解析：my mother is their oldest——媽媽是外公外婆最大的孩子。
+單元：閱讀・文章閱讀
+
+7. Why are people surprised?
+文章：People often ask me, "Who is the woman in the photo with you? Is she your sister?" They are surprised when I answer, "No, she's my aunt." Aunt Rose is only five years older than me. She is my grandparents' youngest child, and my mother is their oldest. When my mother got married, Aunt Rose was only six.／／Aunt Rose and I grew up together like sisters. We went to the same schools, and we still share clothes and secrets. Now she is a nurse in a big hospital, and I am a college student. She often calls me "little sis," and I call her "Rosie," not "Aunt Rose." My grandma always says, "In this family, age is just a number."
+A. Aunt Rose looks too young to be the writer's aunt.
+B. Aunt Rose and the writer don't look alike.
+C. The writer doesn't have any aunts.
+D. Aunt Rose is older than the writer's mother.
+答案：A
+難度：3
+解析：阿姨只比作者大五歲，看起來像姊妹，所以別人很驚訝。
+單元：閱讀・文章閱讀
+
+8. What does Grandma mean by "age is just a number"?
+文章：People often ask me, "Who is the woman in the photo with you? Is she your sister?" They are surprised when I answer, "No, she's my aunt." Aunt Rose is only five years older than me. She is my grandparents' youngest child, and my mother is their oldest. When my mother got married, Aunt Rose was only six.／／Aunt Rose and I grew up together like sisters. We went to the same schools, and we still share clothes and secrets. Now she is a nurse in a big hospital, and I am a college student. She often calls me "little sis," and I call her "Rosie," not "Aunt Rose." My grandma always says, "In this family, age is just a number."
+A. Being older or younger doesn't change how close they are.
+B. Everyone in the family is the same age.
+C. Grandma often forgets people's ages.
+D. Numbers are very important to the family.
+答案：A
+難度：3
+解析：年齡只是數字——輩分、年紀不影響她們像姊妹一樣親近。
+單元：閱讀・文章閱讀
+
+【單字與片語】
+
+1. My father's brother has a son. This boy is my ____.
+A. cousin
+B. nephew
+C. uncle
+D. niece
+答案：A
+難度：3
+解析：爸爸的兄弟的兒子＝堂兄弟 cousin。
+單元：單字・人物與稱謂
+
+2. Jenny's older sister just had a baby boy. So Jenny is the baby's aunt, and the baby is Jenny's ____.
+A. nephew
+B. niece
+C. cousin
+D. uncle
+答案：A
+難度：3
+解析：姊姊的兒子是外甥 nephew；niece 是外甥女。
+單元：單字・人物與稱謂
+
+3. My little brother and I don't ____ each other very well. We fight over the TV every day.
+A. get along with
+B. take care of
+C. look like
+D. grow up
+答案：A
+難度：3
+解析：get along with 與……相處融洽；每天吵架，表示相處不好。
+單元：片語
+
+4. Grandpa is too old to live alone, so my parents ____ him at our home now.
+A. take care of
+B. get along with
+C. are proud of
+D. look for
+答案：A
+難度：3
+解析：take care of 照顧。
+單元：片語
+
+5. Our new ____ moved in last week. We didn't know them before, but now we often say hello in the hallway because they live right next door.
+A. neighbors
+B. relatives
+C. classmates
+D. strangers
+答案：A
+難度：3
+解析：住在隔壁的是鄰居 neighbors；relatives 是親戚，原本就認識。
+單元：單字・人物與稱謂

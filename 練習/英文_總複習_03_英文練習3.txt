@@ -1,249 +1,329 @@
-標題：英文練習 3｜人物與稱謂・be 動詞與現在簡單式＋名詞
-說明：仿會考題型，共 25 題：聽力 5、單字 4、片語 3、高頻文法句型 8、閱讀 5。範圍：單字主題「人物與稱謂」＋文法「be 動詞與現在簡單式」「名詞、冠詞與代名詞」（第 3 份，五份題目都不一樣）。
+標題：英文練習 3｜個性與外表・文法 2
+說明：仿會考題型，共 30 題：聽力 7（基礎 2、進階 2、困難 3）、文法 10（基礎 3、進階 3、困難 4）、閱讀 8（兩個題組：進階、困難）、單字與片語 5（困難）。範圍：單字主題「個性與外表」＋文法 2「名詞、冠詞與代名詞」。
 回饋：最後
-講義：文法 1｜be 動詞與現在簡單式
+講義：文法 2｜名詞、冠詞與代名詞
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：That lady is not a teacher; she is a doctor.
-A. 那位女士不是老師，她是醫生。
-B. 我的表哥是青少年，他喜歡打籃球。
-C. 那些人是你的親戚還是朋友？
-D. 我家每個人平日都很早起床。
+聽力：My sister is tall and thin, and she has long hair.
+A. 我姊姊又高又瘦，留著長頭髮。
+B. 我姊姊又矮又胖，留著短頭髮。
+C. 我妹妹很害羞，不太說話。
+D. 我姊姊戴眼鏡，個子不高。
 答案：A
-解析：聽到的句子：That lady is not a teacher; she is a doctor.
+難度：1
+解析：聽到的內容：My sister is tall and thin, and she has long hair.　tall and thin 又高又瘦；long hair 長頭髮。
 單元：聽力・辨識句意
 
-2. 請聽句子，選出最符合的中文意思。
-聽力：My cousin is a teenager, and he likes playing basketball.
-A. 我的表哥是青少年，他喜歡打籃球。
-B. 那個嬰兒每天睡十二個小時。
-C. 那些人是你的親戚還是朋友？
-D. 李太太有兩個小孩，一男一女。
+2. 請聽問句，選出最適當的回應。
+聽力：What does your brother look like?
+A. He's short and a little heavy.
+B. He likes basketball.
+C. He's fine, thanks.
+D. He looks at the photo.
 答案：A
-解析：聽到的句子：My cousin is a teenager, and he likes playing basketball.
-單元：聽力・辨識句意
+難度：1
+解析：聽到的內容：What does your brother look like?　What does ... look like? 問外表，要回答長相或身材。
+單元：聽力・基本問答
 
 3. 請聽問句，選出最適當的回應。
-聽力：Who is the man in the blue shirt?
-A. He's my uncle.
-B. It's blue.
-C. He's fine, thanks.
-D. Yes, he is.
+聽力：Is your new English teacher strict?
+A. No, she's very kind and patient.
+B. Yes, she's my teacher.
+C. She teaches English.
+D. No, I don't like English.
 答案：A
-解析：問句：Who is the man in the blue shirt?　最適當的回應：He's my uncle.
+難度：2
+解析：聽到的內容：Is your new English teacher strict?　問老師嚴不嚴格，回答個性：kind and patient 親切有耐心。
 單元：聽力・基本問答
 
-4. 請聽問句，選出最適當的回應。
-聽力：Where does your best friend live?
-A. She lives near my school.
-B. She is fourteen.
-C. She likes music.
-D. Yes, she does.
+4. 請聽對話與問題，選出最適當的答案。
+聽力：W: Who's the boy with curly hair? M: That's Danny. He's really funny. He always makes us laugh. W: Is he the class leader? M: No, the class leader is Mark, the quiet one with glasses. Question: What is Danny like?
+A. He is funny.
+B. He is quiet.
+C. He is shy.
+D. He is serious.
 答案：A
-解析：問句：Where does your best friend live?　最適當的回應：She lives near my school.
-單元：聽力・基本問答
-
-5. 請聽對話，回答問題：女生要找誰？
-聽力：W: Excuse me, are you Mr. Lin? M: No, I'm not. I'm Mr. Wang. Mr. Lin is the man by the window. W: Thank you, sir. Question: Who is the woman looking for?
-A. 林先生
-B. 王先生
-C. 窗邊的女士
-D. 她的老師
-答案：A
-解析：對話內容：W: Excuse me, are you Mr. Lin? M: No, I'm not. I'm Mr. Wang. Mr. Lin is the man by the window. W: Thank you, sir. Question: Who is the woman looking for?
+難度：2
+解析：聽到的內容：W: Who's the boy with curly hair? M: That's Danny. He's really funny. He always makes us laugh. W: Is he the class leader? M: No, the class leader is Mark, the quiet one with glasses. Question: What is Danny like?　He's really funny. He always makes us laugh.
 單元：聽力・言談理解
 
-【單字】
-
-1. 依照中文意思，選出最適當的字。嬰兒不是成人，但每個成人都曾經是嬰兒。　A ____ is not an adult, but every adult was once a baby.
-A. baby
-B. kid
-C. madam
-D. woman
+5. 請聽對話與問題，選出最適當的答案。
+聽力：M: How's the new girl in your class? W: Well, she didn't say a word all morning. But in the afternoon, she helped me with my math, and we talked a lot. M: So she's... W: Just a little shy at first. She's actually really friendly. Question: What does the woman think of the new girl?
+A. She is shy at first, but she is friendly.
+B. She is rude and unfriendly.
+C. She talks a lot all day.
+D. She is bad at math.
 答案：A
-解析：baby（n）：嬰兒。完整句子：A baby is not an adult, but every adult was once a baby.
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：M: How's the new girl in your class? W: Well, she didn't say a word all morning. But in the afternoon, she helped me with my math, and we talked a lot. M: So she's... W: Just a little shy at first. She's actually really friendly. Question: What does the woman think of the new girl?　Just a little shy at first. She's actually really friendly.
+單元：聽力・言談理解
 
-2. 依照中文意思，選出最適當的字。我們的鄰居有三個小孩；最小的孩子才五歲。　Our neighbor has three children; the youngest ____ is a child of five.
-A. kid
-B. stranger
-C. Ms.
-D. boy
+6. 請聽對話與問題，選出最適當的答案。
+聽力：W: Attention, please. We are looking for a little boy. His name is Leo. He is five years old. He has short black hair and big eyes. He is wearing a yellow T-shirt and blue shorts. If you see him, please bring him to the information desk. Thank you. Question: What does Leo look like?
+A. He has short black hair and wears a yellow T-shirt.
+B. He has long hair and wears a blue T-shirt.
+C. He has short black hair and wears glasses.
+D. He has big eyes and wears yellow shorts.
 答案：A
-解析：kid（n）：小孩。完整句子：Our neighbor has three children; the youngest kid is a child of five.
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：W: Attention, please. We are looking for a little boy. His name is Leo. He is five years old. He has short black hair and big eyes. He is wearing a yellow T-shirt and blue shorts. If you see him, please bring him to the information desk. Thank you. Question: What does Leo look like?　short black hair, big eyes, a yellow T-shirt and blue shorts.
+單元：聽力・言談理解
 
-3. 「人們」的英文是哪一個？
-A. people
-B. Miss
-C. partner
-D. baby
+7. 請聽對話與問題，選出最適當的答案。
+聽力：W: My brother never cleans his room, and he sleeps until noon every weekend. M: Maybe he's just tired from school? W: Tired? He plays video games all night! Question: What is the woman's brother probably like?
+A. Lazy.
+B. Hard-working.
+C. Careful.
+D. Polite.
 答案：A
-解析：people（n）：人們
-單元：單字・人物與稱謂
+難度：3
+解析：聽到的內容：W: My brother never cleans his room, and he sleeps until noon every weekend. M: Maybe he's just tired from school? W: Tired? He plays video games all night! Question: What is the woman's brother probably like?　不打掃、睡到中午、整晚打電動——很懶 lazy。
+單元：聽力・言談理解
 
-4. man 的意思是什麼？
-A. 男人
-B. 嬰兒
-C. 女人
-D. 小孩們（child 的複數）
-答案：A
-解析：man（n）：男人
-單元：單字・人物與稱謂
+【文法】
 
-【片語】
-
-1. Our teacher is always kind ___ us.
-A. to
-B. at
-C. in
-D. on
-答案：A
-解析：be kind to + 人：對某人很好。
-單元：片語與慣用語
-
-2. I'm proud ___ my parents.
-A. of
-B. at
-C. for
-D. with
-答案：A
-解析：be proud of：以…為榮。
-單元：片語與慣用語
-
-3. My brother and I look ___ each other, so people think we are twins.
-A. like
-B. at
-C. for
-D. after
-答案：A
-解析：look like：長得像。
-單元：片語與慣用語
-
-【高頻文法句型】
-
-1. My brother ___ English every day.
-A. studies
-B. studys
-C. study
-D. studying
-答案：A
-解析：子音 + y → ies
-單元：文法・be 動詞與現在簡單式
-
-2. ___ your parents live in Kaohsiung?
-A. Do
-B. Does
-C. Are
-D. Is
-答案：A
-解析：一般動詞 live 的問句；your parents 複數 → Do
-單元：文法・be 動詞與現在簡單式
-
-3. My uncle often ___ us on weekends.
-A. visits
-B. visit
-C. visiting
-D. is visit
-答案：A
-解析：頻率副詞 often＋現在簡單式；第三人稱單數 → visits
-單元：文法・be 動詞與現在簡單式
-
-4. Tom and I ___ good friends.
-A. are
-B. is
-C. am
-D. be
-答案：A
-解析：Tom and I 是複數 → are
-單元：文法・be 動詞與現在簡單式
-
-5. Is this bag ___ or Tom's?
-A. yours
-B. your
-C. you
-D. yourself
-答案：A
-解析：後面沒有名詞，用所有格代名詞 yours（＝your bag）
-單元：文法・名詞
-
-6. I love my parents, and they love ___.
-A. me
-B. I
-C. my
-D. mine
-答案：A
-解析：動詞後面用受格
-單元：文法・名詞
-
-7. ___ man next to Ms. Lee is her husband.
-A. The
-B. A
-C. An
-D. ／
-答案：A
-解析：特定的那個人（在李老師旁邊的）→ The
-單元：文法・名詞
-
-8. He is ___ old friend of mine.
+1. Lucy is ____ honest girl. She never tells lies.
 A. an
 B. a
 C. the
-D. ／
+D. two
 答案：A
-解析：old 是母音開頭 → an
-單元：文法・名詞
+難度：1
+解析：honest 的 h 不發音，以母音開頭，用 an。
+單元：文法・名詞、冠詞與代名詞
+
+2. Look at those ____ in the park. They are so cute.
+A. babies
+B. baby
+C. babys
+D. babyes
+答案：A
+難度：1
+解析：those 後接複數；子音＋y 結尾，改 y 為 i 加 es：babies。
+單元：文法・名詞、冠詞與代名詞
+
+3. My little brother is shy. Please be kind to ____.
+A. him
+B. he
+C. his
+D. himself
+答案：A
+難度：1
+解析：介系詞 to 後面接受詞 him。
+單元：文法・名詞、冠詞與代名詞
+
+4. Mr. Lee has two ____. Both of them are tall and strong.
+A. children
+B. child
+C. childs
+D. childrens
+答案：A
+難度：2
+解析：child 的複數是 children。
+單元：文法・名詞、冠詞與代名詞
+
+5. A: Is this ____ umbrella?
+B: No, it's not mine. It's my sister's.
+A. your
+B. you
+C. yours
+D. yourself
+答案：A
+難度：2
+解析：名詞 umbrella 前用所有格 your。
+單元：文法・名詞、冠詞與代名詞
+
+6. The girl with long hair is ____ best friend. Her name is Kelly.
+A. my
+B. me
+C. mine
+D. I
+答案：A
+難度：2
+解析：名詞 best friend 前用所有格 my。
+單元：文法・名詞、冠詞與代名詞
+
+7. Ken is very proud of ____. He thinks he is the smartest student in our class.
+A. himself
+B. him
+C. his
+D. he
+答案：A
+難度：3
+解析：主詞和受詞是同一人（Ken），要用反身代名詞 himself。
+單元：文法・名詞、冠詞與代名詞
+
+8. A: Are these your glasses?
+B: No, ____ are on my desk. These must be ____. He wears glasses, too.
+A. mine; Tim's
+B. my; Tim
+C. mine; Tims
+D. me; Tim's
+答案：A
+難度：3
+解析：第一格當主詞且後面無名詞，用 mine；第二格「Tim 的」用 Tim's。
+單元：文法・名詞、冠詞與代名詞
+
+9. My sister and ____ look alike, but ____ personalities are very different.
+A. I; our
+B. me; our
+C. I; us
+D. me; ours
+答案：A
+難度：3
+解析：第一格是主詞的一部分，用 I；第二格在名詞前用所有格 our。
+單元：文法・名詞、冠詞與代名詞
+
+10. Most ____ in my class are friendly, but there is one ____ who is a little rude.
+A. students; boy
+B. student; boys
+C. students; boys
+D. student; boy
+答案：A
+難度：3
+解析：Most 後接複數 students；one 後接單數 boy。
+單元：文法・名詞、冠詞與代名詞
 
 【閱讀】
 
-1. Who is writing this letter?
-文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
-A. Yuki.
-B. Mei.
-C. A pen pal.
-D. Yuki's father.
+1. Who will probably bring more fun activities to the school?
+文章：Student Council Election — Vote on Friday in the school hall!／／Name｜Looks｜Personality｜Promise／／Amy Chen｜short hair, glasses｜serious, hard-working｜a quieter library／／Bob Lin｜tall, curly hair｜funny, outgoing｜more school parties／／Cindy Wu｜long hair, always smiling｜kind, patient｜a homework help club／／Only students in Grades 7 and 8 can vote.
+A. Bob.
+B. Amy.
+C. Cindy.
+D. None of them.
 答案：A
-解析：信最後的署名是 Yuki。
-單元：閱讀理解
+難度：2
+解析：Bob 個性外向有趣，承諾辦更多學校派對。
+單元：閱讀・圖表閱讀
 
-2. How many people are there in Yuki's family?
-文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
-A. Five.
-B. Four.
-C. Six.
-D. Three.
+2. Which student wears glasses?
+文章：Student Council Election — Vote on Friday in the school hall!／／Name｜Looks｜Personality｜Promise／／Amy Chen｜short hair, glasses｜serious, hard-working｜a quieter library／／Bob Lin｜tall, curly hair｜funny, outgoing｜more school parties／／Cindy Wu｜long hair, always smiling｜kind, patient｜a homework help club／／Only students in Grades 7 and 8 can vote.
+A. Amy.
+B. Bob.
+C. Cindy.
+D. Amy and Cindy.
 答案：A
-解析：There are five people in my family.
-單元：閱讀理解
+難度：2
+解析：Amy Chen: short hair, glasses.
+單元：閱讀・圖表閱讀
 
-3. What does Yuki's grandpa do every morning?
-文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
-A. He takes a walk.
-B. He works in a bank.
-C. He teaches art.
-D. He writes letters.
+3. Which is true?
+文章：Student Council Election — Vote on Friday in the school hall!／／Name｜Looks｜Personality｜Promise／／Amy Chen｜short hair, glasses｜serious, hard-working｜a quieter library／／Bob Lin｜tall, curly hair｜funny, outgoing｜more school parties／／Cindy Wu｜long hair, always smiling｜kind, patient｜a homework help club／／Only students in Grades 7 and 8 can vote.
+A. Cindy wants to help students with their homework.
+B. Grade 9 students can vote.
+C. Bob has short hair.
+D. Amy is funny and outgoing.
 答案：A
-解析：He gets up at five and takes a walk every morning.
-單元：閱讀理解
+難度：2
+解析：Cindy 的承諾是成立作業輔導社。
+單元：閱讀・圖表閱讀
 
-4. What is Yuki's mother's job?
-文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
-A. She is an art teacher.
-B. She works in a bank.
-C. She is a vet.
-D. She is a student.
+4. Jack is quiet, and he often reads in the library. Who will he most likely vote for?
+文章：Student Council Election — Vote on Friday in the school hall!／／Name｜Looks｜Personality｜Promise／／Amy Chen｜short hair, glasses｜serious, hard-working｜a quieter library／／Bob Lin｜tall, curly hair｜funny, outgoing｜more school parties／／Cindy Wu｜long hair, always smiling｜kind, patient｜a homework help club／／Only students in Grades 7 and 8 can vote.
+A. Amy.
+B. Bob.
+C. Cindy.
+D. He can't vote.
 答案：A
-解析：my mother is an art teacher.
-單元：閱讀理解
+難度：2
+解析：Amy 承諾讓圖書館更安靜，最符合 Jack 的需要。
+單元：閱讀・圖表閱讀
 
-5. What does Mei want to be?
-文章：Dear Pen Pal,／／My name is Yuki, and I am from Japan. I am a junior high student. There are five people in my family: my grandpa, my parents, my little sister, and me.／／My grandpa is seventy, but he is very healthy. He gets up at five and takes a walk every morning. My father works in a bank, and my mother is an art teacher. My sister, Mei, is eight. She loves animals and wants to be a vet.／／What about you? Please write back soon.／／Yuki
-A. A vet.
-B. An art teacher.
-C. A doctor.
-D. A banker.
+5. Why didn't the writer talk to Mike at first?
+文章：When I moved to a new school last year, I was very nervous. On the first day, a tall boy with a scar on his face sat next to me. He didn't smile, and his voice was deep and loud. "He must be a bully," I thought, so I tried not to talk to him.／／A week later, it rained hard after school, and I didn't have an umbrella. The tall boy walked over and said, "Let's share mine. Where do you live?" On the way home, I learned that his name was Mike. He got the scar when he saved his little sister from a dog. He also loves cooking and wants to be a chef someday.／／Now Mike is my best friend. Every time I meet someone new, I remember him and tell myself, "Don't judge a book by its cover."
+A. Because of the way Mike looked and sounded.
+B. Because Mike was rude to him.
+C. Because Mike was not in his class.
+D. Because Mike didn't speak English.
 答案：A
-解析：She loves animals and wants to be a vet.
-單元：閱讀理解
+難度：3
+解析：作者看到 Mike 臉上有疤、不笑、聲音低沉，以為他是惡霸。
+單元：閱讀・文章閱讀
+
+6. In the second paragraph, what does "mine" mean?
+文章：When I moved to a new school last year, I was very nervous. On the first day, a tall boy with a scar on his face sat next to me. He didn't smile, and his voice was deep and loud. "He must be a bully," I thought, so I tried not to talk to him.／／A week later, it rained hard after school, and I didn't have an umbrella. The tall boy walked over and said, "Let's share mine. Where do you live?" On the way home, I learned that his name was Mike. He got the scar when he saved his little sister from a dog. He also loves cooking and wants to be a chef someday.／／Now Mike is my best friend. Every time I meet someone new, I remember him and tell myself, "Don't judge a book by its cover."
+A. Mike's umbrella.
+B. The writer's umbrella.
+C. Mike's house.
+D. The writer's bag.
+答案：A
+難度：3
+解析：Let's share mine.——說話的是 Mike，mine＝Mike 的傘。
+單元：閱讀・文章閱讀
+
+7. How did Mike get the scar on his face?
+文章：When I moved to a new school last year, I was very nervous. On the first day, a tall boy with a scar on his face sat next to me. He didn't smile, and his voice was deep and loud. "He must be a bully," I thought, so I tried not to talk to him.／／A week later, it rained hard after school, and I didn't have an umbrella. The tall boy walked over and said, "Let's share mine. Where do you live?" On the way home, I learned that his name was Mike. He got the scar when he saved his little sister from a dog. He also loves cooking and wants to be a chef someday.／／Now Mike is my best friend. Every time I meet someone new, I remember him and tell myself, "Don't judge a book by its cover."
+A. He saved his sister from a dog.
+B. He fell off his bike.
+C. He hurt himself while cooking.
+D. He had a fight with a bully.
+答案：A
+難度：3
+解析：He got the scar when he saved his little sister from a dog.
+單元：閱讀・文章閱讀
+
+8. What does the writer learn from Mike?
+文章：When I moved to a new school last year, I was very nervous. On the first day, a tall boy with a scar on his face sat next to me. He didn't smile, and his voice was deep and loud. "He must be a bully," I thought, so I tried not to talk to him.／／A week later, it rained hard after school, and I didn't have an umbrella. The tall boy walked over and said, "Let's share mine. Where do you live?" On the way home, I learned that his name was Mike. He got the scar when he saved his little sister from a dog. He also loves cooking and wants to be a chef someday.／／Now Mike is my best friend. Every time I meet someone new, I remember him and tell myself, "Don't judge a book by its cover."
+A. We shouldn't decide what people are like from their looks.
+B. We should always carry an umbrella.
+C. Tall people are usually kind.
+D. Books with nice covers are better.
+答案：A
+難度：3
+解析：Don't judge a book by its cover.——不要以貌取人。
+單元：閱讀・文章閱讀
+
+【單字與片語】
+
+1. Linda never forgets to say "please" and "thank you," and she always gives her seat to older people on the bus. She is very ____.
+A. polite
+B. proud
+C. lazy
+D. curious
+答案：A
+難度：3
+解析：說請、謝謝，讓座——有禮貌 polite。
+單元：單字・個性與外表
+
+2. Tom often buys snacks for his friends and never asks them to pay him back. He is a ____ person.
+A. generous
+B. selfish
+C. careful
+D. jealous
+答案：A
+難度：3
+解析：常請朋友吃東西、不要求還錢——慷慨 generous。
+單元：單字・個性與外表
+
+3. Mary and her mom ____ each other. They both have big eyes and curly hair.
+A. look like
+B. look for
+C. look after
+D. look at
+答案：A
+難度：3
+解析：look like 長得像。
+單元：片語
+
+4. Ben is ____ dogs. He always runs away when he sees one.
+A. afraid of
+B. proud of
+C. interested in
+D. good at
+答案：A
+難度：3
+解析：看到狗就跑——怕狗：be afraid of。
+單元：片語
+
+5. The test was difficult, but Amy wasn't ____ at all. She was ____ and finished it quickly.
+A. nervous; confident
+B. confident; nervous
+C. careless; lazy
+D. worried; upset
+答案：A
+難度：3
+解析：不緊張（nervous），很有自信（confident），所以很快寫完。
+單元：單字・個性與外表
