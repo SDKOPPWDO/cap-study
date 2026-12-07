@@ -58,6 +58,15 @@ for (const f of listFiles('引導')) {
   }
 }
 
+
+/* 文章：「／／」換行；含「｜」的連續行變成表格（第一行是表頭） */
+function fmtPassage(v) {
+  const rows = v.split('／／'); if (!rows.some(r => r.includes('｜'))) return esc(v).replace(/／／/g, '<br>');
+  let out = '', tb = [];
+  const flush = () => { if (!tb.length) return; out += '<table class="ptab">' + tb.map((r, i) => '<tr>' + r.split('｜').map(c => i === 0 ? `<th>${esc(c.trim())}</th>` : `<td>${esc(c.trim())}</td>`).join('') + '</tr>').join('') + '</table>'; tb = []; };
+  rows.forEach(r => { if (r.includes('｜')) tb.push(r); else { flush(); out += (out ? '<br>' : '') + esc(r); } });
+  flush(); return out;
+}
 /* ---------- 練習 ---------- */
 function parseTxt(text, file) {
   const lines = text.replace(/^﻿/, '').split(/\r?\n/);
@@ -101,7 +110,7 @@ function parseTxt(text, file) {
       else if (k === '單元') q.topic = v;
       else if (k === '難度') q.level = Math.min(4, Math.max(1, parseInt(v) || 1));
       else if (k === '聽力') q.listen = v.trim();
-      else if (k === '文章') q.passage = esc(v).replace(/／／/g, '<br>');
+      else if (k === '文章') q.passage = fmtPassage(v);
       else if (k === '提示') q.tip = v;
       else if (k === '引導') q.guide = v.split(/[／]/).map(x => esc(x.trim())).filter(Boolean);
       continue;
