@@ -882,7 +882,9 @@ body.adminmode main{max-width:1240px}
 .passage .ptab{border-collapse:collapse;width:100%;margin:4px 0;font-size:15px;background:var(--paper,#fff)}
 .passage .ptab th,.passage .ptab td{border:1px solid var(--line,#d8d4c8);padding:6px 9px;text-align:center;vertical-align:middle}
 .passage .ptab th{background:color-mix(in srgb,var(--sc,#888) 14%,transparent);font-weight:800}
-.passage .ptab td:first-child{font-weight:700}
+.passage .ptab td:first-child{font-weight:700;white-space:nowrap}
+.passage .ptab th{white-space:nowrap}
+@media (max-width:560px){.passage .ptab{font-size:13.5px}.passage .ptab th,.passage .ptab td{padding:5px 6px}}
 
 </style>
 <script src="config.js"></script>
