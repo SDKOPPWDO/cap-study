@@ -901,6 +901,9 @@ body.adminmode main{max-width:1240px}
 @media (max-width:640px){.dq>summary{flex-direction:column;align-items:flex-start}.dq-s{white-space:normal;flex-wrap:wrap}}
 .ms-pick{display:flex;gap:12px;align-items:center;padding:12px 16px;flex-wrap:wrap}.ms-pick select{font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);min-width:220px}
 .ok-t{color:#1d7a46}.bad-t{color:#c0392b}.dq-o li.no{color:#c0392b;font-weight:700}
+textarea.inp.dict{width:100%;min-height:96px;font-size:20px;line-height:1.5;resize:vertical;font-family:inherit}
+.dw{padding:0 2px;border-radius:4px}.dw.bad{background:#fde2e2;color:#b42318;text-decoration:line-through}.dw.miss{background:#fff3cd;color:#8a5a00;border-bottom:2px dashed #e0a800}
+.dw{display:inline-block;margin:1px 0}.dw.ok{background:none}
 
 </style>
 <script src="config.js"></script>
@@ -1255,7 +1258,7 @@ const qtSec=R=>(R.qt||[]).map(ms=>Math.round(ms/1000));
 function drawQ(){qtStamp(RUN);document.body.classList.add('inquiz');const R=RUN,q=R.list[R.idx],a=R.ans[R.idx],n=R.list.length,lock=R.locked[R.idx];const answered=R.ans.filter(x=>x!==null&&x!=='').length;
  let body='';
  if(q.type==='choice')body=`<div class="opts">${q._ord.map((o,j)=>{let cls=a===o?' sel':'';if(lock){if(o===q._ans)cls=' ok';else if(a===o)cls=' no'}return`<button class="opt${cls}" data-o="${o}" ${lock?'disabled':''}><b>(${'ABCDEFGH'[j]})</b><span>${fmt(q.options[o])}</span></button>`}).join('')}</div>`;
- else body=`<div class="row"><input class="inp" id="qin" value="${esc(a??'')}" placeholder="${esc(q.placeholder||'在這裡輸入答案')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled':''}>${R.each&&!lock?'<button class="btn main" id="chk">確認</button>':''}</div>${q.unit?`<p class="cap">單位：${esc(q.unit)}（只要填數字）</p>`:''}`;
+ else body=`<div class="row">${isDict(q)?`<textarea class="inp dict" id="qin" rows="3" placeholder="看上面的中文，把整句英文打出來" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${lock?'disabled':''}>${esc(a??'')}</textarea>`:`<input class="inp" id="qin" value="${esc(a??'')}" placeholder="${esc(q.placeholder||'在這裡輸入答案')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${lock?'disabled':''}>`}${R.each&&!lock?'<button class="btn main" id="chk">確認</button>':''}</div>${q.unit?`<p class="cap">單位：${esc(q.unit)}（只要填數字）</p>`:''}`;
  let fb='';if(lock){const ok=isRight(q,a);fb=`<div class="fb"><div class="t ${ok?'ok':'no'}">${ok?'✔ 答對了！':'✘ 答錯了'}</div><div>正確答案：<span class="key">${q.type==='choice'?'('+'ABCDEFGH'[q._ord.indexOf(q._ans)]+') '+fmt(q.options[q._ans]):esc([].concat(q.answer)[0])}</span></div>${q.explain?`<div style="margin-top:4px">${fmt(q.explain)}</div>`:''}</div>`}
  main.innerHTML=`<div style="--sc:${R.sc}"><div class="qtop"><div><span class="chip c">${SUBJECTS[subjKey(R.set.subject)].name}</span> <b>${esc(R.set.title)}</b>${R.preview?' <span class="chip">預覽模式（不存紀錄）</span>':''}${R.retry?' <span class="chip">錯題再練</span>':''}${R.exam?' <span class="chip examchip">📝 考試</span>':''}</div>${R.exam?`<span class="etimer n" id="etimer">${examClock(R)}</span>`:''}<span class="cap n">已作答 ${answered} ／ ${n}</span></div>
  <div class="prog"><i style="width:${answered/n*100}%"></i></div>
@@ -1267,7 +1270,7 @@ function drawQ(){qtStamp(RUN);document.body.classList.add('inquiz');const R=RUN,
  const go=j=>{saveInput();R.idx=j;persist();drawQ()};
  main.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>speakEN(q.listen,+b.dataset.sp===1?.9:.6));if(q.listen){R.heard=R.heard||{};if(!R.heard[R.idx]){R.heard[R.idx]=1;setTimeout(()=>speakEN(q.listen,.9),350)}}
  main.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{R.ans[R.idx]=+b.dataset.o;if(R.each)R.locked[R.idx]=true;persist();drawQ()});
- const inp=$('qin');if(inp){inp.oninput=()=>{R.ans[R.idx]=inp.value;persist()};inp.onkeydown=e=>{if(e.key==='Enter'){if($('chk'))$('chk').click();else if($('next'))$('next').click()}}}
+ const inp=$('qin');if(inp){inp.oninput=()=>{R.ans[R.idx]=inp.value;persist()};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if($('chk'))$('chk').click();else if($('next'))$('next').click()}}}
  if($('chk'))$('chk').onclick=()=>{if(!inp.value.trim())return inp.focus();R.ans[R.idx]=inp.value;R.locked[R.idx]=true;persist();drawQ()};
  if($('prev'))$('prev').onclick=()=>go(R.idx-1);if($('next'))$('next').onclick=()=>go(R.idx+1);
  main.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go(+b.dataset.j));const cd=main.querySelector('.dot.cur');if(cd&&cd.scrollIntoView)cd.scrollIntoView({block:'nearest',inline:'center'});[$('submit'),$('submit2')].forEach(b=>b&&(b.onclick=submit))}
@@ -1319,9 +1322,9 @@ function guideOf(q,set){const g=q.guide||((set.topics||{})[q.topic]||{}).guide;r
 function rightText(q){return q.type==='choice'?`(${ABC[q._ord.indexOf(q._ans)]}) ${fmt(q.options[q._ans])}`:esc([].concat(q.answer)[0])}
 function reviewHTML(R,set){const wrong=[],right=[];R.list.forEach((q,j)=>(isRight(q,R.ans[j])?right:wrong).push(j));
  const card=j=>{const q=R.list[j],a=R.ans[j],none=a===null||a===''||a===undefined;const g=guideOf(q,set);
-  const yours=none?'<i>沒有作答</i>':q.type==='choice'?`(${ABC[q._ord.indexOf(a)]}) ${fmt(q.options[a])}`:esc(a);
+  const yours=none?'<i>沒有作答</i>':q.type==='choice'?`(${ABC[q._ord.indexOf(a)]}) ${fmt(q.options[a])}`:isDict(q)&&!isRight(q,a)?dictDiff(a,[].concat(q.answer)[0]):esc(a);
   const redo=q.type==='choice'?`<div class="ropts">${q._ord.map((o,k)=>`<button class="ropt${o===a?' was':''}" data-o="${o}"><b>${ABC[k]}</b><span>${fmt(q.options[o])}</span>${o===a?'<em>原本選的</em>':''}</button>`).join('')}</div>`
-   :`<div class="rin"><input class="inp" placeholder="把你重新算的答案填在這裡" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn main rchk">檢查</button></div>${q.unit?`<p class="cap">單位：${esc(q.unit)}（只要填數字）</p>`:''}`;
+   :`<div class="rin"><input class="inp" placeholder="${isDict(q)?'把整句英文重新打一次':'把你重新算的答案填在這裡'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn main rchk">檢查</button></div>${q.unit?`<p class="cap">單位：${esc(q.unit)}（只要填數字）</p>`:''}`;
   return`<article class="rv2" data-j="${j}"><div class="rvL">
    <header class="rvh"><span class="rvno n">${j+1}</span><div class="rvtags">${q.level&&R.lv!==false?`<span class="pill lv${q.level}">${LV[q.level]}</span>`:''}<span class="chip">${esc(q.topic)}</span></div><span class="rvst">待訂正</span></header>
    ${q.passage?`<details class="rvpass"><summary>📄 看文章</summary><div class="passage">${q.passage}</div></details>`:''}${q.listen?`<div class="lscript"><button class="btn small" data-lsp="${esc(q.listen)}">🔊 再聽一次</button><span>聽力內容：<i>${esc(q.listen)}</i></span></div>`:''}<div class="rvq">${fmt(q.q)}</div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="題目圖片">`:''}
@@ -2203,7 +2206,7 @@ function engGrammarMap(I){const M=[];try{allHandouts(I).forEach(h=>{const x=Stri
 function engGName(x,GN){const t=x.trim();const h=(GN||[]).find(([n,nm])=>nm===t||nm.startsWith(t)||t.startsWith(nm));return h?{no:h[0],name:h[1]}:{no:99,name:t}}
 function engUnits(m,GN){const s=FILESETS[m.id];const V=new Set(),G=new Map();
  const addG=x=>{const g=engGName(x,GN);G.set(g.name,g)};
- ((s&&s.questions)||[]).forEach(q=>{const t=String(q.topic||'');let x;if((x=t.match(/^單字\s*[・·]\s*(.+)$/)))V.add(x[1].trim());else if((x=t.match(/^文法\s*[・·]\s*(.+)$/)))addG(x[1])});
+ ((s&&s.questions)||[]).forEach(q=>{const t=String(q.topic||'');let x;if((x=t.match(/^(?:單字|默寫)\s*[・·]\s*(.+)$/)))V.add(x[1].trim());else if((x=t.match(/^文法\s*[・·]\s*(.+)$/)))addG(x[1])});
  if(!V.size&&!G.size){const t=String(m.title||'').replace(/^英文練習\s*\d+\s*[｜|]\s*/,'');const[a,b]=t.split('・');(a||'').split(/[＋+]/).forEach(x=>x.trim()&&V.add(x.trim()));(b||'').split(/[＋+]/).forEach(x=>x.trim()&&addG(x))}
  return{V:[...V],G:[...G.values()].sort((a,b)=>a.no-b.no)}}
 const gLabel=g=>(g.no<99?`文法 ${g.no}｜`:'')+g.name;
@@ -2211,22 +2214,23 @@ function engRow(x,mode,S,GN){const m=x.m,u=engUnits(m,GN);const d=ts=>ts?new Dat
  return`<div class="fd-row en-row"><span class="fd-no n">${seriesNo(m)||'•'}</span><span class="fd-t"><b>${esc(m.title.replace(/[｜|].*$/,''))}</b><span class="en-u">${u.V.map(v=>`<span class="chip en-v">📗 ${esc(v)}</span>`).join('')}${u.G.map(g=>`<span class="chip en-g">📘 ${esc(gLabel(g))}</span>`).join('')}</span><span class="cap">${m.count} 題${mode==='sets'?'・'+esc(m.id):''}</span></span>
  <span class="fd-st ${x.r[0]}">${x.r[1]}${x.r[2]?`<small>${d(x.r[2])}</small>`:''}</span><span class="fd-n"><b class="n">${x.n}</b> / ${S.length} 人寫過</span><b class="fd-avg ${x.avg===null?'':band(x.avg)[0]}">${x.avg===null?'—':'平均 '+x.avg}</b>
  <span class="row fd-act">${mode==='sets'&&!m.fromFile?`<a class="btn small" href="#/admin/set/${encodeURIComponent(m.id)}">編輯</a>`:''}<button class="btn small" data-pv="${esc(m.id)}">預覽</button><a class="btn small" href="#/admin/analysis/${encodeURIComponent(m.id)}">分析</a></span></div>`}
-const ENGF={v:'',g:''};
+const ENGF={v:'',g:'',k:''};const isDictSet=m=>/^英文默寫/.test(m.title||'');
 function admEng(mode,I,S,L){const nav=mode==='sets'?'sets':'analysis';const GN=engGrammarMap(I);
  const stat=m=>{const Ls=S.map(s=>(s.latest||{})[m.id]).filter(Boolean);return{n:Ls.length,avg:Ls.length?Math.round(Ls.reduce((a,x)=>a+x.score/x.total,0)/Ls.length*100):null}};
  const all=L.map(m=>({m,r:relState(m),...stat(m),u:engUnits(m,GN)})).sort((a,b)=>seriesNo(a.m)-seriesNo(b.m)||a.m.title.localeCompare(b.m.title,'zh-Hant'));
  const VS=[...new Set(all.flatMap(x=>x.u.V))];const GS=[...new Map(all.flatMap(x=>x.u.G).map(g=>[g.name,g])).values()].sort((a,b)=>a.no-b.no);
- const show=all.filter(x=>(!ENGF.v||x.u.V.includes(ENGF.v))&&(!ENGF.g||x.u.G.some(g=>g.name===ENGF.g)));
+ const show=all.filter(x=>(!ENGF.k||(ENGF.k==='d')===isDictSet(x.m))&&(!ENGF.v||x.u.V.includes(ENGF.v))&&(!ENGF.g||x.u.G.some(g=>g.name===ENGF.g)));
  const cnt=(k,v)=>all.filter(x=>k==='v'?x.u.V.includes(v):x.u.G.some(g=>g.name===v)).length;
  main.innerHTML=adminNav(nav)+(mode==='sets'?`<div class="row" style="justify-content:space-between"><h1>題目管理</h1><div class="row"><a class="btn main" href="#/admin/set/new">＋ 新增題組</a><button class="btn" id="imp">匯入 JSON</button></div></div>${setsToggle('papers')}`:`<h1>練習分析</h1>`)+`
  <p class="lede">英文試卷不分資料夾，每份直接標出含有的 <span class="chip en-v">📗 單字單元</span> 和 <span class="chip en-g">📘 文法單元</span>。點下面的單元，只看含有那個單元的試卷。</p>
  <div class="filters">${[['all','全部'],...Object.entries(SUBJECTS).map(([k,s])=>[k,s.name])].map(([k,n])=>`<button class="btn${k==='eng'?' on':''}" data-f="${k}">${n}</button>`).join('')}</div>
- <div class="card en-f"><div class="en-fr"><b>📗 單字單元</b><button class="btn small${!ENGF.v?' on':''}" data-ev="">全部</button>${VS.map(v=>`<button class="btn small${ENGF.v===v?' on':''}" data-ev="${esc(v)}">${esc(v)} <small>${cnt('v',v)}</small></button>`).join('')}</div>
+ <div class="card en-f"><div class="en-fr"><b>📄 類型</b>${[['','全部'],['p','練習卷'],['d','✍️ 默寫卷']].map(([k,n])=>`<button class="btn small${ENGF.k===k?' on':''}" data-ek="${k}">${n} <small>${k?all.filter(x=>(k==='d')===isDictSet(x.m)).length:all.length}</small></button>`).join('')}</div><div class="en-fr"><b>📗 單字單元</b><button class="btn small${!ENGF.v?' on':''}" data-ev="">全部</button>${VS.map(v=>`<button class="btn small${ENGF.v===v?' on':''}" data-ev="${esc(v)}">${esc(v)} <small>${cnt('v',v)}</small></button>`).join('')}</div>
  <div class="en-fr"><b>📘 文法單元</b><button class="btn small${!ENGF.g?' on':''}" data-eg="">全部</button>${GS.map(g=>`<button class="btn small${ENGF.g===g.name?' on':''}" data-eg="${esc(g.name)}">${esc(gLabel(g))} <small>${cnt('g',g.name)}</small></button>`).join('')}</div></div>
  <p class="cap">共 ${all.length} 份英文試卷${show.length!==all.length?`，符合條件 ${show.length} 份`:''}・已出 ${all.filter(x=>x.r[0]==='on').length} 份</p>
  <div class="card fd-list">${show.length?show.map(x=>engRow(x,mode,S,GN)).join(''):'<p class="cap" style="margin:0">沒有符合的試卷。</p>'}</div>`;
  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ADM.setFilter=b.dataset.f;admFolders(mode)});
  main.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ENGF.v=b.dataset.ev;admEng(mode,I,S,L)});
+ main.querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>{ENGF.k=b.dataset.ek;admEng(mode,I,S,L)});
  main.querySelectorAll('[data-eg]').forEach(b=>b.onclick=()=>{ENGF.g=b.dataset.eg;admEng(mode,I,S,L)});
  main.querySelectorAll('[data-pv]').forEach(b=>b.onclick=async()=>{const s=await getSetAny(b.dataset.pv);startSet(s.id,{set:s,preview:true})});
  if($('imp'))$('imp').onclick=()=>importJSON();bindSetsToggle()}
@@ -2240,6 +2244,7 @@ const ADD={open:{},sid:''};
 function engCat(q,setUnits,GN){const t=String(q.topic||'');let x;
  if((x=t.match(/^文法\s*[・·]\s*(.+)$/))){const g=engGName(x[1],GN);return{cat:gLabel(g),ord:g.no,type:'文法'}}
  if((x=t.match(/^單字\s*[・·]\s*(.+)$/)))return{cat:x[1].trim(),ord:100,type:'單字'};
+ if((x=t.match(/^默寫\s*[・·]\s*(.+)$/)))return{cat:x[1].trim(),ord:100,type:'默寫'};
  const type=/^聽力/.test(t)?'聽力':/閱讀/.test(t)?'閱讀':/片語/.test(t)?'片語':'其他';
  const V=setUnits.V;return{cat:V.length?V.join('＋'):'其他',ord:100+(V.length>1?1:0),type}}
 async function admDone(){main.innerHTML=adminNav('sets')+'<p class="cap">讀取中…</p>';
@@ -2278,13 +2283,30 @@ async function admDone(){main.innerHTML=adminNav('sets')+'<p class="cap">讀取�
   return`<details class="dq"><summary><span class="dq-t">${o.type?`<span class="chip">${o.type}</span> `:''}${q.level?`<span class="chip lv${q.level}">${LVN[q.level]||''}</span> `:''}${esc(plain(q.q||'').slice(0,90))}${plain(q.q||'').length>90?'…':''}</span>
   <span class="dq-s"><span class="cap">錯 <b class="n">${o.n}</b> 次</span><span class="cap">最近 ${dd(o.last)}</span><b class="${o.fixed?'ok-t':'bad-t'}">${o.fixed?'✅ 已訂正':'❌ 未訂正'}</b></span></summary>
   <div class="dq-b">${q.passage?`<div class="passage">${q.passage}</div>`:''}${q.listen?`<p class="cap">🎧 ${esc(q.listen)}</p>`:''}<p><b>${q.q}</b></p>
-  ${Array.isArray(q.options)?`<ol class="dq-o" type="A">${q.options.map((x,j)=>`<li class="${j===ai?'ok':j===sa?'no':''}">${x}${j===ai?' ✔ 正解':''}${j===sa&&j!==ai?' ✘ 他選的':''}</li>`).join('')}</ol>`:`<p>答案：<b>${esc(A)}</b>${o.a!=null&&sa<0?`　他寫的：<b>${esc(String(o.a))}</b>`:''}</p>`}
+  ${Array.isArray(q.options)?`<ol class="dq-o" type="A">${q.options.map((x,j)=>`<li class="${j===ai?'ok':j===sa?'no':''}">${x}${j===ai?' ✔ 正解':''}${j===sa&&j!==ai?' ✘ 他選的':''}</li>`).join('')}</ol>`:`<p>答案：<b>${esc(A)}</b></p>${o.a!=null&&sa<0?`<p>他寫的：${isDict(q)?dictDiff(String(o.a),A,true):`<b>${esc(String(o.a))}</b>`}</p>`:''}`}
   ${q.explain?`<p class="cap">💡 ${q.explain}</p>`:''}<p class="cap">出自：${[...new Set(o.papers)].map(esc).join('、')}</p></div></details>`};
  const body=units.length?Object.entries(bySubj).map(([sj,us])=>`<h2 class="dq-h"><span class="chip c" style="--sc:${SUBJECTS[sj].color}">${SUBJECTS[sj].name}</span> <span class="cap">錯過 ${us.reduce((a,u)=>a+u.list.length,0)} 題・還沒訂正 ${us.reduce((a,u)=>a+u.open,0)} 題</span></h2>
   ${us.map(u=>`<details class="fd card" data-k="${esc(u.k)}"${ADD.open[u.k]?' open':''}><summary><span class="fd-ic">📂</span><span class="fd-h"><b>${esc(u.cat)}</b></span>
   <span class="fd-sum"><span>錯過 <b class="n">${u.list.length}</b> 題</span><span class="${u.open?'bad-t':'ok-t'}">還沒訂正 <b class="n">${u.open}</b> 題</span></span></summary>
   <div class="dq-l">${u.list.map(qhtml).join('')}</div></details>`).join('')}`).join(''):`<div class="card"><p class="cap" style="margin:0">${esc(st.name||'')} 在這個科目還沒有寫錯的題目。</p></div>`;
  main.innerHTML=adminNav('sets')+head+`<p class="cap">${esc(st.name||'')}：共寫錯過 ${items.length} 題，還沒訂正 ${items.filter(o=>!o.fixed).length} 題</p>`+body;bind()}
+
+/* ================= 英文默寫：整句比對（大小寫、標點、縮寫不影響） ================= */
+const isDict=q=>/^默寫/.test(String((q&&q.topic)||''));
+function normS(s){return half(String(s??'')).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"')
+ .replace(/\bcannot\b/g,'can not').replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not')
+ .replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have')
+ .replace(/[^a-z0-9'\s]/g,' ').replace(/(^|\s)'|'(\s|$)/g,' ').replace(/\s+/g,' ').trim()}
+const _checkInput0=checkInput;
+checkInput=function(q,val){if(isDict(q)){if(!String(val??'').trim())return false;return[].concat(q.answer).some(a=>normS(a)===normS(val))}return _checkInput0(q,val)};
+/* 把學生寫的句子和正解逐字比對：錯的字標紅、漏掉的字標出來 */
+function dictDiff(mine,right,reveal){const A=normS(mine).split(' ').filter(Boolean),B=normS(right).split(' ').filter(Boolean);
+ const n=A.length,m=B.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const out=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&A[i]===B[j]){out.push(`<span class="dw ok">${esc(A[i])}</span>`);i++;j++}
+  else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){out.push(reveal?`<span class="dw miss" title="漏掉的字">${esc(B[j])}</span>`:`<span class="dw miss" title="這裡少了字">＿</span>`);j++}
+  else{out.push(`<span class="dw bad" title="寫錯或多寫的字">${esc(A[i])}</span>`);i++}}
+ return out.join(' ')}
 
 
 }
