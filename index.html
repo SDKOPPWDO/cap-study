@@ -938,6 +938,11 @@ textarea.inp.dict{width:100%;min-height:96px;font-size:20px;line-height:1.5;resi
 
 .dq-g{display:flex;gap:8px;align-items:baseline;margin:12px 2px 2px;padding-left:8px;border-left:4px solid var(--ink)}.dq-g:first-child{margin-top:4px}.dq-gt{font-size:16px}
 
+.wfd{padding:10px 14px;margin-bottom:8px}.wfd>summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none}.wfd>summary::-webkit-details-marker{display:none}.wfd>summary::before{content:"▸";color:var(--soft)}.wfd[open]>summary::before{content:"▾"}.wfd .wl{margin-top:8px}
+.pvbar{position:relative;z-index:21;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px;background:#2b2f3a;color:#fff;font-size:14px}
+.pvbar .btn{background:#fff;color:#2b2f3a;border-color:#fff}
+@media(max-width:620px){.pvbar .pvt{display:none}}
+
 </style>
 <script src="config.js"></script>
 <script>if(window.SITE_CONFIG&&SITE_CONFIG.firebase&&SITE_CONFIG.firebase.apiKey){document.write('<script src="firebase.js"><\/script>');document.title=SITE_CONFIG.siteName||document.title}</script>
@@ -1944,7 +1949,11 @@ async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀�
  <section class="ad-sec"><div class="ad-h"><h2>📊 每一題花的時間<span class="ad-q" title="X 軸是題號、Y 軸是秒數。綠色答對、紅色答錯；虛線是全班這一題的平均；紫框＝花了全班平均兩倍以上。練習算第一次作答。">?</span></h2><span id="hsel"></span></div><div id="hist"></div></section>
  <div class="ad-two"><section class="ad-sec"><div class="ad-h"><h2>🎯 單元四象限<span class="ad-q" title="每個點是一個單元。往右＝每題花比較久，往上＝答對率比較高。中間的直線是這科每題平均秒數，橫線是 60%。">?</span></h2>${rsub.length?sel('qsub',rsub.map(k=>[k,ad_sn(k)]),ADS.qs):''}</div><div id="quad"></div></section>
  <section class="ad-sec"><div class="ad-h"><h2>🕘 什麼時候寫、寫得好不好<span class="ad-q" title="星期 × 時段，依交卷時間計算。顏色越深＝寫越久；格子裡是那個時段的答對率；紅框＝低於 60%。">?</span></h2></div><div id="heat"></div></section></div>
- ${wr.length?`<h2>待訂正錯題（${wr.length}）</h2><div class="card"><ul class="wl">${wr.sort((a,b)=>b.n-a.n).map(w=>`<li><span class="dotc" style="background:${SUBJECTS[w.subject].color}"></span><span><b>${esc(w.q)}</b><br><span class="cap">${SUBJECTS[w.subject].name}・${esc(w.topic)}・${esc(w.title)}${w.src==='exam'?'・📝 考試':''}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></div>`:''}
+ ${wr.length?(()=>{const SO=Object.keys(SUBJECTS);const P={};wr.forEach(w=>{const sj=SUBJECTS[w.subject]?w.subject:subjKey(w.subject);const k=sj+'|'+(w.title||'其他');(P[k]=P[k]||{sj,title:w.title||'其他',exam:w.src==='exam',list:[]}).list.push(w)});
+  const ps=Object.values(P).sort((a,b)=>SO.indexOf(a.sj)-SO.indexOf(b.sj)||a.exam-b.exam||String(a.title).localeCompare(String(b.title),'zh-Hant',{numeric:true}));
+  const qi=w=>{const x=+String(w.key||'').split('#')[1];return isNaN(x)?999:x};const bs={};ps.forEach(p=>(bs[p.sj]=bs[p.sj]||[]).push(p));
+  return`<h2>待訂正錯題（${wr.length}）</h2><p class="cap">依科目、試卷分類；點試卷名稱展開。</p>${Object.entries(bs).map(([sj,L])=>`<h3 class="dq-h" style="margin:14px 0 6px"><span class="chip c" style="--sc:${(SUBJECTS[sj]||{}).color}">${(SUBJECTS[sj]||{name:sj}).name}</span> <span class="cap">${L.length} 份・${L.reduce((a,p)=>a+p.list.length,0)} 題</span></h3>
+  ${L.map(p=>`<details class="card wfd"><summary><b>${p.exam?'📝 ':'📄 '}${esc(p.title)}</b><span class="cap" style="margin-left:auto">${p.list.length} 題待訂正</span></summary><ul class="wl">${p.list.sort((a,b)=>qi(a)-qi(b)).map(w=>`<li><span class="dotc" style="background:${(SUBJECTS[sj]||{}).color}"></span><span><b>${qi(w)<999?`<span class="cap">第 ${qi(w)+1} 題</span> `:''}${esc(w.q)}</b><br><span class="cap">${esc(w.topic||'')}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></details>`).join('')}`).join('')}`})():''}
  <h2>作答歷程</h2><p class="cap">點開每一筆看每題的對錯和時間。</p><div class="card">${A.length?A.map(a=>{const pp=Math.round(a.score/a.total*100);return`<details class="att"><summary><span><b>${esc(a.title)}</b>${a.kind==='exam'?' <span class="chip examchip">📝 考試</span>':''}${a.retry?' <span class="chip">錯題再練</span>':''}${a.wrongbook?' <span class="chip">錯題本</span>':''}<br><span class="cap">${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・用時 ${mmss(a.dur)}</span></span><b class="${band(pp)[0]}">${a.score}/${a.total}（${pp}）</b></summary>${timeHTML(a.items||[],true)}<div class="atd">${(a.items||[]).map((it,j)=>`<span class="ai ${it.ok?'ok':'no'}" title="${esc(it.topic)}">${j+1}. ${it.ok?'✔':'✘'} ${esc(it.topic)}${it.t!=null?` <small>⏱${it.t}秒</small>`:''}</span>`).join('')}</div></details>`}).join(''):'<p class="cap" style="margin:0">還沒有作答紀錄。</p>'}</div>`;
 
  const drawDiag=()=>{const d=adStudentFind(ADS.dt,s,S);$('sdiag').innerHTML=`<div class="ad-dgrid">${d.html}</div><p class="ad-adv">💡 建議：${esc(d.adv)}</p>`;main.querySelectorAll('[data-dt]').forEach(b=>b.classList.toggle('on',b.dataset.dt===ADS.dt))};
@@ -2457,6 +2466,45 @@ async function admHw(){main.innerHTML=adminNav('hw')+'<p class="cap">讀取中�
   main.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const x=inM.find(z=>z.id===a.dataset.go);if(!x)return;const k=one?worst(x):order.find(k=>x.by[k].length);if(k&&k!==HW.tab){HW.tab=k;draw()}const el=document.getElementById('hw-'+x.id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500)}});
   if($('hwPrev')){$('hwPrev').onclick=()=>{HW.off--;HW.tab=null;draw()};$('hwNext').onclick=()=>{HW.off++;HW.tab=null;draw()}}};
  draw()}
+
+/* ================= 老師預覽（訪客模式）：只能從後台進入 =================
+   在後台點上方「首頁／講義／練習…」不會變回某位學生，而是用「訪客」身分看學生畫面；作答、時間都不會被記錄。 */
+const PV={on:false,real:null};
+const PV_M=['patchMe','saveAttempt','myAttempts'];
+function pvAllowed(){try{return STORE&&(STORE.mode==='local'||STORE.isAdmin())}catch(e){return false}}
+function pvStart(){if(PV.on)return;PV.on=true;PV.real=ME;
+ STORE.patchMe=async()=>{};STORE.saveAttempt=async()=>{};STORE.myAttempts=async()=>[];
+ ME=newStudent('訪客（老師預覽）');ME.guest=true;
+ try{sessionStorage.setItem('cap-pv','1')}catch(e){}
+ document.body.classList.add('pvmode');pvBar();renderWho()}
+function pvStop(){if(!PV.on)return;PV.on=false;PV_M.forEach(k=>{delete STORE[k]});ME=PV.real;PV.real=null;
+ try{sessionStorage.removeItem('cap-pv')}catch(e){}
+ document.body.classList.remove('pvmode');const b=$('pvbar');if(b)b.remove();renderWho()}
+function pvBar(){if($('pvbar'))return;const d=document.createElement('div');d.id='pvbar';d.className='pvbar';
+ d.innerHTML='<span>👀 <b>老師預覽・訪客模式</b><span class="pvt">：這是學生看到的畫面（只看得到已開放的試卷），作答不會被記錄</span></span><a class="btn small" href="#/admin">← 回後台</a>';
+ document.body.insertBefore(d,document.body.firstChild)}
+/* 在後台點任何學生畫面的連結 → 進入訪客預覽 */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#/"]');if(!a)return;
+ const h=a.getAttribute('href');if(/^#\/admin/.test(h))return;
+ if(document.body.classList.contains('adminmode')&&pvAllowed()){e.preventDefault();e.stopPropagation();pvStart();if(location.hash===h)route();else location.hash=h}},true);
+/* 預覽中點右上角的名字 → 回後台（不會登出原本的帳號） */
+document.addEventListener('click',e=>{if(!PV.on)return;if(e.target.closest&&e.target.closest('#who')){e.preventDefault();e.stopImmediatePropagation();location.hash='#/admin'}},true);
+const _route0=route;
+route=async function(){const p=location.hash.replace(/^#\/?/,'').split('/')[0];
+ if(p==='admin'){if(PV.on)pvStop()}
+ else if(!PV.on){let s=null;try{s=sessionStorage.getItem('cap-pv')}catch(e){}if(s&&pvAllowed())pvStart()}
+ const r=await _route0.apply(this,arguments);
+ if(p==='admin'){$('topnav').hidden=false}
+ return r};
+const _renderWho0=renderWho;
+renderWho=function(){_renderWho0();if(PV.on)$('who').innerHTML='👀 <span>訪客預覽・回後台</span>';if(document.body.classList.contains('adminmode'))$('topnav').hidden=false};
+/* 後台上方的「回學生畫面」改成「學生畫面預覽」 */
+const _adminNav0=adminNav;
+adminNav=function(cur){return _adminNav0(cur).replace(/<a href="#\/" class="back">[^<]*<\/a>/,'<a href="#/" class="back">👀 學生畫面預覽</a>')};
+/* 講義改名（串句子學 刪除、文法句子 改排第 1）：舊的講義代號自動對到新的，已出好的默寫卷不會掉 */
+const HO_ALIAS={'h-eb756038d4':'h-0ae081900e'};
+const _getIndex0=getIndex;
+getIndex=async function(force){const I=await _getIndex0(force);(I.sets||[]).forEach(s=>{if(s.handout){const h=[].concat(s.handout).map(x=>HO_ALIAS[x]||x);s.handout=Array.isArray(s.handout)?h:h[0]}});return I};
 
 
 }
