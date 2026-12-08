@@ -2193,7 +2193,7 @@ async function admDue(){main.innerHTML=adminNav('due')+'<p class="cap">讀取中
   const cnt=x=>{const t=DUE[x.id];if(!t)return'';const c={ontime:0,late:0,miss:0,todo:0};S.forEach(s=>c[dueStatus(x.id,t,s)]++);return['ontime','late','miss','todo'].filter(k=>c[k]).map(k=>`<span class="dst" style="--dc:${DST[k].c}">${DST[k].i} ${c[k]}</span>`).join('')};
   const subs=Object.keys(SUBJECTS).filter(k=>all.some(x=>x.subject===k));
   const L=all.filter(x=>(SL.f==='all'||x.subject===SL.f)&&(!SL.q||x.title.includes(SL.q))&&(SL.show==='all'||st(x)[0]===SL.show));
-  const G={};L.forEach(x=>{const k=x.subject+'|'+x.grade+'|'+(x.kind==='exam'?'📝 考試':seriesName(x));(G[k]=G[k]||{k,subj:x.subject,grade:x.grade,name:x.kind==='exam'?'考試':seriesName(x),list:[]}).list.push(x)});
+  const gName=x=>x.kind==='exam'?'考試':x.subject==='eng'?(/^dict-/.test(String(x.id))||/^英文默寫/.test(x.title||'')?'✍️ 默寫卷':'📄 一般試卷'):seriesName(x);const G={};L.forEach(x=>{const nm=gName(x);const k=x.subject+'|'+x.grade+'|'+(x.kind==='exam'?'📝 考試':nm);(G[k]=G[k]||{k,subj:x.subject,grade:x.grade,name:nm,list:[]}).list.push(x)});
   const GL=Object.values(G).sort((a,b)=>subs.indexOf(a.subj)-subs.indexOf(b.subj)||a.grade.localeCompare(b.grade,'zh-Hant')||a.name.localeCompare(b.name,'zh-Hant'));
   GL.forEach(g=>g.list.sort((a,b)=>seriesNo(a)-seriesNo(b)||a.title.localeCompare(b.title,'zh-Hant',{numeric:true})));
   const days=[];for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(sl_key(d))}
