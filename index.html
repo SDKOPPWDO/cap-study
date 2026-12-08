@@ -904,6 +904,18 @@ body.adminmode main{max-width:1240px}
 textarea.inp.dict{width:100%;min-height:96px;font-size:20px;line-height:1.5;resize:vertical;font-family:inherit}
 .dw{padding:0 2px;border-radius:4px}.dw.bad{background:#fde2e2;color:#b42318;text-decoration:line-through}.dw.miss{background:#fff3cd;color:#8a5a00;border-bottom:2px dashed #e0a800}
 .dw{display:inline-block;margin:1px 0}.dw.ok{background:none}
+.dk-f{display:flex;flex-direction:column;gap:10px;padding:14px 16px}.dk-fr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dk-fr>b{min-width:44px}
+.dk-fr select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);max-width:100%}.dk-fr .inp{flex:1;min-width:180px}
+.dk-fr .btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dk-list{display:flex;flex-direction:column;gap:14px;padding-bottom:110px}
+.dk-gh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 2px 8px;font-size:17px}
+.dk-r{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:6px;cursor:pointer}
+.dk-r.on{border-color:#1d7a46;background:#eefaf2}.dk-r input{width:20px;height:20px;margin-top:3px;flex:none}
+.dk-no{flex:none;min-width:26px;text-align:center;font-weight:800;color:var(--soft,#888);margin-top:2px}
+.dk-tx{display:flex;flex-direction:column;gap:3px;flex:1}.dk-tx .gt{align-self:flex-start;font-size:12px;font-weight:700;color:#2c4a9a;background:#e6ecfb;border-radius:999px;padding:1px 9px}
+.dk-en{color:var(--soft,#666);font-size:14.5px}.dk-ord{flex:none;font-size:12.5px;font-weight:800;color:#1d7a46;background:#d9f2e3;border-radius:999px;padding:2px 9px;align-self:center}
+.dk-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:12px 16px;background:var(--paper,#fff);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.dk-bar .inp{min-width:220px;flex:0 1 360px}
 
 </style>
 <script src="config.js"></script>
@@ -2123,7 +2135,7 @@ async function admFolders(mode){const nav=mode==='sets'?'sets':'analysis';main.i
  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ADM.setFilter=b.dataset.f;admFolders(mode)});
  main.querySelectorAll('[data-pv]').forEach(b=>b.onclick=async()=>{const s=await getSetAny(b.dataset.pv);startSet(s.id,{set:s,preview:true})});
  if($('imp'))$('imp').onclick=()=>importJSON();bindSetsToggle()}
-async function admSets(){return ADM.setsView==='done'?admDone():admFolders('sets')}
+async function admSets(){return ADM.setsView==='done'?admDone():ADM.setsView==='dict'?admDict():admFolders('sets')}
 async function admAnalysisList(){return admFolders('analysis')}
 
 /* ================= 開放與截止：先調時段，再勾考卷，一次套用 ================= */
@@ -2211,7 +2223,7 @@ function engUnits(m,GN){const s=FILESETS[m.id];const V=new Set(),G=new Map();
  return{V:[...V],G:[...G.values()].sort((a,b)=>a.no-b.no)}}
 const gLabel=g=>(g.no<99?`文法 ${g.no}｜`:'')+g.name;
 function engRow(x,mode,S,GN){const m=x.m,u=engUnits(m,GN);const d=ts=>ts?new Date(ts).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
- return`<div class="fd-row en-row"><span class="fd-no n">${seriesNo(m)||'•'}</span><span class="fd-t"><b>${esc(m.title.replace(/[｜|].*$/,''))}</b><span class="en-u">${u.V.map(v=>`<span class="chip en-v">📗 ${esc(v)}</span>`).join('')}${u.G.map(g=>`<span class="chip en-g">📘 ${esc(gLabel(g))}</span>`).join('')}</span><span class="cap">${m.count} 題${mode==='sets'?'・'+esc(m.id):''}</span></span>
+ return`<div class="fd-row en-row"><span class="fd-no n">${seriesNo(m)||'•'}</span><span class="fd-t"><b>${esc(/^英文默寫/.test(m.title||'')?m.title:m.title.replace(/[｜|].*$/,''))}</b><span class="en-u">${u.V.map(v=>`<span class="chip en-v">📗 ${esc(v)}</span>`).join('')}${u.G.map(g=>`<span class="chip en-g">📘 ${esc(gLabel(g))}</span>`).join('')}</span><span class="cap">${m.count} 題${mode==='sets'?'・'+esc(m.id):''}</span></span>
  <span class="fd-st ${x.r[0]}">${x.r[1]}${x.r[2]?`<small>${d(x.r[2])}</small>`:''}</span><span class="fd-n"><b class="n">${x.n}</b> / ${S.length} 人寫過</span><b class="fd-avg ${x.avg===null?'':band(x.avg)[0]}">${x.avg===null?'—':'平均 '+x.avg}</b>
  <span class="row fd-act">${mode==='sets'&&!m.fromFile?`<a class="btn small" href="#/admin/set/${encodeURIComponent(m.id)}">編輯</a>`:''}<button class="btn small" data-pv="${esc(m.id)}">預覽</button><a class="btn small" href="#/admin/analysis/${encodeURIComponent(m.id)}">分析</a></span></div>`}
 const ENGF={v:'',g:'',k:''};const isDictSet=m=>/^英文默寫/.test(m.title||'');
@@ -2236,7 +2248,7 @@ function admEng(mode,I,S,L){const nav=mode==='sets'?'sets':'analysis';const GN=e
  if($('imp'))$('imp').onclick=()=>importJSON();bindSetsToggle()}
 
 /* ---------- 題目管理：檢視切換 ---------- */
-function setsToggle(cur){return`<div class="seg vt"><button class="btn${cur==='papers'?' on':''}" data-vt="papers">📁 試卷</button><button class="btn${cur==='done'?' on':''}" data-vt="done">❌ 寫錯的題目</button></div>`}
+function setsToggle(cur){return`<div class="seg vt"><button class="btn${cur==='papers'?' on':''}" data-vt="papers">📁 試卷</button><button class="btn${cur==='done'?' on':''}" data-vt="done">❌ 寫錯的題目</button><button class="btn${cur==='dict'?' on':''}" data-vt="dict">✍️ 出默寫卷</button></div>`}
 function bindSetsToggle(){main.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{ADM.setsView=b.dataset.vt;admSets()})}
 
 /* ---------- 寫錯的題目：選一位學生，依單元列出他曾經寫錯的題目 ---------- */
@@ -2307,6 +2319,47 @@ function dictDiff(mine,right,reveal){const A=normS(mine).split(' ').filter(Boole
   else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){out.push(reveal?`<span class="dw miss" title="漏掉的字">${esc(B[j])}</span>`:`<span class="dw miss" title="這裡少了字">＿</span>`);j++}
   else{out.push(`<span class="dw bad" title="寫錯或多寫的字">${esc(A[i])}</span>`);i++}}
  return out.join(' ')}
+/* ---------- 自選默寫卷：id 以 dict- 開頭，跟練習卷一樣用「開放與截止」控制 ---------- */
+const _released0=released;released=function(id){if(/^dict-/.test(String(id))){const t=OPEN[id];return!!t&&t<=Date.now()}return _released0(id)};
+const _relState0=relState;relState=function(m){if(/^dict-/.test(String(m.id))){const now=Date.now(),t=OPEN[m.id];if(t&&t<=now)return['on','✅ 已出',t];if(t)return['sch','🕒 排定',t];return['off','未出',0]}return _relState0(m)};
+const DGR=['','be 動詞與現在簡單式','名詞、冠詞與代名詞','現在進行式、There is／are、祈使句與 can','疑問句與否定句','過去式、過去進行式與未來式','比較級、最高級與副詞','助動詞、感官動詞與使役動詞','連接詞、if 條件句與不定詞／動名詞入門','現在完成式','被動語態','關係代名詞、間接問句與附加問句','不定詞、動名詞與名詞子句'];
+let G2000=null;const DK={sel:[],topic:'',g:0,q:''};
+async function admDict(){const head=`<div class="row" style="justify-content:space-between"><h1>題目管理</h1></div>${setsToggle('dict')}
+ <p class="lede">從講義「國中 2000 單字・文法句子」的 742 句裡勾選要默寫的句子，建立一份默寫卷。學生看中文、打出整句英文，網站自動批改。建立後到「📅 開放與截止」開放給學生。</p>`;
+ if(!G2000){main.innerHTML=adminNav('sets')+head+'<p class="cap">讀取句子中…</p>';bindSetsToggle();try{G2000=await (await fetch('g2000.json',{cache:'no-cache'})).json()}catch(e){main.innerHTML=adminNav('sets')+head+'<p class="err">讀不到句子資料（g2000.json）。</p>';return}
+  G2000.forEach(t=>t.s.forEach((x,i)=>{x.k=t.id+'#'+i;x.no=i+1;x.t=t}))}
+ const all=G2000.flatMap(t=>t.s);const byK=Object.fromEntries(all.map(x=>[x.k,x]));DK.sel=DK.sel.filter(k=>byK[k]);
+ const q=DK.q.trim().toLowerCase();const show=all.filter(x=>(!DK.topic||x.t.id===DK.topic)&&(!DK.g||x[0]===DK.g)&&(!q||x[1].toLowerCase().includes(q)||x[2].includes(DK.q.trim())));
+ const groups=[];show.forEach(x=>{let g=groups[groups.length-1];if(!g||g.t!==x.t)groups.push(g={t:x.t,list:[]});g.list.push(x)});
+ const sel=new Set(DK.sel);const d=new Date();const defT=`英文默寫｜自選 ${d.getMonth()+1}/${d.getDate()}`;
+ main.innerHTML=adminNav('sets')+head+`<div class="card dk-f">
+  <div class="dk-fr"><b>主題</b><select id="dkT"><option value="">全部 35 個主題</option>${G2000.map(t=>`<option value="${t.id}"${DK.topic===t.id?' selected':''}>${t.em} ${esc(t.zh)}（${t.s.length} 句）</option>`).join('')}</select>
+   <input class="inp" id="dkQ" placeholder="搜尋英文或中文" value="${esc(DK.q)}"></div>
+  <div class="dk-fr"><b>文法</b><button class="btn small${!DK.g?' on':''}" data-dg="0">全部</button>${DGR.map((n,i)=>i?`<button class="btn small${DK.g===i?' on':''}" data-dg="${i}" title="${esc(n)}">文法 ${i}</button>`:'').join('')}</div></div>
+ <p class="cap">符合 ${show.length} 句・按主題順序排列（和講義一樣）。點一句就能勾選或取消。</p>
+ <div class="dk-list">${groups.map(g=>`<div class="dk-g"><div class="dk-gh"><b>${g.t.em} ${esc(g.t.zh)}</b><span class="row"><button class="btn small" data-all="${g.t.id}">全選這組 ${g.list.length} 句</button><button class="btn small" data-none="${g.t.id}">取消這組</button></span></div>
+  ${g.list.map(x=>`<label class="dk-r${sel.has(x.k)?' on':''}"><input type="checkbox" data-k="${x.k}"${sel.has(x.k)?' checked':''}><span class="dk-no">${x.no}</span><span class="dk-tx"><span class="gt">文法 ${x[0]}｜${esc(DGR[x[0]])}</span><b>${esc(x[2])}</b><span class="dk-en">${esc(x[1])}</span></span>${sel.has(x.k)?`<span class="dk-ord">第 ${DK.sel.indexOf(x.k)+1} 題</span>`:''}</label>`).join('')}</div>`).join('')||'<div class="card"><p class="cap" style="margin:0">沒有符合的句子。</p></div>'}</div>
+ <div class="dk-bar"><div><b>已選 <span class="n">${DK.sel.length}</span> 句</b>${DK.sel.length?` <button class="btn small" id="dkClr">全部清除</button>`:''}</div>
+  <input class="inp" id="dkTitle" placeholder="${defT}" value="${esc(DK.title||'')}"><button class="btn main" id="dkGo"${DK.sel.length?'':' disabled'}>✍️ 建立默寫卷</button></div>`;
+ bindSetsToggle();
+ $('dkT').onchange=e=>{DK.topic=e.target.value;admDict()};
+ let qt;$('dkQ').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{DK.q=e.target.value;admDict();const el=$('dkQ');el.focus();el.setSelectionRange(el.value.length,el.value.length)},350)};
+ main.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{DK.g=+b.dataset.dg;admDict()});
+ $('dkTitle').oninput=e=>{DK.title=e.target.value};
+ const keep=()=>{const y=window.scrollY;admDict();window.scrollTo(0,y)};
+ main.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{const k=c.dataset.k;if(c.checked){if(!DK.sel.includes(k))DK.sel.push(k)}else DK.sel=DK.sel.filter(x=>x!==k);keep()});
+ main.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{show.filter(x=>x.t.id===b.dataset.all).forEach(x=>{if(!DK.sel.includes(x.k))DK.sel.push(x.k)});keep()});
+ main.querySelectorAll('[data-none]').forEach(b=>b.onclick=()=>{const ks=new Set(show.filter(x=>x.t.id===b.dataset.none).map(x=>x.k));DK.sel=DK.sel.filter(k=>!ks.has(k));keep()});
+ if($('dkClr'))$('dkClr').onclick=()=>{DK.sel=[];keep()};
+ $('dkGo').onclick=async()=>{const items=DK.sel.map(k=>byK[k]);if(!items.length)return;const title=($('dkTitle').value.trim()||defT);
+  let ho='';try{const I=await getIndex();const h=allHandouts(I).find(h=>/文法句子/.test(h.title||''));ho=h?h.id:''}catch(e){}
+  const set={id:'dict-'+Date.now().toString(36),title,subject:SUBJECTS.eng.name,grade:'總複習',handout:ho,feedback:'end',published:true,date:new Date().toISOString().slice(0,10),
+   description:`看中文，把整句英文打出來。共 ${items.length} 句。大小寫、標點符號不影響對錯；拼字要正確。`,topics:{},
+   questions:items.map(x=>({type:'input',q:x[2],answer:[x[1]],topic:'默寫・'+x.t.zh,level:x[0]<=6?2:3,explain:`文法 ${x[0]}｜${DGR[x[0]]}；重點單字：${x[3].join(', ')}`}))};
+  $('dkGo').disabled=true;try{await STORE.saveSet(set)}catch(e){toast('儲存失敗：'+(e.message||e));$('dkGo').disabled=false;return}
+  INDEX=null;DK.sel=[];DK.title='';
+  const r=await modal(`<h3>✅ 已建立「${esc(title)}」</h3><p>共 ${items.length} 句，目前還沒開放。到「📅 開放與截止」勾選這份卷子、設定時間，學生就看得到。</p>`,[{t:'繼續出卷'},{t:'去開放與截止',main:1}]);
+  if(r.i===1)location.hash='#/admin/due';else admDict()}}
 
 
 }
