@@ -1243,7 +1243,7 @@ async function showPractice(s,g,hid){const I=await getIndex();await getDueMap();
   return`<a class="card unit subj" style="--sc:${S.color}" href="#/practice/${s}/${encodeURIComponent(g)}/${encodeURIComponent(h.id)}"><div><h3>${esc(h.title)}</h3><div class="meta">${L.length?`${L.length} 份試卷・做過 ${done.length} 份${best!==null?`・最高 <b class="${band(best)[0]}">${best} 分</b>`:''}`:'還沒有試卷'}</div></div><span class="go">›</span></a>`};
  main.innerHTML=`${crumbs([['練習','#/practice'],[S.name,'']])}<h1 style="color:${S.color}">${S.name}練習</h1>${one?'':gradeChips('practice',s,g,cnt,' 份')}
  ${wrongCard}
- <h2>${g}・選單元</h2>${units.length?`<div class="units">${units.map(unitCard).join('')}</div>`:`<div class="card"><p style="margin:0">${g}還沒有${S.name}講義。</p></div>`}
+ <h2>${g}・選單元</h2>${units.length?`<div class="units">${units.filter(h=>!(/2000 單字・文法句子/.test(h.title)&&!unitSets(h).length)).map(unitCard).join('')}</div>`:`<div class="card"><p style="margin:0">${g}還沒有${S.name}講義。</p></div>`}
  ${other.length?`<h2>其他練習</h2>${other.map(setRow).join('')}`:''}`}
 
 /* ================= runner ================= */
