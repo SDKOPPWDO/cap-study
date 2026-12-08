@@ -917,6 +917,27 @@ textarea.inp.dict{width:100%;min-height:96px;font-size:20px;line-height:1.5;resi
 .dk-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:12px 16px;background:var(--paper,#fff);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
 .dk-bar .inp{min-width:220px;flex:0 1 360px}
 
+/* 後台：作業完成 */
+.hwr{align-items:flex-start}.hwr .dtt{min-width:0}
+.hwppl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.hwp{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.hwp:hover{border-color:var(--ink)}
+.hwr .hwp{border-color:var(--dc)}
+.hwn{font-size:22px;font-weight:800;color:var(--dc);margin-left:auto;white-space:nowrap}.hwn small{font-size:13px;color:var(--soft)}
+.drow.flash{outline:3px solid var(--dc);outline-offset:2px}
+.hwgw{overflow:auto;padding:0;max-height:70vh}
+.hwg{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
+.hwg th,.hwg td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.hwg thead th{position:sticky;top:0;background:var(--paper);z-index:2;vertical-align:bottom;max-width:130px}
+.hwg thead th .hwt{display:block;max-width:130px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.hwg .hwc{display:inline-block;font-size:11px;font-weight:800;color:var(--sc)}
+.hwg .hws{position:sticky;left:0;background:var(--paper);z-index:1;text-align:left}
+.hwg thead .hws{z-index:3}
+.hwg td.hwk{font-size:16px;background:color-mix(in srgb,var(--dc) 12%,transparent)}
+.hwg td.hwk.todo{background:none}
+
+.dq-g{display:flex;gap:8px;align-items:baseline;margin:12px 2px 2px;padding-left:8px;border-left:4px solid var(--ink)}.dq-g:first-child{margin-top:4px}.dq-gt{font-size:16px}
+
 </style>
 <script src="config.js"></script>
 <script>if(window.SITE_CONFIG&&SITE_CONFIG.firebase&&SITE_CONFIG.firebase.apiKey){document.write('<script src="firebase.js"><\/script>');document.title=SITE_CONFIG.siteName||document.title}</script>
@@ -1632,13 +1653,13 @@ let ADUE_S='';
 
 /* ================= ADMIN ================= */
 const ADM={students:null};
-function adminNav(cur){const L=[['','👥 學生'],['board','💬 留言板'],['exams','📝 考試'],['due','📅 開放與截止'],['analysis','📊 練習分析'],['sets','✏️ 題目管理'],['settings','⚙️ 設定']];
+function adminNav(cur){const L=[['','👥 學生'],['board','💬 留言板'],['exams','📝 考試'],['due','📅 開放與截止'],['hw','✅ 作業完成'],['analysis','📊 練習分析'],['sets','✏️ 題目管理'],['settings','⚙️ 設定']];
  return`<div class="anav">${L.map(([k,t])=>`<a class="${k===cur?'on':''}" href="#/admin/${k}">${t}</a>`).join('')}<a href="#/" class="back">← 回學生畫面</a></div>${STORE.mode==='local'?'<div class="demo">示範模式：資料只存在這台裝置。依 README 設定 Firebase 後，才會變成全班共用的後台。</div>':''}`}
 async function showAdmin(a,b){window.scrollTo(0,0);
  if(STORE.mode==='firebase'&&!STORE.isAdmin()){main.innerHTML=`<div class="login card"><h1>老師後台</h1><p class="lede">請用你在 config.js 裡設定的 Google 帳號登入。</p><button class="btn main" id="glog" style="width:100%">用 Google 帳號登入</button><p class="cap" style="margin-top:12px"><a href="#/">← 回學生畫面</a></p></div>`;
   $('glog').onclick=async()=>{try{await STORE.adminLogin();ADM.students=null;route()}catch(e){toast(e.message||'登入失敗')}};return}
  try{
- if(a==='student')return admStudent(b);if(a==='exams')return b?admExamAnalysis(b):admExams();if(a==='due')return admDue();if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
+ if(a==='student')return admStudent(b);if(a==='exams')return b?admExamAnalysis(b):admExams();if(a==='due')return admDue();if(a==='hw')return admHw();if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
  if(a==='board')return admBoard(b);if(a==='settings')return admSettings();return admOverview()}
  catch(e){main.innerHTML=adminNav('')+`<div class="card"><h3 class="err">發生錯誤</h3><p>${esc(e.message||e)}</p><p class="cap">如果是「Missing or insufficient permissions」，請確認 Firestore 規則裡的老師 email 是否正確。</p></div>`}}
 async function students(force){if(!ADM.students||force)ADM.students=await STORE.listStudents();return ADM.students}
@@ -2264,7 +2285,7 @@ async function admDone(){main.innerHTML=adminNav('sets')+'<p class="cap">讀取�
  const SS=S.slice().sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'zh-Hant'));
  if(ADD.sid&&!SS.some(x=>x.sid===ADD.sid))ADD.sid='';
  const head=`<div class="row" style="justify-content:space-between"><h1>題目管理</h1></div>${setsToggle('done')}
- <p class="lede">選一位學生，看他<b>曾經寫錯過的題目</b>，依科目、單元整理（英文依文法 1、文法 2、人物與稱謂、個性與外表……分類）。後來寫對、已經訂正的題目也會留著，標「✅ 已訂正」。</p>
+ <p class="lede">選一位學生，看他<b>曾經寫錯過的題目</b>。可以「依練習卷」看（練習卷 1、練習卷 2…，卷內同類型的題目放在一起），也可以「依單元」看（英文依文法 1、文法 2、人物與稱謂、個性與外表……分類）。後來寫對、已經訂正的題目也會留著，標「✅ 已訂正」。</p>
  <div class="card ms-pick"><b>學生</b><select id="msS"><option value="">— 請選擇學生 —</option>${SS.map(x=>`<option value="${esc(x.sid)}"${x.sid===ADD.sid?' selected':''}>${esc(x.name||x.sid)}${x.no?`（${esc(x.no)}）`:''}</option>`).join('')}</select></div>
  <div class="filters">${[['all','全部'],...Object.entries(SUBJECTS).map(([k,s])=>[k,s.name])].map(([k,n])=>`<button class="btn${k===f?' on':''}" data-f="${k}">${n}</button>`).join('')}</div>`;
  const bind=()=>{$('msS').onchange=e=>{ADD.sid=e.target.value;admDone()};main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ADM.setFilter=b.dataset.f;admDone()});bindSetsToggle();
@@ -2279,29 +2300,50 @@ async function admDone(){main.innerHTML=adminNav('sets')+'<p class="cap">讀取�
  Object.entries(st.latest||{}).forEach(([sid,L])=>Object.entries((L&&L.q)||{}).forEach(([i,v])=>{const k=sid+'#'+i;if(v===0&&!W[k])W[k]={k,setId:sid,i:+i,n:1,last:L.date||0,okAfter:false,a:null,subj:subjKey(L.subject)}}));
  const setIds=[...new Set(Object.values(W).map(w=>w.setId))];const SETS={};
  await Promise.all(setIds.map(async id=>{try{SETS[id]=await getSetAny(id)}catch(e){}}));
- const items=[];const seen={};
+ const raw=[];
  Object.values(W).forEach(w=>{const set=SETS[w.setId];const q=set&&set.questions&&set.questions[w.i];if(!q)return;const subj=subjKey(set.subject||w.subj);if(f!=='all'&&subj!==f)return;
   const fixed=w.okAfter||!(st.wrong||{})[w.k];let cat,ord,type='';
-  if(subj==='eng'){const meta=(I.sets.find(m=>m.id===w.setId))||set;const r=engCat(q,engUnits(meta,GN),GN);cat=r.cat;ord=r.ord;type=r.type}else{cat=String(q.topic||'綜合');ord=0}
-  const dk=subj+'|'+plain(q.q||'')+'|'+plain(q.passage||'').slice(0,60)+'|'+(q.listen||'');
-  if(seen[dk]){const o=seen[dk];o.n+=w.n;o.last=Math.max(o.last,w.last);o.fixed=o.fixed&&fixed;o.papers.push(set.title);return}
-  const o=seen[dk]={subj,cat,ord,type,q,n:w.n,last:w.last,fixed,a:w.a,papers:[set.title]};items.push(o)});
- const U={};items.forEach(o=>{const k=o.subj+'|'+o.cat;(U[k]=U[k]||{k,subj:o.subj,cat:o.cat,ord:o.ord,list:[]}).list.push(o)});
- const units=Object.values(U).map(u=>{u.list.sort((a,b)=>(a.fixed-b.fixed)||b.n-a.n||b.last-a.last);u.open=u.list.filter(o=>!o.fixed).length;return u})
-  .sort((a,b)=>Object.keys(SUBJECTS).indexOf(a.subj)-Object.keys(SUBJECTS).indexOf(b.subj)||a.ord-b.ord||a.cat.localeCompare(b.cat,'zh-Hant'));
- const bySubj={};units.forEach(u=>(bySubj[u.subj]=bySubj[u.subj]||[]).push(u));
+  if(subj==='eng'){const meta=(I.sets.find(m=>m.id===w.setId))||set;const r=engCat(q,engUnits(meta,GN),GN);cat=r.cat;ord=r.ord;type=r.type}else{cat=String(q.topic||'綜合');ord=0;type=cat}
+  raw.push({w,set,subj,cat,ord,type,q,n:w.n,last:w.last,fixed,a:w.a,papers:[set.title]})});
+ const items=[];const seen={};
+ raw.forEach(r=>{const{q,subj}=r;const dk=subj+'|'+plain(q.q||'')+'|'+plain(q.passage||'').slice(0,60)+'|'+(q.listen||'');
+  if(seen[dk]){const o=seen[dk];o.n+=r.n;o.last=Math.max(o.last,r.last);o.fixed=o.fixed&&r.fixed;o.papers.push(r.set.title);return}
+  const o=seen[dk]={...r,papers:[r.set.title]};items.push(o)});
  const LVN={1:'基礎',2:'進階',3:'困難',4:'超難'};const dd=t=>t?new Date(t).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'}):'';
- const qhtml=o=>{const q=o.q;const A=String(q.answer||'');const ai='ABCDEFGH'.indexOf(A);const sa=typeof o.a==='number'?o.a:-1;
-  return`<details class="dq"><summary><span class="dq-t">${o.type?`<span class="chip">${o.type}</span> `:''}${q.level?`<span class="chip lv${q.level}">${LVN[q.level]||''}</span> `:''}${esc(plain(q.q||'').slice(0,90))}${plain(q.q||'').length>90?'…':''}</span>
+ const qhtml=(o,pm)=>{const q=o.q;const A=String(q.answer||'');const ai='ABCDEFGH'.indexOf(A);const sa=typeof o.a==='number'?o.a:-1;
+  const tag=pm?(o.subj==='eng'?`<span class="chip">${esc(o.cat)}</span> `:''):(o.type?`<span class="chip">${esc(o.type)}</span> `:'');
+  return`<details class="dq"><summary><span class="dq-t">${pm?`<span class="cap n">第 ${o.w.i+1} 題</span> `:''}${tag}${q.level?`<span class="chip lv${q.level}">${LVN[q.level]||''}</span> `:''}${esc(plain(q.q||'').slice(0,90))}${plain(q.q||'').length>90?'…':''}</span>
   <span class="dq-s"><span class="cap">錯 <b class="n">${o.n}</b> 次</span><span class="cap">最近 ${dd(o.last)}</span><b class="${o.fixed?'ok-t':'bad-t'}">${o.fixed?'✅ 已訂正':'❌ 未訂正'}</b></span></summary>
   <div class="dq-b">${q.passage?`<div class="passage">${q.passage}</div>`:''}${q.listen?`<p class="cap">🎧 ${esc(q.listen)}</p>`:''}<p><b>${q.q}</b></p>
   ${Array.isArray(q.options)?`<ol class="dq-o" type="A">${q.options.map((x,j)=>`<li class="${j===ai?'ok':j===sa?'no':''}">${x}${j===ai?' ✔ 正解':''}${j===sa&&j!==ai?' ✘ 他選的':''}</li>`).join('')}</ol>`:`<p>答案：<b>${esc(A)}</b></p>${o.a!=null&&sa<0?`<p>他寫的：${isDict(q)?dictDiff(String(o.a),A,true):`<b>${esc(String(o.a))}</b>`}</p>`:''}`}
-  ${q.explain?`<p class="cap">💡 ${q.explain}</p>`:''}<p class="cap">出自：${[...new Set(o.papers)].map(esc).join('、')}</p></div></details>`};
- const body=units.length?Object.entries(bySubj).map(([sj,us])=>`<h2 class="dq-h"><span class="chip c" style="--sc:${SUBJECTS[sj].color}">${SUBJECTS[sj].name}</span> <span class="cap">錯過 ${us.reduce((a,u)=>a+u.list.length,0)} 題・還沒訂正 ${us.reduce((a,u)=>a+u.open,0)} 題</span></h2>
+  ${q.explain?`<p class="cap">💡 ${q.explain}</p>`:''}${pm?'':`<p class="cap">出自：${[...new Set(o.papers)].map(esc).join('、')}</p>`}</div></details>`};
+ const SO=Object.keys(SUBJECTS);let body;
+ if(ADD.by!=='unit'){/* 依練習卷：練習卷 1、練習卷 2…；卷內同類型放一起 */
+  const P={};raw.forEach(r=>{const k=r.w.setId;(P[k]=P[k]||{k:'p|'+k,set:r.set,subj:r.subj,list:[]}).list.push(r)});
+  const TO=['聽力','文法','單字','片語','閱讀','默寫','其他'];const tOrd=r=>r.subj==='eng'?TO.indexOf(r.type):0;
+  const papers=Object.values(P).sort((a,b)=>SO.indexOf(a.subj)-SO.indexOf(b.subj)||String(a.set.title).localeCompare(String(b.set.title),'zh-Hant',{numeric:true}));
+  const bySubjP={};papers.forEach(p=>(bySubjP[p.subj]=bySubjP[p.subj]||[]).push(p));
+  body=papers.length?Object.entries(bySubjP).map(([sj,ps])=>`<h2 class="dq-h"><span class="chip c" style="--sc:${SUBJECTS[sj].color}">${SUBJECTS[sj].name}</span> <span class="cap">${ps.length} 份練習卷有錯題・共錯 ${ps.reduce((a,p)=>a+p.list.length,0)} 題・還沒訂正 ${ps.reduce((a,p)=>a+p.list.filter(o=>!o.fixed).length,0)} 題</span></h2>
+  ${ps.map(p=>{const G={};p.list.forEach(o=>{const t=o.type||'其他';(G[t]=G[t]||{t,ord:tOrd(o),list:[]}).list.push(o)});
+   const gs=Object.values(G);gs.forEach(g=>{g.list.sort((a,b)=>a.w.i-b.w.i);g.first=g.list[0].w.i});gs.sort((a,b)=>a.first-b.first);
+   const open=p.list.filter(o=>!o.fixed).length;
+   return`<details class="fd card" data-k="${esc(p.k)}"${ADD.open[p.k]?' open':''}><summary><span class="fd-ic">📄</span><span class="fd-h"><b>${esc(p.set.title)}</b><span class="cap">${gs.map(g=>`${esc(g.t)} ${g.list.length}`).join('・')}</span></span>
+   <span class="fd-sum"><span>錯 <b class="n">${p.list.length}</b> 題</span><span class="${open?'bad-t':'ok-t'}">還沒訂正 <b class="n">${open}</b> 題</span></span></summary>
+   <div class="dq-l">${gs.map(g=>`<div class="dq-g"><b class="dq-gt">${esc(g.t)}</b><span class="cap">${g.list.length} 題${g.list.filter(o=>!o.fixed).length?`・還沒訂正 ${g.list.filter(o=>!o.fixed).length} 題`:''}</span></div>${g.list.map(o=>qhtml(o,1)).join('')}`).join('')}</div></details>`}).join('')}`).join(''):'';
+ }else{
+  const U={};items.forEach(o=>{const k=o.subj+'|'+o.cat;(U[k]=U[k]||{k,subj:o.subj,cat:o.cat,ord:o.ord,list:[]}).list.push(o)});
+  const units=Object.values(U).map(u=>{u.list.sort((a,b)=>(a.fixed-b.fixed)||b.n-a.n||b.last-a.last);u.open=u.list.filter(o=>!o.fixed).length;return u})
+   .sort((a,b)=>SO.indexOf(a.subj)-SO.indexOf(b.subj)||a.ord-b.ord||a.cat.localeCompare(b.cat,'zh-Hant'));
+  const bySubj={};units.forEach(u=>(bySubj[u.subj]=bySubj[u.subj]||[]).push(u));
+  body=units.length?Object.entries(bySubj).map(([sj,us])=>`<h2 class="dq-h"><span class="chip c" style="--sc:${SUBJECTS[sj].color}">${SUBJECTS[sj].name}</span> <span class="cap">錯過 ${us.reduce((a,u)=>a+u.list.length,0)} 題・還沒訂正 ${us.reduce((a,u)=>a+u.open,0)} 題</span></h2>
   ${us.map(u=>`<details class="fd card" data-k="${esc(u.k)}"${ADD.open[u.k]?' open':''}><summary><span class="fd-ic">📂</span><span class="fd-h"><b>${esc(u.cat)}</b></span>
   <span class="fd-sum"><span>錯過 <b class="n">${u.list.length}</b> 題</span><span class="${u.open?'bad-t':'ok-t'}">還沒訂正 <b class="n">${u.open}</b> 題</span></span></summary>
-  <div class="dq-l">${u.list.map(qhtml).join('')}</div></details>`).join('')}`).join(''):`<div class="card"><p class="cap" style="margin:0">${esc(st.name||'')} 在這個科目還沒有寫錯的題目。</p></div>`;
- main.innerHTML=adminNav('sets')+head+`<p class="cap">${esc(st.name||'')}：共寫錯過 ${items.length} 題，還沒訂正 ${items.filter(o=>!o.fixed).length} 題</p>`+body;bind()}
+  <div class="dq-l">${u.list.map(o=>qhtml(o,0)).join('')}</div></details>`).join('')}`).join(''):'';
+ }
+ if(!body)body=`<div class="card"><p class="cap" style="margin:0">${esc(st.name||'')} 在這個科目還沒有寫錯的題目。</p></div>`;
+ const byT=`<div class="seg vt" style="margin-top:6px"><span class="cap" style="align-self:center;margin-right:6px">分類方式</span><button class="btn${ADD.by!=='unit'?' on':''}" data-by="paper">📄 依練習卷</button><button class="btn${ADD.by==='unit'?' on':''}" data-by="unit">📂 依單元</button></div>`;
+ main.innerHTML=adminNav('sets')+head+byT+`<p class="cap">${esc(st.name||'')}：共寫錯過 ${items.length} 題，還沒訂正 ${items.filter(o=>!o.fixed).length} 題</p>`+body;bind();
+ main.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{ADD.by=b.dataset.by;admDone()})}
 
 /* ================= 英文默寫：整句比對（大小寫、標點、縮寫不影響） ================= */
 const isDict=q=>/^默寫/.test(String((q&&q.topic)||''));
@@ -2360,6 +2402,61 @@ async function admDict(){const head=`<div class="row" style="justify-content:spa
   INDEX=null;DK.sel=[];DK.title='';
   const r=await modal(`<h3>✅ 已建立「${esc(title)}」</h3><p>共 ${items.length} 句，目前還沒開放。到「📅 開放與截止」勾選這份卷子、設定時間，學生就看得到。</p>`,[{t:'繼續出卷'},{t:'去開放與截止',main:1}]);
   if(r.i===1)location.hash='#/admin/due';else admDict()}}
+
+/* ================= 後台：作業完成（哪個學生準時完成、哪些沒有） ================= */
+const HW={off:0,sid:'',tab:null,f:'all'};
+async function admHw(){main.innerHTML=adminNav('hw')+'<p class="cap">讀取中…</p>';
+ await getDueMap(true);const[I,X,S]=await Promise.all([getIndex(true),examList(true),students(true)]);
+ const items=[];
+ I.sets.filter(s=>s.published!==false).forEach(s=>{if(DUE[s.id])items.push({id:s.id,kind:'practice',title:s.title,subject:subjKey(s.subject),due:DUE[s.id]})});
+ X.forEach(x=>{if(DUE[x.id])items.push({id:x.id,kind:'exam',title:x.title,subject:subjKey(x.subject),due:DUE[x.id]})});
+ items.sort((a,b)=>a.due-b.due);
+ const SS=S.slice().sort((a,b)=>String(a.no||'').localeCompare(String(b.no||''),'zh-Hant',{numeric:true})||String(a.name||'').localeCompare(String(b.name||''),'zh-Hant'));
+ if(HW.sid&&!SS.some(x=>x.sid===HW.sid))HW.sid='';
+ const nm=s=>esc(s.name||s.sid)+(s.no?`<span class="cap">（${esc(s.no)}）</span>`:'');
+ const order=['todo','miss','late','ontime'];
+ const draw=()=>{const now=new Date();const d0=new Date(now.getFullYear(),now.getMonth()+HW.off,1);const y=d0.getFullYear(),m=d0.getMonth(),n=new Date(y,m+1,0).getDate();
+  const inM=items.filter(x=>{const d=new Date(x.due);return d.getFullYear()===y&&d.getMonth()===m&&(HW.f==='all'||x.subject===HW.f)});
+  const one=HW.sid?SS.find(s=>s.sid===HW.sid):null;const who=one?[one]:SS;
+  /* 每份作業 × 每位學生 的狀態 */
+  inM.forEach(x=>{x.by={ontime:[],late:[],miss:[],todo:[]};who.forEach(s=>x.by[dueStatus(x.id,x.due,s)].push(s))});
+  const cnt=k=>inM.reduce((a,x)=>a+x.by[k].length,0);
+  if(!HW.tab||!cnt(HW.tab))HW.tab=order.find(cnt)||'todo';
+  const worst=x=>['miss','late','todo','ontime'].find(k=>x.by[k].length)||'todo';
+  let cells='';for(let i=0;i<d0.getDay();i++)cells+='<div class="dc pad"></div>';
+  for(let d=1;d<=n;d++){const L=inM.filter(x=>new Date(x.due).getDate()===d);const isT=dkey(new Date(y,m,d))===today();
+   cells+=`<div class="dc${isT?' today':''}${L.length?' has':''}"><span class="dn">${d}</span>${L.slice(0,3).map(x=>{const st=one?worst(x):(x.by.miss.length?'miss':x.by.todo.length?'todo':x.by.late.length?'late':'ontime');
+    return`<a class="dt ${st}" style="--dc:${DST[st].c}" href="#hw-${esc(x.id)}" data-go="${esc(x.id)}" title="${esc(x.title)}・截止 ${fmtDue(x.due)}${one?'・'+DST[st].t:`・準時 ${x.by.ontime.length}・遲交 ${x.by.late.length}・沒完成 ${x.by.miss.length}・還沒到期 ${x.by.todo.length}`}">${x.kind==='exam'?'📝':'✏️'} ${esc(x.title)}</a>`}).join('')}${L.length>3?`<span class="dmore">+${L.length-3}</span>`:''}</div>`}
+  /* 右側清單 */
+  const L2=inM.filter(x=>x.by[HW.tab].length).sort((a,b)=>a.due-b.due);
+  const row=x=>{const k=HW.tab;const ppl=x.by[k];
+   return`<div class="drow hwr ${k}" id="hw-${esc(x.id)}" style="--dc:${DST[k].c};--sc:${SUBJECTS[x.subject].color}"><span class="chip c">${SUBJECTS[x.subject].name}</span><span class="dtt"><b>${x.kind==='exam'?'📝 ':'✏️ '}${esc(x.title)}</b>
+   <span class="cap">截止 ${fmtDue(x.due)}${k==='todo'?'・<b class="b">'+leftT(x.due)+'</b>':''}${one&&(k==='late'||k==='ontime')?'・'+fmtDue(doneAt(x.id,one))+' 完成':''}</span>
+   ${one?'':`<span class="hwppl">${ppl.map(s=>`<button class="hwp" data-sid="${esc(s.sid)}" title="看 ${esc(s.name||'')} 的作業">${nm(s)}${k==='late'?`<span class="cap"> ${fmtDue(doneAt(x.id,s))}</span>`:''}</button>`).join('')}</span>`}</span>
+   ${one?'':`<span class="hwn n">${ppl.length}<small>/${who.length}</small></span>`}</div>`};
+  /* 下方：學生 × 作業 一覽表 */
+  const cols=inM;const ic={ontime:'✅',late:'🕒',miss:'❌',todo:'⏳'};
+  const grid=cols.length&&!one?`<h2 style="margin-top:22px">📋 全班一覽（${y} 年 ${m+1} 月）</h2><p class="cap">✅ 準時完成　🕒 遲交　❌ 沒有完成　⏳ 還沒到期、還沒做　・點學生名字可以看他一個人的月曆</p>
+   <div class="card hwgw"><table class="hwg"><thead><tr><th class="hws">學生</th>${cols.map(x=>`<th title="${esc(x.title)}"><span class="hwc" style="--sc:${SUBJECTS[x.subject].color}">${SUBJECTS[x.subject].name}</span><span class="hwt">${esc(x.title)}</span><span class="cap">${fmtDue(x.due)}</span></th>`).join('')}<th>準時</th><th>沒完成</th></tr></thead>
+   <tbody>${SS.map(s=>{const sts=cols.map(x=>dueStatus(x.id,x.due,s));return`<tr><th class="hws"><button class="hwp" data-sid="${esc(s.sid)}">${nm(s)}</button></th>${sts.map((k,i)=>`<td class="hwk ${k}" style="--dc:${DST[k].c}" title="${esc(cols[i].title)}・${DST[k].t}${k==='late'||k==='ontime'?'・'+fmtDue(doneAt(cols[i].id,s))+' 完成':''}">${ic[k]}</td>`).join('')}
+    <td class="n">${sts.filter(k=>k==='ontime').length}</td><td class="n ${sts.some(k=>k==='miss')?'bad-t':''}">${sts.filter(k=>k==='miss').length}</td></tr>`}).join('')}</tbody></table></div>`:'';
+  const subs=Object.keys(SUBJECTS).filter(k=>items.some(x=>x.subject===k));
+  main.innerHTML=adminNav('hw')+`<h1>作業完成</h1><p class="lede">老師在「開放與截止」設了截止時間的練習與考試，看哪位學生<b>準時完成</b>、<b>遲交</b>、<b>沒有完成</b>。選「全班」看每份作業的名單，選一位學生看他自己的月曆（和學生首頁看到的一樣）。</p>
+  <div class="card ms-pick"><b>看誰</b><select id="hwS"><option value="">👥 全班（${SS.length} 人）</option>${SS.map(x=>`<option value="${esc(x.sid)}"${x.sid===HW.sid?' selected':''}>${esc(x.name||x.sid)}${x.no?`（${esc(x.no)}）`:''}</option>`).join('')}</select></div>
+  <div class="filters">${[['all','全部'],...subs.map(k=>[k,SUBJECTS[k].name])].map(([k,t])=>`<button class="btn${k===HW.f?' on':''}" data-hf="${k}">${t}</button>`).join('')}</div>
+  ${items.length?`<div class="card duecard"><div class="dkpi">${order.map(k=>`<button class="dk ${k}${k===HW.tab?' on':''}" data-st="${k}" style="--dc:${DST[k].c}"><b class="n">${cnt(k)}</b><span>${DST[k].i} ${DST[k].t}${one?'':'<small class="cap">（人次）</small>'}</span></button>`).join('')}</div>
+  <div class="duegrid"><div><div class="hmhead"><button class="ib2" id="hwPrev" aria-label="上個月">‹</button><b>${y} 年 ${m+1} 月</b><button class="ib2" id="hwNext" aria-label="下個月">›</button></div>
+   <div class="dcal">${'日一二三四五六'.split('').map(c=>`<span class="hwd">${c}</span>`).join('')}${cells}</div>
+   <div class="hmleg">${order.slice().reverse().map(k=>`<span class="dl"><i style="background:${DST[k].c}"></i>${DST[k].t}</span>`).join('')}</div></div>
+  <div class="dlist"><h3>${one?esc(one.name||'')+'・':''}${DST[HW.tab].i} ${DST[HW.tab].t}（${one?L2.length+' 份':cnt(HW.tab)+' 人次'}）</h3>${L2.length?L2.map(row).join(''):`<p class="cap">這個月沒有。</p>`}</div></div></div>${grid}`
+  :`<div class="card"><p class="cap" style="margin:0">還沒有設定截止時間的練習或考試。到「📅 開放與截止」設定後，這裡就會顯示。</p></div>`}`;
+  $('hwS').onchange=e=>{HW.sid=e.target.value;HW.tab=null;draw()};
+  main.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{HW.f=b.dataset.hf;HW.tab=null;draw()});
+  main.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{HW.tab=b.dataset.st;draw()});
+  main.querySelectorAll('.hwp[data-sid]').forEach(b=>b.onclick=()=>{HW.sid=b.dataset.sid;HW.tab=null;draw();window.scrollTo(0,0)});
+  main.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const x=inM.find(z=>z.id===a.dataset.go);if(!x)return;const k=one?worst(x):order.find(k=>x.by[k].length);if(k&&k!==HW.tab){HW.tab=k;draw()}const el=document.getElementById('hw-'+x.id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500)}});
+  if($('hwPrev')){$('hwPrev').onclick=()=>{HW.off--;HW.tab=null;draw()};$('hwNext').onclick=()=>{HW.off++;HW.tab=null;draw()}}};
+ draw()}
 
 
 }
