@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta name="description" content="V-ing 規則、簡單式 ↔ 進行式、就近原則"><script>try{localStorage.setItem("eng2-tab","2")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>.wrap{max-width:none!important}html{zoom:1.08}@media(min-width:600px){html{zoom:1.15}}@media(min-width:1000px){html{zoom:1.25}}@media(min-width:1500px){html{zoom:1.35}}.wm-cap{position:fixed;right:10px;bottom:8px;font:600 12px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.12em;color:rgba(40,40,40,.32);pointer-events:none;z-index:9999;user-select:none}.wm-end{text-align:center;margin:28px 0 8px;font:600 13px/1.4 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.15em;color:rgba(40,40,40,.4)}</style><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>國中英文文法總複習</title><style>:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#15171b);--paper:light-dark(#fff,#1e2126);--ink:light-dark(#1b1d21,#eceef1);--soft:light-dark(#62666e,#a3a8b1);--line:light-dark(#e1ded6,#30343b);--grid:light-dark(#eeece6,#262a30);--A:light-dark(#2f6fde,#6ea0ff);--B:light-dark(#d97f06,#f3a541);--C:light-dark(#178a52,#4cc98a);--D:light-dark(#7c4ad6,#a98af0);--R:light-dark(#d23b4e,#ff7d8c);--hl:light-dark(#ffe15a,#7a6510)}
+<!DOCTYPE html><html lang="zh-Hant"><head><meta name="description" content="現在進行式、There is / are、祈使句、can、場所介系詞、介系詞片語、with、倒裝句 Here / There、交通工具"><script>try{localStorage.setItem("eng2-tab","2")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>.wrap{max-width:none!important}html{zoom:1.08}@media(min-width:600px){html{zoom:1.15}}@media(min-width:1000px){html{zoom:1.25}}@media(min-width:1500px){html{zoom:1.35}}.wm-cap{position:fixed;right:10px;bottom:8px;font:600 12px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.12em;color:rgba(40,40,40,.32);pointer-events:none;z-index:9999;user-select:none}.wm-end{text-align:center;margin:28px 0 8px;font:600 13px/1.4 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.15em;color:rgba(40,40,40,.4)}</style><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>國中英文文法總複習</title><style>:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#15171b);--paper:light-dark(#fff,#1e2126);--ink:light-dark(#1b1d21,#eceef1);--soft:light-dark(#62666e,#a3a8b1);--line:light-dark(#e1ded6,#30343b);--grid:light-dark(#eeece6,#262a30);--A:light-dark(#2f6fde,#6ea0ff);--B:light-dark(#d97f06,#f3a541);--C:light-dark(#178a52,#4cc98a);--D:light-dark(#7c4ad6,#a98af0);--R:light-dark(#d23b4e,#ff7d8c);--hl:light-dark(#ffe15a,#7a6510)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;padding:0 0 60px}
@@ -719,6 +719,396 @@ quiz:[
 ['I think ___ he is a good student.',['that','what','which','who'],0,'名詞子句 that'],
 ['___ English every day is a good habit.',['Reading','Read','Reads','To reading'],0,'動名詞當主詞'],
 ['I\'m looking forward to ___ you.',['seeing','see','to see','saw'],0,'look forward to + V-ing']]
+});
+/* ===== 依課綱補齊的文法點（併入最相近的單元） ===== */
+function ADDU(i,o){const u=UNITS[i];if(o.must)u.must=u.must.concat(o.must);if(o.blocks)u.blocks=u.blocks.concat(o.blocks);if(o.quiz)u.quiz=(u.quiz||[]).concat(o.quiz)}
+
+/* 文法 1：be 動詞問句與簡答、How often / How many times */
+ADDU(0,{
+must:[
+['be 動詞問句的簡答：Yes, 主詞 + be.（肯定簡答[[不能縮寫]]）／No, 主詞 + be + not.','Are you a student? — Yes, I am. ／ No, I\'m not.'],
+['問 you 答 I / we；this / that 回答用 [[it]]；these / those 回答用 [[they]]','Is this your bag? — Yes, it is. Are these your shoes? — No, they aren\'t.'],
+['[[How often]] 問頻率：once（一次）、twice（兩次）、three times + a day / week / month；How many times 問次數','How often do you exercise? — Three times a week.']],
+blocks:[
+{k:'ex',h:'be 動詞問句與簡答',note:'肯定簡答不能縮寫；注意回答時代名詞要換。',items:[
+['Are you a new student? — Yes, I [[am]].','你是新生嗎？——是的，我是。（肯定簡答不縮寫）'],
+['Is your brother tall? — No, he [[isn\'t]].','你哥哥高嗎？——不，他不高。'],
+['Are you and Amy classmates? — Yes, [[we]] are.','你和艾咪是同學嗎？——是的，我們是。'],
+['Is this your bag? — Yes, [[it]] is.','這是你的包包嗎？——是的。（this / that 用 it 回答）'],
+['Are these your shoes? — No, [[they]] aren\'t.','這些是你的鞋子嗎？——不是。（these / those 用 they 回答）'],
+['Am I late? — No, you [[aren\'t]].','我遲到了嗎？——沒有，你沒遲到。']]},
+{k:'ex',h:'How often 與 How many times',items:[
+['[[How often]] do you play basketball? — Twice a week.','你多久打一次籃球？——一週兩次。'],
+['She goes swimming [[once]] a month.','她一個月去游泳一次。'],
+['I brush my teeth [[twice]] a day.','我一天刷兩次牙。'],
+['[[How many times]] have you been to Japan? — Three times.','你去過日本幾次？——三次。']]}],
+quiz:[
+['A: Are you a student? B: Yes, I ___.',['am','\'m','is','are'],0,'肯定簡答不能縮寫：Yes, I am.'],
+['A: Is that boy your cousin? B: No, ___ isn\'t.',['he','that','it','they'],0,'問人時，回答用 he / she'],
+['A: ___ do you visit your grandparents? B: Once a month.',['How often','How many','How long','How much'],0,'問頻率用 How often'],
+['A: Are these your books? B: Yes, ___ are.',['they','these','it','we'],0,'these / those 用 they 回答']]
+});
+
+/* 文法 2：名詞的種類、計量單位、數量詞、指示代名詞、所有格、同位語、不定代名詞、play */
+ADDU(1,{
+must:[
+['名詞的種類：[[專有名詞]]（Taiwan, Amy，字首大寫）、普通名詞（book）、集合名詞（family, class）、[[物質名詞]]（water, paper）、[[抽象名詞]]（love, health）','物質名詞和抽象名詞通常不可數'],
+['物質名詞用單位計量：a cup of tea、a glass of water、a piece of paper、a bottle of milk、a bowl of rice；複數加在[[單位]]上','two cups of tea（不是 two cup of teas）'],
+['[[How many]] + 複數名詞；[[How much]] + 不可數名詞（How much 也可以問價錢）','How many books? How much water? How much is it?'],
+['數量形容詞：many / a few / few + 可數複數；much / a little / little + 不可數；a lot of、some、any 兩種都可以','a few、a little＝一些（肯定）；few、little＝幾乎沒有（否定）'],
+['指示代名詞：[[this / that]] + 單數；[[these / those]] + 複數','This is my pen. Those are my shoes.'],
+['名詞所有格：人或動物 + [[\'s]]；s 結尾的複數只加 [[\']]；共有 Tom and Amy\'s，各自擁有 Tom\'s and Amy\'s','Tom\'s bag、my parents\' room、the children\'s toys'],
+['[[同位語]]：兩個名詞指同一個人或事物，放在一起補充說明，常用逗號隔開','Mr. Lin, our teacher, is kind.'],
+['不定代名詞：one 代替同類單數名詞；兩者 one…[[the other]]；三者以上 one…another…the other；some…others','I have two pets. One is a dog, and the other is a cat.'],
+['數量代名詞：all（全部，三者以上）、[[both]]（兩者都）、[[each]]（每一個，用單數動詞）、every + 單數名詞、none（沒有一個）','both / all 放在 be 動詞、助動詞之後，一般動詞之前'],
+['複合不定代名詞：something / anything / nothing / everyone / nobody… 當主詞用[[單數動詞]]；形容詞放[[後面]]','something new；肯定句用 some-，否定、疑問用 any-（請求、邀請用 some-）'],
+['dozens / hundreds / thousands of + 複數名詞（數十／數百／數千）；前面有數字時[[不加 s 也不加 of]]','hundreds of people；two hundred students；three dozen eggs'],
+['play + 球類（[[不加 the]]）；play + [[the]] + 樂器；play with + 人／物（和…玩）','play basketball、play the piano、play with the dog']],
+blocks:[
+{k:'tbl',h:'名詞的種類',head:['種類','說明','例子'],rows:[
+['專有名詞','特定的人名、地名、星期、語言，第一個字母大寫','Taiwan, Amy, Monday, English'],
+['普通名詞','一般的人、事、物，可數','book, teacher, dog, city'],
+['集合名詞','一群人或物的總稱','family, class, team, people'],
+['物質名詞','材料、食物、液體，不可數','water, milk, paper, rice, bread'],
+['抽象名詞','看不見、摸不到的概念，不可數','love, health, music, homework, advice']]},
+{k:'ex',h:'物質名詞與計量單位',items:[
+['I drink [[a glass of]] milk every morning.','我每天早上喝一杯牛奶。'],
+['Can I have [[two cups of]] tea?','我可以要兩杯茶嗎？（複數加在單位上）'],
+['Please give me [[a piece of]] paper.','請給我一張紙。'],
+['She eats [[a bowl of]] rice for lunch.','她午餐吃一碗飯。'],
+['We need [[three bottles of]] water.','我們需要三瓶水。'],
+['He had [[two slices of]] bread.','他吃了兩片麵包。']]},
+{k:'ex',h:'How many / How much 與數量形容詞',items:[
+['[[How many]] students are there in your class?','你們班有多少學生？'],
+['[[How much]] milk do we need?','我們需要多少牛奶？'],
+['How much [[is]] this T-shirt? — It\'s 300 dollars.','這件 T 恤多少錢？——三百元。'],
+['I have [[a few]] good friends.','我有幾個好朋友。'],
+['There is [[a little]] water in the bottle.','瓶子裡有一點水。'],
+['He has [[few]] friends, so he feels lonely.','他幾乎沒有朋友，所以覺得寂寞。'],
+['We don\'t have [[much]] time.','我們沒有很多時間。'],
+['[[Hundreds of]] people came to the concert.','數百人來參加演唱會。'],
+['My mom bought [[two dozen]] eggs.','我媽買了兩打蛋。（前面有數字，不加 s 和 of）']]},
+{k:'mx',h:'指示代名詞 this / that / these / those',note:'點選代名詞，看單複數和回答怎麼變。',rows:['this','that','these','those'],cols:['肯定句','疑問與回答'],cells:[
+[['[[This]] is my pencil.','這是我的鉛筆。'],['Is this your pencil? — Yes, [[it]] is.','這是你的鉛筆嗎？——是的。']],
+[['[[That]] is a cute dog.','那是一隻可愛的狗。'],['Is that your dog? — No, [[it]] isn\'t.','那是你的狗嗎？——不是。']],
+[['[[These]] are my books.','這些是我的書。'],['Are these your books? — Yes, [[they]] are.','這些是你的書嗎？——是的。']],
+[['[[Those]] are tall trees.','那些是高大的樹。'],['Are those your shoes? — No, [[they]] aren\'t.','那些是你的鞋嗎？——不是。']]]},
+{k:'ex',h:'名詞所有格與同位語',items:[
+['This is [[Tom\'s]] bike.','這是湯姆的腳踏車。'],
+['That is my [[parents\']] room.','那是我爸媽的房間。（s 結尾的複數只加 \'）'],
+['The [[children\'s]] toys are on the floor.','孩子們的玩具在地上。（不規則複數加 \'s）'],
+['Tom and [[Amy\'s]] mother is a nurse.','湯姆和艾咪（共同）的媽媽是護理師。'],
+['Mr. Lin, [[our English teacher]], is very kind.','林老師，我們的英文老師，非常親切。（同位語）'],
+['Taipei, [[the capital of Taiwan]], is a busy city.','台北，台灣的首都，是個繁忙的城市。（同位語）']]},
+{k:'ex',h:'不定代名詞 one / another / the other / others',items:[
+['I lost my pen. I need to buy a new [[one]].','我的筆丟了，我需要買一支新的。'],
+['I have two sisters. One is a nurse, and [[the other]] is a teacher.','我有兩個姊姊，一個是護理師，另一個是老師。'],
+['This cup is too small. Can I have [[another]] one?','這個杯子太小了，可以給我另一個嗎？'],
+['Some students like music; [[others]] like sports.','有些學生喜歡音樂，其他人喜歡運動。'],
+['Ten students came. Five stayed, and [[the others]] went home.','來了十個學生，五個留下，其餘的都回家了。']]},
+{k:'ex',h:'數量代名詞 all / both / each / every',items:[
+['My parents are [[both]] teachers.','我爸媽兩個都是老師。（兩者；be 動詞後）'],
+['[[Both]] of my brothers like basketball.','我兩個哥哥都喜歡籃球。'],
+['We [[all]] love our school.','我們全都愛我們的學校。（三者以上；一般動詞前）'],
+['[[Each]] student has a book.','每個學生都有一本書。（each + 單數名詞 + 單數動詞）'],
+['[[Every]] student in my class likes Ms. Wang.','我們班每個學生都喜歡王老師。'],
+['[[None]] of them was late.','他們沒有一個遲到。']]},
+{k:'ex',h:'複合不定代名詞 something / anything / everyone…',items:[
+['I want to drink [[something]] cold.','我想喝點冷的東西。（形容詞放後面）'],
+['Is there [[anything]] in the box?','盒子裡有任何東西嗎？（疑問句用 any-）'],
+['I didn\'t see [[anyone]] in the room.','我在房間裡沒看到任何人。（否定句用 any-）'],
+['[[Everyone]] is here.','大家都到了。（當主詞用單數動詞）'],
+['There is [[nothing]] in my bag.','我的包包裡什麼也沒有。'],
+['Would you like [[something]] to eat?','你想吃點東西嗎？（邀請用 some-）'],
+['[[Nobody]] knows the answer.','沒有人知道答案。']]},
+{k:'ex',h:'play 的用法',items:[
+['My brother plays [[the guitar]] in a band.','我哥哥在樂團彈吉他。（樂器加 the）'],
+['Let\'s play [[baseball]] this afternoon.','我們今天下午去打棒球吧。（球類不加 the）'],
+['The kids are playing [[with]] the dog.','孩子們正在和狗玩。（play with）'],
+['Do you want to play [[video games]]?','你想玩電動嗎？']]}],
+quiz:[
+['Are ___ your shoes?',['those','that','this','it'],0,'shoes 是複數 → those'],
+['I have two cousins. One lives in Taipei, and ___ lives in Tainan.',['the other','another','others','other'],0,'兩者中的另一個 → the other'],
+['My parents ___ like coffee.',['both','all','each','every'],0,'兩個人 → both，放在一般動詞前'],
+['Is there ___ in the fridge?',['anything','nothing','everything','any'],0,'疑問句用 anything'],
+['I want ___ to drink.',['something cold','cold something','anything cold','cold anything'],0,'肯定句用 something，形容詞放後面'],
+['___ milk do you drink every day?',['How much','How many','How often','How long'],0,'milk 不可數 → How much'],
+['There are ___ people in the park.',['hundreds of','hundred of','hundreds','two hundreds of'],0,'沒有確切數字 → hundreds of + 複數名詞'],
+['Can I have two ___ coffee?',['cups of','cup of','cups','cup'],0,'複數加在單位上：two cups of'],
+['This is ___ room.',['my parents\'','my parent\'s','my parents\'s','my parents'],0,'s 結尾的複數名詞所有格只加 \''],
+['Mr. Chen, ___, teaches us math.',['our teacher','he is our teacher','is our teacher','teacher of us'],0,'同位語：名詞片語，用逗號隔開'],
+['She plays ___ violin, and her brother plays ___ tennis.',['the；（不加）','（不加）；the','the；the','（不加）；（不加）'],0,'樂器加 the，球類不加'],
+['Each of the students ___ a computer.',['has','have','having','are'],0,'each 當主詞 → 單數動詞'],
+['There is ___ milk in the glass. Let\'s buy some more.',['little','few','a few','many'],0,'milk 不可數，「幾乎沒有」→ little']]
+});
+
+/* 文法 3：場所介系詞、介系詞片語修飾名詞、with、倒裝句 Here / There、交通工具 */
+ADDU(2,{
+must:[
+['場所介系詞：in（裡面）、on（上面，有接觸）、[[over]]（正上方，沒接觸）、under（下面）、next to（旁邊）、behind（後面）、in front of（前面）、[[between A and B]]（兩者之間）','The lamp is over the table. The cat is under the chair.'],
+['介系詞片語修飾名詞，放在名詞[[後面]]','The boy in the blue shirt is my brother.'],
+['with：和…一起；帶有、有著；用（工具）','go with my mom、a girl with long hair、write with a pen'],
+['倒裝句：Here / There + [[動詞]] + 名詞；主詞是代名詞時[[不倒裝]]','Here comes the bus. → Here it comes.'],
+['交通工具：[[by]] + 交通工具（不加冠詞）；take a bus / the MRT；ride a bike；drive a car；on foot＝walk','I go to school by bus. = I take a bus to school.']],
+blocks:[
+{k:'mx',h:'場所介系詞',note:'點介系詞，看東西放在哪裡。',rows:['in','on','over','under','next to','behind','in front of','between'],cols:['例句'],cells:[
+[['The cat is [[in]] the box.','貓在箱子裡。']],
+[['The book is [[on]] the desk.','書在桌上。（有接觸）']],
+[['There is a lamp [[over]] the table.','桌子正上方有一盞燈。（沒接觸）']],
+[['The dog is sleeping [[under]] the chair.','狗在椅子下面睡覺。']],
+[['The bank is [[next to]] the post office.','銀行在郵局旁邊。']],
+[['Tom is standing [[behind]] Amy.','湯姆站在艾咪後面。']],
+[['There is a tree [[in front of]] my house.','我家前面有一棵樹。']],
+[['The park is [[between]] the school and the hospital.','公園在學校和醫院之間。']]]},
+{k:'ex',h:'介系詞片語修飾名詞、with 的用法',items:[
+['The girl [[with]] long hair is my sister.','留著長頭髮的女孩是我姊姊。'],
+['The boy [[in]] the blue shirt is Tom.','穿藍色襯衫的男孩是湯姆。'],
+['The book [[on the desk]] is mine.','桌上的書是我的。'],
+['The man [[next to the door]] is our teacher.','門旁邊的那位男士是我們老師。'],
+['I often go shopping [[with]] my mom.','我常和媽媽去購物。'],
+['Please write your name [[with]] a pen.','請用原子筆寫你的名字。']]},
+{k:'ex',h:'倒裝句 Here / There',items:[
+['Here [[comes]] the bus!','公車來了！'],
+['Here [[it]] comes!','它來了！（代名詞不倒裝）'],
+['There [[goes]] the bell.','鈴聲響了。'],
+['Here [[is]] your coffee.','這是你的咖啡。'],
+['Here [[are]] the keys.','鑰匙在這裡。'],
+['There [[she]] is!','她在那裡！']]},
+{k:'ex',h:'搭乘交通工具',items:[
+['I go to school [[by]] bus.','我搭公車上學。'],
+['My dad [[takes]] the MRT to work.','我爸爸搭捷運上班。'],
+['She [[rides]] a bike to the park.','她騎腳踏車去公園。'],
+['We go to school [[on]] foot.','我們走路上學。'],
+['How do you go to school? — I [[walk]] to school.','你怎麼上學？——我走路上學。']]}],
+quiz:[
+['The light is ___ the table. It doesn\'t touch the table.',['over','on','in','under'],0,'在正上方、沒有接觸 → over'],
+['The girl ___ glasses is my cousin.',['with','in','on','by'],0,'帶有、戴著 → with'],
+['Here ___ the train!',['comes','come','coming','is come'],0,'Here + 動詞 + 名詞（倒裝）；the train 單數 → comes'],
+['Look! Here ___!',['it comes','comes it','come it','it come'],0,'主詞是代名詞時不倒裝'],
+['I go to school ___ bus.',['by','on','take','in a'],0,'by + 交通工具，不加冠詞'],
+['The cat is sleeping ___ the sofa and the TV.',['between','among','behind','over'],0,'兩者之間 → between … and …'],
+['The boy ___ the room is my brother.',['in','on','at','with'],0,'介系詞片語 in the room 修飾 the boy']]
+});
+
+/* 文法 4：Wh- 問句（be）、Who 當主詞、how 疑問副詞、年齡、價錢、時間日期序數、天氣、感嘆句、too / also / either、附和句、招呼與電話用語 */
+ADDU(3,{
+must:[
+['Wh- 問句（be 動詞）：疑問詞 + [[be]] + 主詞？','Where are your parents? Who is that girl? What is this?'],
+['[[Who]] 當主詞：Who + 單數動詞…？（不用 do / does）','Who teaches you English? — Ms. Lin does.'],
+['whose 問「誰的」；who 問「是誰」','Whose bag is this? — It\'s Amy\'s.'],
+['how 的疑問副詞：How old（幾歲）、How tall（多高）、How long（多長、多久）、How far（多遠）、How many / How much（多少）、How often（多常）','How far is it from here to the station?'],
+['年齡：I am fourteen (years old)；a [[fourteen-year-old]] boy（連字號，year 不加 s）',''],
+['價錢：How much [[is / are]] …? — It\'s / They\'re … dollars.','How much are the apples? — They\'re 50 dollars.'],
+['時間：What time is it? 星期：What [[day]] is today? 日期：What\'s the [[date]] today?（日期用序數）','It\'s seven thirty. It\'s Monday. It\'s May 5th.'],
+['序數：first, second, third, fourth, fifth, eighth, ninth, twelfth, twentieth, twenty-first；前面常加 the','We live on the third floor.'],
+['天氣：How\'s the weather? = What\'s the weather [[like]]? — It\'s sunny / rainy / cloudy / windy.',''],
+['感嘆句：[[What]] + (a / an) + 形容詞 + 名詞 (+ 主詞 + 動詞)!；[[How]] + 形容詞 / 副詞 (+ 主詞 + 動詞)!','What a nice day it is! How fast he runs!'],
+['「也」：[[too]] 放肯定句句尾；[[also]] 放 be 動詞、助動詞後、一般動詞前；[[either]] 放否定句句尾','I like it, too. I also like it. I don\'t like it, either.'],
+['附和句：肯定 → [[So]] + be / 助動詞 + 主詞；否定 → [[Neither]] + be / 助動詞 + 主詞（時態、助動詞跟前句一致）','A: I can swim. B: So can I. A: I didn\'t go. B: Neither did I.'],
+['招呼用語：How are you? — I\'m fine, thank you. Nice to meet you. — Nice to meet you, too.','Good morning. See you later. Goodbye.'],
+['電話用語：May I speak to Amy? — [[Speaking]]. ／ This is Amy (speaking).（不說 I am Amy）','Who\'s calling, please? Hold on, please. Can I take a message?']],
+blocks:[
+{k:'ex',h:'Wh- 問句（be 動詞）與 Who 當主詞',items:[
+['[[Where]] are your parents? — They\'re in the kitchen.','你爸媽在哪裡？——在廚房。'],
+['[[Who]] is that girl? — She\'s my cousin.','那個女孩是誰？——她是我表妹。'],
+['[[What]] is your favorite color? — It\'s blue.','你最喜歡的顏色是什麼？——藍色。'],
+['[[Whose]] umbrella is this? — It\'s Tom\'s.','這是誰的雨傘？——湯姆的。'],
+['Who [[teaches]] you English? — Mr. Lee does.','誰教你們英文？——李老師。（Who 當主詞，動詞加 s）'],
+['Who [[wants]] some cake? — I do!','誰想吃蛋糕？——我！']]},
+{k:'mx',h:'how 的疑問副詞',note:'點選疑問詞，看問句和回答。',rows:['How old','How tall','How long','How far','How many','How much','How often'],cols:['問句','回答'],cells:[
+[['[[How old]] is your brother?','你哥哥幾歲？'],['He is [[sixteen]] years old.','他十六歲。']],
+[['[[How tall]] are you?','你多高？'],['I\'m [[160]] centimeters tall.','我一百六十公分高。']],
+[['[[How long]] is the movie?','這部電影多長？'],['It\'s about [[two hours]] long.','大約兩小時。']],
+[['[[How far]] is it from here to the station?','從這裡到車站多遠？'],['It\'s about [[one kilometer]].','大約一公里。']],
+[['[[How many]] brothers do you have?','你有幾個兄弟？'],['I have [[two]].','我有兩個。']],
+[['[[How much]] are these apples?','這些蘋果多少錢？'],['They\'re [[fifty]] dollars.','五十元。']],
+[['[[How often]] do you go to the library?','你多久去一次圖書館？'],['[[Once]] a week.','一週一次。']]]},
+{k:'ex',h:'時間、星期、日期與序數',items:[
+['What [[time]] is it? — It\'s seven thirty.','現在幾點？——七點半。'],
+['What [[day]] is today? — It\'s Friday.','今天星期幾？——星期五。'],
+['What\'s the [[date]] today? — It\'s May 5th.','今天幾月幾號？——五月五日。'],
+['My birthday is on the [[twenty-first]] of June.','我的生日是六月二十一日。'],
+['We live on the [[third]] floor.','我們住在三樓。'],
+['This is my [[first]] time in Japan.','這是我第一次來日本。'],
+['She is a [[fourteen-year-old]] girl.','她是一個十四歲的女孩。（year 不加 s）']]},
+{k:'ex',h:'天氣與感嘆句',items:[
+['[[How\'s]] the weather today? — It\'s sunny.','今天天氣如何？——晴天。'],
+['What\'s the weather [[like]] in Taipei? — It\'s rainy.','台北天氣怎麼樣？——下雨。'],
+['[[What]] a beautiful day it is!','多美好的一天啊！'],
+['[[What]] cute dogs!','好可愛的狗啊！（複數不加 a）'],
+['[[How]] beautiful the flowers are!','這些花多美啊！'],
+['[[How]] fast he runs!','他跑得多快啊！']]},
+{k:'mx',h:'too / also / either 與附和句 So / Neither',note:'點選句型，比較「也」的兩種說法。',rows:['肯定（be 動詞）','肯定（一般動詞）','否定','肯定（can）','過去式'],cols:['too / also / either','So / Neither'],cells:[
+[['I am tired. — I am tired, [[too]].','我好累。——我也好累。'],['I am tired. — So [[am]] I.','我好累。——我也是。']],
+[['Tom likes cats. — I [[also]] like cats.','湯姆喜歡貓。——我也喜歡貓。'],['Tom likes cats. — So [[do]] I.','湯姆喜歡貓。——我也是。']],
+[['I don\'t like milk. — I don\'t like it, [[either]].','我不喜歡牛奶。——我也不喜歡。'],['I don\'t like milk. — [[Neither]] do I.','我不喜歡牛奶。——我也不。']],
+[['Amy can swim. — Ben can swim, [[too]].','艾咪會游泳。——班也會。'],['Amy can swim. — So [[can]] Ben.','艾咪會游泳。——班也會。']],
+[['He went to the party. — She [[also]] went.','他去了派對。——她也去了。'],['He went to the party. — So [[did]] she.','他去了派對。——她也是。']]]},
+{k:'ex',h:'招呼用語與電話用語',items:[
+['How are you? — I\'m [[fine]], thank you.','你好嗎？——我很好，謝謝。'],
+['Nice to meet you. — Nice to meet you, [[too]].','很高興認識你。——我也很高興認識你。'],
+['[[See]] you tomorrow!','明天見！'],
+['May I [[speak]] to Amy, please?','請問艾咪在嗎？（電話）'],
+['This is Amy [[speaking]].','我就是艾咪。（電話中不說 I am Amy）'],
+['Who\'s [[calling]], please?','請問是哪位？'],
+['Hold [[on]], please.','請稍等。'],
+['Can I take a [[message]]?','要我幫你留言嗎？']]}],
+quiz:[
+['A: ___ is your cousin? B: She is twelve.',['How old','How tall','How much','How long'],0,'問年齡用 How old'],
+['Who ___ the dishes in your family?',['washes','wash','does wash','washing'],0,'Who 當主詞，動詞用第三人稱單數'],
+['___ a nice girl she is!',['What','How','Which','So'],0,'What + a + 形容詞 + 名詞 + 主詞 + 動詞'],
+['___ delicious the cake is!',['How','What','What a','So'],0,'How + 形容詞 + 主詞 + 動詞'],
+['A: I can\'t swim. B: ___.',['Neither can I','So can I','I can\'t, too','Neither I can'],0,'否定附和：Neither + 助動詞 + 主詞'],
+['A: My sister likes K-pop. B: ___ my brother.',['So does','So is','Neither does','So do'],0,'一般動詞、第三人稱單數 → So does'],
+['Tom doesn\'t eat fish. I don\'t eat fish, ___.',['either','too','also','neither'],0,'否定句的「也」用 either'],
+['A: Hello, may I speak to Ben? B: ___',['Speaking.','I am Ben.','Yes, I may.','I\'m speaking Ben.'],0,'電話中「我就是」說 Speaking. 或 This is Ben.'],
+['My birthday is on the ___ of May.',['twelfth','twelve','twelveth','twelfe'],0,'日期用序數：twelve → twelfth'],
+['A: ___ is the weather like today? B: It\'s windy.',['What','How','Which','Who'],0,'What\'s the weather like? = How\'s the weather?'],
+['She is a ___ girl.',['ten-year-old','ten-years-old','ten year old','ten-year-olds'],0,'複合形容詞用連字號，year 不加 s'],
+['A: ___ bike is this? B: It\'s my brother\'s.',['Whose','Who','Who\'s','Which'],0,'問「誰的」用 Whose'],
+['A: I went to the zoo yesterday. B: So ___ I.',['did','do','was','am'],0,'前句是過去式一般動詞 → So did I']]
+});
+
+/* 文法 6：形容詞的用法、情緒形容詞、程度副詞、副詞的級 */
+ADDU(5,{
+must:[
+['形容詞的用法：① 放[[名詞前]]修飾 ② 放 be 動詞或連綴動詞[[後面]] ③ 修飾 something / anything 時放[[後面]]','a tall boy；The boy is tall.；something special'],
+['情緒形容詞：[[-ing]] 形容事物「令人…的」；[[-ed]] 形容人「感到…的」','The movie is boring. I am bored.'],
+['程度副詞 very、so、too、quite、really、a little 修飾形容詞或副詞；修飾比較級用 [[much / a lot / even]]','much taller（不能說 very taller）'],
+['副詞的級：fast → faster → fastest；early → earlier；carefully → [[more carefully]]；well → better → best；badly → worse → worst','She runs faster than me.']],
+blocks:[
+{k:'ex',h:'形容詞的用法',items:[
+['She has a [[beautiful]] voice.','她有美妙的聲音。（形容詞放名詞前）'],
+['My dog is very [[smart]].','我的狗很聰明。（be 動詞 + 形容詞）'],
+['The soup smells [[good]].','這湯聞起來很香。（連綴動詞 + 形容詞）'],
+['I want to try something [[new]].','我想嘗試新的東西。（something + 形容詞）'],
+['Is there anything [[wrong]]?','有什麼不對勁嗎？']]},
+{k:'mx',h:'情緒形容詞：-ing 和 -ed',note:'事物「令人…」用 -ing；人「感到…」用 -ed。',rows:['interest','excite','bore','tire','surprise','worry'],cols:['-ing（令人…的）','-ed（感到…的）'],cells:[
+[['The story is [[interesting]].','這故事很有趣。'],['I am [[interested]] in the story.','我對這故事有興趣。']],
+[['The game was [[exciting]].','比賽很刺激。'],['The fans were [[excited]].','球迷們很興奮。']],
+[['The class is [[boring]].','這堂課很無聊。'],['The students are [[bored]].','學生們覺得很無聊。']],
+[['It was a [[tiring]] trip.','那是一趟累人的旅程。'],['We were very [[tired]].','我們很累。']],
+[['The news is [[surprising]].','這消息令人驚訝。'],['Everyone was [[surprised]].','大家都很驚訝。']],
+[['The news is [[worrying]].','這消息令人擔心。'],['Mom is [[worried]] about me.','媽媽很擔心我。']]]},
+{k:'ex',h:'程度副詞與副詞的級',items:[
+['This box is [[too]] heavy for me.','這箱子對我來說太重了。'],
+['The test was [[quite]] easy.','考試相當簡單。'],
+['I\'m [[a little]] tired.','我有點累。'],
+['Tom is [[much]] taller than me.','湯姆比我高得多。（修飾比較級用 much）'],
+['She runs [[faster]] than her brother.','她跑得比她哥哥快。'],
+['Please speak [[more slowly]].','請說慢一點。'],
+['He sings [[the best]] in our class.','他是我們班唱得最好的。']]}],
+quiz:[
+['The movie was so ___ that I fell asleep.',['boring','bored','bore','bores'],0,'形容事物「令人無聊的」→ -ing'],
+['We were ___ at the news.',['surprised','surprising','surprise','surprises'],0,'人「感到驚訝」→ -ed'],
+['I have ___ to tell you.',['something important','important something','anything important','important anything'],0,'something + 形容詞；肯定句用 something'],
+['Amy is ___ taller than her sister.',['much','very','too','more'],0,'修飾比較級用 much / a lot / even'],
+['Please drive ___. The road is wet.',['more carefully','carefuller','more careful','carefully more'],0,'副詞比較級：more carefully'],
+['He plays the piano ___ of all.',['the best','the better','best of','the well'],0,'well → better → best']]
+});
+
+/* 文法 7：can 和 could、may 和 might、授與動詞 */
+ADDU(6,{
+must:[
+['can：現在的能力、請求；[[could]]：can 的過去式（過去的能力），也表示更客氣的請求','I could swim when I was five. Could you help me?'],
+['may：可以（許可）、可能；[[might]]：可能（可能性較低）','May I come in? It might rain.'],
+['授與動詞：動詞 + [[人 + 物]] ＝ 動詞 + 物 + to / for + 人；give, send, show, bring, tell, lend → [[to]]；buy, make, cook, get → [[for]]','He gave me a gift. = He gave a gift to me.']],
+blocks:[
+{k:'ex',h:'can 和 could、may 和 might',items:[
+['I [[can]] swim now.','我現在會游泳。'],
+['I [[could]] swim when I was five.','我五歲時就會游泳。（過去的能力）'],
+['[[Could]] you open the window, please?','可以請你開窗嗎？（較客氣）'],
+['[[May]] I use your phone?','我可以用你的手機嗎？（請求許可）'],
+['It [[might]] rain this afternoon.','今天下午可能會下雨。']]},
+{k:'mx',h:'授與動詞：人 + 物 ↔ 物 + to / for + 人',note:'點動詞，比較兩種說法。',rows:['give','send','show','buy','make'],cols:['人 + 物','物 + to / for + 人'],cells:[
+[['He gave [[me]] a gift.','他給我一份禮物。'],['He gave a gift [[to]] me.','他給了我一份禮物。']],
+[['Please send [[her]] the photos.','請把照片寄給她。'],['Please send the photos [[to]] her.','請把照片寄給她。']],
+[['Can you show [[us]] your new bike?','你可以給我們看你的新腳踏車嗎？'],['Can you show your new bike [[to]] us?','你可以給我們看你的新腳踏車嗎？']],
+[['Dad bought [[me]] a new phone.','爸爸買了一支新手機給我。'],['Dad bought a new phone [[for]] me.','爸爸買了一支新手機給我。']],
+[['Mom made [[us]] a cake.','媽媽為我們做了一個蛋糕。'],['Mom made a cake [[for]] us.','媽媽為我們做了一個蛋糕。']]]}],
+quiz:[
+['When I was young, I ___ ride a bike.',['could','can','may','must'],0,'過去的能力用 could'],
+['___ you pass me the salt, please?',['Could','Must','Should','Might'],0,'客氣的請求用 Could you…?'],
+['Take an umbrella. It ___ rain later.',['might','must','should','needs'],0,'「可能」用 may / might'],
+['My aunt bought a dress ___ me.',['for','to','with','of'],0,'buy … for 人'],
+['Please give this letter ___ your father.',['to','for','with','at'],0,'give … to 人'],
+['Tom showed ___.',['me his photos','his photos me','to me his photos','me to his photos'],0,'授與動詞：人 + 物']]
+});
+
+/* 文法 8：成對連接詞、時間連接詞 */
+ADDU(7,{
+must:[
+['成對連接詞：[[both A and B]]（兩者都，動詞用複數）；not only A but (also) B、either A or B、neither A nor B → 動詞跟 [[B]] 一致','Neither my brother nor I like onions.'],
+['時間連接詞：before（之前）、after（之後）、when（當…時）、while（在…的時候，常接進行式）','Wash your hands before you eat.']],
+blocks:[
+{k:'ex',h:'成對連接詞 both…and、not only…but also、either…or、neither…nor',items:[
+['[[Both]] Tom and Amy are good at math.','湯姆和艾咪兩個都擅長數學。'],
+['You can [[either]] stay here or go with us.','你可以留在這裡，或跟我們一起去。'],
+['[[Neither]] my brother nor I like onions.','我哥哥和我都不喜歡洋蔥。'],
+['She speaks not only English [[but also]] Japanese.','她不但會說英文，也會說日文。'],
+['Not only the students but also the teacher [[is]] excited.','不只學生，連老師也很興奮。（動詞跟 B 一致）'],
+['Either you or Ben [[has]] to clean the room.','不是你就是班得打掃房間。（動詞跟 Ben 一致）']]},
+{k:'ex',h:'時間連接詞 before / after / when / while',items:[
+['Wash your hands [[before]] you eat.','吃東西前先洗手。'],
+['I\'ll call you [[after]] I get home.','我回到家後會打電話給你。（用現在式代替未來）'],
+['[[When]] I got home, my mom was cooking.','我回到家時，媽媽正在煮飯。'],
+['[[While]] I was reading, the phone rang.','我在看書的時候，電話響了。']]}],
+quiz:[
+['___ Amy and her sister are good at singing.',['Both','Either','Neither','Not only'],0,'both A and B，動詞用複數'],
+['Neither Tom nor his parents ___ at home now.',['are','is','am','be'],0,'neither A nor B，動詞跟 B（his parents）一致'],
+['You can have either tea ___ coffee.',['or','and','nor','but'],0,'either A or B'],
+['He is not only smart ___ kind.',['but also','and also','or','nor'],0,'not only A but also B']]
+});
+
+/* 文法 11：關係副詞 where / when、關係代名詞 whose */
+ADDU(10,{
+must:[
+['關係副詞：先行詞是地點 → [[where]]；先行詞是時間 → [[when]]（後面接完整的句子）','This is the house where I was born. I remember the day when we met.'],
+['關係代名詞 [[whose]]（所有格）：先行詞 + whose + 名詞','I have a friend whose father is a doctor.']],
+blocks:[
+{k:'ex',h:'關係副詞 where / when 與 whose',items:[
+['This is the park [[where]] we often play.','這是我們常去玩的公園。'],
+['Taipei is the city [[where]] I was born.','台北是我出生的城市。'],
+['Sunday is the day [[when]] we visit Grandma.','星期天是我們去看奶奶的日子。'],
+['I remember the year [[when]] we moved here.','我記得我們搬來這裡的那一年。'],
+['I have a friend [[whose]] mother is a singer.','我有一個朋友，她的媽媽是歌手。'],
+['The boy [[whose]] bike was stolen is crying.','腳踏車被偷的那個男孩在哭。']]}],
+quiz:[
+['This is the restaurant ___ we had dinner last night.',['where','which','when','who'],0,'先行詞是地點，後面句子完整 → where'],
+['Do you remember the day ___ we first met?',['when','where','which','who'],0,'先行詞是時間 → when'],
+['I know a girl ___ father is a pilot.',['whose','who','who\'s','which'],0,'後面接名詞，表示「…的」→ whose']]
+});
+
+/* 文法 12：It's time…、spend / cost / take / pay、used to / be used to */
+ADDU(11,{
+must:[
+['It\'s time [[to]] + 原形；It\'s time [[for]] + 名詞','It\'s time to go to bed. It\'s time for dinner.'],
+['花費：人 + [[spend]] + 時間 / 錢 + on 物 / V-ing；物 + [[cost]] + (人) + 錢；It [[takes]] + 人 + 時間 + to V；人 + [[pay]] + 錢 + for 物',''],
+['[[used to]] + 原形「過去常常（現在不再）」；be / get used to + [[V-ing]] / 名詞「習慣於…」','I used to live here. I am used to getting up early.']],
+blocks:[
+{k:'ex',h:'It\'s time to / It\'s time for',items:[
+['It\'s time [[to]] get up.','該起床了。'],
+['It\'s time [[for]] lunch.','午餐時間到了。']]},
+{k:'ex',h:'花費 spend / cost / take / pay',items:[
+['I [[spend]] an hour reading every day.','我每天花一小時閱讀。（人 spend 時間 V-ing）'],
+['She [[spent]] 800 dollars on a new bag.','她花了八百元買新包包。（人 spend 錢 on 物）'],
+['This T-shirt [[costs]] 300 dollars.','這件 T 恤要三百元。（物 cost 錢）'],
+['It [[takes]] me 20 minutes to walk to school.','我走路去學校要花二十分鐘。（It takes 人 時間 to V）'],
+['I [[paid]] 50 dollars for the sandwich.','我付了五十元買三明治。（人 pay 錢 for 物）']]},
+{k:'ex',h:'used to 和 be / get used to',items:[
+['My dad [[used to]] smoke, but now he doesn\'t.','我爸以前會抽菸，但現在不抽了。'],
+['There [[used to]] be a big tree here.','這裡以前有一棵大樹。'],
+['I\'m used to [[getting]] up early.','我習慣早起。（be used to + V-ing）'],
+['She is getting used to [[living]] in Taipei.','她漸漸習慣住在台北。'],
+['He [[didn\'t use to]] like vegetables.','他以前不喜歡蔬菜。']]}],
+quiz:[
+['It\'s time ___ bed.',['for','to','of','at'],0,'It\'s time for + 名詞'],
+['It ___ me two hours to finish the report.',['took','spent','cost','paid'],0,'It takes + 人 + 時間 + to V'],
+['I ___ 200 dollars on this book.',['spent','cost','took','paid'],0,'人 spend 錢 on 物'],
+['How much did you ___ for the ticket?',['pay','spend','cost','take'],0,'pay + 錢 + for + 物'],
+['The jacket ___ 1,000 dollars.',['costs','spends','takes','pays'],0,'物 cost 錢'],
+['I used to ___ in the countryside.',['live','living','lived','lives'],0,'used to + 原形'],
+['I am used to ___ spicy food.',['eating','eat','ate','eaten'],0,'be used to + V-ing']]
 });
 function ADDC(i,a){UNITS[i].cards=(UNITS[i].cards||[]).concat(a)}
 ADDC(0,[
