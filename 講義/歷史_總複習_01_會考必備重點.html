@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>歷史會考必備重點（A++）</title>
+<meta name="description" content="國中三年歷史：臺灣史、中國與東亞史、世界史重點、年代表、易混淆比較與答題技巧">
+<style>
+:root{--ink:#1f2328;--soft:#5d6470;--line:#e4e0d6;--paper:#fffdf8;--bg:#f4f1ea;--hot:#d64545;--blue:#2f6fd3;--tint:#fff6dc;--k:#1d7a46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 80px}
+h1{font-size:30px;margin:0 0 4px}
+.lede{color:var(--soft);margin:0 0 14px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(244,241,234,.95);backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.toc a:hover{border-color:var(--ink)}
+.mode{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.btn.on{background:var(--ink);color:#fff}
+.cap{font-size:13px;color:var(--soft)}
+section.u{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0;scroll-margin-top:110px}
+section.u>h2{margin:0 0 2px;font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+section.u>h2 small{font-size:13px;color:var(--soft);font-weight:600}
+h3{font-size:16px;margin:16px 0 8px;color:var(--soft);letter-spacing:.04em}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.fc{border:1.5px solid #cddcff;background:#f5f8ff;border-radius:14px;padding:12px 14px}
+.fc .fn{font-size:13px;font-weight:800;color:var(--blue)}
+.fc .ff{font-size:22px;font-weight:800;margin:4px 0 2px;font-family:"Inter Tight","Noto Sans TC",sans-serif;letter-spacing:.01em}
+.fc .fv{font-size:13.5px;color:#3a4250}
+.fc .ft{font-size:13px;margin-top:6px;padding-top:6px;border-top:1px dashed #cddcff;color:#7a5b00}
+ul.m{margin:0;padding-left:20px}ul.m li{margin:5px 0}
+.k{font-weight:800;color:var(--k);background:linear-gradient(transparent 62%,#d7f2e2 62%);border-radius:2px;padding:0 1px}
+body.quiz .k{color:transparent;background:#e6e2d6;cursor:pointer;user-select:none}
+body.quiz .k.show{color:var(--k);background:linear-gradient(transparent 62%,#ffe9a8 62%)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:4px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f4f1ea;font-weight:800}
+.tw{overflow-x:auto}
+.warn{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--tint);font-size:14.5px}
+.warn b{color:var(--hot)}
+sub,sup{font-size:.72em}
+.top{position:fixed;right:16px;bottom:18px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media print{.bar,.top{display:none}section.u{break-inside:avoid-page}}
+@media(max-width:560px){.fc .ff{font-size:19px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>歷史會考必備重點（A++）</h1>
+<p class="lede">國中三年會考範圍。表格整理<b>年代、人物、地點</b>，清單是<b>必背重點</b>，藍色卡片是<b>易混淆・會考陷阱</b>；綠色底線是關鍵字。可切換「背誦模式」遮住關鍵字自我測驗。</p>
+<div class="bar">
+<nav class="toc" id="toc"></nav>
+<div class="mode"><button class="btn on" data-m="read">📖 閱讀模式</button><button class="btn" data-m="quiz">🙈 背誦模式（遮住關鍵字）</button><span class="cap" id="qtip" hidden>點灰色格子就能看答案，再點一次蓋回去。</span></div>
+</div>
+<main id="main"></main>
+</div>
+<button class="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="回到最上面">↑ 頂端</button>
+<script>const U=[{"id": "h1", "t": "臺灣史前文化與原住民族", "g": "七上", "TS": [{"h": "史前文化", "head": ["時代", "文化", "地點", "特色"], "rows": [["舊石器", "[[長濱文化]]", "臺東", "打製石器，漁獵採集；臺灣目前最早的史前文化"], ["舊石器", "左鎮人", "臺南", "臺灣目前最早的[[人類化石]]"], ["新石器", "[[大坌坑文化]]", "新北八里", "有粗繩紋陶器，臺灣最早的新石器文化"], ["新石器", "圓山文化", "臺北", "大量[[貝塚]]"], ["新石器", "[[卑南文化]]", "臺東", "[[石板棺]]、玉器"], ["金屬器", "[[十三行文化]]", "新北八里", "會[[煉鐵]]，有外來的銅錢、玻璃珠（和外地交易）"]]}], "M": ["史前時代依工具分：舊石器（打製）→ 新石器（[[磨製]]石器、陶器、農耕定居）→ 金屬器。", "原住民族屬於[[南島語系]]；目前政府認定 [[16]] 族。", "平埔族多住西部平原，和漢人通婚、漢化較早。"], "X": [["打製石器 vs 磨製石器", "打製 = 舊石器；磨製 = 新石器（開始農耕、定居）"], ["十三行文化", "關鍵字「煉鐵」「外來器物」→ 金屬器時代、有對外交流"]]}, {"id": "h2", "t": "大航海時代：荷西與鄭氏", "g": "七上", "TS": [{"h": "統治比較", "head": ["政權", "時間", "據點", "重點"], "rows": [["[[荷蘭]]", "1624～1662", "大員（臺南安平）", "熱蘭遮城、普羅民遮城；[[轉口貿易]]；王田；招募漢人開墾；新港文書（羅馬拼音）"], ["[[西班牙]]", "1626～1642", "雞籠、滬尾（北部）", "傳教；1642 被荷蘭趕走"], ["[[鄭氏]]（東寧）", "1662～1683", "承天府（臺南）", "鄭成功趕走荷蘭；[[屯田]]（營盤田）；陳永華建[[孔廟]]、推行科舉；對外貿易"]]}], "M": ["荷蘭以臺灣做[[轉口貿易]]基地：中國生絲、瓷器 → 日本、歐洲；臺灣出口[[鹿皮]]、蔗糖。", "荷蘭把土地收為「王田」，租給漢人耕種。", "[[新港文書]]：傳教士用羅馬拼音書寫西拉雅語，是原住民的契約文書。", "鄭氏時期把中國的[[科舉]]、儒學帶進臺灣，漢人社會基礎形成。"], "X": [["荷蘭 vs 西班牙", "荷蘭在南部（大員），統治較久；西班牙在北部，最後被荷蘭趕走"], ["王田 vs 營盤田", "王田是荷蘭的；營盤田（屯田）是鄭氏軍隊開墾的"]]}, {"id": "h3", "t": "清領時期", "g": "七上", "M": ["前期[[消極治臺]]：渡臺禁令（不准攜眷）、劃界封山。", "三大民變：[[朱一貴]]、[[林爽文]]、戴潮春；民間常見[[分類械鬥]]（閩粵、漳泉）。", "經濟：米、糖運往中國，由[[郊商]]經營；「一府二鹿三艋舺」。", "[[開港通商]]（1858 天津條約、1860 北京條約）：開放安平、淡水（加上打狗、雞籠）；出口[[茶、糖、樟腦]]，北部因茶業興起。", "[[牡丹社事件]]（1874）後改為積極治臺：沈葆楨來臺「開山撫番」、增設府縣。", "[[劉銘傳]]：1885 臺灣建省，首任巡撫；新政：鐵路、電報、郵政、西式學堂。"], "X": [["沈葆楨 vs 劉銘傳", "沈葆楨：牡丹社事件後來臺、開山撫番；劉銘傳：臺灣建省後的巡撫，推動[[現代化]]建設"], ["開港前 vs 開港後", "開港前和中國貿易（米、糖）；開港後和世界貿易（茶、糖、樟腦），洋行進入"]]}, {"id": "h4", "t": "日治時期（1895～1945）", "g": "七下", "TS": [{"h": "統治三階段", "head": ["階段", "時間", "政策"], "rows": [["前期", "1895～1919", "武官總督、[[六三法]]（總督有立法權）、特別統治；鎮壓武裝抗日"], ["中期", "1919～1937", "文官總督、[[同化政策]]（內地延長主義）"], ["後期", "1937～1945", "[[皇民化運動]]：國語家庭、改日本姓名、參拜神社、志願兵；工業化以支援南進"]]}], "M": ["1895 [[馬關條約]]割讓臺灣；臺灣民主國抵抗。", "武裝抗日：[[噍吧哖事件]]（西來庵，1915）、[[霧社事件]]（莫那魯道，1930）。", "非武裝抗日：[[臺灣議會設置請願運動]]、[[臺灣文化協會]]（林獻堂、蔣渭水）。", "建設：土地調查、統一貨幣度量衡、縱貫鐵路、[[嘉南大圳]]（八田與一）、日月潭水力發電。", "經濟方針「[[農業臺灣、工業日本]]」；1930 年代後推動工業化。", "社會：保甲制度、新式教育、放足斷髮、守時觀念。"], "X": [["同化 vs 皇民化", "同化政策（1919 起）較溫和；皇民化（1937 起，中日戰爭）要臺灣人變成「天皇子民」"], ["武裝 vs 非武裝抗日", "1915 噍吧哖之後轉為非武裝，用請願、文化啟蒙的方式"]]}, {"id": "h5", "t": "戰後臺灣", "g": "七下", "TS": [{"h": "經濟發展", "head": ["年代", "政策", "重點"], "rows": [["1950 年代", "[[土地改革]]、進口替代", "三七五減租 → 公地放領 → [[耕者有其田]]；保護國內輕工業"], ["1960 年代", "[[出口導向]]", "1966 高雄[[加工出口區]]，勞力密集產業"], ["1970 年代", "[[十大建設]]", "重工業、交通（中山高速公路、桃園機場）"], ["1980 年代～", "高科技產業", "1980 [[新竹科學園區]]"]]}, {"h": "政治與外交", "head": ["年", "事件"], "rows": [["1947", "[[二二八事件]]"], ["1949", "中華民國政府遷臺；實施[[戒嚴]]（～1987）"], ["1971", "退出[[聯合國]]"], ["1979", "與美國斷交；美國訂[[臺灣關係法]]"], ["1987", "[[解嚴]]，開放黨禁、報禁"], ["1991～1992", "國會全面改選"], ["1996", "第一次[[總統直選]]"], ["2000", "第一次[[政黨輪替]]"]]}], "X": [["進口替代 vs 出口導向", "進口替代：保護國內產業、減少進口；出口導向：鼓勵外銷賺外匯"]]}, {"id": "h6", "t": "中國史重點（古代）", "g": "八上", "TS": [{"h": "朝代重點", "head": ["朝代", "必背"], "rows": [["商", "[[甲骨文]]、青銅器"], ["周", "[[封建]]、[[宗法]]制度"], ["春秋戰國", "[[百家爭鳴]]：儒（孔孟）、道（老莊）、墨（兼愛）、法（韓非）"], ["秦", "統一文字、度量衡、貨幣；[[郡縣制]]"], ["漢", "[[獨尊儒術]]；張騫通西域、[[絲路]]"], ["隋", "創[[科舉]]、開大運河"], ["唐", "三省六部、文化開放（遣唐使）"], ["宋", "重文輕武；經濟重心[[南移]]；市舶司、海外貿易；[[活字印刷]]"], ["元", "[[行省]]制度、四等人制"], ["明", "[[鄭和]]下西洋、海禁"], ["清", "康雍乾盛世；[[廣州一口通商]]"]]}], "X": [["科舉", "隋[[創立]]、唐確立、宋擴大；清末 1905 廢除"], ["封建 vs 郡縣", "封建：分封諸侯（周）；郡縣：中央派官治理（秦）"]]}, {"id": "h7", "t": "中國與東亞近代史", "g": "八下", "TS": [{"h": "近代大事", "head": ["年", "事件", "結果"], "rows": [["1840", "[[鴉片戰爭]]", "南京條約：割[[香港]]、五口通商"], ["1856", "英法聯軍", "天津條約、北京條約（臺灣開港）"], ["1860s", "[[自強運動]]", "「師夷長技以制夷」，學西方船堅砲利"], ["1868", "日本[[明治維新]]", "日本現代化成功"], ["1894", "[[甲午戰爭]]", "馬關條約：割臺灣、承認朝鮮獨立"], ["1898", "戊戌變法", "百日維新，失敗"], ["1911", "[[辛亥革命]]", "1912 中華民國成立"], ["1919", "[[五四運動]]", "新文化運動，提倡民主與科學"], ["1937～1945", "中日戰爭", "日本投降"], ["1949", "中華人民共和國成立", "中華民國政府遷臺"], ["1966～1976", "[[文化大革命]]", "社會動盪"], ["1978", "[[改革開放]]（鄧小平）", "經濟快速成長"]]}]}, {"id": "h8", "t": "世界史重點", "g": "九上下", "TS": [{"h": "古文明", "head": ["文明", "必背"], "rows": [["兩河流域", "[[楔形文字]]、[[漢摩拉比法典]]"], ["埃及", "金字塔、象形文字、尼羅河"], ["印度", "[[種姓制度]]、佛教起源"], ["希臘", "城邦、雅典[[民主]]、奧林匹克"], ["羅馬", "[[羅馬法]]、基督教成為國教"]]}, {"h": "近代到現代", "head": ["年代", "事件", "重點"], "rows": [["14～16 世紀", "[[文藝復興]]", "人文主義，起源義大利"], ["1517", "[[宗教改革]]", "馬丁路德"], ["15～16 世紀", "地理大發現", "哥倫布、麥哲倫"], ["17～18 世紀", "科學革命、[[啟蒙運動]]", "洛克（天賦人權）、孟德斯鳩（[[三權分立]]）、盧梭（社會契約）"], ["1776", "美國獨立", "獨立宣言"], ["1789", "[[法國大革命]]", "人權宣言"], ["18 世紀後半", "[[工業革命]]", "起源英國，瓦特改良蒸汽機"], ["1914～1918", "第一次世界大戰", "塞拉耶佛事件；戰後成立[[國際聯盟]]"], ["1929", "經濟大恐慌", ""], ["1939～1945", "第二次世界大戰", "戰後成立[[聯合國]]"], ["1947～1991", "[[冷戰]]", "美蘇對抗；柏林圍牆（1961～1989）；1991 蘇聯解體"]]}], "X": [["文藝復興 vs 啟蒙運動", "文藝復興重「人」（人文主義）；啟蒙運動重「理性」，影響政治（民主、三權分立）"], ["國際聯盟 vs 聯合國", "一戰後是國際聯盟；二戰後是聯合國"]]}];
+const TIPS=["先抓「[[關鍵字]]」判斷時代：例「王田」→ 荷蘭、「開山撫番」→ 沈葆楨、「國語家庭」→ 皇民化。", "時間排序題：先把選項換成年代或朝代，再排；記住每一期的[[第一件大事]]當座標。", "因果題：問「原因」往前找、問「影響」往後找；注意題目問的是政治、經濟還是社會。", "史料題先讀[[出處與年代]]，再看作者立場；圖片、地圖題注意標題和圖例。", "同一件事不同角度：例「開港通商」→ 經濟（茶糖樟腦）、社會（洋行、傳教士、馬偕）。"];
+
+const kz=s=>String(s).replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>');
+let html='';
+U.forEach((u,i)=>{html+=`<section class="u" id="${u.id}"><h2>${i+1}. ${u.t} <small>${u.g}</small></h2>`;
+ (u.TS||[]).forEach(T=>{html+=`<h3>${T.h}</h3><div class="tw"><table><tr>${T.head.map(h=>`<th>${h}</th>`).join('')}</tr>${T.rows.map(r=>`<tr>${r.map(c=>`<td>${kz(c)}</td>`).join('')}</tr>`).join('')}</table></div>`});
+ if(u.M)html+=`<h3>必背重點</h3><ul class="m">${u.M.map(m=>`<li>${kz(m)}</li>`).join('')}</ul>`;
+ if(u.X)html+=`<h3>易混淆・會考陷阱</h3><div class="fgrid">${u.X.map(([a,b])=>`<div class="fc"><div class="fn">${kz(a)}</div><div class="fv">${kz(b)}</div></div>`).join('')}</div>`;
+ html+='</section>'});
+html+=`<section class="u" id="tips"><h2>A++ 答題技巧</h2><ul class="m">${TIPS.map(t=>`<li>${kz(t)}</li>`).join('')}</ul></section>`;
+document.getElementById('main').innerHTML=html;
+document.getElementById('toc').innerHTML=U.map((u,i)=>`<a href="#${u.id}">${i+1}. ${u.t}</a>`).join('')+'<a href="#tips">A++ 技巧</a>';
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const q=b.dataset.m==='quiz';document.body.classList.toggle('quiz',q);document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('qtip').hidden=!q;document.querySelectorAll('.k.show').forEach(k=>k.classList.remove('show'))});
+document.addEventListener('click',e=>{const k=e.target.closest('.k');if(k&&document.body.classList.contains('quiz'))k.classList.toggle('show')});
+</script>
+</body>
+</html>

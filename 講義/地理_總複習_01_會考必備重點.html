@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地理會考必備重點（A++）</title>
+<meta name="description" content="國中三年地理：地理技能、臺灣、中國、亞洲與世界區域、氣候類型、全球議題、易混淆比較與答題技巧">
+<style>
+:root{--ink:#1f2328;--soft:#5d6470;--line:#e4e0d6;--paper:#fffdf8;--bg:#f4f1ea;--hot:#d64545;--blue:#2f6fd3;--tint:#fff6dc;--k:#1d7a46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 80px}
+h1{font-size:30px;margin:0 0 4px}
+.lede{color:var(--soft);margin:0 0 14px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(244,241,234,.95);backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.toc a:hover{border-color:var(--ink)}
+.mode{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.btn.on{background:var(--ink);color:#fff}
+.cap{font-size:13px;color:var(--soft)}
+section.u{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0;scroll-margin-top:110px}
+section.u>h2{margin:0 0 2px;font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+section.u>h2 small{font-size:13px;color:var(--soft);font-weight:600}
+h3{font-size:16px;margin:16px 0 8px;color:var(--soft);letter-spacing:.04em}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.fc{border:1.5px solid #cddcff;background:#f5f8ff;border-radius:14px;padding:12px 14px}
+.fc .fn{font-size:13px;font-weight:800;color:var(--blue)}
+.fc .ff{font-size:22px;font-weight:800;margin:4px 0 2px;font-family:"Inter Tight","Noto Sans TC",sans-serif;letter-spacing:.01em}
+.fc .fv{font-size:13.5px;color:#3a4250}
+.fc .ft{font-size:13px;margin-top:6px;padding-top:6px;border-top:1px dashed #cddcff;color:#7a5b00}
+ul.m{margin:0;padding-left:20px}ul.m li{margin:5px 0}
+.k{font-weight:800;color:var(--k);background:linear-gradient(transparent 62%,#d7f2e2 62%);border-radius:2px;padding:0 1px}
+body.quiz .k{color:transparent;background:#e6e2d6;cursor:pointer;user-select:none}
+body.quiz .k.show{color:var(--k);background:linear-gradient(transparent 62%,#ffe9a8 62%)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:4px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f4f1ea;font-weight:800}
+.tw{overflow-x:auto}
+.warn{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--tint);font-size:14.5px}
+.warn b{color:var(--hot)}
+sub,sup{font-size:.72em}
+.top{position:fixed;right:16px;bottom:18px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media print{.bar,.top{display:none}section.u{break-inside:avoid-page}}
+@media(max-width:560px){.fc .ff{font-size:19px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>地理會考必備重點（A++）</h1>
+<p class="lede">國中三年會考範圍。表格整理<b>年代、人物、地點</b>，清單是<b>必背重點</b>，藍色卡片是<b>易混淆・會考陷阱</b>；綠色底線是關鍵字。可切換「背誦模式」遮住關鍵字自我測驗。</p>
+<div class="bar">
+<nav class="toc" id="toc"></nav>
+<div class="mode"><button class="btn on" data-m="read">📖 閱讀模式</button><button class="btn" data-m="quiz">🙈 背誦模式（遮住關鍵字）</button><span class="cap" id="qtip" hidden>點灰色格子就能看答案，再點一次蓋回去。</span></div>
+</div>
+<main id="main"></main>
+</div>
+<button class="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="回到最上面">↑ 頂端</button>
+<script>const U=[{"id": "g1", "t": "地理技能：經緯度、比例尺、等高線、時區", "g": "七上", "M": ["[[赤道]]是 0° 緯線；[[本初子午線]]是 0° 經線（通過英國格林威治）。", "[[北回歸線]]約北緯 23.5°，通過臺灣[[嘉義]]、花蓮；夏至時太陽直射北回歸線。", "比例尺：分母[[越大]] → 比例尺越小 → 範圍越大、內容越簡略。", "等高線：越[[密]]越陡、越疏越緩；V 字尖端指向[[高處]]是山谷，指向低處是山稜。", "經度每差 [[15°]]，時間差 1 小時；往東時間加、往西時間減。臺灣是 [[UTC+8]]。", "地理資訊：[[GPS]] 定位、[[遙測]]（衛星影像）、[[GIS]] 分析圖層。"], "X": [["山谷 vs 山稜", "等高線 V 字尖端指「高」→ 谷（會有河流）；指「低」→ 稜"], ["大比例尺 vs 小比例尺", "1/5000 是「大」比例尺，範圍小、內容詳細"]]}, {"id": "g2", "t": "臺灣地理", "g": "七上下", "TS": [{"h": "臺灣氣候", "head": ["季節", "季風", "結果"], "rows": [["冬季", "[[東北季風]]", "北部、東北部（基隆、宜蘭）多雨；南部乾季"], ["夏季", "[[西南季風]]", "南部多雨"], ["5～6 月", "—", "[[梅雨]]（鋒面）"], ["7～9 月", "—", "[[颱風]]（夏秋）"]]}], "M": ["位在[[歐亞板塊]]與[[菲律賓海板塊]]交界，地震多。", "地形：山地、丘陵約占 [[2/3]]；五大山脈：中央山脈、雪山山脈、玉山山脈（[[玉山]] 3952 公尺最高）、阿里山山脈、海岸山脈。", "河川特色：短促、坡陡、流急、[[豐枯懸殊]]；最長是[[濁水溪]]，流域面積最大是[[高屏溪]]。", "北回歸線以北是[[副熱帶季風氣候]]，以南是[[熱帶季風氣候]]。", "人口：北部最多；面臨[[少子化]]、[[高齡化]]；都市化程度高。", "產業：從農業 → 工業（加工出口）→ 高科技、服務業；北部科技業、南部重工業。"], "X": [["最長 vs 流域最大", "最長：濁水溪；流域最大：高屏溪"], ["冬季北部多雨", "東北季風從海上帶來水氣，迎風的北部、東北部多雨"]]}, {"id": "g3", "t": "中國", "g": "八上", "M": ["地勢[[西高東低]]，呈三級階梯；河川多由西向東流。", "[[秦嶺—淮河]]線：1 月均溫 0 °C、年雨量約 800 mm；以北旱作（麥），以南稻作（米）。", "黃河：流經[[黃土高原]]，水土流失嚴重，下游成「地上河」。", "長江：水量大、航運最重要；[[三峽大壩]]（防洪、發電）。", "人口分布：東南多、西北少（黑河—騰衝線）。", "[[改革開放]]：設經濟特區（深圳等）；東部沿海發展快，造成[[城鄉差距]]、農民工。", "區域發展：[[西部大開發]]、[[南水北調]]、西氣東輸、西電東送；對外：[[一帶一路]]。"], "X": [["南水北調", "原因：北方缺水、南方水多"], ["西氣東輸", "西部有天然氣，東部需要能源"]]}, {"id": "g4", "t": "亞洲區域", "g": "八下", "TS": [{"h": "各區重點", "head": ["區域", "自然環境", "人文與經濟"], "rows": [["東北亞（日、韓）", "日本位在[[環太平洋地震帶]]，多火山地震", "日本[[加工貿易]]、高齡化；韓國科技產業"], ["東南亞", "中南半島（河川下游三角洲）、南洋群島（火山）；熱帶雨林、熱帶季風氣候", "稻米、橡膠、油棕；[[東協]]（ASEAN）；[[麻六甲海峽]]是重要航道；華人多"], ["南亞（印度）", "[[西南季風]]帶來雨季；喜馬拉雅山、恆河", "人口多；印度教（種姓）；[[資訊軟體業]]（班加羅爾）；巴基斯坦多伊斯蘭教"], ["西亞、北非", "[[乾燥氣候]]、沙漠多；綠洲、坎井", "[[伊斯蘭教]]；波斯灣[[石油]]（OPEC）；水資源缺乏（海水淡化）；以巴衝突"]]}]}, {"id": "g5", "t": "世界區域", "g": "九上", "TS": [{"h": "各區重點", "head": ["區域", "自然環境", "人文與經濟"], "rows": [["歐洲", "[[溫帶海洋性氣候]]（西風＋[[北大西洋暖流]]，冬暖夏涼）；南歐[[地中海型氣候]]", "工業革命起源；[[歐盟]]、歐元；高齡化"], ["俄羅斯", "冬季嚴寒；[[針葉林]]（泰加林）、北部凍原", "石油、天然氣出口；西伯利亞鐵路"], ["北美（美、加）", "平原廣大；五大湖", "大規模[[機械化]]農業、農業帶；[[矽谷]]高科技"], ["中南美", "亞馬遜[[熱帶雨林]]；安地斯山[[垂直氣候]]", "咖啡、香蕉等[[單一作物]]經濟；拉丁文化"], ["非洲", "撒哈拉沙漠、熱帶草原、熱帶雨林", "殖民歷史 → 國界多[[直線]]；經濟作物、礦產；貧窮與衝突"], ["大洋洲", "澳洲內陸乾燥；大分水嶺", "澳洲牧羊、礦產；紐西蘭畜牧"]]}]}, {"id": "g6", "t": "氣候類型總整理", "g": "跨單元", "TS": [{"h": "氣候類型", "head": ["氣候", "特色", "代表地區"], "rows": [["熱帶雨林", "終年高溫多雨", "亞馬遜、剛果、東南亞群島"], ["熱帶季風", "高溫，夏雨冬乾（季風）", "印度、中南半島、臺灣南部"], ["熱帶草原", "高溫，乾濕季分明", "非洲草原"], ["沙漠（乾燥）", "雨量極少、日夜溫差大", "撒哈拉、西亞"], ["[[地中海型]]", "[[夏乾冬雨]]", "地中海沿岸、美國加州"], ["溫帶海洋性", "終年有雨、冬暖夏涼", "西歐"], ["溫帶大陸性", "冬冷夏熱、溫差大", "俄羅斯、中國東北"], ["寒帶（凍原）", "終年寒冷", "北極圈附近"]]}], "X": [["地中海型 vs 一般季風", "地中海型是「夏天乾、冬天下雨」，和季風氣候相反"]]}, {"id": "g7", "t": "全球議題", "g": "九下", "M": ["[[全球暖化]]：溫室氣體（二氧化碳等）增加 → 冰川融化、[[海平面上升]]、極端氣候。", "[[聖嬰現象]]：赤道東太平洋海水溫度異常升高，影響全球天氣。", "[[永續發展]]：滿足現代需求，又不損害後代的需求（SDGs）。", "[[全球化]]：跨國企業、國際分工；產品在不同國家設計、生產、組裝。", "區域整合：歐盟、東協等；降低關稅、促進貿易。"]}];
+const TIPS=["先看[[圖例、比例尺、方位]]再作答；統計圖注意單位與年代。", "氣候圖：看「最熱月、最冷月溫度」判斷溫度帶，看「雨量集中在哪個季節」判斷氣候類型。", "判斷區域：把[[地形、氣候、產業、宗教]]四個線索連起來（例：乾燥＋石油＋伊斯蘭 → 西亞）。", "問「原因」時想自然條件（地形、氣候、河川），問「發展」時想人文條件（交通、政策、市場、勞力）。"];
+
+const kz=s=>String(s).replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>');
+let html='';
+U.forEach((u,i)=>{html+=`<section class="u" id="${u.id}"><h2>${i+1}. ${u.t} <small>${u.g}</small></h2>`;
+ (u.TS||[]).forEach(T=>{html+=`<h3>${T.h}</h3><div class="tw"><table><tr>${T.head.map(h=>`<th>${h}</th>`).join('')}</tr>${T.rows.map(r=>`<tr>${r.map(c=>`<td>${kz(c)}</td>`).join('')}</tr>`).join('')}</table></div>`});
+ if(u.M)html+=`<h3>必背重點</h3><ul class="m">${u.M.map(m=>`<li>${kz(m)}</li>`).join('')}</ul>`;
+ if(u.X)html+=`<h3>易混淆・會考陷阱</h3><div class="fgrid">${u.X.map(([a,b])=>`<div class="fc"><div class="fn">${kz(a)}</div><div class="fv">${kz(b)}</div></div>`).join('')}</div>`;
+ html+='</section>'});
+html+=`<section class="u" id="tips"><h2>A++ 答題技巧</h2><ul class="m">${TIPS.map(t=>`<li>${kz(t)}</li>`).join('')}</ul></section>`;
+document.getElementById('main').innerHTML=html;
+document.getElementById('toc').innerHTML=U.map((u,i)=>`<a href="#${u.id}">${i+1}. ${u.t}</a>`).join('')+'<a href="#tips">A++ 技巧</a>';
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const q=b.dataset.m==='quiz';document.body.classList.toggle('quiz',q);document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('qtip').hidden=!q;document.querySelectorAll('.k.show').forEach(k=>k.classList.remove('show'))});
+document.addEventListener('click',e=>{const k=e.target.closest('.k');if(k&&document.body.classList.contains('quiz'))k.classList.toggle('show')});
+</script>
+</body>
+</html>
