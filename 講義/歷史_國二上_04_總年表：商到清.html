@@ -650,6 +650,12 @@ let st=0;try{st=+(localStorage.getItem('hist2-tab')||0)}catch(e){}show(st>=0&&st
 .aplus.hide .k{color:transparent;background:#e9c95b;cursor:pointer}
 .aplus.hide .k.peek{color:inherit;background:#ffe28a}
 @media (prefers-color-scheme:dark){.aplus{background:#2b2410;border-color:#a37b00}.aplus .apc{background:#1f1b10;border-color:#6b5300}.aplus .aph,.aplus h4{color:#ffd166}.aplus .k{background:#6b5300}.aplus.hide .k{background:#8a6a00}}
+.must .aph4{margin:14px 0 6px;color:#7a4b00}
+.must .apx{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.must .apc{background:#fff8e1;border:1px solid #f0d27a;border-radius:10px;padding:8px 10px}
+.must .apc b{display:block;color:#b3261e;margin-bottom:2px}
+.must .apt{margin:0;padding-left:1.4em;line-height:1.75}
+@media (prefers-color-scheme:dark){.must .apc{background:#2b2410;border-color:#6b5300}.must .aph4{color:#ffd166}}
 </style><script>const APLUS={
 "商周至隋唐":{
  "M":["商朝用[[甲骨文]]占卜記事，是目前最早有系統的文字；青銅器發達。","周朝[[封建]]：天子把土地分封給宗親功臣；配合[[宗法]]（嫡長子繼承）維持秩序。周天子權威衰落 → 春秋戰國。","春秋戰國：鐵器、牛耕普及，生產力提高；[[百家爭鳴]]：儒家（仁、禮）、道家（無為）、墨家（兼愛）、法家（嚴刑峻法，被秦採用）。","秦：廢封建、行[[郡縣]]（官員由中央任免）；統一文字、度量衡、貨幣、車軌，奠定大一統。","漢武帝[[獨尊儒術]]，儒家成為官方思想；張騫通西域 → [[絲路]]，絲綢西傳、佛教東傳（東漢）。","魏晉南北朝：北方胡人南下、漢人南遷 → [[民族融合]]；佛教盛行。","隋：創[[科舉]]、開大運河（溝通南北）；唐：三省六部、科舉確立，文化開放（遣唐使、玄奘西行）。"],
@@ -746,11 +752,15 @@ let st=0;try{st=+(localStorage.getItem('hist2-tab')||0)}catch(e){}show(st>=0&&st
 }
 ;
 function APH(u){const a=(typeof APLUS!=='undefined')&&APLUS[u.t];if(!a)return'';const m=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>');
-return`<section class="aplus"><div class="aph"><b>🏆 會考 A++ 必備重點</b><button class="ib" data-aprec>背誦模式</button></div>
+return`<section class="aplus"><div class="aph"><b>📌 必背重點（會考 A++）</b><button class="ib" data-aprec>背誦模式</button></div>
 <h4>⭐ 進階必背</h4><ol>${a.M.map(x=>`<li>${m(x)}</li>`).join('')}</ol>
 <h4>⚠️ 易混淆・陷阱</h4><div class="apx">${a.X.map(([p,q])=>`<div class="apc"><b>${p}</b><div>${m(q)}</div></div>`).join('')}</div>
 <h4>🎯 會考常考題型</h4><ul>${a.T.map(x=>`<li>${m(x)}</li>`).join('')}</ul></section>`}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-aprec]');if(r){const s=r.closest('.aplus');s.classList.toggle('hide');r.textContent=s.classList.contains('hide')?'顯示全部':'背誦模式';return}const k=e.target.closest('.aplus.hide .k');if(k)k.classList.toggle('peek')});
+function APMERGE(u){if(u._apm||typeof APM==='undefined')return;u._apm=1;const o=APM[u.t];if(!o)return;
+u.must=u.must.map((m,k)=>o.b&&o.b[k]!=null?[m[0],o.b[k]]:m).concat((o.add||[]).map(t=>[t]))}
+function APX(u){const a=(typeof APLUS!=='undefined')&&APLUS[u.t];if(!a)return'';
+return`<h4 class="aph4">⚠️ 易混淆・陷阱</h4><div class="apx">${a.X.map(([p,q])=>`<div class="apc"><b>${mk(p)}</b><div>${mk(q)}</div></div>`).join('')}</div><h4 class="aph4">🎯 會考常考題型</h4><ul class="apt">${a.T.map(x=>`<li>${mk(x)}</li>`).join('')}</ul>`}
 
 const APK=["商周至隋唐", "宋元變革", "明清與晚清", "總年表：商到清"];APK.forEach((t,i)=>{const p=document.getElementById("p"+i);if(p)p.insertAdjacentHTML("afterbegin",APH({t}))});</script><div class="wm-end">鍾少華製作</div><div class="wm-cap" aria-hidden="true">鍾少華製作</div><script>(function(){function fit(){document.querySelectorAll(".mapw,svg,canvas").forEach(function(e){if(e.dataset.fit||e.closest(".mapw")&&e.tagName!=="DIV")return;var w=e.getBoundingClientRect().width;if(w>760){e.dataset.fit=1;e.style.maxWidth="760px";e.style.marginLeft="auto";e.style.marginRight="auto";if(e.tagName!=="DIV")e.style.display="block"}})}fit();new MutationObserver(function(){clearTimeout(window.__ft);window.__ft=setTimeout(fit,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden","style"]})})()</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[3];if(t)t.click();})()</script></body>
 </html>
