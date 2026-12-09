@@ -2740,7 +2740,7 @@ function attachKeypad(inp,opts){if(!inp||inp.dataset.mkp)return;inp.dataset.mkp=
  const w=document.createElement('div');w.className='mkp';
  w.innerHTML=`<div class="mkp-pv"><span class="cap">預覽</span><span class="mkp-v"></span></div><div class="mkp-g">${MKEYS.flat().map(k=>`<button type="button" class="mk${/[0-9.]/.test(k)?' d':/或|且|無解/.test(k)?' w':''}" data-k="${esc(k)}">${k==='/'?'分數 /':k==='^'?'次方 ^':k}</button>`).join('')}
  <button type="button" class="mk f" data-k="⌫">⌫ 刪除</button><button type="button" class="mk f" data-k="CLR">清除</button><button type="button" class="mk f" data-k="KB">⌨️ 用鍵盤打</button></div>
- <p class="cap mkp-tip">根號：√5、√(2x+1)　分數：3/4、(16+5√5)/2　次方：x^4 或 x²　兩個答案：2 或 −3（用「或」），也可以打 2±√3</p>`;
+ <p class="cap mkp-tip">根號：√5、√(2x+1)　分數：3/4、(16+5√5)/2　次方：x^4 或 x²　兩個答案用「或」隔開，例如 x = 2 或 x = −3 就打「2 或 −3」；如果兩個答案是 2 + √3 和 2 − √3，可以打「2+√3 或 2−√3」，也可以合起來打「2±√3」</p>`;
  inp.closest('.row,.rin').insertAdjacentElement('afterend',w);const pv=w.querySelector('.mkp-v');const upd=()=>{pv.innerHTML=inp.value?mPretty(mNorm(inp.value).replace(/\*/g,'×')):'<span class="cap">（按下面的按鍵輸入）</span>'};upd();
  inp.addEventListener('input',upd);
  w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(inp.disabled)return;const k=b.dataset.k;const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;let v=inp.value,pos=s;
