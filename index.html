@@ -2288,9 +2288,9 @@ async function admDue(){main.innerHTML=adminNav('due')+'<p class="cap">讀取中
    if(what==='both'||what==='open'){await sched(x=>{P.forEach(id=>x.open[id]=ot);if(what==='both')E.concat(P).forEach(id=>{if(dt)x.due[id]=dt;else delete x.due[id]})});await exams(E,c=>{c.openAt=ot;if(ot>now)c.open=false;else{c.open=true;c.openedAt=now}})}
    else if(what==='due'){await sched(x=>ids.forEach(id=>{if(dt)x.due[id]=dt;else delete x.due[id]}))}
    else if(what==='now'){await sched(x=>P.forEach(id=>x.open[id]=now-1000));await exams(E,c=>{c.open=true;c.openAt=0;c.openedAt=now})}
-   else if(what==='close'){await sched(x=>P.forEach(id=>delete x.open[id]));await exams(E,c=>{c.open=false;c.openAt=0;c.closedAt=now})}
+   else if(what==='close'){await sched(x=>{P.forEach(id=>delete x.open[id]);ids.forEach(id=>{if(x.due)delete x.due[id]})});await exams(E,c=>{c.open=false;c.openAt=0;c.closedAt=now})}
    else if(what==='clrdue'){await sched(x=>ids.forEach(id=>delete x.due[id]))}
-   const msg={both:`已排好 ${ids.length} 份：${fmtDue(ot)} 開放${dt?`、${fmtDue(dt)} 截止`:''}`,open:`已設定 ${ids.length} 份 ${fmtDue(ot)} 開放`,due:dt?`已設定 ${ids.length} 份 ${fmtDue(dt)} 截止`:`已清除 ${ids.length} 份的截止時間`,now:`已立即開放 ${ids.length} 份`,close:`已收回 ${ids.length} 份`,clrdue:`已清除 ${ids.length} 份的截止時間`}[what];
+   const msg={both:`已排好 ${ids.length} 份：${fmtDue(ot)} 開放${dt?`、${fmtDue(dt)} 截止`:''}`,open:`已設定 ${ids.length} 份 ${fmtDue(ot)} 開放`,due:dt?`已設定 ${ids.length} 份 ${fmtDue(dt)} 截止`:`已清除 ${ids.length} 份的截止時間`,now:`已立即開放 ${ids.length} 份`,close:`已收回 ${ids.length} 份（截止時間也一起清除）`,clrdue:`已清除 ${ids.length} 份的截止時間`}[what];
    SL.sel.clear();toast(msg);admDue()}catch(e){toast('儲存失敗：'+(e.message||''))}};
  const draw=()=>{const now=Date.now();
   const st=x=>x.open?['on','🟢 已開放']:x.openAt>now?['sch','⏰ '+fmtDue(x.openAt)+' 開放']:['off','🔒 未開放'];
@@ -2512,8 +2512,8 @@ const HW={off:0,sid:'',tab:null,f:'all'};
 async function admHw(){main.innerHTML=adminNav('hw')+'<p class="cap">讀取中…</p>';
  await getDueMap(true);const[I,X,S]=await Promise.all([getIndex(true),examList(true),students(true)]);
  const items=[];
- I.sets.filter(s=>s.published!==false).forEach(s=>{if(DUE[s.id])items.push({id:s.id,kind:'practice',title:s.title,subject:subjKey(s.subject),due:DUE[s.id]})});
- X.forEach(x=>{if(DUE[x.id])items.push({id:x.id,kind:'exam',title:x.title,subject:subjKey(x.subject),due:DUE[x.id]})});
+ I.sets.filter(s=>s.published!==false).forEach(s=>{if(DUE[s.id]&&OPEN[s.id])items.push({id:s.id,kind:'practice',title:s.title,subject:subjKey(s.subject),due:DUE[s.id]})});
+ X.forEach(x=>{if(DUE[x.id]&&(x.open||(x.openAt||0)>Date.now()))items.push({id:x.id,kind:'exam',title:x.title,subject:subjKey(x.subject),due:DUE[x.id]})});
  items.sort((a,b)=>a.due-b.due);
  const SS=S.slice().sort((a,b)=>String(a.no||'').localeCompare(String(b.no||''),'zh-Hant',{numeric:true})||String(a.name||'').localeCompare(String(b.name||''),'zh-Hant'));
  if(HW.sid&&!SS.some(x=>x.sid===HW.sid))HW.sid='';
