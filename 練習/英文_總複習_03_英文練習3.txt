@@ -1,329 +1,498 @@
-標題：英文練習 3｜個性與外表・文法 2
-說明：仿會考題型，共 30 題：聽力 7（基礎 2、進階 2、困難 3）、文法 10（基礎 3、進階 3、困難 4）、閱讀 8（兩個題組：進階、困難）、單字與片語 5（困難）。範圍：單字主題「個性與外表」＋文法 2「名詞、冠詞與代名詞」。
+標題：英文練習 3｜人物、職業與身體・文法 1＋文法 2＋文法 4
+說明：老師指定考卷（第一部分 20 題、第二部分 18 題）＋困難聽力 7 題，共 45 題。範圍：單字「人物與稱謂、職業、身體部位、個性與外表」，文法 1 be 動詞、文法 2 名詞與代名詞、文法 4 疑問句與招呼用語。
 回饋：最後
-講義：文法 2｜名詞、冠詞與代名詞
+講義：文法 1｜be 動詞與現在簡單式
 
 【聽力】
 
 1. 請聽句子，選出最符合的中文意思。
-聽力：My sister is tall and thin, and she has long hair.
-A. 我姊姊又高又瘦，留著長頭髮。
-B. 我姊姊又矮又胖，留著短頭髮。
-C. 我妹妹很害羞，不太說話。
-D. 我姊姊戴眼鏡，個子不高。
-答案：A
-難度：1
-解析：聽到的內容：My sister is tall and thin, and she has long hair.　tall and thin 又高又瘦；long hair 長頭髮。
+聽力：My aunt, a nurse at the city hospital, isn't working today because her son is sick.
+A. 我阿姨是市立醫院的醫生，今天在醫院照顧生病的兒子。
+B. 我阿姨是護理師，她今天生病了，所以兒子沒去上學。
+C. 我阿姨的兒子是市立醫院的護理師，今天沒上班。
+D. 我阿姨是市立醫院的護理師，今天因為兒子生病沒去上班。
+答案：D
+難度：3
+解析：聽到的內容：My aunt, a nurse at the city hospital, isn't working today because her son is sick.　a nurse at the city hospital 是同位語，說明阿姨的職業；isn't working today because her son is sick：因為兒子生病，今天沒上班。
 單元：聽力・辨識句意
 
 2. 請聽問句，選出最適當的回應。
-聽力：What does your brother look like?
-A. He's short and a little heavy.
-B. He likes basketball.
-C. He's fine, thanks.
-D. He looks at the photo.
-答案：A
-難度：1
-解析：聽到的內容：What does your brother look like?　What does ... look like? 問外表，要回答長相或身材。
+聽力：Isn't your father a police officer?
+A. Yes, my father isn't at home.
+B. Yes, he isn't. He's a police officer.
+C. No, he is. He catches bad people.
+D. No, he isn't. He's a firefighter.
+答案：D
+難度：3
+解析：聽到的內容：Isn't your father a police officer?　否定問句照「事實」回答：是警察 → Yes, he is.；不是 → No, he isn't.。Yes 後面不能接否定、No 後面不能接肯定。
 單元：聽力・基本問答
 
 3. 請聽問句，選出最適當的回應。
-聽力：Is your new English teacher strict?
-A. No, she's very kind and patient.
-B. Yes, she's my teacher.
-C. She teaches English.
-D. No, I don't like English.
-答案：A
-難度：2
-解析：聽到的內容：Is your new English teacher strict?　問老師嚴不嚴格，回答個性：kind and patient 親切有耐心。
+聽力：What does your mother do?
+A. She does. She likes cooking.
+B. She's doing the dishes in the kitchen now.
+C. She's a housewife. She takes care of our family.
+D. She's fine. Thank you.
+答案：C
+難度：3
+解析：聽到的內容：What does your mother do?　What does … do? 問「職業」，不是問「現在在做什麼」（What is … doing?）。
 單元：聽力・基本問答
 
 4. 請聽對話與問題，選出最適當的答案。
-聽力：W: Who's the boy with curly hair? M: That's Danny. He's really funny. He always makes us laugh. W: Is he the class leader? M: No, the class leader is Mark, the quiet one with glasses. Question: What is Danny like?
-A. He is funny.
-B. He is quiet.
-C. He is shy.
-D. He is serious.
-答案：A
-難度：2
-解析：聽到的內容：W: Who's the boy with curly hair? M: That's Danny. He's really funny. He always makes us laugh. W: Is he the class leader? M: No, the class leader is Mark, the quiet one with glasses. Question: What is Danny like?　He's really funny. He always makes us laugh.
+聽力：W: Is the man in the blue shirt your uncle? M: No, that's Mr. Wu, my uncle's business partner. My uncle is the tall man next to him, the one with glasses. He owns a toy shop. Question: Who is the tall man with glasses?
+A. Mr. Wu, the uncle's business partner.
+B. The boy's uncle. He owns a toy shop.
+C. The man in the blue shirt.
+D. A salesman who works for Mr. Wu.
+答案：B
+難度：3
+解析：聽到的內容：W: Is the man in the blue shirt your uncle? M: No, that's Mr. Wu, my uncle's business partner. My uncle is the tall man next to him, the one with glasses. He owns a toy shop. Question: Who is the tall man with glasses?　穿藍襯衫的是 Mr. Wu（叔叔的合夥人）；戴眼鏡的高個子才是叔叔，開玩具店。
 單元：聽力・言談理解
 
 5. 請聽對話與問題，選出最適當的答案。
-聽力：M: How's the new girl in your class? W: Well, she didn't say a word all morning. But in the afternoon, she helped me with my math, and we talked a lot. M: So she's... W: Just a little shy at first. She's actually really friendly. Question: What does the woman think of the new girl?
-A. She is shy at first, but she is friendly.
-B. She is rude and unfriendly.
-C. She talks a lot all day.
-D. She is bad at math.
-答案：A
+聽力：M: Do you need help with that box, Grandma? W: Thanks, dear, but it isn't heavy. It's only some light clothes for your cousins. Could you open the door for me instead? Question: What does the grandmother want the boy to do?
+A. Carry the heavy box.
+B. Open the door for her.
+C. Call his cousins.
+D. Buy some clothes for his cousins.
+答案：B
 難度：3
-解析：聽到的內容：M: How's the new girl in your class? W: Well, she didn't say a word all morning. But in the afternoon, she helped me with my math, and we talked a lot. M: So she's... W: Just a little shy at first. She's actually really friendly. Question: What does the woman think of the new girl?　Just a little shy at first. She's actually really friendly.
+解析：聽到的內容：M: Do you need help with that box, Grandma? W: Thanks, dear, but it isn't heavy. It's only some light clothes for your cousins. Could you open the door for me instead? Question: What does the grandmother want the boy to do?　奶奶說箱子不重（it isn't heavy），請他改幫忙開門（open the door for me instead）。
 單元：聽力・言談理解
 
 6. 請聽對話與問題，選出最適當的答案。
-聽力：W: Attention, please. We are looking for a little boy. His name is Leo. He is five years old. He has short black hair and big eyes. He is wearing a yellow T-shirt and blue shorts. If you see him, please bring him to the information desk. Thank you. Question: What does Leo look like?
-A. He has short black hair and wears a yellow T-shirt.
-B. He has long hair and wears a blue T-shirt.
-C. He has short black hair and wears glasses.
-D. He has big eyes and wears yellow shorts.
-答案：A
+聽力：W: Hello, Daisy speaking. M: Hi, Daisy. This is Ken, Amy's classmate. Is Amy home? W: Sorry, she's at the hospital with Dad. Grandpa hurt his knee this morning. M: Oh no! Please tell her to call me later. Question: Why is Amy at the hospital?
+A. Her mother is a doctor there.
+B. Her father is sick.
+C. She hurt her knee this morning.
+D. Her grandfather hurt his knee.
+答案：D
 難度：3
-解析：聽到的內容：W: Attention, please. We are looking for a little boy. His name is Leo. He is five years old. He has short black hair and big eyes. He is wearing a yellow T-shirt and blue shorts. If you see him, please bring him to the information desk. Thank you. Question: What does Leo look like?　short black hair, big eyes, a yellow T-shirt and blue shorts.
+解析：聽到的內容：W: Hello, Daisy speaking. M: Hi, Daisy. This is Ken, Amy's classmate. Is Amy home? W: Sorry, she's at the hospital with Dad. Grandpa hurt his knee this morning. M: Oh no! Please tell her to call me later. Question: Why is Amy at the hospital?　Grandpa hurt his knee this morning：爺爺早上傷了膝蓋，所以 Amy 和爸爸在醫院。也注意電話用語 Daisy speaking.／This is Ken.
 單元：聽力・言談理解
 
 7. 請聽對話與問題，選出最適當的答案。
-聽力：W: My brother never cleans his room, and he sleeps until noon every weekend. M: Maybe he's just tired from school? W: Tired? He plays video games all night! Question: What is the woman's brother probably like?
-A. Lazy.
-B. Hard-working.
-C. Careful.
-D. Polite.
+聽力：M: Your sister looks so different now! W: Yes. She used to have long hair, but now it's short. And she doesn't wear glasses anymore. M: Is she still a reporter? W: No. She's a teacher now, but she still writes for a newspaper on weekends. Question: Which is true about the woman's sister?
+A. She is a teacher, and she writes for a newspaper on weekends.
+B. She is still a reporter.
+C. She stopped writing for newspapers.
+D. She has long hair and wears glasses.
 答案：A
 難度：3
-解析：聽到的內容：W: My brother never cleans his room, and he sleeps until noon every weekend. M: Maybe he's just tired from school? W: Tired? He plays video games all night! Question: What is the woman's brother probably like?　不打掃、睡到中午、整晚打電動——很懶 lazy。
+解析：聽到的內容：M: Your sister looks so different now! W: Yes. She used to have long hair, but now it's short. And she doesn't wear glasses anymore. M: Is she still a reporter? W: No. She's a teacher now, but she still writes for a newspaper on weekends. Question: Which is true about the woman's sister?　現在是老師（She's a teacher now），週末還幫報紙寫稿（still writes for a newspaper on weekends）；頭髮變短、不戴眼鏡。
 單元：聽力・言談理解
+
+【單字】
+
+8. He is so ______ that many girls want him to be their boyfriend.
+A. handsome
+B. delicious
+C. dirty
+D. black
+答案：A
+難度：2
+解析：handsome 英俊的：很多女生想當他女朋友，表示他很帥。delicious 好吃的只形容食物。
+單元：單字・個性與外表
+
+9. Mr. Brown's job is to catch bad people. He is a ______.
+A. worker
+B. post office
+C. police station
+D. police officer
+答案：D
+難度：2
+解析：抓壞人的工作是警察 police officer；police station（警察局）、post office（郵局）是地方不是人。
+單元：單字・職業
+
+10. It is not polite to speak with your ______ full of food.
+A. mouth
+B. photo
+C. heart
+D. joy
+答案：A
+難度：2
+解析：嘴巴塞滿食物時說話不禮貌：with your mouth full of food。
+單元：單字・身體部位
+
+11. Amy: Yuck! There are several ______ in the dish.
+Fred: Oh, no. Let's tell the waiter over there.
+A. cooks
+B. hairs
+C. clerks
+D. countries
+答案：B
+難度：2
+解析：菜裡有好幾根頭髮（hairs，指一根根的頭髮時可數），所以要告訴服務生。
+單元：單字・身體部位
+
+12. Al: The bag is too ______ for you. Need help?
+Jane: Yes, please. You're so sweet.
+A. dirty
+B. strong
+C. heavy
+D. light
+答案：C
+難度：2
+解析：Need help? 要幫忙嗎 → 包包對她來說太重 too heavy。
+單元：單字・大小與度量
+
+13. Sam: Our ______ is quite good. We can buy a new house soon.
+Ann: Yeah. Let's work harder to make our dream come true.
+A. business
+B. shopkeeper
+C. office
+D. stomach
+答案：A
+難度：3
+解析：生意 business 很好，所以快買得起新房子。shopkeeper 是店主（人），與 is quite good 和買房子的語意不合。
+單元：單字・職業
+
+14. Look, your ______ are so dirty. Go and wash them before you take anything to eat.
+A. ears
+B. legs
+C. hands
+D. eyes
+答案：C
+難度：2
+解析：拿東西吃之前要洗的是手 hands。
+單元：單字・身體部位
+
+15. When I feel sad, my ______ are always by my side and cheer me up.
+A. family
+B. businessmen
+C. lips
+D. feet
+答案：A
+難度：3
+解析：難過時陪在身邊、讓我開心的是家人。family 指「家人們」時可以用複數動詞 are。
+單元：單字・家庭
+
+16. Cindy: What do you do for a living?
+Daisy: I'm a ______. My job is to take care of my two children.
+A. reporter
+B. daughter
+C. housewife
+D. driver
+答案：C
+難度：3
+解析：What do you do for a living? 問職業；照顧兩個孩子的工作是家庭主婦 housewife。
+單元：單字・職業
+
+17. Leo hurt his ______ this morning. He can't even raise his hand now.
+A. neck
+B. knee
+C. throat
+D. arm
+答案：D
+難度：2
+解析：連手都舉不起來 → 受傷的是手臂 arm。
+單元：單字・身體部位
 
 【文法】
 
-1. Lucy is ____ honest girl. She never tells lies.
-A. an
-B. a
-C. the
-D. two
-答案：A
-難度：1
-解析：honest 的 h 不發音，以母音開頭，用 an。
-單元：文法・名詞、冠詞與代名詞
+18. A: ______ is that tall boy?　B: That's John, my brother.
+A. How
+B. What
+C. Where
+D. Who
+答案：D
+難度：2
+解析：回答是人名和身分 → 問「是誰」用 Who。
+單元：文法・疑問句與否定句
 
-2. Look at those ____ in the park. They are so cute.
-A. babies
-B. baby
-C. babys
-D. babyes
-答案：A
-難度：1
-解析：those 後接複數；子音＋y 結尾，改 y 為 i 加 es：babies。
-單元：文法・名詞、冠詞與代名詞
-
-3. My little brother is shy. Please be kind to ____.
-A. him
-B. he
-C. his
-D. himself
-答案：A
-難度：1
-解析：介系詞 to 後面接受詞 him。
-單元：文法・名詞、冠詞與代名詞
-
-4. Mr. Lee has two ____. Both of them are tall and strong.
-A. children
-B. child
-C. childs
-D. childrens
+19. A: ______ your brother tall enough to play basketball?　B: Yes.
+A. Is
+B. Are
+C. Do
+D. Does
 答案：A
 難度：2
-解析：child 的複數是 children。
-單元：文法・名詞、冠詞與代名詞
+解析：tall 是形容詞，要用 be 動詞；主詞 your brother 是第三人稱單數 → Is。
+單元：文法・be 動詞與現在簡單式
 
-5. A: Is this ____ umbrella?
-B: No, it's not mine. It's my sister's.
-A. your
-B. you
-C. yours
-D. yourself
+20. A: ______ you from China?　B: No, I'm from the USA.
+A. Are
+B. Do
+C. Can
+D. Will
 答案：A
 難度：2
-解析：名詞 umbrella 前用所有格 your。
+解析：be from 來自：Are you from …? 回答 I'm from the USA。
+單元：文法・be 動詞與現在簡單式
+
+21. Kevin: Are ______ your markers? Can I use them?
+Tina: Sure.
+A. that
+B. this
+C. it
+D. these
+答案：D
+難度：2
+解析：markers 是複數、後面用 them → 用複數指示代名詞 these。
 單元：文法・名詞、冠詞與代名詞
 
-6. The girl with long hair is ____ best friend. Her name is Kelly.
-A. my
-B. me
-C. mine
-D. I
+22. A: My mother is not a housewife. She's a nurse.
+B: My mom isn't a housewife, ______.
+A. too
+B. also
+C. either
+D. and
+答案：C
+難度：3
+解析：否定句的「也」用 either 放句尾；too 用在肯定句。
+單元：文法・疑問句與否定句
+
+23. A: Isn't that man Nancy's boyfriend?
+B: ______ He's her father.
+A. Yes, he is.
+B. Yes, he isn't.
+C. No, he is.
+D. No, he isn't.
+答案：D
+難度：3
+解析：否定問句照事實回答：他不是男朋友（是爸爸）→ No, he isn't.
+單元：文法・be 動詞與現在簡單式
+
+24. A: Are those boys your friends?　B: Yes, ______.
+A. they are
+B. those are
+C. these are
+D. he is
 答案：A
 難度：2
-解析：名詞 best friend 前用所有格 my。
+解析：回答時 those / these 要改成人稱代名詞 they：Yes, they are.
+單元：文法・be 動詞與現在簡單式
+
+25. Mr. Smith is my father's friend. ______ is American.
+A. It
+B. This
+C. She
+D. He
+答案：D
+難度：2
+解析：Mr. Smith 是男性單數 → 代名詞 He。
 單元：文法・名詞、冠詞與代名詞
 
-7. Ken is very proud of ____. He thinks he is the smartest student in our class.
-A. himself
-B. him
-C. his
-D. he
-答案：A
-難度：3
-解析：主詞和受詞是同一人（Ken），要用反身代名詞 himself。
+26. Jim: Look! ______ is Jack's girlfriend. She's so cute.
+Tom: Where?
+Jim: Over there.
+A. This
+B. That
+C. These
+D. Those
+答案：B
+難度：2
+解析：Over there（在那邊）→ 距離遠、單數用 That。
 單元：文法・名詞、冠詞與代名詞
 
-8. A: Are these your glasses?
-B: No, ____ are on my desk. These must be ____. He wears glasses, too.
-A. mine; Tim's
-B. my; Tim
-C. mine; Tims
-D. me; Tim's
-答案：A
+27. The ______ from New York. They're very expensive.
+A. knife is
+B. knife
+C. knives
+D. knives are
+答案：D
 難度：3
-解析：第一格當主詞且後面無名詞，用 mine；第二格「Tim 的」用 Tim's。
+解析：後面用 They're → 複數；knife 的複數是 knives，句子還缺 be 動詞 → knives are。
 單元：文法・名詞、冠詞與代名詞
 
-9. My sister and ____ look alike, but ____ personalities are very different.
-A. I; our
-B. me; our
-C. I; us
-D. me; ours
-答案：A
-難度：3
-解析：第一格是主詞的一部分，用 I；第二格在名詞前用所有格 our。
-單元：文法・名詞、冠詞與代名詞
+【克漏字與對話】
 
-10. Most ____ in my class are friendly, but there is one ____ who is a little rude.
-A. students; boy
-B. student; boys
-C. students; boys
-D. student; boy
+28. 第 21 格應填入？
+文章：Billy: Who __21__ the woman over there? What __22__ she do?／／Lilly: She is our new teacher. She will take Mr. Li's place.／／Billy: Why? I like Mr. Li a lot. He __23__ a good teacher.／／Lilly: I feel the same way. But Mr. Li made a mistake.／／Billy: What did he do?／／Lilly: He hit Tom because of his bad grades. Look! Tom's parents __24__ in the principal's office.／／Billy: Oh, no. That's too bad.／／（principal 校長）
+A. is
+B. are
+C. do
+D. does
+答案：A
+難度：2
+解析：主詞 the woman 是第三人稱單數，Who is …? 用 is。
+單元：文法・be 動詞與現在簡單式
+
+29. 第 22 格應填入？
+文章：Billy: Who __21__ the woman over there? What __22__ she do?／／Lilly: She is our new teacher. She will take Mr. Li's place.／／Billy: Why? I like Mr. Li a lot. He __23__ a good teacher.／／Lilly: I feel the same way. But Mr. Li made a mistake.／／Billy: What did he do?／／Lilly: He hit Tom because of his bad grades. Look! Tom's parents __24__ in the principal's office.／／Billy: Oh, no. That's too bad.／／（principal 校長）
+A. do
+B. is
+C. are
+D. does
+答案：D
+難度：2
+解析：What does she do? 問職業；主詞 she 是第三人稱單數，用助動詞 does。
+單元：文法・疑問句與否定句
+
+30. 第 23 格應填入？
+文章：Billy: Who __21__ the woman over there? What __22__ she do?／／Lilly: She is our new teacher. She will take Mr. Li's place.／／Billy: Why? I like Mr. Li a lot. He __23__ a good teacher.／／Lilly: I feel the same way. But Mr. Li made a mistake.／／Billy: What did he do?／／Lilly: He hit Tom because of his bad grades. Look! Tom's parents __24__ in the principal's office.／／Billy: Oh, no. That's too bad.／／（principal 校長）
+A. is
+B. are
+C. do
+D. does
+答案：A
+難度：2
+解析：He is a good teacher.：主詞 he 用 be 動詞 is。
+單元：文法・be 動詞與現在簡單式
+
+31. 第 24 格應填入？
+文章：Billy: Who __21__ the woman over there? What __22__ she do?／／Lilly: She is our new teacher. She will take Mr. Li's place.／／Billy: Why? I like Mr. Li a lot. He __23__ a good teacher.／／Lilly: I feel the same way. But Mr. Li made a mistake.／／Billy: What did he do?／／Lilly: He hit Tom because of his bad grades. Look! Tom's parents __24__ in the principal's office.／／Billy: Oh, no. That's too bad.／／（principal 校長）
+A. is
+B. does
+C. are
+D. do
+答案：C
+難度：2
+解析：主詞 Tom's parents 是複數，be 動詞用 are。
+單元：文法・be 動詞與現在簡單式
+
+32. 第 25 格應填入？
+文章：Brian: Hi, Daisy. This is my wife, Sarah.／／Daisy: __25__ My name is Daisy. I'm a diplomat. And you?／／Sarah: __26__／／Daisy: How nice! My husband is a reporter, too. Maybe you know him.／／Sarah: __27__／／Daisy: Sam Feldman.／／Sarah: Oh, I know him. He's a nice man.／／Daisy: __28__／／（diplomat 外交官）
+A. You're welcome.
+B. Nice to see you.
+C. Excuse me.
+D. Nice to meet you.
+答案：D
+難度：2
+解析：第一次見面要說 Nice to meet you.；Nice to see you. 用在見過的人。
+單元：文法・疑問句與否定句
+
+33. 第 26 格應填入？
+文章：Brian: Hi, Daisy. This is my wife, Sarah.／／Daisy: __25__ My name is Daisy. I'm a diplomat. And you?／／Sarah: __26__／／Daisy: How nice! My husband is a reporter, too. Maybe you know him.／／Sarah: __27__／／Daisy: Sam Feldman.／／Sarah: Oh, I know him. He's a nice man.／／Daisy: __28__／／（diplomat 外交官）
+A. I'm a reporter.
+B. You're a police officer.
+C. Excuse me.
+D. Where are you from?
 答案：A
 難度：3
-解析：Most 後接複數 students；one 後接單數 boy。
-單元：文法・名詞、冠詞與代名詞
+解析：Daisy 問 And you?（你呢？做什麼工作），下一句說「我先生也是記者」→ Sarah 是記者。
+單元：文法・疑問句與否定句
+
+34. 第 27 格應填入？
+文章：Brian: Hi, Daisy. This is my wife, Sarah.／／Daisy: __25__ My name is Daisy. I'm a diplomat. And you?／／Sarah: __26__／／Daisy: How nice! My husband is a reporter, too. Maybe you know him.／／Sarah: __27__／／Daisy: Sam Feldman.／／Sarah: Oh, I know him. He's a nice man.／／Daisy: __28__／／（diplomat 外交官）
+A. What is he?
+B. What's his name?
+C. Where is he?
+D. How is he?
+答案：B
+難度：2
+解析：Daisy 回答 Sam Feldman（人名）→ 問「他叫什麼名字」。
+單元：文法・疑問句與否定句
+
+35. 第 28 格應填入？
+文章：Brian: Hi, Daisy. This is my wife, Sarah.／／Daisy: __25__ My name is Daisy. I'm a diplomat. And you?／／Sarah: __26__／／Daisy: How nice! My husband is a reporter, too. Maybe you know him.／／Sarah: __27__／／Daisy: Sam Feldman.／／Sarah: Oh, I know him. He's a nice man.／／Daisy: __28__／／（diplomat 外交官）
+A. Thank you.
+B. You're welcome.
+C. We're good friends.
+D. Goodbye.
+答案：A
+難度：2
+解析：Sarah 稱讚 Daisy 的先生人很好，回答「謝謝」。
+單元：文法・疑問句與否定句
 
 【閱讀】
 
-1. Who will probably bring more fun activities to the school?
-文章：Student Council Election — Vote on Friday in the school hall!／／Name｜Looks｜Personality｜Promise／／Amy Chen｜short hair, glasses｜serious, hard-working｜a quieter library／／Bob Lin｜tall, curly hair｜funny, outgoing｜more school parties／／Cindy Wu｜long hair, always smiling｜kind, patient｜a homework help club／／Only students in Grades 7 and 8 can vote.
-A. Bob.
-B. Amy.
-C. Cindy.
-D. None of them.
-答案：A
-難度：2
-解析：Bob 個性外向有趣，承諾辦更多學校派對。
-單元：閱讀・圖表閱讀
-
-2. Which student wears glasses?
-文章：Student Council Election — Vote on Friday in the school hall!／／Name｜Looks｜Personality｜Promise／／Amy Chen｜short hair, glasses｜serious, hard-working｜a quieter library／／Bob Lin｜tall, curly hair｜funny, outgoing｜more school parties／／Cindy Wu｜long hair, always smiling｜kind, patient｜a homework help club／／Only students in Grades 7 and 8 can vote.
-A. Amy.
-B. Bob.
-C. Cindy.
-D. Amy and Cindy.
-答案：A
-難度：2
-解析：Amy Chen: short hair, glasses.
-單元：閱讀・圖表閱讀
-
-3. Which is true?
-文章：Student Council Election — Vote on Friday in the school hall!／／Name｜Looks｜Personality｜Promise／／Amy Chen｜short hair, glasses｜serious, hard-working｜a quieter library／／Bob Lin｜tall, curly hair｜funny, outgoing｜more school parties／／Cindy Wu｜long hair, always smiling｜kind, patient｜a homework help club／／Only students in Grades 7 and 8 can vote.
-A. Cindy wants to help students with their homework.
-B. Grade 9 students can vote.
-C. Bob has short hair.
-D. Amy is funny and outgoing.
-答案：A
-難度：2
-解析：Cindy 的承諾是成立作業輔導社。
-單元：閱讀・圖表閱讀
-
-4. Jack is quiet, and he often reads in the library. Who will he most likely vote for?
-文章：Student Council Election — Vote on Friday in the school hall!／／Name｜Looks｜Personality｜Promise／／Amy Chen｜short hair, glasses｜serious, hard-working｜a quieter library／／Bob Lin｜tall, curly hair｜funny, outgoing｜more school parties／／Cindy Wu｜long hair, always smiling｜kind, patient｜a homework help club／／Only students in Grades 7 and 8 can vote.
-A. Amy.
-B. Bob.
-C. Cindy.
-D. He can't vote.
-答案：A
-難度：2
-解析：Amy 承諾讓圖書館更安靜，最符合 Jack 的需要。
-單元：閱讀・圖表閱讀
-
-5. Why didn't the writer talk to Mike at first?
-文章：When I moved to a new school last year, I was very nervous. On the first day, a tall boy with a scar on his face sat next to me. He didn't smile, and his voice was deep and loud. "He must be a bully," I thought, so I tried not to talk to him.／／A week later, it rained hard after school, and I didn't have an umbrella. The tall boy walked over and said, "Let's share mine. Where do you live?" On the way home, I learned that his name was Mike. He got the scar when he saved his little sister from a dog. He also loves cooking and wants to be a chef someday.／／Now Mike is my best friend. Every time I meet someone new, I remember him and tell myself, "Don't judge a book by its cover."
-A. Because of the way Mike looked and sounded.
-B. Because Mike was rude to him.
-C. Because Mike was not in his class.
-D. Because Mike didn't speak English.
-答案：A
+36. Who is Ken?
+文章：Ken and I grew up together. We went to the same school and joined the same school club. I shared everything with him. To me, he was like my brother. However, things became different after I told him my secret last week. He didn't talk to me anymore. "Did I do anything wrong?" I asked him last night. "No," he answered. "Please tell me the truth. You're not only my family but also my best friend," I said. "We fell in love with the same girl, and that really bothers me," he answered. Finally, I understood why he acted so strangely these days.／／（secret 祕密　truth 真相　bother 困擾）
+A. The writer's brother.
+B. The writer's cousin.
+C. The writer's teacher.
+D. The writer's coach.
+答案：B
 難度：3
-解析：作者看到 Mike 臉上有疤、不笑、聲音低沉，以為他是惡霸。
+解析：To me, he was like my brother（「像」兄弟，所以不是兄弟），又說 You're not only my family but also my best friend → 是家人 → 表兄弟 cousin。
 單元：閱讀・文章閱讀
 
-6. In the second paragraph, what does "mine" mean?
-文章：When I moved to a new school last year, I was very nervous. On the first day, a tall boy with a scar on his face sat next to me. He didn't smile, and his voice was deep and loud. "He must be a bully," I thought, so I tried not to talk to him.／／A week later, it rained hard after school, and I didn't have an umbrella. The tall boy walked over and said, "Let's share mine. Where do you live?" On the way home, I learned that his name was Mike. He got the scar when he saved his little sister from a dog. He also loves cooking and wants to be a chef someday.／／Now Mike is my best friend. Every time I meet someone new, I remember him and tell myself, "Don't judge a book by its cover."
-A. Mike's umbrella.
-B. The writer's umbrella.
-C. Mike's house.
-D. The writer's bag.
-答案：A
+37. What's the writer's secret?
+文章：Ken and I grew up together. We went to the same school and joined the same school club. I shared everything with him. To me, he was like my brother. However, things became different after I told him my secret last week. He didn't talk to me anymore. "Did I do anything wrong?" I asked him last night. "No," he answered. "Please tell me the truth. You're not only my family but also my best friend," I said. "We fell in love with the same girl, and that really bothers me," he answered. Finally, I understood why he acted so strangely these days.／／（secret 祕密　truth 真相　bother 困擾）
+A. The writer is in love with Ken.
+B. The writer doesn't like Ken.
+C. The writer fell in love with a girl.
+D. The writer doesn't like Ken's girlfriend.
+答案：C
 難度：3
-解析：Let's share mine.——說話的是 Mike，mine＝Mike 的傘。
+解析：Ken 說 We fell in love with the same girl → 作者的祕密是愛上了一個女孩（剛好 Ken 也喜歡她）。
 單元：閱讀・文章閱讀
 
-7. How did Mike get the scar on his face?
-文章：When I moved to a new school last year, I was very nervous. On the first day, a tall boy with a scar on his face sat next to me. He didn't smile, and his voice was deep and loud. "He must be a bully," I thought, so I tried not to talk to him.／／A week later, it rained hard after school, and I didn't have an umbrella. The tall boy walked over and said, "Let's share mine. Where do you live?" On the way home, I learned that his name was Mike. He got the scar when he saved his little sister from a dog. He also loves cooking and wants to be a chef someday.／／Now Mike is my best friend. Every time I meet someone new, I remember him and tell myself, "Don't judge a book by its cover."
-A. He saved his sister from a dog.
-B. He fell off his bike.
-C. He hurt himself while cooking.
-D. He had a fight with a bully.
-答案：A
+38. What's the relationship between David and Linda?
+文章：Dear Dad,／／I know you're busy working in Taipei, but I have a serious problem about my new school. I need your help. I am afraid of talking to my new classmates. It has been two weeks since I got into the new class, but I still have no friends to talk to. I feel lonely all the time, and I'm sick of the new school life. What should I do?／／Depressed Linda／／——————／／My dear girl,／／I know it's hard to be a transfer student, but I'm sure you can do it in a better way. Your classmates are new to you, and you are new to them, too. Don't just wait for them to talk to you. You have to hold out your hand to them first. Be nice and smile at people around you, and they will be nice to you. By the way, I'll come back to Yilan next Friday night. I'll take you and your mom to a big dinner then.／／Dad／／David／／（depressed 沮喪的　transfer 轉學）
+A. Teacher and student.
+B. Father and daughter.
+C. They are classmates.
+D. Husband and wife.
+答案：B
 難度：3
-解析：He got the scar when he saved his little sister from a dog.
+解析：Linda 寫 Dear Dad，回信署名 Dad／David → 父女。（relationship 關係）
 單元：閱讀・文章閱讀
 
-8. What does the writer learn from Mike?
-文章：When I moved to a new school last year, I was very nervous. On the first day, a tall boy with a scar on his face sat next to me. He didn't smile, and his voice was deep and loud. "He must be a bully," I thought, so I tried not to talk to him.／／A week later, it rained hard after school, and I didn't have an umbrella. The tall boy walked over and said, "Let's share mine. Where do you live?" On the way home, I learned that his name was Mike. He got the scar when he saved his little sister from a dog. He also loves cooking and wants to be a chef someday.／／Now Mike is my best friend. Every time I meet someone new, I remember him and tell myself, "Don't judge a book by its cover."
-A. We shouldn't decide what people are like from their looks.
-B. We should always carry an umbrella.
-C. Tall people are usually kind.
-D. Books with nice covers are better.
+39. Why is Linda sick of her new school life?
+文章：Dear Dad,／／I know you're busy working in Taipei, but I have a serious problem about my new school. I need your help. I am afraid of talking to my new classmates. It has been two weeks since I got into the new class, but I still have no friends to talk to. I feel lonely all the time, and I'm sick of the new school life. What should I do?／／Depressed Linda／／——————／／My dear girl,／／I know it's hard to be a transfer student, but I'm sure you can do it in a better way. Your classmates are new to you, and you are new to them, too. Don't just wait for them to talk to you. You have to hold out your hand to them first. Be nice and smile at people around you, and they will be nice to you. By the way, I'll come back to Yilan next Friday night. I'll take you and your mom to a big dinner then.／／Dad／／David／／（depressed 沮喪的　transfer 轉學）
+A. Because she has no friends at school.
+B. Because she has too much homework.
+C. Because she doesn't like her teachers.
+D. Because she lives far away from the school.
 答案：A
 難度：3
-解析：Don't judge a book by its cover.——不要以貌取人。
+解析：I still have no friends to talk to. I feel lonely all the time → 沒有朋友。
 單元：閱讀・文章閱讀
 
-【單字與片語】
+40. Which is true about the e-mails?
+文章：Dear Dad,／／I know you're busy working in Taipei, but I have a serious problem about my new school. I need your help. I am afraid of talking to my new classmates. It has been two weeks since I got into the new class, but I still have no friends to talk to. I feel lonely all the time, and I'm sick of the new school life. What should I do?／／Depressed Linda／／——————／／My dear girl,／／I know it's hard to be a transfer student, but I'm sure you can do it in a better way. Your classmates are new to you, and you are new to them, too. Don't just wait for them to talk to you. You have to hold out your hand to them first. Be nice and smile at people around you, and they will be nice to you. By the way, I'll come back to Yilan next Friday night. I'll take you and your mom to a big dinner then.／／Dad／／David／／（depressed 沮喪的　transfer 轉學）
+A. David works in Yilan.
+B. Linda lives with her dad in Taipei.
+C. David will come back to Taipei next Friday.
+D. Linda's new school is in Yilan.
+答案：D
+難度：3
+解析：爸爸在台北工作，下週五「回宜蘭」帶 Linda 和媽媽吃飯 → Linda 住在宜蘭，新學校在宜蘭。
+單元：閱讀・文章閱讀
 
-1. Linda never forgets to say "please" and "thank you," and she always gives her seat to older people on the bus. She is very ____.
-A. polite
-B. proud
-C. lazy
-D. curious
+41. Why does Andy need someone to help him?
+文章：Andy owns a toy factory. His business is growing, and he needs someone to help him. He put a job ad in the newspaper yesterday, and there are four people coming to see him today. They are Jennifer, Nicole, Bill, and Nelson.／／Jennifer is a housewife. She can only work in the morning. She has to pick up her son in the afternoon. Nicole knows a lot about toys. She can help Andy find out what children's favorite toys are, but she can't work every day. Bill is a good salesman, but he does not like his boss. He wants to change his job. Nelson does not have a job now. He needs money, and he can work as many days as Andy wants him to.／／Who is the best? Andy has a headache.／／（job ad 徵才廣告）
+A. His business is getting better.
+B. He wants to put an ad in the newspaper.
+C. He doesn't have enough money to build a toy factory.
+D. He does not know very much about toys.
 答案：A
 難度：3
-解析：說請、謝謝，讓座——有禮貌 polite。
-單元：單字・個性與外表
+解析：His business is growing → 生意越來越好，所以需要人手。
+單元：閱讀・文章閱讀
 
-2. Tom often buys snacks for his friends and never asks them to pay him back. He is a ____ person.
-A. generous
-B. selfish
-C. careful
-D. jealous
+42. If Andy needs a good salesman to help sell his toys, who is the best?
+文章：Andy owns a toy factory. His business is growing, and he needs someone to help him. He put a job ad in the newspaper yesterday, and there are four people coming to see him today. They are Jennifer, Nicole, Bill, and Nelson.／／Jennifer is a housewife. She can only work in the morning. She has to pick up her son in the afternoon. Nicole knows a lot about toys. She can help Andy find out what children's favorite toys are, but she can't work every day. Bill is a good salesman, but he does not like his boss. He wants to change his job. Nelson does not have a job now. He needs money, and he can work as many days as Andy wants him to.／／Who is the best? Andy has a headache.／／（job ad 徵才廣告）
+A. Bill.
+B. Nelson.
+C. Nicole.
+D. Jennifer.
 答案：A
 難度：3
-解析：常請朋友吃東西、不要求還錢——慷慨 generous。
-單元：單字・個性與外表
+解析：Bill is a good salesman → 要找好的業務員選 Bill。
+單元：閱讀・文章閱讀
 
-3. Mary and her mom ____ each other. They both have big eyes and curly hair.
-A. look like
-B. look for
-C. look after
-D. look at
-答案：A
+43. If a businessman's sales keep "increasing," what would the chart look like?
+文章：Yoyo Times　July 3rd, 2020／／Benson, a 40-year-old engineer, spends lots of time at work and has no time to make friends with women. Although Benson's parents keep asking him to get married soon, he only likes to spend $60 an hour hugging a cuddler after a tiring day from work. Mary is a 53-year-old businesswoman, and her husband died two years ago. Her two sons both moved out because their schools are really far away. So, when she feels lonely, she pays $300 a night for a cuddler to hug her.／／From the two examples above, we can see more and more people need cuddlers. In one of Yoyo Times' studies, they found that the number of people who pay cuddlers for hugs in Yoyo Country has grown by six times over the past twenty years (see Figure 1). On top of that, the average yearly salary in Yoyo Country has also been increasing (see Figure 2). Is it because people spend too much time making money and have no time to get along with their families and friends? So, more and more people pay money for cuddlers to hug them. To find out the answer to the question, Yoyo Times has decided to start another study.／／by Bella Dewey／／〔折線圖：Figure 1　The number of people who pay cuddlers for hugs in Yoyo Country；2000,2005,2010,2015,2020；500,700,1000,2100,3000〕／／〔折線圖：Figure 2　The average yearly salary in Yoyo Country（$）；2000,2005,2010,2015,2020；30000,60000,100000,125000,175000〕／／（cuddler 擁抱師　tiring 疲倦的　figure 圖表　average 平均的　salary 薪水）
+A. 〔折線圖：；2002,2007,2012,2017,2020；90000,75000,55000,40000,15000〕
+B. 〔折線圖：；2002,2007,2012,2017,2020；15000,30000,50000,65000,90000〕
+C. 〔折線圖：；2002,2007,2012,2017,2020；15000,30000,20000,65000,50000〕
+D. 〔折線圖：；2002,2007,2012,2017,2020；20000,20000,20000,20000,20000〕
+答案：B
 難度：3
-解析：look like 長得像。
-單元：片語
+解析：文中說平均年薪 has been increasing，對照 Figure 2 一路往上 → increasing 是「增加」，圖要一直上升。（chart 圖表）
+單元：閱讀・圖表閱讀
 
-4. Ben is ____ dogs. He always runs away when he sees one.
-A. afraid of
-B. proud of
-C. interested in
-D. good at
-答案：A
+44. What might be "another study" about?
+文章：Yoyo Times　July 3rd, 2020／／Benson, a 40-year-old engineer, spends lots of time at work and has no time to make friends with women. Although Benson's parents keep asking him to get married soon, he only likes to spend $60 an hour hugging a cuddler after a tiring day from work. Mary is a 53-year-old businesswoman, and her husband died two years ago. Her two sons both moved out because their schools are really far away. So, when she feels lonely, she pays $300 a night for a cuddler to hug her.／／From the two examples above, we can see more and more people need cuddlers. In one of Yoyo Times' studies, they found that the number of people who pay cuddlers for hugs in Yoyo Country has grown by six times over the past twenty years (see Figure 1). On top of that, the average yearly salary in Yoyo Country has also been increasing (see Figure 2). Is it because people spend too much time making money and have no time to get along with their families and friends? So, more and more people pay money for cuddlers to hug them. To find out the answer to the question, Yoyo Times has decided to start another study.／／by Bella Dewey／／〔折線圖：Figure 1　The number of people who pay cuddlers for hugs in Yoyo Country；2000,2005,2010,2015,2020；500,700,1000,2100,3000〕／／〔折線圖：Figure 2　The average yearly salary in Yoyo Country（$）；2000,2005,2010,2015,2020；30000,60000,100000,125000,175000〕／／（cuddler 擁抱師　tiring 疲倦的　figure 圖表　average 平均的　salary 薪水）
+A. Ways to be a cuddler in Yoyo Country.
+B. Why people make more money in the country.
+C. Why the number of people who need hugs is growing.
+D. Ways to make people feel comfortable after a tiring day.
+答案：C
 難度：3
-解析：看到狗就跑——怕狗：be afraid of。
-單元：片語
+解析：another study 是為了找出上一句問題的答案：為什麼越來越多人花錢找擁抱師 → 需要擁抱的人為什麼變多。
+單元：閱讀・圖表閱讀
 
-5. The test was difficult, but Amy wasn't ____ at all. She was ____ and finished it quickly.
-A. nervous; confident
-B. confident; nervous
-C. careless; lazy
-D. worried; upset
-答案：A
+45. Which CANNOT be seen in Figure 1 or Figure 2?
+文章：Yoyo Times　July 3rd, 2020／／Benson, a 40-year-old engineer, spends lots of time at work and has no time to make friends with women. Although Benson's parents keep asking him to get married soon, he only likes to spend $60 an hour hugging a cuddler after a tiring day from work. Mary is a 53-year-old businesswoman, and her husband died two years ago. Her two sons both moved out because their schools are really far away. So, when she feels lonely, she pays $300 a night for a cuddler to hug her.／／From the two examples above, we can see more and more people need cuddlers. In one of Yoyo Times' studies, they found that the number of people who pay cuddlers for hugs in Yoyo Country has grown by six times over the past twenty years (see Figure 1). On top of that, the average yearly salary in Yoyo Country has also been increasing (see Figure 2). Is it because people spend too much time making money and have no time to get along with their families and friends? So, more and more people pay money for cuddlers to hug them. To find out the answer to the question, Yoyo Times has decided to start another study.／／by Bella Dewey／／〔折線圖：Figure 1　The number of people who pay cuddlers for hugs in Yoyo Country；2000,2005,2010,2015,2020；500,700,1000,2100,3000〕／／〔折線圖：Figure 2　The average yearly salary in Yoyo Country（$）；2000,2005,2010,2015,2020；30000,60000,100000,125000,175000〕／／（cuddler 擁抱師　tiring 疲倦的　figure 圖表　average 平均的　salary 薪水）
+A. More and more people need cuddlers to hug them.
+B. The average yearly salary was less than fifty thousand dollars in 2005.
+C. The number of people who needed cuddlers kept growing from 2000 to 2020.
+D. The average yearly salary in 2005 was more than it was in 2000.
+答案：B
 難度：3
-解析：不緊張（nervous），很有自信（confident），所以很快寫完。
-單元：單字・個性與外表
+解析：Figure 2 中 2005 年平均年薪約 6 萬，「多於」5 萬，不是少於 → B 看不出來（是錯的）。
+單元：閱讀・圖表閱讀
