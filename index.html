@@ -1045,6 +1045,8 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .wans .wl1{font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--tint);text-align:center}
 .wans .wl1.no{background:#fde7e6;color:#b3261e}.wans .wl1.ok{background:#e3f4e6;color:#18864a}
 .wans .mono{font-family:ui-monospace,Menlo,monospace}
+.mtex{font-size:1.08em;white-space:nowrap;display:inline-block;vertical-align:middle;margin:0 1px}
+.mtex .ML__latex{font-size:1em}
 
 </style>
 <script src="config.js"></script>
@@ -2045,7 +2047,7 @@ async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀�
   const ps=Object.values(P).sort((a,b)=>SO.indexOf(a.sj)-SO.indexOf(b.sj)||a.exam-b.exam||String(a.title).localeCompare(String(b.title),'zh-Hant',{numeric:true}));
   const qi=w=>{const x=+String(w.key||'').split('#')[1];return isNaN(x)?999:x};const bs={};ps.forEach(p=>(bs[p.sj]=bs[p.sj]||[]).push(p));
   return`<h2>待訂正錯題（${wr.length}）</h2><p class="cap">依科目、試卷分類；點試卷名稱展開，可以看到學生寫了什麼答案。</p>${Object.entries(bs).map(([sj,L])=>`<h3 class="dq-h" style="margin:14px 0 6px"><span class="chip c" style="--sc:${(SUBJECTS[sj]||{}).color}">${(SUBJECTS[sj]||{name:sj}).name}</span> <span class="cap">${L.length} 份・${L.reduce((a,p)=>a+p.list.length,0)} 題</span></h3>
-  ${L.map(p=>`<details class="card wfd"><summary><b>${p.exam?'📝 ':'📄 '}${esc(p.title)}</b><span class="cap" style="margin-left:auto">${p.list.length} 題待訂正</span></summary><ul class="wl">${p.list.sort((a,b)=>qi(a)-qi(b)).map(w=>`<li data-wk="${esc(w.key||'')}"><span class="dotc" style="background:${(SUBJECTS[sj]||{}).color}"></span><span><b>${qi(w)<999?`<span class="cap">第 ${qi(w)+1} 題</span> `:''}${esc(w.q)}</b><br><span class="cap">${esc(w.topic||'')}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></details>`).join('')}`).join('')}`})():''}
+  ${L.map(p=>`<details class="card wfd"><summary><b>${p.exam?'📝 ':'📄 '}${esc(p.title)}</b><span class="cap" style="margin-left:auto">${p.list.length} 題待訂正</span></summary><ul class="wl">${p.list.sort((a,b)=>qi(a)-qi(b)).map(w=>`<li data-wk="${esc(w.key||'')}"><span class="dotc" style="background:${(SUBJECTS[sj]||{}).color}"></span><span><b>${qi(w)<999?`<span class="cap">第 ${qi(w)+1} 題</span> `:''}${esc(qShort(w.q))}</b><br><span class="cap">${esc(w.topic||'')}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></details>`).join('')}`).join('')}`})():''}
  <h2>作答歷程</h2><p class="cap">點開每一筆看每題的對錯和時間。</p><div class="card">${A.length?A.map(a=>{const pp=Math.round(a.score/a.total*100);return`<details class="att"><summary><span><b>${esc(a.title)}</b>${a.kind==='exam'?' <span class="chip examchip">📝 考試</span>':''}${a.retry?' <span class="chip">錯題再練</span>':''}${a.wrongbook?' <span class="chip">錯題本</span>':''}<br><span class="cap">${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・用時 ${mmss(a.dur)}</span></span><b class="${band(pp)[0]}">${a.score}/${a.total}（${pp}）</b></summary>${timeHTML(a.items||[],true)}<div class="atd">${(a.items||[]).map((it,j)=>`<span class="ai ${it.ok?'ok':'no'}" title="${esc(it.topic)}">${j+1}. ${it.ok?'✔':'✘'} ${esc(it.topic)}${it.t!=null?` <small>⏱${it.t}秒</small>`:''}</span>`).join('')}</div></details>`}).join(''):'<p class="cap" style="margin:0">還沒有作答紀錄。</p>'}</div>`;
 
  const drawDiag=()=>{const d=adStudentFind(ADS.dt,s,S);$('sdiag').innerHTML=`<div class="ad-dgrid">${d.html}</div><p class="ad-adv">💡 建議：${esc(d.adv)}</p>`;main.querySelectorAll('[data-dt]').forEach(b=>b.classList.toggle('on',b.dataset.dt===ADS.dt))};
@@ -2843,6 +2845,7 @@ attachKeypad=function(inp){if(!inp||inp.dataset.mkp||inp.dataset.mlTry)return _a
 function mShow(lin){try{if(window.MathLive&&MathLive.convertLatexToMarkup){if(!document.getElementById('mlcss')){const l=document.createElement('link');l.id='mlcss';l.rel='stylesheet';l.href='mathlive/mathlive-static.css';document.head.appendChild(l)}return'<span class="mshow">'+MathLive.convertLatexToMarkup(lin2lx(lin))+'</span>'}}catch(e){}return mPretty(mNorm(lin).replace(/\*/g,'×'))}
 
 /* ================= 學生錯題：依科目 → 單元分類 ================= */
+function qShort(s){s=String(s||'');const i=s.lastIndexOf('\\(');if(i>=0&&s.indexOf('\\)',i)<0)s=s.slice(0,i)+'…';return s}
 function wrongSetId(w){return String(w.key||'').split('#')[0]}
 function wrongUnitOf(w,ctx){const x=ctx.byId[wrongSetId(w)];
  if(w.subject==='eng'){const t=String(w.topic||'');let m;
@@ -2872,7 +2875,7 @@ showMistakes=async function(s){CTX=null;main.innerHTML='<p class="cap">整理錯
  main.innerHTML=head+tabs+`<div class="mwrap" style="--sc:${S.color}"><div class="mtop"><h2 style="color:${S.color};margin:0">${S.name}</h2><span class="cap">共 ${mine.length} 題・${groups.length} 個單元${nx?`・其中考試 ${nx} 題`:''}</span><a class="btn main sbtn" style="--sc:${S.color};margin-left:auto" href="#/wrong/${s}">全部重做（${Math.min(mine.length,20)}）</a></div>
  <div class="ugrid">${groups.map(({u,L},gi)=>{const ex=L.filter(w=>w.src==='exam').length;const T={};L.forEach(w=>{(T[w.topic||'其他']=T[w.topic||'其他']||[]).push(w)});
   return`<details class="card ucard"${groups.length<=4||gi<2?' open':''}><summary><span class="ut"><b>${esc(u.t)}</b>${u.g&&s!=='eng'?`<span class="chip">${esc(u.g)}</span>`:''}</span><span class="uc"><b class="n">${L.length}</b> 題${ex?`<span class="xtag">📝 ${ex}</span>`:''}</span><a class="btn small main" style="--sc:${S.color}" href="#/wrong/${s}/u/${encodeURIComponent(u.k)}" onclick="event.stopPropagation()">重做這個單元</a></summary>
-  ${Object.entries(T).sort((a,b)=>b[1].length-a[1].length).map(([t,ws])=>`<div class="utop"><span class="chip">${esc(t)}</span><span class="cap">${ws.length} 題</span></div><ul class="mlist">${ws.sort((a,b)=>(b.src==='exam')-(a.src==='exam')||b.n-a.n||b.t-a.t).map(w=>`<li><span>${w.src==='exam'?'<span class="xtag">📝 考試</span> ':''}${esc(w.q)}</span><span class="cap">${esc(w.title)}</span><span class="cnt${w.n>=2?' hot':''}">錯 ${w.n} 次</span></li>`).join('')}</ul>`).join('')}</details>`}).join('')}</div></div>`}
+  ${Object.entries(T).sort((a,b)=>b[1].length-a[1].length).map(([t,ws])=>`<div class="utop"><span class="chip">${esc(t)}</span><span class="cap">${ws.length} 題</span></div><ul class="mlist">${ws.sort((a,b)=>(b.src==='exam')-(a.src==='exam')||b.n-a.n||b.t-a.t).map(w=>`<li><span>${w.src==='exam'?'<span class="xtag">📝 考試</span> ':''}${esc(qShort(w.q))}</span><span class="cap">${esc(w.title)}</span><span class="cnt${w.n>=2?' hot':''}">錯 ${w.n} 次</span></li>`).join('')}</ul>`).join('')}</details>`}).join('')}</div></div>`}
 /* 重做某個單元：#/wrong/科目/u/單元key */
 const _startWrong19=startWrong;
 startWrong=async function(s,src,topic){if(src!=='u')return _startWrong19(s,src,topic);const ctx=await wrongCtx();const keep=ME.wrong;const F={};
@@ -2908,6 +2911,19 @@ function bindWrongAns(sid){let AT=null;const getAT=async()=>AT||(AT=await STORE.
    else{const last=wrongs[0];const md=t=>{const x=new Date(t);return`${x.getMonth()+1}/${x.getDate()}`};
     box.innerHTML=`<div class="wq">${fmt(q.q)}</div><div class="wrow"><span class="wl1 no">學生寫</span><span>${last?optTxt(q,last.a):'<span class="cap">（沒有作答紀錄）</span>'}</span></div><div class="wrow"><span class="wl1 ok">正確答案</span><span>${rightTxt(q)}</span></div>${wrongs.length>1?`<div class="wrow"><span class="wl1">之前也寫過</span><span>${wrongs.slice(1,5).map(h=>`${md(h.date)}${h.exam?'（考試）':''}：${optTxt(q,h.a)}`).join('<br>')}</span></div>`:''}`}
    li.appendChild(box)}}))}
+
+/* ================= 題目裡的數學式：\( … \) 用正常數學排版（根號蓋住、分數上下） ================= */
+function texHTML(l){if(!document.getElementById('mlcss')){const k=document.createElement('link');k.id='mlcss';k.rel='stylesheet';k.href='mathlive/mathlive-static.css';document.head.appendChild(k)}
+ return'<span class="mtex">'+MathLive.convertLatexToMarkup(l)+'</span>'}
+let TEXBUSY=false;
+function renderTex(root){root=root||main;if(!root||TEXBUSY||root.textContent.indexOf('\\(')<0)return;
+ loadML().then(ok=>{if(!ok||!window.MathLive||!MathLive.convertLatexToMarkup)return;TEXBUSY=true;try{
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf('\\(')>=0&&!(n.parentElement&&n.parentElement.closest('textarea,input,math-field,.mtex,script,style'))?1:3});
+  const L=[];while(tw.nextNode())L.push(tw.currentNode);
+  L.forEach(n=>{const s=n.nodeValue;if(!/\\\((.+?)\\\)/.test(s))return;const span=document.createElement('span');
+   span.innerHTML=s.split(/\\\((.+?)\\\)/).map((p,i)=>i%2?(()=>{try{return texHTML(p)}catch(e){return esc(p)}})():esc(p)).join('');n.replaceWith(...span.childNodes)})}finally{TEXBUSY=false}})}
+const TEXOBS=new MutationObserver(()=>{clearTimeout(TEXOBS.t);TEXOBS.t=setTimeout(()=>renderTex(main),30)});
+try{TEXOBS.observe(main,{childList:true,subtree:true,characterData:true})}catch(e){}
 
 
 }
