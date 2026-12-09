@@ -1018,6 +1018,27 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .rin math-field.mfield{font-size:22px;min-height:52px}
 .ML__keyboard{display:none!important}
 .mshow{font-size:1.15em}
+.xtag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fde7e6;color:#b3261e;border:1px solid #f4b8b4;white-space:nowrap}
+.ugrid{display:grid;gap:12px;margin-top:12px}
+.ucard{border-left:5px solid var(--sc);padding:0}
+.ucard>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;flex-wrap:wrap}
+.ucard>summary::-webkit-details-marker{display:none}
+.ucard>summary::before{content:"▸";color:var(--soft);transition:transform .15s}
+.ucard[open]>summary::before{transform:rotate(90deg)}
+.ucard .ut{flex:1;display:flex;gap:8px;align-items:center;min-width:12em}
+.ucard .ut b{font-size:17px}
+.ucard .uc{display:flex;gap:6px;align-items:center;color:var(--soft)}
+.ucard .uc b{color:var(--sc);font-size:18px}
+.ucard .utop{display:flex;gap:8px;align-items:center;padding:6px 16px 0}
+.ucard .mlist{margin:4px 16px 12px}
+.mtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.savelater{margin-left:8px}
+@media(max-width:640px){.savelater{order:9;width:100%;margin:6px 0 0}}
+.slog{padding:0;margin:0 0 10px;border-left:5px solid var(--sc)}
+.slog>summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;cursor:pointer}
+.slog .tblwrap{padding:0 10px 10px}
+.slogt tr.isx td{background:#fff4f3}
+@media (prefers-color-scheme:dark){.slogt tr.isx td{background:#3a1f1d}.xtag{background:#4a1f1c;color:#ffb4ab;border-color:#7a2e28}}
 
 </style>
 <script src="config.js"></script>
@@ -1394,7 +1415,7 @@ async function submit(){saveInput();if(RUN&&RUN.exam)return submitExam(false);co
  clearTimeout(persistT);qtStamp(R);const QT=qtSec(R);const dur=Math.round((Date.now()-R.start)/1000);const subj=subjKey(R.set.subject);
  const items=R.list.map((q,j)=>({i:q._i,topic:q.topic,level:q.level||0,ok:isRight(q,R.ans[j]),a:R.ans[j]??null,key:q._key||`${R.set.id}#${q._i}`,t:QT[j]||0,o:q._ord||null}));
  const att={setId:R.set.id,title:R.set.title,subject:subj,date:Date.now(),score:items.filter(x=>x.ok).length,total:items.length,dur,items,retry:!!R.retry,wrongbook:R.wrongbook,fixed:0};
- R.active=false;
+ R.active=false;R.done=true;
  if(!R.preview&&ME){const ch=[];let fx=0;
   R.list.forEach((q,j)=>{const it=items[j];const w=(ME.wrong||{})[it.key];if(it.ok){if(w){ch.push([['wrong',it.key],undefined]);fx++}}else ch.push([['wrong',it.key],{key:it.key,subject:subj,topic:q.topic,title:q._title||R.set.title,q:plain(q.q).slice(0,70),n:(w?w.n:0)+1,t:Date.now()}])});
   att.fixed=fx;if(fx)ch.push([['fixed'],{__inc:fx}]);
@@ -1537,7 +1558,7 @@ function gradeExam(x,set,rec,list,ans,qt,auto){const QT=(qt||[]).map(ms=>Math.ro
  return{res,ch,att:{kind:'exam',examId:x.id,setId:x.src,title:x.title,subject:x.subject,date:res.date,score,total,dur,items,auto:!!auto}}}
 async function submitExam(auto){const R=RUN;if(!R||!R.exam||R.submitting)return;saveInput();
  if(!auto){const left=R.ans.filter(a=>a===null||a==='').length;const r=await modal(`<h3>確定要交卷嗎？</h3><p class="cap">${left?`還有 <b class="b">${left} 題</b>沒寫，沒寫的算錯。`:'全部都寫完了。'}交卷後就不能再改。</p>`,[{t:'回去檢查'},{t:'交卷',main:1}]);if(r.i!==1||RUN!==R||!R.active)return}
- R.submitting=true;qtStamp(R);R.active=false;clearInterval(R.tick);clearTimeout(persistT);document.body.classList.remove('inquiz');
+ R.submitting=true;qtStamp(R);R.active=false;R.done=true;clearInterval(R.tick);clearTimeout(persistT);document.body.classList.remove('inquiz');
  main.innerHTML=`<div class="card"><h3>${auto?'⏰ 時間到，自動交卷中…':'交卷中…'}</h3></div>`;
  const g=gradeExam(R.exam,R.set,R.examRec,R.list,R.ans,R.qt,auto);
  try{await patchMe(g.ch);await STORE.saveAttempt(g.att);await flushTime()}catch(e){toast('成績儲存失敗：'+(e.message||''))}
@@ -1657,7 +1678,7 @@ async function dueItems(){const[D,I,X]=await Promise.all([getDueMap(true),getInd
  pubSets(I).forEach(s=>{if(D[s.id])out.push({id:s.id,kind:'practice',title:s.title,subject:subjKey(s.subject),due:D[s.id],href:'#/set/'+encodeURIComponent(s.id)})});
  X.forEach(x=>{if(D[x.id])out.push({id:x.id,kind:'exam',title:x.title,subject:x.subject,due:D[x.id],href:'#/exam/'+encodeURIComponent(x.id),locked:!x.open})});
  return out.sort((a,b)=>a.due-b.due)}
-function dueChip(id){const t=(DUE||{})[id];if(!t)return'';const st=dueStatus(id,t);const c=DST[st];return`<span class="duechip ${st}" style="--dc:${c.c}">📅 截止 ${fmtDue(t)}・${st==='todo'?leftT(t):c.t}</span>`}
+function dueChip(id){return"";const t=(DUE||{})[id];if(!t)return'';const st=dueStatus(id,t);const c=DST[st];return`<span class="duechip ${st}" style="--dc:${c.c}">📅 截止 ${fmtDue(t)}・${st==='todo'?leftT(t):c.t}</span>`}
 let DUE_OFF=0,DUE_TAB=null;
 function dueSection(items){if(!items.length)return`<section><div class="dh"><h2>📅 作業期限</h2></div><div class="card"><p class="cap" style="margin:0">老師還沒有設定練習或考試的截止時間。</p></div></section>`;
  return`<section><div class="dh"><h2>📅 作業期限</h2><span class="cap">過了期限還是可以做，但就不算「準時完成」</span></div><div class="card duecard" id="dueCard"></div></section>`}
@@ -1707,23 +1728,12 @@ async function showHome(){CTX=null;const tot=timeTotals();const all=Object.value
  const XA=examMastery(null),PA=mastery(null);const F=focusList();const top=used[0];
  main.innerHTML='<p class="cap">讀取中…</p>';let items=[];try{items=await dueItems()}catch(e){}
  const st=items.map(x=>dueStatus(x.id,x.due));const todo=items.filter((x,i)=>st[i]==='todo');const soon=todo.filter(x=>x.due-Date.now()<3*864e5);
- const insight=[soon.length?`有 <b class="b">${soon.length}</b> 份作業三天內截止：${soon.slice(0,2).map(x=>`<a href="${x.href}">${esc(x.title)}</a>`).join('、')}`:'',top&&top[1]>=60?`你花最多時間在 <b style="color:${SUBJECTS[top[0]].color}">${SUBJECTS[top[0]].name}</b>（${hm(top[1])}）`:'',F[0]?`最需要加強：<b class="b">${SUBJECTS[F[0].s].name}・${esc(F[0].k)}</b>（答對 ${Math.round(F[0].ok/F[0].n*100)}%）`:'',wr.length?`還有 <b>${wr.length}</b> 題錯題待訂正`:''].filter(Boolean);
+ const insight=[F[0]?`最需要加強：<b class="b">${SUBJECTS[F[0].s].name}・${esc(F[0].k)}</b>（答對 ${Math.round(F[0].ok/F[0].n*100)}%）`:'',wr.length?`還有 <b>${wr.length}</b> 題錯題待訂正`:''].filter(Boolean);
  main.innerHTML=`<section class="hero"><div><p class="hi">👋 ${esc(ME.name)}，歡迎回來</p><h1>${insight.length?'今天的重點':'開始今天的學習吧'}</h1>${insight.length?`<ul class="insight">${insight.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p class="lede" style="margin:0">看講義、做練習、參加考試，這裡會自動整理你的學習狀況。</p>'}</div>
-  <div class="hkpi"><div><b class="n">${fmtT(all)}</b><span>累積學習</span></div><div><b class="n">${streakDays()}<small>天</small></b><span>連續學習</span></div><a href="#/mistakes" class="${wr.length?'warn':''}"><b class="n">${wr.length}<small>題</small></b><span>待訂正錯題 →</span></a></div></section>
- ${pendingCard(items)}
+  <div class="hkpi"><a href="#/mistakes" class="${wr.length?'warn':''}"><b class="n">${wr.length}<small>題</small></b><span>待訂正錯題 →</span></a></div></section>
  ${addHint()}
  <section id="boardSec" hidden></section>
- ${dueSection(items)}
- <section><div class="dh"><h2>⏱ 學習時間</h2><span class="cap">登入後自動計時，放著不動超過 5 分鐘不算</span></div>
- <div class="card hmcard"><div class="hmlay"><div><div class="hmhead"><button class="ib2" id="hmPrev" aria-label="上個月">‹</button><b id="hmTitle"></b><button class="ib2" id="hmNext" aria-label="下個月">›</button></div><div id="hmBody"></div></div>
-  <div class="hmside"><div class="hmsum" id="hmSum"></div><div class="hmleg"><span>少</span><i style="background:var(--tint)"></i>${[5,20,45,75,120].map(v=>`<i style="background:${heatColor(v)}"></i>`).join('')}<span>多</span></div><p class="cap" style="margin:4px 0 0">每格一天、數字是分鐘。越綠用得越少、越紅用得越多。點一天看各科時間。</p><div class="hmday" id="hmDay"></div></div></div></div>
- <div class="card rankcard"><h3>🏆 各科累積時間排行</h3>${used.length?`<div class="rankwrap"><div class="podium">${used.slice(0,3).map(([k,v],i)=>`<div class="pd rk${i+1}" style="--sc:${SUBJECTS[k].color}"><span class="md">${medal[i]}</span><span class="pn">第 ${i+1} 名</span><b class="sn">${SUBJECTS[k].name}</b><b class="tv n">${fmtT(v)}</b></div>`).join('')}</div>
-  <div class="rlist">${rank.slice(3).map(([k,v],i)=>`<div class="rl"><span class="ri n">${i+4}</span><span class="dotc" style="background:${SUBJECTS[k].color}"></span><b>${SUBJECTS[k].name}</b><span class="n">${v?fmtT(v):'<span class="cap">0 分</span>'}</span></div>`).join('')}</div></div>`:'<p class="cap">還沒有學習時間紀錄，去看一份講義吧！</p>'}</div></section>
  <section><div class="dh"><h2>📈 各科成績走勢</h2><span class="cap">每一點是一次練習或考試；看最近幾次比之前進步還是退步</span></div><div id="trendBox"><p class="cap">讀取成績中…</p></div><p class="cap" style="margin-top:8px">哪些單元要加強，整理在 <a href="#/mistakes">❌ 錯題</a> 頁。</p></section>`;
- const drawHM=()=>{const H=monthHeat(ME.daily,HM_OFF);$('hmTitle').textContent=`${H.y} 年 ${H.m+1} 月`;$('hmBody').innerHTML=H.html;$('hmNext').disabled=HM_OFF>=0;
-  $('hmSum').innerHTML=`<div><b class="n">${hm(H.tot)}</b><span>這個月</span></div><div><b class="n">${H.act}</b><span>有學習的天數</span></div>${H.best?`<div><b class="n">${H.m+1}/${H.best.d}</b><span>最認真（${Math.round(H.best.sec/60)} 分）</span></div>`:''}`;$('hmDay').innerHTML='';
-  $('hmBody').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{$('hmBody').querySelectorAll('.hc.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('hmDay').innerHTML=dayDetail(b.dataset.d)})};
- $('hmPrev').onclick=()=>{HM_OFF--;drawHM()};$('hmNext').onclick=()=>{if(HM_OFF<0){HM_OFF++;drawHM()}};drawHM();drawDue(items);
  boardHome();
  let A=[];try{A=await STORE.myAttempts(200)}catch(e){}if($('trendBox'))$('trendBox').innerHTML=trendCards(A)}
 
@@ -2021,7 +2031,7 @@ async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀�
  ${sel('ccs',[['all','全部科目'],...usedAll.map(k=>[k,ad_sn(k)])],ADS.cs)}${sel('ccc',[['all','講義＋練習＋考試'],['r','只看講義'],['p','只看練習'],['x','只看考試']],ADS.cc)}
  <div class="ad-rng">${sel('crp',[['14','最近 2 週'],['28','最近 4 週'],['56','最近 8 週'],['91','最近 3 個月'],['120','最近 4 個月'],['c','自訂日期']],ADS.rp)}<label>從 <input type="date" id="cfr" value="${ADS.from}"></label><label>到 <input type="date" id="cto" value="${ADS.to}"></label></div></div><div id="scurve"></div></section>
  <section class="ad-sec"><div class="ad-h"><h2>⏱ 各科花的時間（本月）</h2><span id="tseg"></span></div><div id="tbars"></div></section>
- <section class="ad-sec"><div class="ad-h"><h2>📚 各科做過幾題<span class="ad-q" title="從作答紀錄算：練習（含再寫一次）、錯題重做、考試的題數。">?</span></h2></div><div id="qcount"></div></section>
+ <section class="ad-sec"><div class="ad-h"><h2>📚 各科學習紀錄<span class="ad-q" title="這個學生每一次寫練習和考試的紀錄，依科目分開。考試用紅色標記。">?</span></h2><span class="cap">練習＋考試，<span class="xtag">📝 考試</span> 特別標記</span></div><div id="qcount"></div></section>
  <section class="ad-sec"><div class="ad-h"><h2>📊 每一題花的時間<span class="ad-q" title="X 軸是題號、Y 軸是秒數。綠色答對、紅色答錯；虛線是全班這一題的平均；紫框＝花了全班平均兩倍以上。練習算第一次作答。">?</span></h2><span id="hsel"></span></div><div id="hist"></div></section>
  <div class="ad-two"><section class="ad-sec"><div class="ad-h"><h2>🎯 單元四象限<span class="ad-q" title="每個點是一個單元。往右＝每題花比較久，往上＝答對率比較高。中間的直線是這科每題平均秒數，橫線是 60%。">?</span></h2>${rsub.length?sel('qsub',rsub.map(k=>[k,ad_sn(k)]),ADS.qs):''}</div><div id="quad"></div></section>
  <section class="ad-sec"><div class="ad-h"><h2>🕘 什麼時候寫、寫得好不好<span class="ad-q" title="星期 × 時段，依交卷時間計算。顏色越深＝寫越久；格子裡是那個時段的答對率；紅框＝低於 60%。">?</span></h2></div><div id="heat"></div></section></div>
@@ -2064,11 +2074,14 @@ async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀�
   $('tbars').innerHTML=L.length?`<div class="ad-bars">${L.map(x=>`<div class="ad-br"><b>${ad_sn(x.k)}</b><div class="ad-track"><i style="width:${x.v/mx*100}%;background:${AKC[ADS.seg]}"></i><em style="left:${x.c/mx*100}%" title="全班平均"></em></div><span class="n"><b>${ad_h(x.v)}</b> <small>班 ${ad_h(x.c)}</small></span></div>`).join('')}</div><p class="cap" style="margin:10px 0 0">黑色直線＝全班平均。</p>`:'<p class="cap">本月還沒有紀錄。</p>';
   main.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{ADS.seg=b.dataset.ts;drawT()})};drawT();
 
- /* 各科做過幾題 */
- (()=>{const C={};A.forEach(a=>{const k=subjKey(a.subject);if(!SUBJECTS[k])return;const c=C[k]=C[k]||{p:0,w:0,x:0,ok:0,n:0};const n=(a.items||[]).length||a.total||0;const ok=(a.items||[]).length?a.items.filter(i=>i.ok).length:a.score||0;
-  if(a.kind==='exam')c.x+=n;else if(a.retry||a.wrongbook)c.w+=n;else c.p+=n;c.n+=n;c.ok+=ok});
-  const L=Object.entries(C).sort((a,b)=>b[1].n-a[1].n);const tot=L.reduce((a,[,c])=>a+c.n,0);
-  $('qcount').innerHTML=L.length?`<div class="tblwrap"><table class="tbl"><thead><tr><th>科目</th><th>練習題</th><th>錯題重做</th><th>考試題</th><th>合計</th><th>答對率</th></tr></thead><tbody>${L.map(([k,c])=>`<tr><td><b style="color:${SUBJECTS[k].color}">${ad_sn(k)}</b></td><td class="n">${c.p}</td><td class="n">${c.w}</td><td class="n">${c.x}</td><td class="n"><b>${c.n}</b></td><td class="n" style="font-weight:800;color:${adScore(c.n?Math.round(c.ok/c.n*100):null)}">${c.n?Math.round(c.ok/c.n*100)+'%':'—'}</td></tr>`).join('')}<tr><td><b>全部</b></td><td class="n">${L.reduce((a,[,c])=>a+c.p,0)}</td><td class="n">${L.reduce((a,[,c])=>a+c.w,0)}</td><td class="n">${L.reduce((a,[,c])=>a+c.x,0)}</td><td class="n"><b>${tot}</b></td><td></td></tr></tbody></table></div>`:'<p class="cap">還沒有作答紀錄。</p>'})();
+ /* 各科學習紀錄（練習＋考試） */
+ (()=>{const G={};A.forEach(a=>{const k=subjKey(a.subject);if(!SUBJECTS[k])return;(G[k]=G[k]||[]).push(a)});const SO=Object.keys(SUBJECTS);
+  const ks=Object.keys(G).sort((a,b)=>SO.indexOf(a)-SO.indexOf(b));
+  const pc=a=>a.total?Math.round(a.score/a.total*100):0;const dt=a=>{const d=new Date(a.date);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+  const du=a=>{const t=a.dur||a.duration;if(!t)return'—';const m=Math.round(t/60);return m?m+' 分':'<1 分'};
+  $('qcount').innerHTML=ks.length?ks.map((k,ki)=>{const L=G[k].slice().sort((a,b)=>b.date-a.date);const P=L.filter(a=>a.kind!=='exam'),X=L.filter(a=>a.kind==='exam');const av=l=>l.length?Math.round(l.reduce((s,a)=>s+pc(a),0)/l.length):null;
+   return`<details class="card slog" style="--sc:${SUBJECTS[k].color}"${ki===0?' open':''}><summary><b style="color:${SUBJECTS[k].color}">${ad_sn(k)}</b><span class="cap">練習 ${P.length} 次${av(P)!==null?`（平均 ${av(P)} 分）`:''}</span>${X.length?`<span class="xtag">📝 考試 ${X.length} 次・平均 ${av(X)} 分</span>`:''}</summary>
+   <div class="tblwrap"><table class="tbl slogt"><thead><tr><th>時間</th><th>類型</th><th>試卷</th><th>分數</th><th>題數</th><th>用時</th></tr></thead><tbody>${L.map(a=>`<tr class="${a.kind==='exam'?'isx':''}"><td class="n">${dt(a)}</td><td>${a.kind==='exam'?'<span class="xtag">📝 考試</span>':a.retry||a.wrongbook?'錯題重做':'練習'}</td><td>${esc(a.title||'')}</td><td class="n"><b class="${band(pc(a))[0]}">${pc(a)}</b></td><td class="n">${a.score}/${a.total}</td><td class="n">${du(a)}</td></tr>`).join('')}</tbody></table></div></details>`}).join(''):'<p class="cap">還沒有練習或考試紀錄。</p>'})();
  /* 每一題花的時間 */
  const drawH=()=>{const P=R.filter(r=>r.subject===ADS.hs&&r.kind===ADS.hk).slice().reverse();if(!P.some(r=>r.id===ADS.hp))ADS.hp=P[0]?P[0].id:null;
   $('hsel').innerHTML=`${sel('hs',(rsub.length?rsub:['math']).map(k=>[k,ad_sn(k)]),ADS.hs)}${sel('hk',[['p','練習'],['x','考試']],ADS.hk)}${sel('hp',P.length?P.map(r=>[r.id,`${r.title}（${ad_md(r.date)}）`]):[['','（沒有）']],ADS.hp||'')}`;
@@ -2822,6 +2835,56 @@ attachKeypad=function(inp){if(!inp||inp.dataset.mkp||inp.dataset.mlTry)return _a
 
 /* 答案用數學排版顯示（有 MathLive 就用，沒有就用簡易排版） */
 function mShow(lin){try{if(window.MathLive&&MathLive.convertLatexToMarkup){if(!document.getElementById('mlcss')){const l=document.createElement('link');l.id='mlcss';l.rel='stylesheet';l.href='mathlive/mathlive-static.css';document.head.appendChild(l)}return'<span class="mshow">'+MathLive.convertLatexToMarkup(lin2lx(lin))+'</span>'}}catch(e){}return mPretty(mNorm(lin).replace(/\*/g,'×'))}
+
+/* ================= 學生錯題：依科目 → 單元分類 ================= */
+function wrongSetId(w){return String(w.key||'').split('#')[0]}
+function wrongUnitOf(w,ctx){const x=ctx.byId[wrongSetId(w)];
+ if(w.subject==='eng'){const t=String(w.topic||'');let m;
+  if((m=t.match(/^(?:單字|默寫)\s*[・·]\s*(.+)$/)))return{k:'V:'+m[1].trim(),t:'📗 '+m[1].trim(),o:'1'+m[1]};
+  if((m=t.match(/^文法\s*[・·]\s*(.+)$/))){const g=engGName(m[1],ctx.GN);return{k:'G:'+g.no,t:'📘 文法 '+(g.no<99?g.no+'｜':'')+g.name,o:'2'+String(g.no).padStart(3,'0')}}
+  if(x&&isDictId(x))return{k:'D',t:'✍️ 默寫',o:'3'};
+  return{k:'T:'+t,t:t||'其他',o:'4'+t}}
+ const hs=x?[].concat(x.handout||[]):[];const h=hs.map(id=>ctx.H.find(y=>y.id===id)).find(Boolean);
+ const gi=g=>{const i=GRADES.indexOf(g);return i<0?9:i};
+ if(h){const g=(h.grades||[])[0]||'';return{k:'H:'+h.id,t:h.title,g,o:gi(g)+String(h.title)}}
+ const raw=String((x&&x.title)||w.title||'其他');const mm=raw.match(/^[^_]+_([^_]+)_(\d+)_(.+?)(?:[（(].*)?$/);
+ if(mm)return{k:'S:'+mm[1]+mm[2],t:mm[3],g:mm[1],o:gi(mm[1])+mm[2]};
+ const g=x&&x.grade||'';return{k:'S:'+raw.replace(/[（(].*$/,'').replace(/\s*\d+\s*$/,''),t:raw.replace(/[（(].*$/,''),g,o:gi(g)+raw}}
+let WCTX=null;
+async function wrongCtx(){if(WCTX)return WCTX;let I={sets:[],handouts:[]};try{I=await getIndex()}catch(e){}
+ const byId={};(I.sets||[]).forEach(x=>byId[x.id]=x);WCTX={byId,H:allHandouts(I),GN:engGrammarMap(I)};return WCTX}
+showMistakes=async function(s){CTX=null;main.innerHTML='<p class="cap">整理錯題中…</p>';const ctx=await wrongCtx();
+ const W=Object.values(ME.wrong||{});const subs=Object.keys(SUBJECTS).filter(k=>W.some(w=>w.subject===k));
+ if(!SUBJECTS[s]||!W.some(w=>w.subject===s))s=subs[0]||null;
+ const head=`<h1>錯題</h1><p class="lede">這裡只放<b>還沒訂正</b>的題目，先分科目、再分單元。<span class="xtag">📝 考試</span> 是考試答錯的。重做答對一次，就會從這裡移除。${ME.fixed?`　<b class="g">已經訂正 ${ME.fixed} 題 👏</b>`:''}</p>`;
+ if(!s){main.innerHTML=head+`<div class="card"><p style="margin:0">🎉 目前沒有待訂正的錯題！做練習或考試時答錯的題目會自動收進來。</p></div>`;return}
+ const tabs=`<div class="mtabs">${subs.map(k=>`<a class="mtab${k===s?' on':''}" style="--sc:${SUBJECTS[k].color}" href="#/mistakes/${k}">${SUBJECTS[k].name}<b class="n">${W.filter(w=>w.subject===k).length}</b></a>`).join('')}</div>`;
+ const S=SUBJECTS[s];const mine=W.filter(w=>w.subject===s);const G={};
+ mine.forEach(w=>{const u=wrongUnitOf(w,ctx);(G[u.k]=G[u.k]||{u,L:[]}).L.push(w)});
+ const groups=Object.values(G).sort((a,b)=>String(a.u.o).localeCompare(String(b.u.o),'zh-Hant',{numeric:true}));
+ const nx=mine.filter(w=>w.src==='exam').length;
+ main.innerHTML=head+tabs+`<div class="mwrap" style="--sc:${S.color}"><div class="mtop"><h2 style="color:${S.color};margin:0">${S.name}</h2><span class="cap">共 ${mine.length} 題・${groups.length} 個單元${nx?`・其中考試 ${nx} 題`:''}</span><a class="btn main sbtn" style="--sc:${S.color};margin-left:auto" href="#/wrong/${s}">全部重做（${Math.min(mine.length,20)}）</a></div>
+ <div class="ugrid">${groups.map(({u,L},gi)=>{const ex=L.filter(w=>w.src==='exam').length;const T={};L.forEach(w=>{(T[w.topic||'其他']=T[w.topic||'其他']||[]).push(w)});
+  return`<details class="card ucard"${groups.length<=4||gi<2?' open':''}><summary><span class="ut"><b>${esc(u.t)}</b>${u.g&&s!=='eng'?`<span class="chip">${esc(u.g)}</span>`:''}</span><span class="uc"><b class="n">${L.length}</b> 題${ex?`<span class="xtag">📝 ${ex}</span>`:''}</span><a class="btn small main" style="--sc:${S.color}" href="#/wrong/${s}/u/${encodeURIComponent(u.k)}" onclick="event.stopPropagation()">重做這個單元</a></summary>
+  ${Object.entries(T).sort((a,b)=>b[1].length-a[1].length).map(([t,ws])=>`<div class="utop"><span class="chip">${esc(t)}</span><span class="cap">${ws.length} 題</span></div><ul class="mlist">${ws.sort((a,b)=>(b.src==='exam')-(a.src==='exam')||b.n-a.n||b.t-a.t).map(w=>`<li><span>${w.src==='exam'?'<span class="xtag">📝 考試</span> ':''}${esc(w.q)}</span><span class="cap">${esc(w.title)}</span><span class="cnt${w.n>=2?' hot':''}">錯 ${w.n} 次</span></li>`).join('')}</ul>`).join('')}</details>`}).join('')}</div></div>`}
+/* 重做某個單元：#/wrong/科目/u/單元key */
+const _startWrong19=startWrong;
+startWrong=async function(s,src,topic){if(src!=='u')return _startWrong19(s,src,topic);const ctx=await wrongCtx();const keep=ME.wrong;const F={};
+ Object.entries(keep||{}).forEach(([k,w])=>{if(w.subject===s&&wrongUnitOf(w,ctx).k===topic)F[k]=w});ME.wrong=F;let p;try{p=_startWrong19(s,null,null)}finally{ME.wrong=keep}return p};
+
+/* ================= 試卷沒寫完：先存起來，下次繼續 ================= */
+function persistNow(){const R=RUN;if(!R)return;try{clearTimeout(persistT)}catch(e){}
+ try{const inp=$('qin');if(inp&&!R.locked[R.idx])R.ans[R.idx]=inp.value}catch(e){}
+ if(R.exam){if(R.active){qtStamp(R);patchMe([[['exams',R.exam.id,'ans'],R.ans],[['exams',R.exam.id,'idx'],R.idx],[['exams',R.exam.id,'qt'],R.qt]])}return}
+ if(!R.live||R.done)return;const answered=R.ans.some(a=>a!==null&&a!=='');if(!answered&&!R.idx)return;
+ patchMe([[['progress',R.set.id],{n:R.set.questions.length,order:R.list.map(q=>({i:q._i,ord:q._ord||null})),ans:R.ans,locked:R.locked,idx:R.idx,elapsed:Date.now()-R.start,qt:R.qt}]])}
+const _drawQ19=drawQ;
+drawQ=function(){_drawQ19.apply(this,arguments);const R=RUN;if(!R||!R.live||R.exam||R.preview)return;const top=main.querySelector('.qtop');if(!top||top.querySelector('#saveLater'))return;
+ top.insertAdjacentHTML('beforeend',`<button class="btn small savelater" id="saveLater" title="進度會存起來，下次點這份試卷可以從這題繼續">💾 先存起來，晚點再寫</button>`);
+ $('saveLater').onclick=()=>{persistNow();R.active=false;const n=R.ans.filter(a=>a!==null&&a!=='').length;toast(`已存好！寫了 ${n} 題，下次從第 ${R.idx+1} 題繼續`);location.hash='#/practice/'+subjKey(R.set.subject)}};
+addEventListener('hashchange',()=>{if(RUN&&(RUN.live||RUN.exam)&&!RUN.done&&!/^#\/(set|exam)\//.test(location.hash))persistNow()});
+addEventListener('pagehide',()=>{if(RUN&&RUN.active)persistNow()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&RUN&&RUN.active)persistNow()});
 
 
 }
