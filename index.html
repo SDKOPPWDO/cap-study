@@ -942,6 +942,56 @@ textarea.inp.dict{width:100%;min-height:96px;font-size:20px;line-height:1.5;resi
 .pvbar{position:relative;z-index:21;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px;background:#2b2f3a;color:#fff;font-size:14px}
 .pvbar .btn{background:#fff;color:#2b2f3a;border-color:#fff}
 @media(max-width:620px){.pvbar .pvt{display:none}}
+/* ===== 練習頁：依試卷／依單元、NEW ===== */
+.newb{display:inline-block;background:#ff4d4f;color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:middle;animation:newpulse 1.6s ease-in-out infinite}
+.newb.sm{font-size:10px;padding:1px 6px;margin-left:4px}
+@keyframes newpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,79,.45)}50%{box-shadow:0 0 0 6px rgba(255,77,79,0)}}
+.navnew{display:inline-block;min-width:18px;height:18px;line-height:18px;padding:0 5px;border-radius:999px;background:#ff4d4f;color:#fff;font-size:11px;font-weight:800;margin-left:4px;text-align:center;vertical-align:top}
+.pvseg{margin:14px 0 4px}.pvhint{margin:4px 0 6px}
+.newsec{background:linear-gradient(135deg,#fff7e0,#fff);border:2px solid #ffd666;border-radius:18px;padding:6px 14px 10px;margin:12px 0 6px}
+.newsec h2{margin:8px 0}.newsec h2 small{font-size:13px;color:var(--soft);font-weight:600;margin-left:6px}
+h2 small.cap{font-size:13px;font-weight:600;margin-left:6px}
+.prow{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;padding:14px 16px;margin:10px 0;border-left:5px solid var(--sc);transition:transform .15s,box-shadow .15s}
+.prow:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.prow.isnew{border-color:#ff4d4f;box-shadow:0 0 0 3px rgba(255,77,79,.18),0 6px 18px rgba(255,77,79,.12);background:#fffaf8}
+.prow-no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 14%,#fff);color:var(--sc);font-weight:900;font-size:18px}
+.prow-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.prow-t b{font-size:17px}
+.prow-u{display:flex;flex-wrap:wrap;gap:5px}
+.prow-u .chip{font-size:12px;padding:2px 8px}
+.chip.en-v{background:#e8f6ee;color:#1d7a46;border-color:#bfe6cf}.chip.en-g{background:#e9f0ff;color:#2f5bd3;border-color:#c9d8ff}.chip.en-d{background:#f3ecff;color:#6b3fd1;border-color:#dccdfc}.chip.en-h{background:#f4f1ea;color:#6b5b3e}
+.chip.hit{outline:2px solid currentColor;font-weight:800}
+.prow-m{font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.prow-m b.m{color:#b7791f}
+.prow-go{flex:none}
+@media(max-width:620px){.prow{flex-wrap:wrap}.prow-go{width:100%;text-align:center}}
+.utiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:8px 0 18px}
+.utile{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;text-decoration:none;color:inherit;border-top:5px solid var(--sc);transition:transform .15s}
+.utile:hover{transform:translateY(-2px)}
+.utile.isnew{border-top-color:#ff4d4f;box-shadow:0 0 0 3px rgba(255,77,79,.2),0 8px 20px rgba(255,77,79,.15);background:#fffaf8}
+.utile .newb{position:absolute;top:10px;right:10px;margin:0}
+.ut-n{font-size:16px;padding-right:56px}.ut-m{font-size:12.5px;color:var(--soft)}
+.ut-bar{height:6px;border-radius:9px;background:#eee;overflow:hidden}.ut-bar i{display:block;height:100%;background:var(--sc)}
+.ubtns{gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+/* ===== 題目內折線圖 ===== */
+.qchart{display:block;width:100%;max-width:340px;margin:8px auto;background:#fff;border-radius:8px}
+.opt .qchart,.ropt .qchart{max-width:230px;margin:4px 0}
+.qc-g{stroke:#ece8dc;stroke-width:1}.qc-a{stroke:#8a8576;stroke-width:1.2}.qc-l{font-size:10px;fill:#6b665a}.qc-t{font-size:11px;font-weight:700;fill:#333}
+.qc-p{stroke:#2f6fd3;stroke-width:2.5}.qc-d{fill:#2f6fd3}
+/* ===== 英文檢討：講義重點 ===== */
+.eguide{margin-top:14px;padding:12px 14px;border-radius:14px;background:#f4f8ff;border:1.5px solid #cddcff}
+.eg-h{font-weight:800;font-size:14px;color:#2f5bd3;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.eg-h span{font-weight:600;color:#556;font-size:13px}.eg-h.sm{margin-top:8px;font-size:13px}
+.eg-m{margin:8px 0 6px;padding-left:18px}.eg-m li{margin:6px 0;line-height:1.55}.eg-m i{display:block;color:#556;font-style:normal;font-size:13px;margin-top:2px}
+.eg-all{margin:6px 0 10px;font-size:13px}.eg-all summary{cursor:pointer;color:#2f5bd3;font-weight:700}.eg-all ol{padding-left:20px;margin:6px 0}.eg-all li{margin:4px 0}
+.eg-w{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.eg-w span{background:#fff;border:1px solid #d6e0f5;border-radius:999px;padding:3px 10px;font-size:13px}.eg-w span.key{background:#fff3c4;border-color:#f2c94c}.eg-w.sm span{font-size:12px}
+.eg-tip{margin:6px 0;font-size:13.5px;line-height:1.6}
+.hp-open{width:100%;margin-top:4px}
+.hpeek{position:fixed;inset:0;z-index:300;background:#fff;display:flex;flex-direction:column}
+.hp-bar{display:flex;gap:12px;align-items:center;padding:10px 14px;background:#1f2633;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hp-bar .hp-back{font-size:16px;padding:10px 18px;background:#ffd23f;color:#1f2633;border-color:#ffd23f}
+.hp-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-f{flex:1;width:100%;border:0}
+.hp-fab{position:fixed;right:18px;bottom:22px;z-index:301;background:#ffd23f;color:#1f2633;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:900;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+body.hpopen{overflow:hidden}
 
 </style>
 <script src="config.js"></script>
@@ -2505,6 +2555,108 @@ adminNav=function(cur){return _adminNav0(cur).replace(/<a href="#\/" class="back
 const HO_ALIAS={'h-eb756038d4':'h-0ae081900e'};
 const _getIndex0=getIndex;
 getIndex=async function(force){const I=await _getIndex0(force);(I.sets||[]).forEach(s=>{if(s.handout){const h=[].concat(s.handout).map(x=>HO_ALIAS[x]||x);s.handout=Array.isArray(s.handout)?h:h[0]}});return I};
+
+/* ================= 學生練習頁：依試卷／依單元＋新卷 NEW ================= */
+const NEW_DAYS=7;
+function isNewSet(x){try{const t=OPEN[x.id];if(!t||t>Date.now()||Date.now()-t>NEW_DAYS*864e5)return false;return!(ME&&((ME.latest||{})[x.id]||(ME.progress||{})[x.id]))}catch(e){return false}}
+const PVM={get(){try{return localStorage.getItem('cap-pv-mode')||'paper'}catch(e){return'paper'}},set(v){try{localStorage.setItem('cap-pv-mode',v)}catch(e){}}};
+const isDictId=x=>/^dict-/.test(String(x.id))||/^英文默寫/.test(x.title||'');
+/* 英文：一份試卷含有哪些單字主題／文法單元（看題目的「單元」） */
+function engUnitsOf(x,GN){const V=new Set(),G=new Map();const full=FILESETS[x.id];
+ const keys=Object.keys((full&&full.topics)||x.topics||{});
+ keys.forEach(t=>{let m;if((m=t.match(/^(?:單字|默寫)\s*[・·]\s*(.+)$/)))V.add(m[1].trim());else if((m=t.match(/^文法\s*[・·]\s*(.+)$/))){const g=engGName(m[1],GN);G.set(g.no+'|'+g.name,g)}});
+ if(!V.size&&!G.size&&!isDictId(x)){const t=String(x.title||'').replace(/^英文練習\s*\d+\s*[｜|]\s*/,'');const[a,b]=t.split('・');(a||'').split(/[＋+、]/).forEach(s=>s.trim()&&V.add(s.trim()));(b||'').split(/[＋+]/).forEach(s=>{if(!s.trim())return;const g=engGName(s.replace(/^文法\s*\d+\s*[｜|]?\s*/,''),GN);G.set(g.no+'|'+g.name,g)})}
+ return{V:[...V],G:[...G.values()].sort((a,b)=>a.no-b.no)}}
+function unitKeysOf(x,ctx){if(ctx.eng){if(isDictId(x))return['D:默寫'];const u=engUnitsOf(x,ctx.GN);return[...u.V.map(v=>'V:'+v),...u.G.map(g=>'G:'+g.no)]}
+ const L=[].concat(x.handout||[]).filter(h=>ctx.H.some(y=>y.id===h));return L.length?L.map(h=>'H:'+h):['O:其他']}
+function unitLabel(k,ctx){const[t,v]=[k.slice(0,1),k.slice(2)];if(t==='V')return'📗 '+v;if(t==='G'){const g=(ctx.GN||[]).find(z=>z[0]===+v);return'📘 文法 '+v+(g?'｜'+g[1]:'')}if(t==='D')return'✍️ 默寫卷';if(t==='H'){const h=ctx.H.find(y=>y.id===v);return h?h.title:'其他'}return'其他練習'}
+function chipOf(k,ctx,on){const c=k[0]==='V'?'en-v':k[0]==='G'?'en-g':k[0]==='D'?'en-d':'en-h';return`<span class="chip ${c}${on?' hit':''}">${esc(unitLabel(k,ctx))}</span>`}
+function paperRow(x,ctx,hit,glow){const k=subjKey(x.subject),S=SUBJECTS[k];const L=(ME.latest||{})[x.id];const p=L?Math.round(L.score/L.total*100):null;const prog=(ME.progress||{})[x.id];const nw=isNewSet(x);const no=seriesNo(x);
+ const title=ctx.eng&&/^英文練習/.test(x.title)?x.title.replace(/\s*[｜|].*$/,''):x.title;
+ return`<a class="card prow${nw&&glow!==false?' isnew':''}" style="--sc:${S.color}" href="#/set/${encodeURIComponent(x.id)}"><span class="prow-no n">${isDictId(x)?'✍️':no||'•'}</span>
+ <span class="prow-b"><span class="prow-t"><b>${esc(title)}</b>${nw?'<span class="newb">NEW</span>':''}</span><span class="prow-u">${unitKeysOf(x,ctx).filter(u=>u[0]!=='O').map(u=>chipOf(u,ctx,u===hit)).join('')}</span>
+ <span class="prow-m">${x.count} 題・${p!==null?`上次 <b class="${band(p)[0]}">${p} 分</b>`:prog?'<b class="m">做到一半</b>':'還沒寫'}${dueChip(x.id)}</span></span>
+ <span class="btn ${p!==null?'':'main'} prow-go">${p!==null?'再寫一次':prog?'繼續':'開始'}</span></a>`}
+function unitTile(k,list,ctx,base){const S=ctx.S;const done=list.filter(x=>(ME.latest||{})[x.id]);const nw=list.filter(isNewSet).length;
+ const best=done.length?Math.max(...done.map(x=>{const r=ME.latest[x.id];return Math.round(r.score/r.total*100)})):null;
+ return`<a class="card utile${nw?' isnew':''}" style="--sc:${S.color}" href="${base}/${encodeURIComponent(k)}">${nw?`<span class="newb">NEW ${nw}</span>`:''}<b class="ut-n">${esc(unitLabel(k,ctx).replace(/^📗 |^📘 /,''))}</b>
+ <span class="ut-m">${list.length} 份試卷・寫過 ${done.length} 份${best!==null?`・最高 <b class="${band(best)[0]}">${best}</b>`:''}</span><span class="ut-bar"><i style="width:${list.length?done.length/list.length*100:0}%"></i></span></a>`}
+function unitHandout(k,ctx){if(k[0]==='H')return ctx.H.find(h=>h.id===k.slice(2));if(k[0]==='G')return ctx.H.find(h=>new RegExp('^文法\\s*'+k.slice(2)+'\\s*[｜|]').test(h.title));if(k[0]==='V'||k[0]==='D')return ctx.H.find(h=>/2000 單字/.test(h.title));return null}
+function unitMatch(k,q,ctx){const t=String(q.topic||'');if(k[0]==='V')return t==='單字・'+k.slice(2)||t==='默寫・'+k.slice(2);if(k[0]==='G'){const m=t.match(/^文法\s*[・·]\s*(.+)$/);return!!m&&engGName(m[1],ctx.GN).no===+k.slice(2)}return!q.passage&&!q.listen}
+async function startUnitPractice(s,k,ctx,papers){main.innerHTML='<p class="cap">整理這個單元的題目中…</p>';const qs=[];
+ for(const x of papers){let set=FILESETS[x.id];if(!set){try{set=await getSetAny(x.id)}catch(e){continue}}(set.questions||[]).forEach((q,i)=>{if(unitMatch(k,q,ctx))qs.push({...q,_key:set.id+'#'+i,_title:set.title})})}
+ for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]]}
+ if(!qs.length){main.innerHTML=`<div class="card"><h3>這個單元還沒有可以單獨練習的題目</h3><a class="btn" href="javascript:history.back()">回上一頁</a></div>`;return}
+ const set={id:'unit-'+s,subject:s,title:'單元練習・'+unitLabel(k,ctx).replace(/^📗 |^📘 |^✍️ /,''),feedback:'end',questions:qs.slice(0,20),topics:{}};
+ startSet(set.id,{set,wrongbook:true})}
+showPractice=async function(s,g,uk){const I=await getIndex();await getDueMap();const sets=pubSets(I);const HS=allHandouts(I);
+ if(!SUBJECTS[s]){main.innerHTML=`<h1>練習</h1><p class="lede">先選科目，再選試卷或單元。<b class="newb sm">NEW</b> 表示老師剛開放、你還沒寫的試卷。</p>${subjectTiles('practice',k=>{const L=sets.filter(x=>subjKey(x.subject)===k);const n=L.filter(isNewSet).length;const w=Object.values(ME.wrong||{}).filter(x=>x.subject===k).length;return`<b>${L.length}</b> 份試卷${n?` <span class="newb sm">NEW ${n}</span>`:''}${w?`<br><span class="b">${w} 題錯題待訂正</span>`:''}`})}`;pvNavBadge(sets);return}
+ const S=SUBJECTS[s];const one=ONLY_REVIEW.has(s);const all=sets.filter(x=>subjKey(x.subject)===s);const myH=HS.filter(h=>h.subject===s);
+ const cnt=gg=>all.filter(x=>x.grade===gg).length;
+ g=one?'總複習':GRADES.includes(g)?g:(GRADES.find(cnt)||GRADES.find(gg=>myH.some(h=>(h.grades||[]).includes(gg)))||GRADES[0]);
+ const mine=all.filter(x=>x.grade===g);const ctx={eng:s==='eng',GN:engGrammarMap(I),H:myH.filter(h=>(h.grades||[]).includes(g)),S};
+ const base=`#/practice/${s}/${encodeURIComponent(g)}`;
+ const U={};mine.forEach(x=>unitKeysOf(x,ctx).forEach(k=>(U[k]=U[k]||[]).push(x)));
+ const ord=(a,b)=>seriesNo(a)-seriesNo(b)||String(a.title).localeCompare(String(b.title),'zh-Hant',{numeric:true});
+ pvNavBadge(sets);
+ /* 第三層：某個單元 */
+ if(uk&&uk.length>2&&uk[1]===':'){const L=(U[uk]||[]).slice().sort(ord);const h=unitHandout(uk,ctx);
+  const nq=L.reduce((a,x)=>a+((FILESETS[x.id]||{}).questions||[]).filter(q=>unitMatch(uk,q,ctx)).length,0);
+  main.innerHTML=`${crumbs([['練習','#/practice'],[S.name,base],[esc(unitLabel(uk,ctx)),'']])}<h1 style="color:${S.color}">${esc(unitLabel(uk,ctx))}</h1>
+  <p class="lede">下面是含有這個單元的試卷。想針對這個單元加強，可以「只練這個單元的題目」，會從這些試卷裡抽題。</p>
+  <div class="row ubtns">${h?`<a class="btn" href="#/read/${encodeURIComponent(h.id)}">📖 看講義</a>`:''}${nq?`<button class="btn main" id="uprac">🔁 只練這個單元的題目（${Math.min(nq,20)} 題）</button>`:''}<a class="btn" href="${base}">← 回${S.name}練習</a></div>
+  ${L.length?L.map(x=>paperRow(x,ctx,uk)).join(''):`<div class="card"><p style="margin:0">這個單元還沒有開放的試卷。</p></div>`}`;
+  if($('uprac'))$('uprac').onclick=()=>startUnitPractice(s,uk,ctx,L);return}
+ /* 舊連結：講義 id → 轉成單元 */
+ if(uk&&!ctx.eng){location.hash=`${base}/${encodeURIComponent('H:'+uk)}`;return}
+ const w=Object.values(ME.wrong||{}).filter(x=>x.subject===s).length;const mode=PVM.get();const nw=mine.filter(isNewSet).sort(ord);
+ const wrongCard=w?`<a class="card set subj" style="--sc:var(--bad);text-decoration:none;color:inherit" href="#/wrong/${s}"><div><h3 style="color:var(--bad)">❌ ${S.name}錯題本</h3><div class="meta">${w} 題待訂正，答對一次就會從錯題本移除</div></div><span class="btn main">練習錯題</span></a>`:'';
+ let body='';
+ if(mode==='unit'){const keys=Object.keys(U);const grp=(t,name,emo)=>{const ks=keys.filter(k=>k[0]===t).sort((a,b)=>t==='G'?+a.slice(2)- +b.slice(2):0);return ks.length?`<h2>${emo} ${name}</h2><div class="utiles">${ks.map(k=>unitTile(k,U[k],ctx,base)).join('')}</div>`:''};
+  if(ctx.eng){body=grp('V','單字主題','📗')+grp('G','文法','📘')+grp('D','默寫','✍️')}
+  else{const hk=ctx.H.map(h=>'H:'+h.id).filter(k=>U[k]);body=(hk.length?`<h2>📚 單元</h2><div class="utiles">${hk.map(k=>unitTile(k,U[k],ctx,base)).join('')}</div>`:'')+(U['O:其他']?`<h2>其他練習</h2><div class="utiles">${unitTile('O:其他',U['O:其他'],ctx,base)}</div>`:'')}
+  if(!body)body=`<div class="card"><p style="margin:0">${g}還沒有開放的${S.name}試卷。</p></div>`}
+ else{const rest=mine.slice().sort(ord);
+  body=(nw.length?`<section class="newsec"><h2>🆕 新開放的試卷 <small>${nw.length} 份還沒寫</small></h2>${nw.map(x=>paperRow(x,ctx)).join('')}</section>`:'')+
+  `<h2>全部試卷 <small class="cap">${rest.length} 份・每份都標出含有的單元</small></h2>${rest.length?groupItems(rest).map(it=>it.parts?groupCard(it):paperRow(it,ctx,null,false)).join(''):`<div class="card"><p style="margin:0">${g}還沒有開放的${S.name}試卷。</p></div>`}`}
+ main.innerHTML=`${crumbs([['練習','#/practice'],[S.name,'']])}<h1 style="color:${S.color}">${S.name}練習</h1>${one?'':gradeChips('practice',s,g,cnt,' 份')}
+ ${wrongCard}<div class="seg pvseg"><button class="btn${mode!=='unit'?' on':''}" data-pm="paper">📄 依試卷</button><button class="btn${mode==='unit'?' on':''}" data-pm="unit">📚 依單元</button></div>
+ <p class="cap pvhint">${mode==='unit'?'點一個單元，看含有這個單元的所有試卷，也可以只練這個單元的題目。':'每份試卷下面的標籤是它考的單元'+(ctx.eng?'（📗 單字主題、📘 文法）':'')+'。想針對某個單元重新練習，切到「依單元」。'}</p>${body}`;
+ main.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PVM.set(b.dataset.pm);showPractice(s,g)})};
+/* 上方「練習」顯示新卷數量 */
+function pvNavBadge(sets){try{const n=(sets||[]).filter(isNewSet).length;document.querySelectorAll('.nav a[data-r=practice],.tabbar a[data-r=practice]').forEach(a=>{let b=a.querySelector('.navnew');if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='navnew';a.appendChild(b)}b.textContent=n})}catch(e){}}
+(function(){const _r=route;route=async function(){const r=await _r.apply(this,arguments);try{if(ME&&!document.body.classList.contains('adminmode')){const I=await getIndex();await getDueMap();pvNavBadge(pubSets(I))}}catch(e){}return r}})();
+
+/* ================= 英文檢討：相關講義重點＋開講義（可以一鍵回來） ================= */
+let EGUIDE=null;async function getEGuide(){if(!EGUIDE){try{EGUIDE=await (await fetch('eng_guide.json',{cache:'no-cache'})).json()}catch(e){EGUIDE={G:[],V:[]}}}return EGUIDE}
+const enWords=s=>(String(s||'').replace(/<[^>]+>/g,' ').toLowerCase().match(/[a-z][a-z'-]+/g)||[]);
+function pickMust(u,q){const ws=new Set(enWords([q.q,rightText(q),q.explain].join(' ')).filter(w=>w.length>1&&!/^(the|a|an|and|to|of|is|are|in|on|it|you|i|he|she|we|they|my|your|this|that)$/.test(w)));
+ const zh=String(q.explain||'').replace(/<[^>]+>/g,'');const bg=new Set();for(let i=0;i<zh.length-1;i++){const b=zh.slice(i,i+2);if(/^[一-鿿]{2}$/.test(b))bg.add(b)}
+ const sc=u.must.map((m,i)=>{const t=(m[0]+' '+m[1]);const tl=' '+t.toLowerCase()+' ';let s=0;ws.forEach(w=>{if(new RegExp('[^a-z]'+w.replace(/[-']/g,'.')+'[^a-z]').test(tl))s+=2});bg.forEach(b=>{if(t.includes(b))s+=1});return[s,i]}).sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
+ return sc.slice(0,2).map(x=>x[1])}
+function guideBox(q,R,ctx,j){const E=ctx.E;const r=engCat(q,ctx.units,ctx.GN);const ttl=(h,t)=>h?`<button class="btn main hp-open" data-j="${j}" data-h="${esc(h.id)}" data-f="${esc(t||'')}">📖 打開講義・${esc(h.title)}</button>`:'';
+ if(r.type==='文法'){const u=E.G[r.ord-1];if(!u)return'';const pick=pickMust(u,q);const h=ctx.H.find(x=>new RegExp('^文法\\s*'+r.ord+'\\s*[｜|]').test(x.title));const best=u.must[pick[0]]||u.must[0];
+  return`<section class="eguide"><div class="eg-h">📘 這題考的講義重點<span>文法 ${r.ord}｜${esc(u.t)}</span></div><ul class="eg-m">${pick.map(i=>`<li><b>${esc(u.must[i][0])}</b>${u.must[i][1]?`<i>${esc(u.must[i][1])}</i>`:''}</li>`).join('')}</ul>
+  <details class="eg-all"><summary>看這個單元全部重點（${u.must.length} 條）</summary><ol>${u.must.map(m=>`<li>${esc(m[0])}</li>`).join('')}</ol></details>${ttl(h,best[0].slice(0,12))}</section>`}
+ const V=E.V;const vt=r.type==='單字'||r.type==='默寫'?V.find(v=>v.zh===r.cat):null;const h=ctx.H.find(x=>/2000 單字/.test(x.title));
+ if(vt){const ans=new Set(enWords(rightText(q)));const ws=vt.w.filter(([w])=>ans.has(w.toLowerCase())).concat(vt.w.filter(([w])=>!ans.has(w.toLowerCase())&&enWords(q.q).includes(w.toLowerCase()))).slice(0,8);
+  return`<section class="eguide"><div class="eg-h">📗 這題考的單字主題<span>${esc(vt.zh)}（講義共 ${vt.w.length} 個字）</span></div>${ws.length?`<div class="eg-w">${ws.map(([w,z],i)=>`<span class="${i===0&&ans.has(w.toLowerCase())?'key':''}"><b>${esc(w)}</b> ${esc(z)}</span>`).join('')}</div>`:''}
+  <details class="eg-all"><summary>看「${esc(vt.zh)}」全部單字</summary><div class="eg-w sm">${vt.w.map(([w,z])=>`<span><b>${esc(w)}</b> ${esc(z)}</span>`).join('')}</div></details>${ttl(h,'')}</section>`}
+ /* 聽力、閱讀、片語：列出題目裡出現的講義單字＋作答技巧 */
+ const txt=enWords([q.q,q.passage,q.listen,(q.options||[]).join(' ')].join(' '));const seen=new Set();const hit=[];
+ V.filter(v=>!/^(pronouns|function)$/.test(v.id)).forEach(v=>v.w.forEach(([w,z])=>{const k=w.toLowerCase();if(k.length>3&&!seen.has(k)&&txt.includes(k)){seen.add(k);hit.push([w,z,v.zh])}}));
+ const tip=r.type==='聽力'?'先看選項猜會問什麼；注意 but、actually、instead 後面常是答案；否定問句照事實回答。':r.type==='閱讀'?'先看題目再回文章找關鍵字；「哪一個正確／不正確」要逐一對照文章和圖表的數字。':'片語要整組記，注意介系詞。';
+ return`<section class="eguide"><div class="eg-h">💡 ${esc(r.type)}作答提醒</div><p class="eg-tip">${tip}</p>${hit.length?`<div class="eg-h sm">這題出現的講義單字</div><div class="eg-w">${hit.slice(0,10).map(([w,z,t])=>`<span title="${esc(t)}"><b>${esc(w)}</b> ${esc(z)}</span>`).join('')}</div>`:''}${ttl(h,'')}</section>`}
+function hpeekOpen(h,find,j){const old=$('hpeek');if(old)old.remove();const d=document.createElement('div');d.id='hpeek';d.className='hpeek';
+ d.innerHTML=`<div class="hp-bar"><button class="btn main hp-back">← 回到第 ${j+1} 題檢討</button><b class="hp-t">📖 ${esc(h.title)}</b></div><iframe class="hp-f" title="講義" src="${encodeURI(h.path||h.file)}${find?'#find='+encodeURIComponent(find):''}"></iframe><button class="hp-fab" aria-label="回到檢討">← 回檢討</button>`;
+ document.body.appendChild(d);document.body.classList.add('hpopen');const close=()=>{d.remove();document.body.classList.remove('hpopen');removeEventListener('keydown',esck);const el=main.querySelector(`.rv2[data-j="${j}"]`);if(el)el.scrollIntoView({block:'center'})};
+ const esck=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esck);d.querySelector('.hp-back').onclick=close;d.querySelector('.hp-fab').onclick=close}
+const _bindReview0=bindReview;
+bindReview=function(R,set){_bindReview0(R,set);if(subjKey(set.subject)!=='eng')return;
+ (async()=>{const[I,E]=await Promise.all([getIndex(),getEGuide()]);const GN=engGrammarMap(I);const V=new Set();Object.keys(set.topics||{}).forEach(t=>{const m=t.match(/^(?:單字|默寫)\s*[・·]\s*(.+)$/);if(m)V.add(m[1].trim())});
+  const ctx={E,GN,H:allHandouts(I).filter(h=>h.subject==='eng'),units:{V:[...V],G:[]}};
+  main.querySelectorAll('.rv2').forEach(el=>{const j=+el.dataset.j;const q=R.list[j];const box=el.querySelector('.ansin');if(!box||box.querySelector('.eguide'))return;try{box.insertAdjacentHTML('beforeend',guideBox(q,R,ctx,j))}catch(e){}});
+  main.querySelectorAll('.hp-open').forEach(b=>b.onclick=()=>{const h=ctx.H.find(x=>x.id===b.dataset.h);if(h)hpeekOpen(h,b.dataset.f,+b.dataset.j)})})()};
 
 
 }
