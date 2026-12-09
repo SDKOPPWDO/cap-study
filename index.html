@@ -992,6 +992,21 @@ h2 small.cap{font-size:13px;font-weight:600;margin-left:6px}
 .hp-f{flex:1;width:100%;border:0}
 .hp-fab{position:fixed;right:18px;bottom:22px;z-index:301;background:#ffd23f;color:#1f2633;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:900;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
 body.hpopen{overflow:hidden}
+/* ===== 數學填答按鍵 ===== */
+.minp{font-size:20px;letter-spacing:.02em}
+.mkp{margin-top:10px;border:1.5px solid var(--line);border-radius:16px;padding:10px;background:#fbfaf6}
+.mkp-pv{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;background:#fff;border-radius:10px;border:1px dashed var(--line);margin-bottom:8px;font-size:22px}
+.mkp-g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.mk{font:inherit;font-weight:800;font-size:18px;padding:12px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);touch-action:manipulation}
+.mk:active{transform:scale(.96);background:#f0eee6}
+.mk.d{background:#f4f2ec}.mk.w{background:#eaf2ff;color:#2f5bd3;border-color:#c9d8ff}
+.mk.f{grid-column:span 2;font-size:15px;background:#fff6e0;border-color:#f2d58a}
+.mkp-tip{margin:8px 2px 0;line-height:1.6}
+.msq{white-space:nowrap}.msq>span{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+.mfr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;margin:0 3px}.mfr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.mpv{margin-left:8px;font-size:1.05em}
+.mwhy{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fff6d6;color:#7a5b00;font-size:14px}
+@media(max-width:520px){.mk{font-size:16px;padding:10px 0}}
 
 </style>
 <script src="config.js"></script>
@@ -2657,6 +2672,92 @@ bindReview=function(R,set){_bindReview0(R,set);if(subjKey(set.subject)!=='eng')r
   const ctx={E,GN,H:allHandouts(I).filter(h=>h.subject==='eng'),units:{V:[...V],G:[]}};
   main.querySelectorAll('.rv2').forEach(el=>{const j=+el.dataset.j;const q=R.list[j];const box=el.querySelector('.ansin');if(!box||box.querySelector('.eguide'))return;try{box.insertAdjacentHTML('beforeend',guideBox(q,R,ctx,j))}catch(e){}});
   main.querySelectorAll('.hp-open').forEach(b=>b.onclick=()=>{const h=ctx.H.find(x=>x.id===b.dataset.h);if(h)hpeekOpen(h,b.dataset.f,+b.dataset.j)})})()};
+
+/* ================= 數學填答：按鍵（根號、分數、次方、±、或、無解）＋自動批改（要化到最簡） ================= */
+const MSUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+function mNorm(s){return half(String(s??'')).replace(/[−–—﹣]/g,'-').replace(/[×·✕]/g,'*').replace(/÷/g,'/').replace(/\s+/g,'').toLowerCase()
+ .replace(/sqrt/g,'√').replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/!=/g,'≠').replace(/\+-|\+\/-/g,'±').replace(/or/g,'或').replace(/and/g,'且')
+ .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>MSUP[c]).join('')).replace(/[。．]$/,'')}
+function mParts(s){const n=mNorm(s);if(!n)return[];if(/無解|沒有實數解|無實數解/.test(n))return['無解'];
+ return n.split(/或|,|，|;|；|、/).filter(Boolean).map(p=>p.replace(/^[a-z]=(?=.)/,''))}
+const mExpand=p=>p.includes('±')?[p.replace('±','+'),p.replace('±','-')]:[p];
+/* 小型算式計算器：支援 √、()、^、分數、省略乘號（5√3、2x） */
+function mEval(s,vars){let i=0;const t=s;const peek=()=>t[i];
+ const num=()=>{const m=t.slice(i).match(/^\d+(\.\d+)?/);if(!m)throw 0;i+=m[0].length;return+m[0]};
+ const atomStart=c=>c!==undefined&&(/[0-9.(√]/.test(c)||/[a-z]/.test(c));
+ function atom(){const c=peek();if(c==='('){i++;const v=expr();if(peek()!==')')throw 0;i++;return v}
+  if(c==='√'){i++;const v=atom();if(v<0)throw 0;return Math.sqrt(v)}
+  if(/[a-z]/.test(c)){i++;if(!vars||!(c in vars))throw 0;return vars[c]}
+  return num()}
+ function power(){let v=atom();if(peek()==='^'){i++;const e=factor();v=Math.pow(v,e)}return v}
+ function factor(){const c=peek();if(c==='-'){i++;return-factor()}if(c==='+'){i++;return factor()}return power()}
+ function term(){let v=factor();for(;;){const c=peek();if(c==='*'){i++;v*=factor()}else if(c==='/'){i++;const d=factor();if(d===0)throw 0;v/=d}else if(atomStart(c)&&c!=='.'){v*=power()}else return v}}
+ function expr(){let v=term();for(;;){const c=peek();if(c==='+'){i++;v+=term()}else if(c==='-'){i++;v-=term()}else return v}}
+ const v=expr();if(i!==t.length||!isFinite(v))throw 0;return v}
+const mClose=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b));
+const mGcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const sqFree=r=>{if(r<2||r%1)return false;for(let k=2;k*k<=r;k++)if(r%(k*k)===0)return false;return true};
+const topTerms=s=>{const out=[];let d=0,cur='';for(let k=0;k<s.length;k++){const c=s[k];if(c==='(')d++;if(c===')')d--;if((c==='+'||c==='-')&&d===0&&k>0&&!/[\^*/]/.test(s[k-1])){out.push(cur);cur=c}else cur+=c}out.push(cur);return out.filter(x=>x!==''&&x!=='+')};
+/* 數字答案是不是最簡：根號化簡、分數約分、分子每一項都約到 */
+function mSimplestNum(p){p=p.replace('±','+');if(/[*^]/.test(p))return false;
+ const fr=p.match(/^\(([^()]+)\)\/(\d+)$/);
+ if(fr){const d=+fr[2];if(d<2)return false;const ts=topTerms(fr[1]);const cs=[];const rs=new Set();let rat=0;
+  for(const t of ts){const m=t.match(/^([+-]?)(\d+)?(?:√(\d+))?$/);if(!m||(!m[2]&&!m[3]))return false;if(m[3]){if(!sqFree(+m[3])||rs.has(m[3]))return false;rs.add(m[3])}else rat++;cs.push(+(m[2]||1))}
+  return rat<=1&&ts.length>1&&cs.reduce(mGcd,d)===1}
+ if(/[()]/.test(p))return false;const ts=topTerms(p);const rs=new Set();let rat=0;
+ for(const t of ts){const m=t.match(/^([+-]?)(\d+(?:\.\d+)?)?(?:√(\d+))?(?:\/(\d+))?$/);if(!m||(!m[2]&&!m[3]))return false;
+  if(m[3]){if(!sqFree(+m[3])||rs.has(m[3]))return false;rs.add(m[3])}else rat++;
+  if(m[4]){const d=+m[4];if(d<2||(m[2]&&!m[2].includes('.')&&mGcd(+m[2],d)!==1)||(m[2]&&m[2].includes('.')))return false}}
+ return rat<=1}
+/* 多項式答案是不是最簡：沒有括號、沒有乘號、同類項已合併 */
+function mSimplestPoly(p){if(/[()*√]/.test(p))return false;const keys=new Set();
+ for(const t of topTerms(p)){const m=t.match(/^[+-]?(\d+(?:\.\d+)?(?:\/\d+)?)?((?:[a-z](?:\^\d+)?)*)$/);if(!m||(!m[1]&&!m[2]))return false;
+  const ls=(m[2].match(/[a-z]/g)||[]);if(new Set(ls).size!==ls.length)return false;const k=m[2].replace(/\^1(?!\d)/g,'').split(/(?=[a-z])/).sort().join('');if(keys.has(k))return false;keys.add(k)}
+ return true}
+const isIneq=s=>/[<>≤≥≠]/.test(s);
+const PTS=[{x:1.37,y:-0.71,k:2.3,m:-1.9,a:0.83,b:1.61,n:2.9,t:1.13},{x:-0.62,y:1.44,k:-1.7,m:0.57,a:-1.21,b:0.36,n:-2.2,t:2.71},{x:2.11,y:0.29,k:0.91,m:3.1,a:1.73,b:-1.47,n:0.4,t:-0.8}];
+/* 回傳 {ok, why}：why = 'simplify' 表示值對了但沒化簡 */
+function mJudge(acc,val){const P=mParts(val);if(!P.length)return{ok:false};
+ for(const A0 of acc){const A=mParts(A0);if(!A.length)continue;
+  if(A[0]==='無解'||P[0]==='無解'){if(A[0]===P[0]&&A.length===P.length)return{ok:true};continue}
+  if(A.some(isIneq)||P.some(isIneq)){const cn=x=>x.map(s=>s.replace(/^\(|\)$/g,'')).sort().join('|');if(cn(A)===cn(P))return{ok:true};continue}
+  const hasVar=x=>/[a-z]/.test(x.join(''));
+  try{if(hasVar(A)){if(A.length!==1||P.length!==1)continue;const ok=PTS.every(v=>mClose(mEval(A[0],v),mEval(P[0],v)));if(ok)return mSimplestPoly(P[0])?{ok:true}:{ok:false,why:'simplify'};continue}
+   const av=A.flatMap(mExpand).map(x=>mEval(x)).sort((a,b)=>a-b);const pv=P.flatMap(mExpand).map(x=>mEval(x)).sort((a,b)=>a-b);
+   const uniq=v=>v.filter((x,k)=>!k||!mClose(x,v[k-1]));const au=uniq(av),pu=uniq(pv);
+   if(au.length===pu.length&&au.every((x,k)=>mClose(x,pu[k])))return P.every(mSimplestNum)?{ok:true}:{ok:false,why:'simplify'}}catch(e){}}
+ return{ok:false}}
+const isMathAns=q=>[].concat(q.answer||[]).some(a=>/[√±<>≤≥≠²³^]|無解|或/.test(String(a))||(/^[-+0-9.\/()xykmnabt^²³⁴√±]+$/i.test(String(a))&&/\d/.test(String(a))));
+const _checkInputM=checkInput;
+checkInput=function(q,val){if(q&&q.type==='input'&&!isDict(q)&&(q._math||isMathAns(q))){try{const r=mJudge([].concat(q.answer).map(String),val);q._mwhy=r.ok?'':r.why||'';if(r.ok)return true;if(r.why)return false}catch(e){}}return _checkInputM(q,val)};
+/* 好讀的預覽：√ 加上橫線、(a+b)/c 疊成分數、^n 變上標 */
+function mPretty(s){let h=esc(String(s||''));
+ h=h.replace(/\^(\d+)/g,'<sup>$1</sup>').replace(/√\(([^()]*)\)/g,'<span class="msq">√<span>$1</span></span>').replace(/√(\d+|[a-z])/gi,'<span class="msq">√<span>$1</span></span>')
+  .replace(/\(([^()]+)\)\/(\d+)/g,'<span class="mfr"><span>$1</span><span>$2</span></span>');
+ return h}
+const MKEYS=[['7','8','9','√','(',')'],['4','5','6','/','²','^'],['1','2','3','x','±','−'],['0','.','+','<','>','≤'],['≥','≠','或','且','無解','k']];
+function attachKeypad(inp,opts){if(!inp||inp.dataset.mkp)return;inp.dataset.mkp='1';inp.setAttribute('inputmode','none');inp.classList.add('minp');
+ const w=document.createElement('div');w.className='mkp';
+ w.innerHTML=`<div class="mkp-pv"><span class="cap">預覽</span><span class="mkp-v"></span></div><div class="mkp-g">${MKEYS.flat().map(k=>`<button type="button" class="mk${/[0-9.]/.test(k)?' d':/或|且|無解/.test(k)?' w':''}" data-k="${esc(k)}">${k==='/'?'分數 /':k==='^'?'次方 ^':k}</button>`).join('')}
+ <button type="button" class="mk f" data-k="⌫">⌫ 刪除</button><button type="button" class="mk f" data-k="CLR">清除</button><button type="button" class="mk f" data-k="KB">⌨️ 用鍵盤打</button></div>
+ <p class="cap mkp-tip">根號：√5、√(2x+1)　分數：3/4、(16+5√5)/2　次方：x^4 或 x²　兩個答案：2 或 −3（用「或」），也可以打 2±√3</p>`;
+ inp.closest('.row,.rin').insertAdjacentElement('afterend',w);const pv=w.querySelector('.mkp-v');const upd=()=>{pv.innerHTML=inp.value?mPretty(mNorm(inp.value).replace(/\*/g,'×')):'<span class="cap">（按下面的按鍵輸入）</span>'};upd();
+ inp.addEventListener('input',upd);
+ w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(inp.disabled)return;const k=b.dataset.k;const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;let v=inp.value,pos=s;
+  if(k==='KB'){inp.setAttribute('inputmode','text');inp.blur();setTimeout(()=>inp.focus(),30);return}
+  if(k==='CLR'){v='';pos=0}else if(k==='⌫'){if(s!==e){v=v.slice(0,s)+v.slice(e)}else if(s>0){v=v.slice(0,s-1)+v.slice(s);pos=s-1}}
+  else{const ins=k==='−'?'-':k==='或'?' 或 ':k==='且'?' 且 ':k;if(k==='無解'){v='無解';pos=2}else{v=v.slice(0,s)+ins+v.slice(e);pos=s+ins.length}}
+  inp.value=v;try{inp.setSelectionRange(pos,pos)}catch(_){}inp.dispatchEvent(new Event('input',{bubbles:true}));upd()})}
+const isMathRun=R=>R&&R.set&&subjKey(R.set.subject)==='math';
+const _drawQM=drawQ;
+drawQ=function(){const r=_drawQM.apply(this,arguments);try{const R=RUN;if(isMathRun(R)){R.list.forEach(q=>q._math=true);const q=R.list[R.idx];if(q.type==='input'){const inp=$('qin');if(inp&&!inp.disabled)attachKeypad(inp)}
+  main.querySelectorAll('.fb .key').forEach(k=>k.innerHTML=mPretty(mNorm(k.textContent)));const fb=main.querySelector('.fb');if(fb&&q._mwhy==='simplify')fb.insertAdjacentHTML('beforeend','<div class="mwhy">💡 你的答案「值」是對的，但還沒化到最簡（根號要化簡、分數要約分、分子每一項都要除）。</div>')}}catch(e){}return r};
+const _bindReviewM=bindReview;
+bindReview=function(R,set){_bindReviewM(R,set);if(subjKey(set.subject)!=='math')return;R.list.forEach(q=>q._math=true);
+ main.querySelectorAll('.rv2 .aval .key, .rv2 .aval').forEach(k=>{if(!k.querySelector('.key')&&/[√^±]/.test(k.textContent))k.innerHTML=mPretty(mNorm(k.textContent))});
+ main.querySelectorAll('.rv2').forEach(el=>{const j=+el.dataset.j;const q=R.list[j];if(!q||q.type!=='input')return;
+  const ys=el.querySelector('.rvmine');if(ys&&R.ans[j]!=null&&R.ans[j]!==''){ys.insertAdjacentHTML('beforeend',` <span class="mpv">${mPretty(mNorm(R.ans[j]).replace(/\*/g,'×'))}</span>`);if(!isRight(q,R.ans[j])&&q._mwhy==='simplify')ys.insertAdjacentHTML('afterend','<div class="mwhy">💡 值是對的，但還沒化到最簡。</div>')}
+  const ri=el.querySelector('.rin input');if(ri)attachKeypad(ri)})};
 
 
 }
