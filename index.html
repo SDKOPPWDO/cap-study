@@ -1007,6 +1007,17 @@ body.hpopen{overflow:hidden}
 .mpv{margin-left:8px;font-size:1.05em}
 .mwhy{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fff6d6;color:#7a5b00;font-size:14px}
 @media(max-width:520px){.mk{font-size:16px;padding:10px 0}}
+/* ===== 數學框（像用寫的） ===== */
+math-field.mfield{display:block;width:100%;max-width:560px;font-size:28px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;min-height:64px;--caret-color:#2f6fd3;--selection-background-color:#dbe7ff;--placeholder-color:#9bb5e8;--smart-fence-color:#555}
+math-field.mfield:focus-within{border-color:#2f6fd3;box-shadow:0 0 0 3px rgba(47,111,211,.15)}
+math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-toggle){display:none}
+.mfk .mk.t{background:#eef4ff;border-color:#c9d8ff;color:#1d3f99}
+.mfk .kfr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:12px;margin-right:4px;vertical-align:middle}.mfk .kfr i{font-style:normal}.mfk .kfr i:first-child{border-bottom:1.5px solid currentColor}
+.mfk .ksq i{font-style:normal;border-top:1.5px solid currentColor;margin-left:1px;padding:0 2px}
+.mfk .mk.f.wide{grid-column:span 2}
+.rin math-field.mfield{font-size:22px;min-height:52px}
+.ML__keyboard{display:none!important}
+.mshow{font-size:1.15em}
 
 </style>
 <script src="config.js"></script>
@@ -2751,13 +2762,66 @@ function attachKeypad(inp,opts){if(!inp||inp.dataset.mkp)return;inp.dataset.mkp=
 const isMathRun=R=>R&&R.set&&subjKey(R.set.subject)==='math';
 const _drawQM=drawQ;
 drawQ=function(){const r=_drawQM.apply(this,arguments);try{const R=RUN;if(isMathRun(R)){R.list.forEach(q=>q._math=true);const q=R.list[R.idx];if(q.type==='input'){const inp=$('qin');if(inp&&!inp.disabled)attachKeypad(inp)}
-  main.querySelectorAll('.fb .key').forEach(k=>k.innerHTML=mPretty(mNorm(k.textContent)));const fb=main.querySelector('.fb');if(fb&&q._mwhy==='simplify')fb.insertAdjacentHTML('beforeend','<div class="mwhy">💡 你的答案「值」是對的，但還沒化到最簡（根號要化簡、分數要約分、分子每一項都要除）。</div>')}}catch(e){}return r};
+  main.querySelectorAll('.fb .key').forEach(k=>k.innerHTML=mShow(k.textContent));const fb=main.querySelector('.fb');if(fb&&q._mwhy==='simplify')fb.insertAdjacentHTML('beforeend','<div class="mwhy">💡 你的答案「值」是對的，但還沒化到最簡（根號要化簡、分數要約分、分子每一項都要除）。</div>')}}catch(e){}return r};
 const _bindReviewM=bindReview;
 bindReview=function(R,set){_bindReviewM(R,set);if(subjKey(set.subject)!=='math')return;R.list.forEach(q=>q._math=true);
- main.querySelectorAll('.rv2 .aval .key, .rv2 .aval').forEach(k=>{if(!k.querySelector('.key')&&/[√^±]/.test(k.textContent))k.innerHTML=mPretty(mNorm(k.textContent))});
+ main.querySelectorAll('.rv2 .aval .key, .rv2 .aval').forEach(k=>{if(!k.querySelector('.key')&&/[√^±\/]/.test(k.textContent))k.innerHTML=mShow(k.textContent)});
  main.querySelectorAll('.rv2').forEach(el=>{const j=+el.dataset.j;const q=R.list[j];if(!q||q.type!=='input')return;
-  const ys=el.querySelector('.rvmine');if(ys&&R.ans[j]!=null&&R.ans[j]!==''){ys.insertAdjacentHTML('beforeend',` <span class="mpv">${mPretty(mNorm(R.ans[j]).replace(/\*/g,'×'))}</span>`);if(!isRight(q,R.ans[j])&&q._mwhy==='simplify')ys.insertAdjacentHTML('afterend','<div class="mwhy">💡 值是對的，但還沒化到最簡。</div>')}
+  const ys=el.querySelector('.rvmine');if(ys&&R.ans[j]!=null&&R.ans[j]!==''){ys.insertAdjacentHTML('beforeend',` <span class="mpv">${mShow(R.ans[j])}</span>`);if(!isRight(q,R.ans[j])&&q._mwhy==='simplify')ys.insertAdjacentHTML('afterend','<div class="mwhy">💡 值是對的，但還沒化到最簡。</div>')}
   const ri=el.querySelector('.rin input');if(ri)attachKeypad(ri)})};
+
+/* ===== 像用寫的一樣：MathLive 數學框（分數上下疊、根號蓋住、次方變小字） ===== */
+let ML_P=null;function loadML(){if(window.MathfieldElement)return Promise.resolve(true);if(ML_P)return ML_P;
+ ML_P=new Promise(res=>{const s=document.createElement('script');s.src='mathlive/mathlive.min.js';s.onload=()=>{try{MathfieldElement.fontsDirectory='./fonts';MathfieldElement.soundsDirectory=null;MathfieldElement.plonkSound=null;MathfieldElement.keypressSound=null}catch(e){}res(!!window.MathfieldElement)};s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!window.MathfieldElement),8000)});return ML_P}
+/* LaTeX → 網站批改用的寫法 */
+function lx2lin(t){let i=0;const s=String(t||'');
+ const grp=()=>{if(s[i]==='{'){i++;let d=1,st=i;while(i<s.length&&d){if(s[i]==='{')d++;else if(s[i]==='}')d--;i++}return s.slice(st,i-1)}if(s[i]==='\\'){const m=s.slice(i).match(/^\\[a-zA-Z]+/);i+=m?m[0].length:1;return m?m[0]:''}return s[i++]||''};
+ const simple=x=>/^-?\d+(\.\d+)?$|^[a-z]$/.test(x);const topPM=x=>{let d=0;for(let k=0;k<x.length;k++){const c=x[k];if(c==='('||c==='{')d++;else if(c===')'||c==='}')d--;else if((c==='+'||c==='-'||c==='±')&&d===0&&k>0)return true}return false};
+ let out='';while(i<s.length){const c=s[i];
+  if(c==='\\'){const m=s.slice(i).match(/^\\([a-zA-Z]+|.)/);const cmd=m[1];i+=m[0].length;
+   if(cmd==='frac'||cmd==='dfrac'||cmd==='tfrac'){const a=lx2lin(grp()),b=lx2lin(grp());out+=(topPM(a)?'('+a+')':a)+'/'+(simple(b)?b:'('+b+')')}
+   else if(cmd==='sqrt'){if(s[i]==='['){const e=s.indexOf(']',i);i=e+1}const a=lx2lin(grp());out+='√'+(/^\d+$|^[a-z]$/.test(a)?a:'('+a+')')}
+   else if(cmd==='text'||cmd==='mathrm'||cmd==='textrm'||cmd==='operatorname')out+=grp().replace(/\s/g,'');
+   else if(cmd==='placeholder'){grp()}
+   else out+=({pm:'±',mp:'∓',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',lt:'<',gt:'>',times:'*',cdot:'*',div:'/',left:'',right:'',vert:'|'})[cmd]??''}
+  else if(c==='^'){i++;const a=lx2lin(grp());out+='^'+(/^\d+$|^[a-z]$/.test(a)?a:'('+a+')')}
+  else if(c==='{'){out+=lx2lin(grp())}
+  else if(c==='}'||c===' '||c==='~'){i++}
+  else{out+=c;i++}}
+ return out}
+/* 網站寫法 → LaTeX（重新打開題目時還原用） */
+function lin2lx(s){let h=mNorm(s);if(!h)return'';
+ h=h.replace(/√\(([^()]*)\)/g,'\\sqrt{$1}').replace(/√(\d+|[a-z])/g,'\\sqrt{$1}').replace(/\(([^()]+)\)\/(\d+|[a-z])/g,'\\frac{$1}{$2}').replace(/(\d+)\/(\d+)/g,'\\frac{$1}{$2}')
+  .replace(/\^\((.+?)\)/g,'^{$1}').replace(/\^(\d+)/g,'^{$1}').replace(/±/g,'\\pm ').replace(/≤/g,'\\le ').replace(/≥/g,'\\ge ').replace(/≠/g,'\\ne ').replace(/\*/g,'\\times ')
+  .replace(/或/g,'\\text{ 或 }').replace(/且/g,'\\text{ 且 }').replace(/無解/g,'\\text{無解}');return h}
+const MFKEYS=[['7','8','9',['分數','\\frac{#@}{#?}','fr'],['√','\\sqrt{#0}','sq'],['x²','^2','p2']],['4','5','6',['次方','^{#?}','pw'],'(',')'],['1','2','3','x',['±','\\pm'],['−','-']],['0','.',['+','+'],['<','<'],['>','>'],['≤','\\le']],[['≥','\\ge'],['≠','\\ne'],['或','\\text{ 或 }','w'],['且','\\text{ 且 }','w'],['無解','\\text{無解}','w'],'k']];
+function attachMathField(inp){if(!inp||inp.dataset.mkp)return;inp.dataset.mkp='1';const row=inp.closest('.row,.rin');
+ const mf=new MathfieldElement();mf.className='mfield';mf.setAttribute('math-virtual-keyboard-policy','manual');try{mf.mathVirtualKeyboardPolicy='manual'}catch(e){}mf.addEventListener('focusin',()=>{try{window.mathVirtualKeyboard&&window.mathVirtualKeyboard.hide()}catch(e){}});mf.setAttribute('inputmode','none');
+ try{mf.smartFence=true;mf.smartMode=false;mf.removeExtraneousParentheses=false;mf.letterShapeStyle='upright';mf.inlineShortcuts={...mf.inlineShortcuts,'+-':'\\pm','<=':'\\le','>=':'\\ge','!=':'\\ne'}}catch(e){}
+ inp.style.display='none';inp.insertAdjacentElement('beforebegin',mf);
+ const R=RUN;const key=inp.id==='qin'&&R?'q'+R.idx:'r'+[...main.querySelectorAll('.rin input')].indexOf(inp);(R._mlx=R._mlx||{});
+ const init=R._mlx[key]||lin2lx(inp.value);if(init)mf.value=init;if(inp.disabled)mf.readOnly=true;
+ const sync=()=>{R._mlx[key]=mf.value;inp.value=lx2lin(mf.value);inp.dispatchEvent(new Event('input',{bubbles:true}))};mf.addEventListener('input',sync);
+ mf.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=row.querySelector('#chk,.rchk');if(b)b.click();else if($('next'))$('next').click()}});
+ setTimeout(()=>{try{const ta=mf.shadowRoot&&mf.shadowRoot.querySelector('textarea,[role=textbox]');if(ta){ta.setAttribute('inputmode','none')}}catch(e){}},50);
+ const w=document.createElement('div');w.className='mkp mfk';
+ w.innerHTML=`<div class="mkp-g">${MFKEYS.flat().map(k=>{const[l,v,c]=Array.isArray(k)?k:[k,k,''];return`<button type="button" class="mk${/^[0-9.]$/.test(l)?' d':''}${c==='w'?' w':''}${c&&c!=='w'?' t '+c:''}" data-v="${esc(v)}">${l==='分數'?'<span class="kfr"><i>□</i><i>□</i></span>分數':l==='√'?'<span class="ksq">√<i>□</i></span>':l==='次方'?'□<sup>□</sup> 次方':l==='x²'?'x<sup>2</sup>':esc(l)}</button>`}).join('')}
+ <button type="button" class="mk f" data-c="moveToPreviousChar">◀ 往左</button><button type="button" class="mk f" data-c="moveToNextChar">往右 ▶</button><button type="button" class="mk f" data-c="deleteBackward">⌫ 刪除</button>
+ <button type="button" class="mk f" data-c="CLR">清除重打</button><button type="button" class="mk f wide" data-c="KB">⌨️ 改用鍵盤打字</button></div>
+ <p class="cap mkp-tip">按「分數」會出現上下兩個框，先填分子，按「往右 ▶」跳到分母；按「√」在根號裡面填數字，填完按「往右 ▶」跳出根號。兩個答案用「或」隔開，例如 2 或 −3；2 + √3 和 2 − √3 也可以打成 2 ± √3。</p>`;
+ mf.insertAdjacentElement('afterend',w);if(inp.closest('.rin')){w.style.display='none';mf.addEventListener('focusin',()=>{w.style.display=''})}
+ w.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>e.preventDefault()));
+ w.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(mf.readOnly)return;const v=b.dataset.v;if(v==='\\text{無解}'){mf.value=v}else mf.executeCommand(['insert',v,{focus:true,feedback:false,format:'latex',mode:'math'}]);mf.focus();sync()});
+ w.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(mf.readOnly)return;const c=b.dataset.c;
+  if(c==='KB'){const lin=inp.value;mf.remove();w.remove();inp.style.display='';inp.dataset.mkp='';attachKeypad(inp);inp.value=lin;inp.setAttribute('inputmode','text');inp.focus();return}
+  if(c==='CLR')mf.value='';else mf.executeCommand(c);mf.focus();sync()})}
+/* 數學題改用「像用寫的」數學框；載入失敗就用原本的按鍵 */
+const _attachKeypad0=attachKeypad;
+attachKeypad=function(inp){if(!inp||inp.dataset.mkp||inp.dataset.mlTry)return _attachKeypad0(inp);inp.dataset.mlTry='1';
+ loadML().then(ok=>{if(!inp.isConnected)return;if(ok&&!inp.dataset.mkp){try{attachMathField(inp);return}catch(e){}}if(!inp.dataset.mkp)_attachKeypad0(inp)})};
+
+/* 答案用數學排版顯示（有 MathLive 就用，沒有就用簡易排版） */
+function mShow(lin){try{if(window.MathLive&&MathLive.convertLatexToMarkup){if(!document.getElementById('mlcss')){const l=document.createElement('link');l.id='mlcss';l.rel='stylesheet';l.href='mathlive/mathlive-static.css';document.head.appendChild(l)}return'<span class="mshow">'+MathLive.convertLatexToMarkup(lin2lx(lin))+'</span>'}}catch(e){}return mPretty(mNorm(lin).replace(/\*/g,'×'))}
 
 
 }
