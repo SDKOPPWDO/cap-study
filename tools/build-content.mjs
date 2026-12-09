@@ -60,6 +60,22 @@ for (const f of listFiles('引導')) {
 
 
 /* 文章：「／／」換行；含「｜」的連續行變成表格（第一行是表頭） */
+/* 折線圖：〔折線圖：標題；x1,x2,…；y1,y2,…〕→ 內嵌 SVG（題目、選項、文章都能用） */
+function lineChart(title, xs, ys) {
+  const X = xs.split(',').map(s => s.trim()), Y = ys.split(',').map(Number);
+  const W = 320, H = 190, L = 52, R = 22, T = title ? 30 : 12, B = 26, mx = Math.max(...Y) || 1, s0 = mx / 4, mg = Math.pow(10, Math.floor(Math.log10(s0))), nn = s0 / mg, step = (nn <= 1 ? 1 : nn <= 2 ? 2 : nn <= 2.5 ? 2.5 : nn <= 5 ? 5 : 10) * mg, top = Math.ceil(mx / step) * step;
+  const px = i => L + (W - L - R) * (X.length > 1 ? i / (X.length - 1) : .5), py = v => T + (H - T - B) * (1 - v / top);
+  const fmtN = v => v >= 1000 ? (v % 1000 ? (v / 1000).toFixed(1) : v / 1000) + 'k' : String(+v.toFixed(2));
+  const ticks = []; for (let v = 0; v <= top + 1e-9; v += step) ticks.push(v);
+  return `<svg class="qchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title || '折線圖'}">` +
+    (title ? `<text x="${W / 2}" y="16" text-anchor="middle" class="qc-t">${title}</text>` : '') +
+    ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${py(v)}" y2="${py(v)}" class="qc-g"/><text x="${L - 5}" y="${py(v) + 4}" text-anchor="end" class="qc-l">${fmtN(v)}</text>`).join('') +
+    `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" class="qc-a"/><line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" class="qc-a"/>` +
+    X.map((x, i) => `<text x="${px(i)}" y="${H - 8}" text-anchor="middle" class="qc-l">${x}</text>`).join('') +
+    `<polyline fill="none" class="qc-p" points="${Y.map((v, i) => px(i) + ',' + py(v)).join(' ')}"/>` +
+    Y.map((v, i) => `<circle cx="${px(i)}" cy="${py(v)}" r="3.5" class="qc-d"/>`).join('') + '</svg>';
+}
+const chartify = s => String(s).replace(/〔折線圖：([^；〕]*)；([^；〕]+)；([^〕]+)〕/g, (m, t, x, y) => lineChart(t.trim(), x, y));
 function fmtPassage(v) {
   const rows = v.split('／／'); if (!rows.some(r => r.includes('｜'))) return esc(v).replace(/／／/g, '<br>');
   let out = '', tb = [];
@@ -91,6 +107,7 @@ function parseTxt(text, file) {
     q.topic = q.topic || set.title || '綜合';
     if (q.topic && !set.topics[q.topic]) set.topics[q.topic] = {};
     if (q.tip && q.topic) set.topics[q.topic].tip = q.tip;
+    q.q = chartify(q.q); if (q.options) q.options = q.options.map(chartify);
     q._sec = sec; delete q.tip; delete q._n; set.questions.push(q); q = null;
   };
   for (const raw of lines) {
@@ -110,7 +127,7 @@ function parseTxt(text, file) {
       else if (k === '單元') q.topic = v;
       else if (k === '難度') q.level = Math.min(4, Math.max(1, parseInt(v) || 1));
       else if (k === '聽力') q.listen = v.trim();
-      else if (k === '文章') q.passage = fmtPassage(v);
+      else if (k === '文章') q.passage = chartify(fmtPassage(v));
       else if (k === '提示') q.tip = v;
       else if (k === '引導') q.guide = v.split(/[／]/).map(x => esc(x.trim())).filter(Boolean);
       continue;
