@@ -90,6 +90,21 @@ input[type=text]{font:600 16px "Inter Tight","Noto Sans TC",sans-serif;padding:8
 .el.metal{background:var(--metal)}.el.non{background:var(--non)}.el.noble{background:var(--noble)}.el.semi{background:var(--semi)}
 .el.sel{outline:3px solid var(--ink);outline-offset:2px}
 .gap{visibility:hidden}
+.ptwrap{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.ptable18,.ptfblock{display:grid;grid-template-columns:22px repeat(18,minmax(38px,1fr));gap:3px;min-width:760px}
+.ptfblock{margin-top:10px;grid-template-columns:22px 22px repeat(16,minmax(38px,1fr))}
+.el2{position:relative;border:0;border-radius:6px;padding:3px 1px 2px;text-align:center;cursor:pointer;font:inherit;color:#fff;background:var(--ec);min-height:48px;line-height:1.1;transition:opacity .2s,transform .1s}
+.el2:hover{transform:scale(1.06);z-index:2}
+.el2 .z{display:block;font:600 9px "Inter Tight";opacity:.9}.el2 .sy{display:block;font:800 15px "Inter Tight"}.el2 .nm{display:block;font-size:10px}
+.el2 .st{position:absolute;top:1px;right:3px;font-style:normal;font-size:9px;color:#fff6b0}
+.el2.must{box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.el2.dim{opacity:.18}
+.el2.sel{outline:3px solid var(--ink);outline-offset:1px;z-index:3}
+.ph{font:700 12px "Inter Tight";color:var(--soft);display:flex;align-items:center;justify-content:center}
+.lnref{font-size:9px;color:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line);border-radius:6px;line-height:1.2}
+.ptmode{margin:4px 0 10px}.ptmode .btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ptkey ul{margin-top:6px}
+
 .gh{font:600 12px "Inter Tight";color:var(--soft);text-align:center}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
@@ -218,14 +233,25 @@ input[type=text]{font:600 16px "Inter Tight","Noto Sans TC",sans-serif;padding:8
 </div>
 
 <div class="sec">
-<h2>週期表初步（1–20 號元素）</h2>
-<p class="intro">橫列是<b>週期</b>，直行是<b>族</b>。同一族的元素化學性質相似。點元素看資料。</p>
-<div class="two" style="margin-top:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
-<div><div class="ptable" id="ptable"></div>
-<div class="legend"><span><i style="background:var(--metal)"></i>金屬</span><span><i style="background:var(--non)"></i>非金屬</span><span><i style="background:var(--semi)"></i>類金屬</span><span><i style="background:var(--noble)"></i>惰性氣體（鈍氣）</span></div>
-<p class="cap">第 3–12 族（過渡元素，如鐵、銅）從第 4 週期 21 號以後才出現，這裡省略。</p></div>
+<h2>週期表（全部 118 個元素）</h2>
+<p class="intro">橫列是<b>週期</b>（1～7），直行是<b>族</b>（1～18）。同一族的元素化學性質相似。點任何一個元素看資料；1～20 號還會在上面的原子模型顯示質子、中子、電子。</p>
+<div class="chips ptmode" role="group" aria-label="顯示方式"><button class="btn on" data-pm="all">全部元素</button><button class="btn" data-pm="must">★ 只看國中必背</button><button class="btn" data-pm="20">1～20 號</button></div>
+<div class="ptwrap"><div class="ptable18" id="ptable"></div><div class="ptfblock" id="ptf"></div></div>
+<div class="legend" id="ptleg"></div>
+<p class="cap">★ 是國中常考、要會寫符號和名稱的元素。左下方大多是金屬，右上方大多是非金屬；綠色的類金屬（硼、矽、鍺、砷…）剛好在兩者的交界。</p>
+<div class="two" style="margin-top:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
 <div class="card" id="elcard"></div>
-</div>
+<div class="box ptkey"><h3>週期表必背重點</h3><ul class="ex">
+<li>元素依<b>原子序（質子數）</b>由小到大排列。</li>
+<li><b>同一週期</b>：電子層數相同；<b>同一族</b>：最外層電子數相同 → <b>化學性質相似</b>。</li>
+<li>第 1 族（氫除外）是<b>鹼金屬</b>：活性大，遇水劇烈反應，保存在煤油中。</li>
+<li>第 2 族是<b>鹼土金屬</b>（鎂、鈣…）。</li>
+<li>第 17 族是<b>鹵素</b>（氟、氯、溴、碘）：活性大的非金屬。</li>
+<li>第 18 族是<b>惰性氣體（鈍氣）</b>：最外層電子穩定，很難反應，可做霓虹燈（氖）、灌氣球（氦）。</li>
+<li>第 3～12 族是<b>過渡元素</b>，全部是金屬，例如鐵、銅、銀、金。</li>
+<li>常溫是<b>液體</b>的元素只有兩個：<b>汞</b>（金屬）、<b>溴</b>（非金屬）。</li>
+<li>金屬：有光澤、能導電導熱、有延展性；非金屬多半不導電（<b>石墨</b>例外，可以導電）。</li>
+</ul></div></div></div>
 </div>
 
 <div class="sec">
@@ -387,11 +413,27 @@ const CAT={metal:'金屬',non:'非金屬',noble:'惰性氣體',semi:'類金屬'}
 let ap=6,an=6,ae=6;
 [['ap',v=>ap=v],['an',v=>an=v],['ae',v=>ae=v]].forEach(([id,f])=>$(id).addEventListener('input',e=>{f(+e.target.value);updAtom()}));
 $('neutral').onclick=()=>{ae=ap;updAtom()};$('common').onclick=()=>{an=EL[ap][4]-ap;updAtom()};
-const GROUPS=[1,2,13,14,15,16,17,18];
-let pt='<div class="gh">1</div><div class="gh">2</div><div class="gh">13</div><div class="gh">14</div><div class="gh">15</div><div class="gh">16</div><div class="gh">17</div><div class="gh">18</div>';
-for(let p=1;p<=4;p++)GROUPS.forEach(g=>{const z=EL.findIndex((e,i)=>e&&e[5]===g&&e[6]===p);pt+=z>0?`<button class="el ${EL[z][2]}" data-z="${z}" aria-label="${EL[z][1]} ${EL[z][0]}"><span class="z">${z}</span><span class="sy">${EL[z][0]}</span><span class="nm">${EL[z][1]}</span></button>`:'<div class="gap"></div>'});
+/* 完整週期表（118 個元素） */
+const FULL=[null, ["H", "氫", "non", "氣體", null, 1, 1], ["He", "氦", "noble", "氣體", null, 1, 18], ["Li", "鋰", "alk", "固體", null, 2, 1], ["Be", "鈹", "alke", "固體", null, 2, 2], ["B", "硼", "semi", "固體", null, 2, 13], ["C", "碳", "non", "固體", null, 2, 14], ["N", "氮", "non", "氣體", null, 2, 15], ["O", "氧", "non", "氣體", null, 2, 16], ["F", "氟", "halo", "氣體", null, 2, 17], ["Ne", "氖", "noble", "氣體", null, 2, 18], ["Na", "鈉", "alk", "固體", null, 3, 1], ["Mg", "鎂", "alke", "固體", null, 3, 2], ["Al", "鋁", "post", "固體", null, 3, 13], ["Si", "矽", "semi", "固體", null, 3, 14], ["P", "磷", "non", "固體", null, 3, 15], ["S", "硫", "non", "固體", null, 3, 16], ["Cl", "氯", "halo", "氣體", null, 3, 17], ["Ar", "氬", "noble", "氣體", null, 3, 18], ["K", "鉀", "alk", "固體", null, 4, 1], ["Ca", "鈣", "alke", "固體", null, 4, 2], ["Sc", "鈧", "trans", "固體", "45.0", 4, 3], ["Ti", "鈦", "trans", "固體", "47.9", 4, 4], ["V", "釩", "trans", "固體", "50.9", 4, 5], ["Cr", "鉻", "trans", "固體", "52.0", 4, 6], ["Mn", "錳", "trans", "固體", "54.9", 4, 7], ["Fe", "鐵", "trans", "固體", "55.8", 4, 8], ["Co", "鈷", "trans", "固體", "58.9", 4, 9], ["Ni", "鎳", "trans", "固體", "58.7", 4, 10], ["Cu", "銅", "trans", "固體", "63.5", 4, 11], ["Zn", "鋅", "trans", "固體", "65.4", 4, 12], ["Ga", "鎵", "post", "固體", "69.7", 4, 13], ["Ge", "鍺", "semi", "固體", "72.6", 4, 14], ["As", "砷", "semi", "固體", "74.9", 4, 15], ["Se", "硒", "non", "固體", "79.0", 4, 16], ["Br", "溴", "halo", "液體", "79.9", 4, 17], ["Kr", "氪", "noble", "氣體", "83.8", 4, 18], ["Rb", "銣", "alk", "固體", "85.5", 5, 1], ["Sr", "鍶", "alke", "固體", "87.6", 5, 2], ["Y", "釔", "trans", "固體", "88.9", 5, 3], ["Zr", "鋯", "trans", "固體", "91.2", 5, 4], ["Nb", "鈮", "trans", "固體", "92.9", 5, 5], ["Mo", "鉬", "trans", "固體", "96.0", 5, 6], ["Tc", "鎝", "trans", "固體", "[98]", 5, 7], ["Ru", "釕", "trans", "固體", "101.1", 5, 8], ["Rh", "銠", "trans", "固體", "102.9", 5, 9], ["Pd", "鈀", "trans", "固體", "106.4", 5, 10], ["Ag", "銀", "trans", "固體", "107.9", 5, 11], ["Cd", "鎘", "trans", "固體", "112.4", 5, 12], ["In", "銦", "post", "固體", "114.8", 5, 13], ["Sn", "錫", "post", "固體", "118.7", 5, 14], ["Sb", "銻", "semi", "固體", "121.8", 5, 15], ["Te", "碲", "semi", "固體", "127.6", 5, 16], ["I", "碘", "halo", "固體", "126.9", 5, 17], ["Xe", "氙", "noble", "氣體", "131.3", 5, 18], ["Cs", "銫", "alk", "固體", "132.9", 6, 1], ["Ba", "鋇", "alke", "固體", "137.3", 6, 2], ["La", "鑭", "lan", "固體", "138.9", 6, "La"], ["Ce", "鈰", "lan", "固體", "140.1", 6, "La"], ["Pr", "鐠", "lan", "固體", "140.9", 6, "La"], ["Nd", "釹", "lan", "固體", "144.2", 6, "La"], ["Pm", "鉕", "lan", "固體", "[145]", 6, "La"], ["Sm", "釤", "lan", "固體", "150.4", 6, "La"], ["Eu", "銪", "lan", "固體", "152.0", 6, "La"], ["Gd", "釓", "lan", "固體", "157.2", 6, "La"], ["Tb", "鋱", "lan", "固體", "158.9", 6, "La"], ["Dy", "鏑", "lan", "固體", "162.5", 6, "La"], ["Ho", "鈥", "lan", "固體", "164.9", 6, "La"], ["Er", "鉺", "lan", "固體", "167.3", 6, "La"], ["Tm", "銩", "lan", "固體", "168.9", 6, "La"], ["Yb", "鐿", "lan", "固體", "173.0", 6, "La"], ["Lu", "鎦", "lan", "固體", "175.0", 6, "La"], ["Hf", "鉿", "trans", "固體", "178.5", 6, 4], ["Ta", "鉭", "trans", "固體", "180.9", 6, 5], ["W", "鎢", "trans", "固體", "183.8", 6, 6], ["Re", "錸", "trans", "固體", "186.2", 6, 7], ["Os", "鋨", "trans", "固體", "190.2", 6, 8], ["Ir", "銥", "trans", "固體", "192.2", 6, 9], ["Pt", "鉑", "trans", "固體", "195.1", 6, 10], ["Au", "金", "trans", "固體", "197.0", 6, 11], ["Hg", "汞", "trans", "液體", "200.6", 6, 12], ["Tl", "鉈", "post", "固體", "204.4", 6, 13], ["Pb", "鉛", "post", "固體", "207.2", 6, 14], ["Bi", "鉍", "post", "固體", "209.0", 6, 15], ["Po", "釙", "post", "固體", "[209]", 6, 16], ["At", "砈", "halo", "固體", "[210]", 6, 17], ["Rn", "氡", "noble", "氣體", "[222]", 6, 18], ["Fr", "鍅", "alk", "固體", "[223]", 7, 1], ["Ra", "鐳", "alke", "固體", "[226]", 7, 2], ["Ac", "錒", "act", "固體", "[227]", 7, "Ac"], ["Th", "釷", "act", "固體", "[232]", 7, "Ac"], ["Pa", "鏷", "act", "固體", "[231]", 7, "Ac"], ["U", "鈾", "act", "固體", "[238]", 7, "Ac"], ["Np", "錼", "act", "固體", "[237]", 7, "Ac"], ["Pu", "鈽", "act", "固體", "[244]", 7, "Ac"], ["Am", "鋂", "act", "固體", "[243]", 7, "Ac"], ["Cm", "鋦", "act", "固體", "[247]", 7, "Ac"], ["Bk", "鉳", "act", "固體", "[247]", 7, "Ac"], ["Cf", "鉲", "act", "固體", "[251]", 7, "Ac"], ["Es", "鑀", "act", "固體", "[252]", 7, "Ac"], ["Fm", "鐨", "act", "固體", "[257]", 7, "Ac"], ["Md", "鍆", "act", "固體", "[258]", 7, "Ac"], ["No", "鍩", "act", "固體", "[259]", 7, "Ac"], ["Lr", "鐒", "act", "固體", "[262]", 7, "Ac"], ["Rf", "鑪", "trans", "未知", "[261]", 7, 4], ["Db", "𨧀", "trans", "未知", "[262]", 7, 5], ["Sg", "𨭎", "trans", "未知", "[266]", 7, 6], ["Bh", "𨨏", "trans", "未知", "[264]", 7, 7], ["Hs", "𨭆", "trans", "未知", "[277]", 7, 8], ["Mt", "䥑", "trans", "未知", "[268]", 7, 9], ["Ds", "鐽", "trans", "未知", "[281]", 7, 10], ["Rg", "錀", "trans", "未知", "[272]", 7, 11], ["Cn", "鎶", "trans", "未知", "[285]", 7, 12], ["Nh", "鉨", "post", "未知", "[286]", 7, 13], ["Fl", "鈇", "post", "未知", "[289]", 7, 14], ["Mc", "鏌", "post", "未知", "[289]", 7, 15], ["Lv", "鉝", "post", "未知", "[293]", 7, 16], ["Ts", "鿬", "halo", "未知", "[294]", 7, 17], ["Og", "鿫", "noble", "未知", "[294]", 7, 18]];
+const FNOTE={"24": "不鏽鋼的成分之一，也用來電鍍", "25": "乾電池裡有二氧化錳（MnO₂），也可當催化劑", "26": "用量最大的金屬，製造鋼鐵；在潮濕空氣中會生鏽", "27": "藍色玻璃、磁性材料", "28": "硬幣、電鍍、不鏽鋼成分", "29": "導電性好，做電線；表面會生成綠色的銅綠", "30": "乾電池外殼、鍍鋅鐵（白鐵）防鏽", "22": "鈦合金又輕又堅固，用於飛機、人工關節", "35": "唯一常溫是液體的非金屬，紅棕色、有毒", "47": "導電、導熱性最好的金屬，銀器、銀鏡反應", "50": "鍍錫鐵（馬口鐵）做罐頭、焊錫", "53": "碘酒可消毒；碘遇澱粉變藍黑色", "56": "硫酸鋇做「鋇餐」，照胃腸 X 光", "74": "熔點最高的金屬，以前做燈泡的燈絲", "78": "化學性質很穩定，做首飾、汽車觸媒", "79": "延展性最好、不易氧化，做首飾、電子零件", "80": "唯一常溫是液體的金屬，做溫度計；蒸氣有毒", "82": "鉛蓄電池（汽機車電瓶），有毒", "86": "具放射性的惰性氣體", "88": "居禮夫人發現的放射性元素", "92": "核能發電的燃料（鈾 235）", "36": "惰性氣體，可做照明燈", "54": "惰性氣體，汽車大燈、閃光燈"};const MUST=new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26, 28, 29, 30, 35, 47, 50, 53, 56, 74, 78, 79, 80, 82, 92]);
+const FCAT={alk:['鹼金屬','#e0634f'],alke:['鹼土金屬','#e89a3c'],trans:['過渡金屬','var(--metal)'],post:['其他金屬','#5d8fa3'],semi:['類金屬','var(--semi)'],non:['非金屬','var(--non)'],halo:['鹵素','#c2a400'],noble:['惰性氣體','var(--noble)'],lan:['鑭系','#b86b9a'],act:['錒系','#8f5f8a']};
+let PTM='all';
+function elBtn(z){const e=FULL[z];return`<button class="el2${MUST.has(z)?' must':''}" data-z="${z}" data-c="${e[2]}" style="--ec:${FCAT[e[2]][1]};grid-row:${e[5]+1};grid-column:${(typeof e[6]==='number'?e[6]:3)+1}" aria-label="${e[1]} ${e[0]}，原子序 ${z}"><span class="z">${z}</span><span class="sy">${e[0]}</span><span class="nm">${e[1]}</span>${MUST.has(z)?'<i class="st">★</i>':''}</button>`}
+let pt='<div class="gh" style="grid-row:1;grid-column:1"></div>';for(let g=1;g<=18;g++)pt+=`<div class="gh" style="grid-row:1;grid-column:${g+1}">${g}</div>`;
+for(let p=1;p<=7;p++)pt+=`<div class="ph" style="grid-row:${p+1};grid-column:1">${p}</div>`;
+for(let z=1;z<=118;z++){const e=FULL[z];if(e[6]==='La'||e[6]==='Ac'||(z>57&&z<=71)||(z>89&&z<=103))continue;pt+=elBtn(z)}
+pt+=`<div class="lnref" style="grid-row:7;grid-column:4">57–71<br>鑭系</div><div class="lnref" style="grid-row:8;grid-column:4">89–103<br>錒系</div>`;
 $('ptable').innerHTML=pt;
-$('ptable').querySelectorAll('[data-z]').forEach(b=>b.addEventListener('click',()=>{ap=+b.dataset.z;ae=ap;an=EL[ap][4]-ap;updAtom()}));
+let pf='';[[57,71,'鑭系'],[89,103,'錒系']].forEach(([a,b,n],r)=>{pf+=`<div class="ph" style="grid-row:${r+1};grid-column:1/3">${n}</div>`;for(let z=a;z<=b;z++){pf+=elBtn(z).replace(/grid-row:\d+;grid-column:\d+/,`grid-row:${r+1};grid-column:${z-a+3}`)}});
+$('ptf').innerHTML=pf;
+$('ptleg').innerHTML=Object.values(FCAT).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+const allEl=()=>document.querySelectorAll('#ptable [data-z],#ptf [data-z]');
+allEl().forEach(b=>b.addEventListener('click',()=>{const z=+b.dataset.z;if(z<=20){ap=z;ae=z;an=EL[z][4]-z;updAtom()}else showFull(z)}));
+document.querySelectorAll('.ptmode [data-pm]').forEach(b=>b.onclick=()=>{PTM=b.dataset.pm;document.querySelectorAll('.ptmode [data-pm]').forEach(x=>x.classList.toggle('on',x===b));allEl().forEach(el=>{const z=+el.dataset.z;el.classList.toggle('dim',PTM==='must'?!MUST.has(z):PTM==='20'?z>20:false)})});
+function showFull(z){const e=FULL[z];allEl().forEach(b=>b.classList.toggle('sel',+b.dataset.z===z));
+ const grp=typeof e[6]==='number'?`第 ${e[6]} 族`:(e[6]==='La'?'鑭系':'錒系');const same=typeof e[6]==='number'?FULL.map((x,i)=>x&&x[6]===e[6]&&i!==z?`${x[1]}（${x[0]}）`:'').filter(Boolean).slice(0,6).join('、'):'';
+ $('elcard').innerHTML=`<div class="cap">第 ${e[5]} 週期・${grp}・${FCAT[e[2]][0]}${MUST.has(z)?'・<b style="color:var(--hot)">★ 必背</b>':''}</div><div class="big">${e[0]}</div><h3 style="margin:0">${e[1]}　<span class="n" style="font-weight:500">原子序 ${z}</span></h3>
+ <p style="margin:6px 0">原子量約 ${e[4]}；常溫是${e[3]}。${FNOTE[z]?FNOTE[z]+'。':''}</p>${same?`<p class="cap" style="margin:0">同族元素：${same}</p>`:''}<p class="cap" style="margin:6px 0 0">原子模型只示範 1～20 號元素。</p>`}
 function sup(c){if(!c)return'';const a=Math.abs(c);return`<sup>${a>1?a:''}${c>0?'+':'−'}</sup>`}
 function updAtom(){[['ap',ap],['an',an],['ae',ae]].forEach(([id,v])=>{$(id).value=v;setRange($(id));$('v'+id).textContent=v});
  const e=EL[ap],A=ap+an,ch=ap-ae;
@@ -400,7 +442,7 @@ function updAtom(){[['ap',ap],['an',an],['ae',ae]].forEach(([id,v])=>{$(id).valu
   `<b>質量數 = 質子數 + 中子數</b> = ${ap} + ${an} = <span class="res m">${A}</span>（電子很輕，不算進質量數）${an!==e[4]-ap?`；${e[1]}最常見的中子數是 ${e[4]-ap}`:''}`,
   ch===0?`質子數 = 電子數 = ${ap}，正負電荷抵消，是<b>中性原子</b>。`:`質子 ${ap} 個（+${ap}）、電子 ${ae} 個（−${ae}），${ch>0?'少了':'多了'} ${Math.abs(ch)} 個電子，帶 <span class="res m">${ch>0?'+':'−'}${Math.abs(ch)}</span> 的電荷，寫成 ${e[0]}${sup(ch)}。`,
   '質子帶正電、電子帶負電、中子不帶電；質子和中子在原子核裡，電子在核外運動。'].map(s=>`<li>${s}</li>`).join('');
- $('ptable').querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('sel',+b.dataset.z===ap));
+ document.querySelectorAll('#ptable [data-z],#ptf [data-z]').forEach(b=>b.classList.toggle('sel',+b.dataset.z===ap));
  $('elcard').innerHTML=`<div class="cap">${e[6]} 週期・${e[5]} 族・${CAT[e[2]]}</div><div class="big">${e[0]}</div><h3 style="margin:0">${e[1]}　<span class="n" style="font-weight:500">原子序 ${ap}</span></h3><p style="margin:6px 0">常溫是${e[3]}。${e[7]}。</p><p class="cap" style="margin:0">同族的元素：${EL.map((x,i)=>x&&x[5]===e[5]&&i!==ap?`${x[1]}（${x[0]}）`:'').filter(Boolean).join('、')||'—'}，化學性質相似。</p>`;
  drawAtom()}
 function drawAtom(){const s=$('atsvg'),W=s.clientWidth,H=s.clientHeight;if(!W||$('p-a').hidden)return;

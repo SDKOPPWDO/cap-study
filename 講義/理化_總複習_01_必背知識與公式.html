@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>理化必背知識與公式總整理</title>
+<meta name="description" content="國二上下 12 個單元：必背公式（含單位、怎麼用）、必背觀念、化學式與檢驗方法；可切換「背誦模式」把重點遮起來自我測驗">
+<style>
+:root{--ink:#1f2328;--soft:#5d6470;--line:#e4e0d6;--paper:#fffdf8;--bg:#f4f1ea;--hot:#d64545;--blue:#2f6fd3;--tint:#fff6dc;--k:#1d7a46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 80px}
+h1{font-size:30px;margin:0 0 4px}
+.lede{color:var(--soft);margin:0 0 14px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(244,241,234,.95);backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.toc a:hover{border-color:var(--ink)}
+.mode{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.btn.on{background:var(--ink);color:#fff}
+.cap{font-size:13px;color:var(--soft)}
+section.u{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0;scroll-margin-top:110px}
+section.u>h2{margin:0 0 2px;font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+section.u>h2 small{font-size:13px;color:var(--soft);font-weight:600}
+h3{font-size:16px;margin:16px 0 8px;color:var(--soft);letter-spacing:.04em}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.fc{border:1.5px solid #cddcff;background:#f5f8ff;border-radius:14px;padding:12px 14px}
+.fc .fn{font-size:13px;font-weight:800;color:var(--blue)}
+.fc .ff{font-size:22px;font-weight:800;margin:4px 0 2px;font-family:"Inter Tight","Noto Sans TC",sans-serif;letter-spacing:.01em}
+.fc .fv{font-size:13.5px;color:#3a4250}
+.fc .ft{font-size:13px;margin-top:6px;padding-top:6px;border-top:1px dashed #cddcff;color:#7a5b00}
+ul.m{margin:0;padding-left:20px}ul.m li{margin:5px 0}
+.k{font-weight:800;color:var(--k);background:linear-gradient(transparent 62%,#d7f2e2 62%);border-radius:2px;padding:0 1px}
+body.quiz .k{color:transparent;background:#e6e2d6;cursor:pointer;user-select:none}
+body.quiz .k.show{color:var(--k);background:linear-gradient(transparent 62%,#ffe9a8 62%)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:4px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f4f1ea;font-weight:800}
+.tw{overflow-x:auto}
+.warn{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--tint);font-size:14.5px}
+.warn b{color:var(--hot)}
+sub,sup{font-size:.72em}
+.top{position:fixed;right:16px;bottom:18px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media print{.bar,.top{display:none}section.u{break-inside:avoid-page}}
+@media(max-width:560px){.fc .ff{font-size:19px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>理化必背知識與公式總整理</h1>
+<p class="lede">國二上、國二下 12 個單元。藍色卡片是<b>公式</b>（含單位和怎麼用），清單是<b>必背觀念</b>，綠色底線是要背的關鍵字。</p>
+<div class="bar">
+<nav class="toc" id="toc"></nav>
+<div class="mode"><button class="btn on" data-m="read">📖 閱讀模式</button><button class="btn" data-m="quiz">🙈 背誦模式（遮住關鍵字）</button><span class="cap" id="qtip" hidden>點灰色格子就能看答案，再點一次蓋回去。</span></div>
+</div>
+<main id="main"></main>
+</div>
+<button class="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="回到最上面">↑ 頂端</button>
+<script>
+/* [[關鍵字]] 會變成可遮住的重點；_x 下標、^x 上標 */
+const U=[
+{id:'u1',t:'基本測量與科學概念',g:'國二上',
+ F:[['密度','D = M ÷ V','D 密度、M 質量（g）、V 體積（cm³）；單位 g/cm³','密度是物質的[[特性]]，同一種物質密度相同，和質量、體積多少無關。'],
+    ['排水法測體積','V = V_後 − V_前','把物體沉入量筒，水面上升的體積就是物體體積','不規則固體用排水法；會浮的物體要用針壓下去。'],
+    ['單位換算','1 L = 1000 mL = 1000 cm³','1 mL = 1 cm³；1 m = 100 cm = 1000 mm；1 kg = 1000 g','先換成同一種單位再計算。']],
+ M:['測量值 = [[準確值]] + 一位[[估計值]]；最小刻度決定準確到哪一位。','多次測量取[[平均值]]可以減少誤差；和其他差很多的數據先刪掉再平均。','水在 4 °C 時密度最大，約 [[1 g/cm³]]。','密度比水大的物體會[[下沉]]，比水小的會[[浮起]]。','質量是物體所含物質的多少，用[[天平]]測量；重量是受地球引力的大小，用[[彈簧秤]]測量。']},
+{id:'u2',t:'認識物質',g:'國二上',
+ F:[['重量百分濃度','濃度 = 溶質 ÷ 溶液 × 100%','溶液 = 溶質 + 溶劑（都用質量 g）','分母是「溶液」，不是「溶劑」。'],
+    ['溶解度','溶解度 = 定溫下 100 g 水最多溶解的溶質克數','單位：g / 100 g 水','溶解度會隨[[溫度]]改變；多數固體溫度越高溶解度越大，氣體相反。']],
+ M:['[[物理變化]]：沒有產生新物質（例：冰融化、糖溶解）；[[化學變化]]：產生新物質（例：燃燒、生鏽）。','純物質分為[[元素]]和[[化合物]]；由兩種以上物質混在一起的是[[混合物]]（例：空氣、食鹽水）。','空氣成分（體積）：氮氣約 [[78%]]、氧氣約 [[21%]]，其他還有氬、二氧化碳。','製造氧氣：雙氧水加[[二氧化錳]]（催化劑）；檢驗：使點燃的線香[[復燃]]（燒得更旺）。','製造二氧化碳：[[大理石]]加稀鹽酸；檢驗：使澄清[[石灰水]]變混濁。','飽和溶液：定溫下溶質不能再溶解的溶液；分離混合物可用過濾、蒸發、蒸餾、層析。']},
+{id:'u3',t:'波動與聲音',g:'國二上',
+ F:[['頻率與週期','f = 1 ÷ T','f 頻率（Hz，每秒振動幾次）、T 週期（秒，振動一次的時間）','頻率和週期互為倒數。'],
+    ['波速','v = f × λ','v 波速（m/s）、f 頻率（Hz）、λ 波長（m）','同一介質中波速固定：頻率變大 → 波長變[[短]]。'],
+    ['空氣中的聲速','v ≈ 331 + 0.6 t','t 是氣溫（°C）；15 °C 時約 340 m/s','溫度越高，聲速越[[快]]。'],
+    ['回聲測距','d = v × t ÷ 2','d 距離、v 聲速、t 從發聲到聽到回聲的時間','聲音一去一回，所以要[[除以 2]]。']],
+ M:['[[橫波]]：振動方向與傳播方向垂直（例：繩波）；[[縱波]]：振動方向與傳播方向平行（例：聲波、彈簧疏密波）。','聲音需要[[介質]]才能傳播，真空中[[不能]]傳聲。','聲速：[[固體 > 液體 > 氣體]]。','聲音三要素：[[響度]]由振幅決定、[[音調]]由頻率決定、[[音色]]由波形決定。','人耳可聽到的頻率約 [[20～20000 Hz]]；高於 20000 Hz 是[[超聲波]]（蝙蝠、超音波檢查）。','波傳遞的是[[能量]]，介質本身不會跟著前進。']},
+{id:'u4',t:'光、影像與顏色',g:'國二上',
+ F:[['反射定律','入射角 = 反射角','角度是和[[法線]]的夾角（不是和鏡面）','入射線、反射線、法線在同一平面上。'],
+    ['平面鏡成像','像距 = 物距','像和物體大小相同、左右相反','平面鏡成[[正立]]、[[等大]]的[[虛像]]。'],
+    ['光速','c = 3 × 10⁸ m/s','光在真空中最快；在水、玻璃中變慢','光速比聲速快很多，所以先看到閃電再聽到雷聲。']],
+ T:{h:'凸透鏡成像（f 是焦距）',head:['物體位置','像的位置','像的性質','應用'],rows:[['物距 > 2f','f～2f 之間','倒立、縮小、實像','照相機'],['物距 = 2f','2f','倒立、等大、實像','—'],['f < 物距 < 2f','> 2f','倒立、放大、實像','投影機'],['物距 = f','不成像','—','探照燈（平行光）'],['物距 < f','和物體同一側','正立、放大、虛像','放大鏡']]},
+ M:['光沿[[直線]]傳播：影子、[[針孔成像]]（倒立實像）。','光從空氣斜射進水或玻璃，會[[偏向法線]]（速度變慢）；從水進空氣會偏離法線。','[[實像]]可以用紙屏接到，一定是倒立的；[[虛像]]接不到。','凹透鏡、凸面鏡都只成[[正立縮小虛像]]（凸面鏡用在路口反光鏡、後照鏡）。','色光三原色：[[紅、綠、藍]]；白光經過三稜鏡會[[色散]]成七色。','不透明物體的顏色 = 它[[反射]]的色光；白色物體反射全部色光，黑色物體吸收全部色光。']},
+{id:'u5',t:'溫度與熱',g:'國二上',
+ F:[['溫標換算','°F = 1.8 × °C + 32','反過來：°C = (°F − 32) × 5 ÷ 9','冰點 0 °C = 32 °F；沸點 100 °C = 212 °F。'],
+    ['熱量','H = M × S × ΔT','H 熱量（cal）、M 質量（g）、S 比熱（cal/g‧°C）、ΔT 溫度變化（°C）','水的比熱 = [[1]] cal/(g‧°C)，是常見物質中最大的。'],
+    ['熱平衡','放出的熱 = 吸收的熱','M₁ × S₁ × (T₁ − T) = M₂ × S₂ × (T − T₂)','末溫 T 一定在兩個初溫[[之間]]；都是水時可用加權平均。'],
+    ['熔化熱與汽化熱','H = M × 熔化熱（或汽化熱）','0 °C 冰熔化：80 cal/g；100 °C 水汽化：540 cal/g','狀態改變時[[溫度不變]]，熱量用來改變狀態。']],
+ M:['熱的傳播方式：[[傳導]]（固體，例：湯匙變燙）、[[對流]]（液體、氣體，例：冷氣裝高處）、[[輻射]]（不需介質，例：太陽的熱）。','比熱是物質的特性；比熱越大，溫度越[[不容易]]改變。','相同熱源、相同時間加熱 → 吸收的熱量[[相同]]。','大多數物質[[熱脹冷縮]]；水在 [[4 °C]] 時體積最小、密度最大。','溫度是冷熱程度；熱量是能量，由[[高溫]]傳到[[低溫]]。']},
+{id:'u6',t:'物質的基本結構',g:'國二上',
+ F:[['原子序','原子序 = 質子數 = 電子數','最後一個等號只在[[中性原子]]成立','質子數決定是哪一種元素。'],
+    ['質量數','質量數 = 質子數 + 中子數','電子很輕，不算進質量數','例：碳-12 有 6 個質子、6 個中子。'],
+    ['離子的電荷','電荷 = 質子數 − 電子數','失去電子 → 帶正電（陽離子）；得到電子 → 帶負電（陰離子）','例：Na⁺ 少 1 個電子；Cl⁻ 多 1 個電子。']],
+ M:['原子由[[原子核]]（質子 + 中子）和核外[[電子]]組成；質子帶正電、中子不帶電、電子帶負電。','週期表依[[原子序]]排列；同一族[[化學性質相似]]。','第 1 族鹼金屬、第 2 族鹼土金屬、第 17 族[[鹵素]]、第 18 族[[惰性氣體]]。','[[元素]]由同一種原子組成；[[化合物]]由兩種以上原子以固定比例組成。','分子是保持物質性質的最小粒子，例：水分子 H₂O 由 2 個氫原子和 1 個氧原子組成。','科學家：道耳頓提出[[原子說]]；拉塞福發現[[原子核]]。']},
+{id:'u7',t:'化學反應',g:'國二下',
+ F:[['質量守恆','反應物總質量 = 生成物總質量','反應前後原子的[[種類]]和[[數目]]都不變','開放容器中有氣體跑掉，秤起來會變輕，但質量仍守恆。'],
+    ['莫耳數','n = W ÷ M','n 莫耳數、W 質量（g）、M 原子量或分子量','1 莫耳 = 6 × 10²³ 個粒子。'],
+    ['分子量','分子量 = 各原子量 × 個數 再相加','例：H₂O = 1×2 + 16 = 18；CO₂ = 12 + 16×2 = 44','常用原子量：H 1、C 12、N 14、O 16、Na 23、Mg 24、Al 27、S 32、Cl 35.5、Ca 40、Fe 56、Cu 63.5'],
+    ['係數比','係數比 = 分子數比 = 莫耳數比','同溫同壓的氣體：也等於[[體積比]]','係數比[[不是]]質量比，質量比要乘上分子量。'],
+    ['莫耳濃度','C_M = n ÷ V','n 溶質莫耳數、V 溶液體積（[[公升]]）','體積要先把 mL 換成 L（÷ 1000）。']],
+ M:['化學反應式要[[平衡]]：左右兩邊每一種原子的數目要相同，只能改係數，不能改化學式。','反應會[[放熱]]（例：燃燒、酸鹼中和）或[[吸熱]]（例：電解水、光合作用）。','[[限量試劑]]用完反應就停止，生成物多少由它決定。']},
+{id:'u8',t:'氧化與還原',g:'國二下',
+ F:[['金屬活性順序','K > Na > Ca > Mg > Al > C > Zn > Fe > Sn > Pb > H > Cu > Hg > Ag > Pt > Au','口訣：鉀鈉鈣鎂鋁、碳鋅鐵錫鉛、氫銅汞銀鉑金','活性大的金屬可以把活性小的金屬從化合物中[[置換]]出來。']],
+ M:['[[氧化]]：物質和氧結合（得到氧）；[[還原]]：物質失去氧。氧化和還原一定[[同時]]發生。','奪取別人的氧的是[[還原劑]]（本身被氧化）；提供氧的是氧化劑。','例：鋅片放進硫酸銅溶液 → 鋅表面析出紅色的[[銅]]，藍色變淡（Zn + CuSO₄ → ZnSO₄ + Cu）。','煉鐵：用[[焦炭]]（一氧化碳）把氧化鐵還原成鐵；加[[石灰石]]除去雜質。','鐵生鏽需要[[水]]和[[氧氣]]；防鏽：塗油漆、鍍鋅、鍍錫、保持乾燥。','鎂可以在二氧化碳中燃燒：2Mg + CO₂ → 2MgO + C（鎂是還原劑）。']},
+{id:'u9',t:'電解質與酸鹼鹽',g:'國二下',
+ F:[['pH 值','[H⁺] = 10⁻ⁿ M → pH = n','25 °C：pH < 7 酸性、= 7 中性、> 7 鹼性','pH 每差 1，[H⁺] 差 [[10]] 倍。'],
+    ['酸鹼中和','酸 + 鹼 → 鹽 + 水','本質：H⁺ + OH⁻ → H₂O','中和反應會[[放熱]]。']],
+ T:{h:'常見指示劑',head:['指示劑','酸性','中性','鹼性'],rows:[['石蕊試紙','藍 → [[紅]]','不變','紅 → [[藍]]'],['酚酞','無色','無色','[[紅色]]'],['廣用試紙','紅～黃','綠','藍～紫']]},
+ M:['[[電解質]]：溶於水能導電（酸、鹼、鹽）；非電解質：糖、酒精。電解質導電是因為有[[離子]]。','酸在水中產生 [[H⁺]]；鹼在水中產生 [[OH⁻]]。','常見酸：鹽酸 HCl、硫酸 H₂SO₄、硝酸 HNO₃、醋酸；稀釋濃硫酸要把[[酸倒入水]]中並攪拌。','常見鹼：氫氧化鈉 NaOH（會[[潮解]]，要密封）、氫氧化鈣 Ca(OH)₂（石灰水）、氨水。','酸 + 活性大的金屬（鎂、鋅）→ [[氫氣]]；酸 + 大理石 → 二氧化碳。','食鹽 NaCl、小蘇打 NaHCO₃、大理石 CaCO₃ 都是鹽類。']},
+{id:'u10',t:'反應速率與平衡',g:'國二下',
+ M:['影響反應速率的因素：[[本質]]（活性）、[[濃度]]、[[溫度]]、[[接觸面積]]（顆粒越細越快）、[[催化劑]]。','濃度越大、溫度越高 → 粒子碰撞機會越多 → 反應越[[快]]。','催化劑改變反應速率，本身的[[質量和性質]]反應前後不變（例：二氧化錳）。','[[可逆反應]]：正、逆反應同時進行，用 ⇌ 表示。','[[化學平衡]]：正反應速率 = 逆反應速率，各物質濃度[[不再改變]]（不是相等）。','加入反應物 → 平衡向[[右]]（生成物方向）移動；移走生成物也會向右移動。','鉻酸根（[[黃色]]）⇌ 二鉻酸根（[[橙色]]）：加酸變橙、加鹼變黃。','二氧化氮（紅棕色）⇌ 四氧化二氮（無色）：加熱顏色變深，冷卻顏色變淺。']},
+{id:'u11',t:'有機化合物',g:'國二下',
+ F:[['烷類通式','CₙH₂ₙ₊₂','甲烷 CH₄、乙烷 C₂H₆、丙烷 C₃H₈、丁烷 C₄H₁₀','碳數越多，沸點越[[高]]。'],
+    ['酯化反應','有機酸 + 醇 → 酯 + 水','例：乙酸 + 乙醇 → 乙酸乙酯 + 水（濃硫酸催化）','酯類有[[水果香味]]。'],
+    ['皂化反應','油脂 + 氫氧化鈉 → 肥皂 + 甘油','需要加熱','肥皂有[[親油端]]和[[親水端]]，可以把油汙帶走。']],
+ M:['有機化合物：[[含碳]]的化合物（一氧化碳、二氧化碳、碳酸鹽等除外）。','有機物完全燃燒會產生[[二氧化碳]]和[[水]]。','醇類：乙醇 C₂H₅OH（酒精）；有機酸：乙酸 CH₃COOH（醋酸）。','聚合物：許多小分子連接成大分子，例：聚乙烯（塑膠袋）、尼龍、澱粉、蛋白質。','天然纖維（棉、羊毛、蠶絲）與合成纖維（尼龍、聚酯）。']},
+{id:'u12',t:'力與壓力',g:'國二下',
+ F:[['虎克定律','F = k × x','F 受力、x 彈簧伸長量、k 彈力常數','在[[彈性限度]]內，伸長量和受力成正比。'],
+    ['壓力','P = F ÷ A','F 垂直的力（gw）、A 受力面積（cm²）；單位 gw/cm²','同樣的力，面積越小，壓力越[[大]]（刀子磨利）。'],
+    ['液體壓力','P = h × d','h 深度（cm）、d 液體密度（g/cm³）；單位 gw/cm²','液壓只和[[深度]]、[[密度]]有關，和容器形狀、液體總量無關。'],
+    ['浮力（阿基米德原理）','B = V_沉 × d_液','浮力 = 物體排開液體的[[重量]]','浮體：浮力 = 物重；沉體：浮力 = 物重 − 在液體中的視重。'],
+    ['大氣壓力','1 atm = 76 cmHg = 1033.6 gw/cm²','約 1013 百帕（hPa）','托里切利用水銀柱測出大氣壓力；高度越高，大氣壓力越[[小]]。'],
+    ['帕斯卡原理','F₁ ÷ A₁ = F₂ ÷ A₂','密閉容器中的液體，壓力會均勻傳到各處','油壓機用小力推小活塞，大活塞產生[[大力]]。']],
+ M:['力的三要素：[[大小]]、[[方向]]、[[作用點]]；單位 gw、kgw（1 kgw = 1000 gw）。','兩力同方向：合力 = 相加；反方向：合力 = 相減，方向跟大的力一樣。','[[連通管]]原理：同一種靜止液體，液面高度相同（例：茶壺、水塔）。','液體內同一深度，各方向的壓力[[相等]]。','吸管喝飲料、吸盤、針筒都是利用[[大氣壓力]]。']}
+];
+const EXTRA=`<section class="u" id="x1"><h2>常見化學式與檢驗方法 <small>全冊共用</small></h2>
+<h3>常見化學式</h3><div class="tw"><table><tr><th>物質</th><th>化學式</th><th>物質</th><th>化學式</th></tr>
+<tr><td>水</td><td>H₂O</td><td>二氧化碳</td><td>CO₂</td></tr><tr><td>氧氣</td><td>O₂</td><td>氫氣</td><td>H₂</td></tr>
+<tr><td>食鹽（氯化鈉）</td><td>NaCl</td><td>氫氧化鈉</td><td>NaOH</td></tr><tr><td>鹽酸（氯化氫）</td><td>HCl</td><td>硫酸</td><td>H₂SO₄</td></tr>
+<tr><td>大理石（碳酸鈣）</td><td>CaCO₃</td><td>石灰水（氫氧化鈣）</td><td>Ca(OH)₂</td></tr><tr><td>甲烷</td><td>CH₄</td><td>乙醇（酒精）</td><td>C₂H₅OH</td></tr>
+<tr><td>氨</td><td>NH₃</td><td>硫酸銅</td><td>CuSO₄</td></tr><tr><td>小蘇打（碳酸氫鈉）</td><td>NaHCO₃</td><td>雙氧水（過氧化氫）</td><td>H₂O₂</td></tr></table></div>
+<h3>檢驗方法</h3><div class="tw"><table><tr><th>要檢驗</th><th>方法</th><th>結果</th></tr>
+<tr><td>氧氣</td><td>放入點燃的線香</td><td>線香[[復燃]]（燒得更旺）</td></tr><tr><td>二氧化碳</td><td>通入澄清石灰水</td><td>石灰水[[變混濁]]</td></tr>
+<tr><td>氫氣</td><td>點火</td><td>發出[[爆鳴聲]]，產生水</td></tr><tr><td>水</td><td>藍色氯化亞鈷試紙</td><td>藍色變[[粉紅色]]</td></tr>
+<tr><td>澱粉</td><td>滴碘液</td><td>變[[藍黑色]]</td></tr><tr><td>酸鹼</td><td>石蕊試紙、酚酞、廣用試紙</td><td>見「電解質與酸鹼鹽」的表</td></tr></table></div>
+<div class="warn"><b>考前提醒</b>　計算題先寫公式，再代入數字和單位；看清楚題目給的是 g 還是 kg、mL 還是 L、cm 還是 m。</div></section>`;
+const kz=s=>String(s).replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>').replace(/_([^\s+−×÷=,，、）)]+)/g,'<sub>$1</sub>');
+let html='';
+U.forEach((u,i)=>{html+=`<section class="u" id="${u.id}"><h2>${i+1}. ${u.t} <small>${u.g}</small></h2>`;
+ if(u.F)html+=`<h3>必背公式</h3><div class="fgrid">${u.F.map(([n,f,v,t])=>`<div class="fc"><div class="fn">${n}</div><div class="ff">${kz(f)}</div><div class="fv">${kz(v)}</div>${t?`<div class="ft">💡 ${kz(t)}</div>`:''}</div>`).join('')}</div>`;
+ if(u.T)html+=`<h3>${u.T.h}</h3><div class="tw"><table><tr>${u.T.head.map(h=>`<th>${h}</th>`).join('')}</tr>${u.T.rows.map(r=>`<tr>${r.map(c=>`<td>${kz(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ if(u.M)html+=`<h3>必背觀念</h3><ul class="m">${u.M.map(m=>`<li>${kz(m)}</li>`).join('')}</ul>`;
+ html+='</section>'});
+document.getElementById('main').innerHTML=html+kz(EXTRA);
+document.getElementById('toc').innerHTML=U.map((u,i)=>`<a href="#${u.id}">${i+1}. ${u.t}</a>`).join('')+'<a href="#x1">化學式・檢驗</a>';
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const q=b.dataset.m==='quiz';document.body.classList.toggle('quiz',q);document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('qtip').hidden=!q;document.querySelectorAll('.k.show').forEach(k=>k.classList.remove('show'))});
+document.addEventListener('click',e=>{const k=e.target.closest('.k');if(k&&document.body.classList.contains('quiz'))k.classList.toggle('show')});
+</script>
+</body>
+</html>
