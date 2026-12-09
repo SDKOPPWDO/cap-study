@@ -1039,6 +1039,12 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .slog .tblwrap{padding:0 10px 10px}
 .slogt tr.isx td{background:#fff4f3}
 @media (prefers-color-scheme:dark){.slogt tr.isx td{background:#3a1f1d}.xtag{background:#4a1f1c;color:#ffb4ab;border-color:#7a2e28}}
+.wl li .wans{grid-column:1/-1;margin:6px 0 2px;padding:8px 10px;background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;font-size:14px;display:grid;gap:4px}
+.wans .wq{color:var(--soft);margin-bottom:2px}
+.wans .wrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:baseline}
+.wans .wl1{font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--tint);text-align:center}
+.wans .wl1.no{background:#fde7e6;color:#b3261e}.wans .wl1.ok{background:#e3f4e6;color:#18864a}
+.wans .mono{font-family:ui-monospace,Menlo,monospace}
 
 </style>
 <script src="config.js"></script>
@@ -2038,8 +2044,8 @@ async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀�
  ${wr.length?(()=>{const SO=Object.keys(SUBJECTS);const P={};wr.forEach(w=>{const sj=SUBJECTS[w.subject]?w.subject:subjKey(w.subject);const k=sj+'|'+(w.title||'其他');(P[k]=P[k]||{sj,title:w.title||'其他',exam:w.src==='exam',list:[]}).list.push(w)});
   const ps=Object.values(P).sort((a,b)=>SO.indexOf(a.sj)-SO.indexOf(b.sj)||a.exam-b.exam||String(a.title).localeCompare(String(b.title),'zh-Hant',{numeric:true}));
   const qi=w=>{const x=+String(w.key||'').split('#')[1];return isNaN(x)?999:x};const bs={};ps.forEach(p=>(bs[p.sj]=bs[p.sj]||[]).push(p));
-  return`<h2>待訂正錯題（${wr.length}）</h2><p class="cap">依科目、試卷分類；點試卷名稱展開。</p>${Object.entries(bs).map(([sj,L])=>`<h3 class="dq-h" style="margin:14px 0 6px"><span class="chip c" style="--sc:${(SUBJECTS[sj]||{}).color}">${(SUBJECTS[sj]||{name:sj}).name}</span> <span class="cap">${L.length} 份・${L.reduce((a,p)=>a+p.list.length,0)} 題</span></h3>
-  ${L.map(p=>`<details class="card wfd"><summary><b>${p.exam?'📝 ':'📄 '}${esc(p.title)}</b><span class="cap" style="margin-left:auto">${p.list.length} 題待訂正</span></summary><ul class="wl">${p.list.sort((a,b)=>qi(a)-qi(b)).map(w=>`<li><span class="dotc" style="background:${(SUBJECTS[sj]||{}).color}"></span><span><b>${qi(w)<999?`<span class="cap">第 ${qi(w)+1} 題</span> `:''}${esc(w.q)}</b><br><span class="cap">${esc(w.topic||'')}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></details>`).join('')}`).join('')}`})():''}
+  return`<h2>待訂正錯題（${wr.length}）</h2><p class="cap">依科目、試卷分類；點試卷名稱展開，可以看到學生寫了什麼答案。</p>${Object.entries(bs).map(([sj,L])=>`<h3 class="dq-h" style="margin:14px 0 6px"><span class="chip c" style="--sc:${(SUBJECTS[sj]||{}).color}">${(SUBJECTS[sj]||{name:sj}).name}</span> <span class="cap">${L.length} 份・${L.reduce((a,p)=>a+p.list.length,0)} 題</span></h3>
+  ${L.map(p=>`<details class="card wfd"><summary><b>${p.exam?'📝 ':'📄 '}${esc(p.title)}</b><span class="cap" style="margin-left:auto">${p.list.length} 題待訂正</span></summary><ul class="wl">${p.list.sort((a,b)=>qi(a)-qi(b)).map(w=>`<li data-wk="${esc(w.key||'')}"><span class="dotc" style="background:${(SUBJECTS[sj]||{}).color}"></span><span><b>${qi(w)<999?`<span class="cap">第 ${qi(w)+1} 題</span> `:''}${esc(w.q)}</b><br><span class="cap">${esc(w.topic||'')}</span></span><span class="cnt">錯 ${w.n} 次</span></li>`).join('')}</ul></details>`).join('')}`).join('')}`})():''}
  <h2>作答歷程</h2><p class="cap">點開每一筆看每題的對錯和時間。</p><div class="card">${A.length?A.map(a=>{const pp=Math.round(a.score/a.total*100);return`<details class="att"><summary><span><b>${esc(a.title)}</b>${a.kind==='exam'?' <span class="chip examchip">📝 考試</span>':''}${a.retry?' <span class="chip">錯題再練</span>':''}${a.wrongbook?' <span class="chip">錯題本</span>':''}<br><span class="cap">${new Date(a.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}・用時 ${mmss(a.dur)}</span></span><b class="${band(pp)[0]}">${a.score}/${a.total}（${pp}）</b></summary>${timeHTML(a.items||[],true)}<div class="atd">${(a.items||[]).map((it,j)=>`<span class="ai ${it.ok?'ok':'no'}" title="${esc(it.topic)}">${j+1}. ${it.ok?'✔':'✘'} ${esc(it.topic)}${it.t!=null?` <small>⏱${it.t}秒</small>`:''}</span>`).join('')}</div></details>`}).join(''):'<p class="cap" style="margin:0">還沒有作答紀錄。</p>'}</div>`;
 
  const drawDiag=()=>{const d=adStudentFind(ADS.dt,s,S);$('sdiag').innerHTML=`<div class="ad-dgrid">${d.html}</div><p class="ad-adv">💡 建議：${esc(d.adv)}</p>`;main.querySelectorAll('[data-dt]').forEach(b=>b.classList.toggle('on',b.dataset.dt===ADS.dt))};
@@ -2885,6 +2891,23 @@ drawQ=function(){_drawQ19.apply(this,arguments);const R=RUN;if(!R||!R.live||R.ex
 addEventListener('hashchange',()=>{if(RUN&&(RUN.live||RUN.exam)&&!RUN.done&&!/^#\/(set|exam)\//.test(location.hash))persistNow()});
 addEventListener('pagehide',()=>{if(RUN&&RUN.active)persistNow()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&RUN&&RUN.active)persistNow()});
+
+/* ================= 後台：待訂正錯題顯示學生寫的答案 ================= */
+const _admStudent19=admStudent;
+admStudent=async function(sid){const r=await _admStudent19.apply(this,arguments);try{bindWrongAns(sid)}catch(e){console.warn(e)}return r};
+function bindWrongAns(sid){let AT=null;const getAT=async()=>AT||(AT=await STORE.studentAttempts(sid,300).catch(()=>[]));const SC={};
+ const optTxt=(q,a)=>{if(a===null||a===undefined||a==='')return'<span class="cap">（沒作答）</span>';if((q.type||'choice')==='choice'){const t=(q.options||[])[+a];return t!=null?fmt(t):esc(String(a))}return`<span class="mono">${esc(String(a))}</span>`};
+ const rightTxt=q=>(q.type||'choice')==='choice'?fmt((q.options||[])[ansIndex(q.answer)]):`<span class="mono">${esc([].concat(q.answer)[0])}</span>`;
+ main.querySelectorAll('details.wfd').forEach(d=>d.addEventListener('toggle',async()=>{if(!d.open||d.dataset.ld)return;d.dataset.ld=1;
+  const lis=[...d.querySelectorAll('li[data-wk]')];if(!lis.length)return;const A=await getAT();
+  for(const li of lis){const key=li.dataset.wk;const[setId,qi]=key.split('#');let set=SC[setId];
+   if(set===undefined){try{set=SC[setId]=await getSetAny(setId)}catch(e){set=SC[setId]=null}}
+   const q=set&&set.questions[+qi];const hist=[];A.forEach(a=>(a.items||[]).forEach(it=>{if(it.key===key)hist.push({ok:it.ok,a:it.a,date:a.date,exam:a.kind==='exam'})}));
+   hist.sort((x,y)=>y.date-x.date);const wrongs=hist.filter(h=>!h.ok);const box=document.createElement('div');box.className='wans';
+   if(!q){box.innerHTML='<span class="cap">讀不到這一題（題目可能已刪除）</span>'}
+   else{const last=wrongs[0];const md=t=>{const x=new Date(t);return`${x.getMonth()+1}/${x.getDate()}`};
+    box.innerHTML=`<div class="wq">${fmt(q.q)}</div><div class="wrow"><span class="wl1 no">學生寫</span><span>${last?optTxt(q,last.a):'<span class="cap">（沒有作答紀錄）</span>'}</span></div><div class="wrow"><span class="wl1 ok">正確答案</span><span>${rightTxt(q)}</span></div>${wrongs.length>1?`<div class="wrow"><span class="wl1">之前也寫過</span><span>${wrongs.slice(1,5).map(h=>`${md(h.date)}${h.exam?'（考試）':''}：${optTxt(q,h.a)}`).join('<br>')}</span></div>`:''}`}
+   li.appendChild(box)}}))}
 
 
 }
