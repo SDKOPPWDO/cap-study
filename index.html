@@ -2921,7 +2921,7 @@ function renderTex(root){root=root||main;if(!root||TEXBUSY||root.textContent.ind
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf('\\(')>=0&&!(n.parentElement&&n.parentElement.closest('textarea,input,math-field,.mtex,script,style'))?1:3});
   const L=[];while(tw.nextNode())L.push(tw.currentNode);
   L.forEach(n=>{const s=n.nodeValue;if(!/\\\((.+?)\\\)/.test(s))return;const span=document.createElement('span');
-   span.innerHTML=s.split(/\\\((.+?)\\\)/).map((p,i)=>i%2?(()=>{try{return texHTML(p)}catch(e){return esc(p)}})():esc(p)).join('');n.replaceWith(...span.childNodes)})}finally{TEXBUSY=false}})}
+   span.innerHTML=s.split(/\\\((.+?)\\\)/).map((p,i)=>i%2?(()=>{try{return texHTML(p.replace(/²/g,'^{2}').replace(/³/g,'^{3}'))}catch(e){return esc(p)}})():esc(p)).join('');n.replaceWith(...span.childNodes)})}finally{TEXBUSY=false}})}
 const TEXOBS=new MutationObserver(()=>{clearTimeout(TEXOBS.t);TEXOBS.t=setTimeout(()=>renderTex(main),30)});
 try{TEXOBS.observe(main,{childList:true,subtree:true,characterData:true})}catch(e){}
 
