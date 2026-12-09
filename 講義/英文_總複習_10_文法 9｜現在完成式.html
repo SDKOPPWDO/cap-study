@@ -175,6 +175,7 @@ mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;fon
 .cats .opt{text-align:center}
 .qq{font-size:19px;font-weight:600;margin:10px 0;line-height:1.6}
 .gap{display:inline-block;min-width:3.5em;border-bottom:2.5px solid var(--A);text-align:center;color:var(--A);font-weight:800}
+.hflash{outline:3px solid #f5b400!important;background:#fff6d6!important;border-radius:8px;transition:background .3s}
 .memm{margin-bottom:8px}
 .memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
 .memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
@@ -1465,4 +1466,10 @@ function show(i){Object.keys(GAMES).forEach(k=>{if(+k!==i&&GAMES[k]){GAMES[k].st
  document.querySelectorAll('[role=tab]').forEach((t,i)=>t.onclick=()=>{show(i);t.scrollIntoView({inline:'center',block:'nearest'})});
  $('slow').onclick=()=>{slow=!slow;$('slow').classList.toggle('on',slow);toast(slow?'慢速朗讀 開':'正常速度')};
  let s=0;try{s=+localStorage.getItem('eng2-tab')||0}catch(e){}if(!(s>=0&&s<UNITS.length))s=0;show(s)})();
+/* 從網站「檢討」跳過來時，#find=重點文字 → 捲到那一段並標亮 */
+(function(){function go(){var m=location.hash.match(/find=([^&]+)/);if(!m)return;var t=decodeURIComponent(m[1]).trim();if(!t)return;
+ var els=[].slice.call(document.querySelectorAll('.panel:not([hidden]) h3, .panel:not([hidden]) li, .panel:not([hidden]) tr'));
+ var el=els.find(function(e){return e.textContent.indexOf(t)>=0});if(!el)return;
+ el.scrollIntoView({block:'center'});el.classList.add('hflash');setTimeout(function(){el.classList.remove('hflash')},4000)}
+ addEventListener('hashchange',go);addEventListener('load',function(){setTimeout(go,400)});setTimeout(go,900)})();
 </script><div class="wm-end">鍾少華製作</div><div class="wm-cap" aria-hidden="true">鍾少華製作</div><script>(function(){function fit(){document.querySelectorAll(".mapw,svg,canvas").forEach(function(e){if(e.dataset.fit||e.closest(".mapw")&&e.tagName!=="DIV")return;var w=e.getBoundingClientRect().width;if(w>760){e.dataset.fit=1;e.style.maxWidth="760px";e.style.marginLeft="auto";e.style.marginRight="auto";if(e.tagName!=="DIV")e.style.display="block"}})}fit();new MutationObserver(function(){clearTimeout(window.__ft);window.__ft=setTimeout(fit,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden","style"]})})()</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[8];if(t)t.click();})()</script></body></html>
