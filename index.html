@@ -1047,6 +1047,7 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .wans .mono{font-family:ui-monospace,Menlo,monospace}
 .mtex{font-size:1.08em;white-space:nowrap;display:inline-block;vertical-align:middle;margin:0 1px}
 .mtex .ML__latex{font-size:1em}
+.pastef{color:#b3261e;font-size:13px}
 
 </style>
 <script src="config.js"></script>
@@ -1421,7 +1422,7 @@ function saveInput(){const inp=$('qin');if(inp&&RUN&&!RUN.locked[RUN.idx])RUN.an
 async function submit(){saveInput();if(RUN&&RUN.exam)return submitExam(false);const R=RUN;const left=R.ans.filter(x=>x===null||x==='').length;
  if(left){const r=await modal(`<h3>還有 ${left} 題沒寫</h3><p class="cap">沒寫的題目會算錯。確定要交卷嗎？</p>`,[{t:'回去寫'},{t:'確定交卷',main:1}]);if(r.i===0)return}
  clearTimeout(persistT);qtStamp(R);const QT=qtSec(R);const dur=Math.round((Date.now()-R.start)/1000);const subj=subjKey(R.set.subject);
- const items=R.list.map((q,j)=>({i:q._i,topic:q.topic,level:q.level||0,ok:isRight(q,R.ans[j]),a:R.ans[j]??null,key:q._key||`${R.set.id}#${q._i}`,t:QT[j]||0,o:q._ord||null}));
+ const items=R.list.map((q,j)=>({i:q._i,topic:q.topic,level:q.level||0,ok:isRight(q,R.ans[j]),a:R.ans[j]??null,key:q._key||`${R.set.id}#${q._i}`,t:QT[j]||0,o:q._ord||null,p:(R.pasted&&R.pasted[q._i])?1:0}));
  const att={setId:R.set.id,title:R.set.title,subject:subj,date:Date.now(),score:items.filter(x=>x.ok).length,total:items.length,dur,items,retry:!!R.retry,wrongbook:R.wrongbook,fixed:0};
  R.active=false;R.done=true;
  if(!R.preview&&ME){const ch=[];let fx=0;
@@ -2905,11 +2906,11 @@ function bindWrongAns(sid){let AT=null;const getAT=async()=>AT||(AT=await STORE.
   const lis=[...d.querySelectorAll('li[data-wk]')];if(!lis.length)return;const A=await getAT();
   for(const li of lis){const key=li.dataset.wk;const[setId,qi]=key.split('#');let set=SC[setId];
    if(set===undefined){try{set=SC[setId]=await getSetAny(setId)}catch(e){set=SC[setId]=null}}
-   const q=set&&set.questions[+qi];const hist=[];A.forEach(a=>(a.items||[]).forEach(it=>{if(it.key===key)hist.push({ok:it.ok,a:it.a,date:a.date,exam:a.kind==='exam'})}));
+   const q=set&&set.questions[+qi];const hist=[];A.forEach(a=>(a.items||[]).forEach(it=>{if(it.key===key)hist.push({ok:it.ok,a:it.a,date:a.date,exam:a.kind==='exam',t:it.t||0,p:it.p})}));
    hist.sort((x,y)=>y.date-x.date);const wrongs=hist.filter(h=>!h.ok);const box=document.createElement('div');box.className='wans';
    if(!q){box.innerHTML='<span class="cap">讀不到這一題（題目可能已刪除）</span>'}
    else{const last=wrongs[0];const md=t=>{const x=new Date(t);return`${x.getMonth()+1}/${x.getDate()}`};
-    box.innerHTML=`<div class="wq">${fmt(q.q)}</div><div class="wrow"><span class="wl1 no">學生寫</span><span>${last?optTxt(q,last.a):'<span class="cap">（沒有作答紀錄）</span>'}</span></div><div class="wrow"><span class="wl1 ok">正確答案</span><span>${rightTxt(q)}</span></div>${wrongs.length>1?`<div class="wrow"><span class="wl1">之前也寫過</span><span>${wrongs.slice(1,5).map(h=>`${md(h.date)}${h.exam?'（考試）':''}：${optTxt(q,h.a)}`).join('<br>')}</span></div>`:''}`}
+    box.innerHTML=`<div class="wq">${fmt(q.q)}</div><div class="wrow"><span class="wl1 no">學生寫</span><span>${last?optTxt(q,last.a):'<span class="cap">（沒有作答紀錄）</span>'}</span></div>${last&&(last.t||last.p)?`<div class="wrow"><span class="wl1">作答情形</span><span>${last.t?`這題花了 ${last.t>=60?Math.floor(last.t/60)+' 分 ':''}${last.t%60} 秒`:''}${last.p?'　<b class="pastef">⚠️ 答案是用「貼上」輸入的</b>':''}${last.t&&String(last.a||'').length/Math.max(last.t,1)>2.5?'　<b class="pastef">⚠️ 打字速度不尋常地快</b>':''}</span></div>`:''}<div class="wrow"><span class="wl1 ok">正確答案</span><span>${rightTxt(q)}</span></div>${wrongs.length>1?`<div class="wrow"><span class="wl1">之前也寫過</span><span>${wrongs.slice(1,5).map(h=>`${md(h.date)}${h.exam?'（考試）':''}：${optTxt(q,h.a)}`).join('<br>')}</span></div>`:''}`}
    li.appendChild(box)}}))}
 
 /* ================= 題目裡的數學式：\( … \) 用正常數學排版（根號蓋住、分數上下） ================= */
@@ -2924,6 +2925,10 @@ function renderTex(root){root=root||main;if(!root||TEXBUSY||root.textContent.ind
    span.innerHTML=s.split(/\\\((.+?)\\\)/).map((p,i)=>i%2?(()=>{try{return texHTML(p.replace(/²/g,'^{2}').replace(/³/g,'^{3}'))}catch(e){return esc(p)}})():esc(p)).join('');n.replaceWith(...span.childNodes)})}finally{TEXBUSY=false}})}
 const TEXOBS=new MutationObserver(()=>{clearTimeout(TEXOBS.t);TEXOBS.t=setTimeout(()=>renderTex(main),30)});
 try{TEXOBS.observe(main,{childList:true,subtree:true,characterData:true})}catch(e){}
+
+/* 記錄學生是否用「貼上」輸入答案（給老師參考） */
+document.addEventListener('paste',e=>{const R=RUN;if(!R||!R.active)return;const t=e.target;if(!(t&&(t.id==='qin'||t.closest&&t.closest('math-field,#qin,.qin'))))return;
+ const q=R.list[R.idx];if(!q)return;(R.pasted=R.pasted||{})[q._i]=1},true);
 
 
 }
