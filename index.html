@@ -1235,10 +1235,34 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .q-ms.out{opacity:0;transform:translate(-50%,-14px)}
 @media (prefers-reduced-motion:reduce){.s-hil,.q-il,.s-sp{animation:none!important}}
 @media (prefers-color-scheme:dark){.s-hil .il{background:rgba(30,32,40,.9)}.rtop{background:#2a2d36;color:#fff}}
+/* ===== 學生帳號（名額） ===== */
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap .inp{padding-right:44px}
+.pw-eye{position:absolute;right:6px;border:0;background:transparent;font-size:18px;cursor:pointer;padding:6px;border-radius:8px}
+.pw-eye:hover{background:rgba(0,0,0,.06)}
+.ac-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.ac-head h1{margin:0 0 4px}
+.ac-count{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#6c8cff,#9b6cff);color:#fff;box-shadow:0 8px 22px rgba(108,140,255,.35);animation:acPop .5s ease}
+.ac-count b{font-size:30px;line-height:1}.ac-count span{font-size:12px;opacity:.9}
+@keyframes acPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.ac-form{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:center;margin:8px 0}
+@media(max-width:640px){.ac-form{grid-template-columns:1fr}.ac-head{flex-direction:column;align-items:flex-start}}
+.ac-list{display:grid;gap:10px;margin-bottom:18px}
+.ac-row{display:flex;align-items:center;gap:12px;margin:0;animation:acIn .35s ease both}
+.ac-row:nth-child(2){animation-delay:.05s}.ac-row:nth-child(3){animation-delay:.1s}.ac-row:nth-child(4){animation-delay:.15s}
+@keyframes acIn{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.ac-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#3ec7a0,#2a9d8f);flex:none}
+.ac-av.off{background:#b8bcc6}
+.ac-info{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ac-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ac-done{border:2px solid #3ec7a0;background:linear-gradient(180deg,#effcf7,#fff);animation:acPop .4s ease}
+.ac-done h3{margin-top:0}
+.ac-cred{display:flex;gap:24px;flex-wrap:wrap;font-size:18px;margin:8px 0 12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px dashed #3ec7a0}
+.ac-cred b{font-size:22px;letter-spacing:1px}
 
 </style>
 <script src="config.js"></script>
-<script>if(window.SITE_CONFIG&&SITE_CONFIG.firebase&&SITE_CONFIG.firebase.apiKey){document.write('<script src="firebase.js"><\/script>');document.title=SITE_CONFIG.siteName||document.title}</script>
+<script>if(window.SITE_CONFIG&&SITE_CONFIG.firebase&&SITE_CONFIG.firebase.apiKey){document.write('<script src="firebase.js?v=seat1"><\/script>');document.title=SITE_CONFIG.siteName||document.title}</script>
 </head>
 <body>
 <header class="bar"><div class="in">
@@ -1257,6 +1281,10 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
    Student doc: {name, created, lastSeen, daily:{date:{subj:{r,p}}}, wrong:{key:{...}}, progress:{setId:{...}}, latest:{setId:{subject,title,score,total,date,dur,topics:{t:[ok,n]},q:{i:0|1}}}, fixed}
    Index doc:   {sets:[meta], handouts:[meta], overrides:{builtinId:{grades,hidden,title,desc}}}  */
 const sidOf=name=>String(name).trim().replace(/\s+/g,' ').replace(/[\/\\.#$\[\]~*]/g,'_').slice(0,40);
+async function seatKey(sid){const b=new TextEncoder().encode('cap-seat:'+sid);const h=await crypto.subtle.digest('SHA-256',b);return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+const SEAT_DOMAIN='student.cap-review.app';
+const seatEmail=(key,n)=>`${key}.${n}@${SEAT_DOMAIN}`;
+function seatErr(e){const c=(e&&e.code)||'';if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return new Error('名字或密碼不對，請再試一次');if(/too-many-requests/.test(c))return new Error('嘗試太多次了，請稍等幾分鐘再試');if(/network/.test(c))return new Error('網路連不上，請檢查網路');if(/weak-password/.test(c))return new Error('密碼至少要 6 個字');return e instanceof Error?e:new Error(String(e))}
 const newStudent=name=>({name,created:Date.now(),lastSeen:Date.now(),daily:{},wrong:{},progress:{},latest:{},exams:{},fixed:0});
 function setMeta(s){return{id:s.id,subject:s.subject,grade:s.grade||'',handout:s.handout||'',title:s.title,date:s.date||'',count:(s.questions||[]).length,description:s.description||'',published:s.published!==false,feedback:s.feedback||'end'}}
 function hoMeta(h){return{id:h.id,subject:h.subject,grades:h.grades||[],title:h.title,desc:h.desc||'',published:h.published!==false,updated:h.updated||Date.now()}}
@@ -1272,7 +1300,7 @@ class LocalStore{
   this.sid=localStorage.getItem('cap-sid')||null;if(this.sid&&!this.db.students[this.sid])this.sid=null;return true}
  _putSet(s){this.db.sets[s.id]=s;const L=this.db.index.sets.filter(x=>x.id!==s.id);L.push(setMeta(s));this.db.index.sets=L}
  _putHo(h){this.db.handouts[h.id]=h;const L=this.db.index.handouts.filter(x=>x.id!==h.id);L.push(hoMeta(h));this.db.index.handouts=L}
- async login(name){const sid=sidOf(name);if(!sid)throw new Error('請輸入名字');if(!this.db.students[sid])this.db.students[sid]=newStudent(name.trim());this.db.students[sid].lastSeen=Date.now();this.sid=sid;localStorage.setItem('cap-sid',sid);this._save();return sid}
+ async login(name,pw){const sid=sidOf(name);if(!sid)throw new Error('請輸入名字');const st=(this.db.seats||{})[sid];if(!st||st.pw!==String(pw||''))throw new Error('名字或密碼不對，請再試一次');if(!this.db.students[sid])this.db.students[sid]=newStudent(name.trim());this.db.students[sid].lastSeen=Date.now();this.sid=sid;localStorage.setItem('cap-sid',sid);this._save();return sid}
  logout(){this.sid=null;localStorage.removeItem('cap-sid')}
  async loadMe(){const s=this.db.students[this.sid];return s?JSON.parse(JSON.stringify(s)):null}
  async patchMe(changes){/* changes: [[pathArray, value]] */const s=this.db.students[this.sid];if(!s)return;changes.forEach(([p,v])=>applyPatch(s,p,v));s.lastSeen=Date.now();this._save()}
@@ -1305,6 +1333,9 @@ class LocalStore{
  async saveSched(x){this.db.due=JSON.parse(JSON.stringify(x.due||{}));this.db.open=JSON.parse(JSON.stringify(x.open||{}));this._save()}
  async getDue(){return(await this.getSched()).due}
  async saveDue(m){const x=await this.getSched();x.due=m;await this.saveSched(x)}
+ async listSeats(){return Object.entries(this.db.seats||{}).map(([sid,x])=>({uid:'local-'+sid,sid,name:x.name,created:x.created,pwSet:x.pwSet}))}
+ async createSeat(name,pw){const sid=sidOf(name);if(!sid)throw new Error('請輸入名字');if(String(pw||'').length<6)throw new Error('密碼至少要 6 個字');this.db.seats=this.db.seats||{};const old=this.db.seats[sid];this.db.seats[sid]={name:name.trim(),pw:String(pw),created:old?old.created:Date.now(),pwSet:Date.now()};if(!this.db.students[sid])this.db.students[sid]=newStudent(name.trim());this._save();return sid}
+ async removeSeat(seat){if(this.db.seats)delete this.db.seats[seat.sid];this._save()}
  async resetDemo(){localStorage.removeItem(this.KEY);localStorage.removeItem('cap-sid');}
 }
 
@@ -1313,14 +1344,19 @@ class FirebaseStore{
  constructor(cfg){this.mode='firebase';this.cfg=cfg}
  async init(){const F=window.FB;this.F=F;this.app=F.initializeApp(this.cfg.firebase);this.auth=F.getAuth(this.app);this.db=F.getFirestore(this.app);
   await new Promise(res=>{const un=F.onAuthStateChanged(this.auth,u=>{un();res(u)})});
-  if(!this.auth.currentUser)await F.signInAnonymously(this.auth);
-  this.sid=localStorage.getItem('cap-sid')||null;return true}
+  this.sid=null;const u=this.auth.currentUser;
+  if(u&&u.isAnonymous){await F.signOut(this.auth)}
+  else if(u&&u.email&&u.email.endsWith('@'+SEAT_DOMAIN)){try{const st=await F.getDoc(this._ref('seats',u.uid));if(st.exists())this.sid=st.data().sid;else await F.signOut(this.auth)}catch(e){await F.signOut(this.auth)}}
+  if(this.sid)localStorage.setItem('cap-sid',this.sid);else localStorage.removeItem('cap-sid');return true}
  _ref(...p){return this.F.doc(this.db,...p)}
- async _ensureAnon(){if(!this.auth.currentUser)await this.F.signInAnonymously(this.auth)}
- async login(name){await this._ensureAnon();const sid=sidOf(name);if(!sid)throw new Error('請輸入名字');const ref=this._ref('students',sid);const snap=await this.F.getDoc(ref);
-  if(!snap.exists())await this.F.setDoc(ref,newStudent(name.trim()));else await this.F.updateDoc(ref,{lastSeen:Date.now()});
+ async login(name,pw){const F=this.F;const sid0=sidOf(name);if(!sid0)throw new Error('請輸入名字');if(!pw)throw new Error('請輸入密碼');
+  const key=await seatKey(sid0);let L;try{L=await F.getDoc(this._ref('logins',key))}catch(e){throw new Error('暫時連不上，請稍後再試')}
+  if(!L.exists())throw new Error('名字或密碼不對，請再試一次');
+  let cred;try{cred=await F.signInWithEmailAndPassword(this.auth,seatEmail(key,L.data().n),String(pw))}catch(e){throw seatErr(e)}
+  const st=await F.getDoc(this._ref('seats',cred.user.uid));if(!st.exists()){await F.signOut(this.auth);throw new Error('這個帳號已被老師停用')}
+  const sid=st.data().sid;await F.updateDoc(this._ref('students',sid),{lastSeen:Date.now()});
   this.sid=sid;localStorage.setItem('cap-sid',sid);return sid}
- logout(){this.sid=null;localStorage.removeItem('cap-sid')}
+ logout(){this.sid=null;localStorage.removeItem('cap-sid');try{this.F.signOut(this.auth)}catch(e){}}
  async loadMe(){if(!this.sid)return null;const snap=await this.F.getDoc(this._ref('students',this.sid));return snap.exists()?snap.data():null}
  async patchMe(changes){if(!this.sid||!changes.length)return;const F=this.F;const args=[];
   changes.forEach(([p,v])=>{args.push(new F.FieldPath(...p));args.push(v===undefined?F.deleteField():(v&&v.__inc!==undefined)?F.increment(v.__inc):(v&&typeof v==='object'?JSON.parse(JSON.stringify(v)):v))});
@@ -1334,9 +1370,19 @@ class FirebaseStore{
  async getHandout(id){const s=await this.F.getDoc(this._ref('handouts',id));if(!s.exists())throw new Error('找不到講義 '+id);return s.data()}
  /* admin */
  async adminLogin(){const F=this.F;const r=await F.signInWithPopup(this.auth,new F.GoogleAuthProvider());const email=(r.user.email||'').toLowerCase();
-  if(!this.isAdmin()){await F.signOut(this.auth);await F.signInAnonymously(this.auth);throw new Error(`${email} 不在老師名單裡（config.js 的 teachers）`)}return email}
+  this.sid=null;localStorage.removeItem('cap-sid');if(!this.isAdmin()){await F.signOut(this.auth);throw new Error(`${email} 不在老師名單裡（config.js 的 teachers）`)}return email}
  isAdmin(){const u=this.auth&&this.auth.currentUser;return!!(u&&u.email&&(this.cfg.teachers||[]).map(x=>x.toLowerCase()).includes(u.email.toLowerCase()))}
- async adminLogout(){await this.F.signOut(this.auth);await this.F.signInAnonymously(this.auth)}
+ async adminLogout(){await this.F.signOut(this.auth)}
+ /* 學生名額（帳號）：老師在後台建立。用第二個 Firebase app 建帳號，老師本身不會被登出 */
+ async listSeats(){const r=await this.F.getDocs(this.F.collection(this.db,'seats'));return r.docs.map(d=>({uid:d.id,...d.data()}))}
+ async _mkAuthUser(email,pw){const F=this.F;const app2=F.initializeApp(this.cfg.firebase,'seat-'+Date.now());try{const a2=F.initializeAuth(app2,{persistence:F.inMemoryPersistence});const c=await F.createUserWithEmailAndPassword(a2,email,pw);const uid=c.user.uid;await F.signOut(a2);return uid}finally{try{await F.deleteApp(app2)}catch(e){}}}
+ async createSeat(name,pw){/* 新增名額，或幫已有名額換密碼（舊密碼同時失效） */const F=this.F;name=String(name||'').trim();const sid=sidOf(name);if(!sid)throw new Error('請輸入名字');pw=String(pw||'');if(pw.length<6)throw new Error('密碼至少要 6 個字');
+  const key=await seatKey(sid);const Lr=this._ref('logins',key);const L=await F.getDoc(Lr);const n=(L.exists()?(+L.data().n||0):0)+1;
+  let uid,n2=n;for(;;){try{uid=await this._mkAuthUser(seatEmail(key,n2),pw);break}catch(e){if(/email-already-in-use/.test(e&&e.code||'')&&n2<n+20){n2++;continue}throw seatErr(e)}}
+  const old=(await this.listSeats()).filter(x=>x.sid===sid);const created=old.length?Math.min(...old.map(x=>x.created||Date.now())):Date.now();
+  const b=F.writeBatch(this.db);old.forEach(x=>b.delete(this._ref('seats',x.uid)));b.set(this._ref('seats',uid),{sid,name,created,pwSet:Date.now()});b.set(Lr,{n:n2});await b.commit();
+  const sr=this._ref('students',sid);const ss=await F.getDoc(sr);if(!ss.exists())await F.setDoc(sr,newStudent(name));return sid}
+ async removeSeat(seat){const F=this.F;await F.deleteDoc(this._ref('seats',seat.uid))/* logins 留著編號，之後重開帳號才不會撞到舊的 */}
  async listStudents(){const r=await this.F.getDocs(this.F.collection(this.db,'students'));return r.docs.map(d=>({sid:d.id,...d.data()}))}
  async studentAttempts(sid,n=100){return this._attempts(sid,n)}
  async renameStudent(sid,name){await this.F.updateDoc(this._ref('students',sid),{name})}
@@ -2067,7 +2113,7 @@ async function admSettings(){const fb=STORE.mode==='firebase';
 (async()=>{main.innerHTML='<p class="cap">載入中…</p>';
  await loadContent();
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});try{if(CFG.firebase&&CFG.firebase.apiKey){if(!window.FB)throw new Error('讀不到 firebase.js，請確認它有上傳到 GitHub。');STORE=new FirebaseStore(CFG)}else STORE=new LocalStore(SEED);await STORE.init()}
- catch(e){main.innerHTML=`<div class="card"><h3 class="err">無法連線到資料庫</h3><p>${esc(e.message||e)}</p><p class="cap">請檢查 config.js 的設定，以及 Firebase 是否已啟用「匿名登入」。</p></div>`;return}
+ catch(e){main.innerHTML=`<div class="card"><h3 class="err">無法連線到資料庫</h3><p>${esc(e.message||e)}</p><p class="cap">請檢查 config.js 的設定，以及 Firebase 是否已啟用「電子郵件／密碼」登入。</p></div>`;return}
  if(STORE.mode==='local')$('demoTag').hidden=false;
  if(STORE.sid){try{ME=await STORE.loadMe()}catch(e){ME=null}if(!ME)STORE.logout()}
  renderWho();route()})();
@@ -3433,6 +3479,50 @@ drawQ=function(){_drawQ22.apply(this,arguments);const R=RUN;if(!R)return;const c
  if(n>=6&&done>=Math.ceil(n/2)&&done<n)say('half','🚀 已經寫一半了，繼續加油！');
  if(n>=4&&done===n)say('all','🎉 全部都作答了！檢查一下就可以交卷');
  else if(n>=4&&R.idx===n-1&&done<n)say('last','🏁 最後一題了！')};
+
+/* ================= 私人化第一層：學生名額（名字＋密碼登入） ================= */
+/* 學生登入：名字＋密碼。帳號只能由老師在後台「🔑 學生帳號」建立 */
+showLogin=function(){setNav('');main.innerHTML=`<div class="login card"><h1>${esc(CFG.siteName||'會考複習站')}</h1><p class="lede">輸入老師給你的名字和密碼登入。</p>
+ <label class="cap" for="lname">名字</label><input class="inp" id="lname" placeholder="例如：王小明" autocomplete="username" style="width:100%;margin:4px 0 10px">
+ <label class="cap" for="lpw">密碼</label><div class="pw-wrap"><input class="inp" id="lpw" type="password" placeholder="老師給你的密碼" autocomplete="current-password" style="width:100%"><button type="button" class="pw-eye" id="leye" aria-label="顯示密碼">👁</button></div>
+ <button class="btn main" id="lgo" style="width:100%;margin-top:14px">登入 →</button>
+ <p class="cap" style="margin-top:16px">🔒 這是私人學習站，只有老師開好帳號的同學才能登入。忘記密碼請找老師重設。</p></div>`;
+ const go=async()=>{const v=$('lname').value.trim(),pw=$('lpw').value;if(!v)return $('lname').focus();if(!pw)return $('lpw').focus();$('lgo').disabled=true;$('lgo').textContent='登入中…';
+  try{await STORE.login(v,pw);ME=await STORE.loadMe();renderWho();route()}catch(e){toast(e.message||'登入失敗');$('lgo').disabled=false;$('lgo').textContent='登入 →';$('lpw').select()}};
+ $('lgo').onclick=go;$('lname').onkeydown=e=>{if(e.key==='Enter')$('lpw').focus()};$('lpw').onkeydown=e=>{if(e.key==='Enter')go()};
+ $('leye').onclick=()=>{const i=$('lpw');i.type=i.type==='password'?'text':'password'}};
+
+/* 後台選單加上「🔑 學生帳號」 */
+{const _nav=adminNav;adminNav=function(cur){return _nav(cur).replace('<a href="#/" class="back"',`<a class="${cur==='accounts'?'on':''}" href="#/admin/accounts">🔑 學生帳號</a><a href="#/" class="back"`)}}
+{const _sa=showAdmin;showAdmin=async function(a,b){if(a==='accounts'&&(STORE.mode!=='firebase'||STORE.isAdmin())){window.scrollTo(0,0);try{return await admAccounts()}catch(e){main.innerHTML=adminNav('accounts')+`<div class="card"><h3 class="err">發生錯誤</h3><p>${esc(e.message||e)}</p><p class="cap">如果是「Missing or insufficient permissions」，代表 Firebase 的新規則還沒貼上。</p></div>`;return}}return _sa(a,b)}}
+
+const acPw=()=>{const c='23456789';let s='';const r=crypto.getRandomValues(new Uint32Array(6));for(const x of r)s+=c[x%c.length];return s};
+const acDate=t=>t?new Date(t).toLocaleDateString('zh-TW',{year:'numeric',month:'numeric',day:'numeric'}):'—';
+async function admAccounts(msg){main.innerHTML=adminNav('accounts')+'<p class="cap">讀取中…</p>';
+ const[seats,S]=await Promise.all([STORE.listSeats(),students(true)]);const has=new Set(seats.map(x=>x.sid));
+ const noSeat=S.filter(s=>!has.has(s.sid));seats.sort((a,b)=>(a.created||0)-(b.created||0));
+ main.innerHTML=adminNav('accounts')+`<div class="ac">
+ <div class="ac-head"><div><h1>🔑 學生帳號</h1><p class="cap">只有這裡開了帳號的同學能登入。學生用「名字＋密碼」登入，外人打名字也進不來。</p></div><div class="ac-count"><b>${seats.length}</b><span>個名額</span></div></div>
+ ${msg||''}
+ <div class="card ac-new"><h3>➕ 新增學生</h3><div class="ac-form"><input class="inp" id="acName" placeholder="學生名字（登入時要打一樣的）" autocomplete="off"><div class="pw-wrap"><input class="inp" id="acPw" placeholder="密碼（至少 6 個字）" autocomplete="off" value="${acPw()}"><button type="button" class="pw-eye" id="acGen" title="換一組隨機密碼">🎲</button></div><button class="btn main" id="acAdd">開帳號</button></div>
+ <p class="cap">建議用好記的 6 位數字。名字前後的空白會自動去掉。</p></div>
+ <h2>已開的帳號</h2>${seats.length?`<div class="ac-list">${seats.map(x=>`<div class="card ac-row" data-uid="${esc(x.uid)}"><div class="ac-av">${esc((x.name||'?').slice(-2))}</div><div class="ac-info"><b>${esc(x.name)}</b><span class="cap">開帳號：${acDate(x.created)}・密碼更新：${acDate(x.pwSet)}</span></div><div class="ac-btns"><button class="btn small" data-act="pw">🔄 換密碼</button><button class="btn small danger" data-act="off">⛔ 停用</button></div></div>`).join('')}</div>`:'<div class="card"><p class="cap">還沒有任何帳號。</p></div>'}
+ ${noSeat.length?`<h2>有學習紀錄、但還沒有帳號</h2><p class="cap">以前用「只打名字」登入留下的紀錄。開帳號時用同一個名字，紀錄就會接上；用不到的可以到「👥 學生」刪掉。</p><div class="ac-list">${noSeat.map(s=>`<div class="card ac-row"><div class="ac-av off">${esc((s.name||'?').slice(-2))}</div><div class="ac-info"><b>${esc(s.name||s.sid)}</b><span class="cap">最後使用：${acDate(s.lastSeen)}</span></div><div class="ac-btns"><button class="btn small main" data-open="${esc(s.name||s.sid)}">🔑 開帳號</button></div></div>`).join('')}</div>`:''}
+ </div>`;
+ const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
+ const done=(name,pw,what)=>admAccounts(`<div class="card ac-done"><h3>✅ ${what}</h3><p>請把這組帳密給學生（只會顯示這一次）：</p><div class="ac-cred"><span>名字　<b>${esc(name)}</b></span><span>密碼　<b>${esc(pw)}</b></span></div><button class="btn small" id="acCopy">📋 複製</button></div>`).then(()=>{const c=$('acCopy');if(c)c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(`會考複習站\n網址：${location.origin+location.pathname}\n名字：${name}\n密碼：${pw}`).then(()=>toast('已複製'),()=>toast('複製失敗，請手動抄'))}});
+ $('acGen').onclick=()=>{$('acPw').value=acPw()};
+ $('acAdd').onclick=async()=>{const b=$('acAdd'),name=$('acName').value.trim(),pw=$('acPw').value.trim();if(!name)return $('acName').focus();if(pw.length<6)return toast('密碼至少要 6 個字');
+  if(has.has(sidOf(name))&&!await confirmBox(`${esc(name)} 已經有帳號了`,'要幫他改成這組新密碼嗎？舊密碼會失效。','改密碼'))return;
+  busy(b,true,'建立中…');try{await STORE.createSeat(name,pw);done(name,pw,has.has(sidOf(name))?'密碼已更新':'帳號建立好了')}catch(e){toast(e.message||'建立失敗');busy(b,false,'開帳號')}};
+ main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$('acName').value=b.dataset.open;$('acPw').value=acPw();$('acName').scrollIntoView({behavior:'smooth',block:'center'});$('acAdd').focus()});
+ main.querySelectorAll('.ac-row[data-uid]').forEach(row=>{const x=seats.find(s=>s.uid===row.dataset.uid);
+  row.querySelector('[data-act="pw"]').onclick=async e=>{const pw=acPw();const r=await modal(`<h3>幫 ${esc(x.name)} 換密碼</h3><p class="cap">舊密碼會馬上失效。</p><input class="inp" id="acNp" value="${pw}" style="width:100%;margin-top:8px">`,[{t:'取消'},{t:'換密碼',main:true}]);
+   if(r.i!==1)return;const np=String(r.v||'').trim();if(np.length<6)return toast('密碼至少要 6 個字');busy(e.target,true,'更新中…');try{await STORE.createSeat(x.name,np);done(x.name,np,'密碼已更新')}catch(err){toast(err.message||'失敗');busy(e.target,false,'🔄 換密碼')}};
+  row.querySelector('[data-act="off"]').onclick=async e=>{if(!await confirmBox(`停用 ${esc(x.name)} 的帳號？`,'停用後他就不能登入。學習紀錄會保留，之後重新開帳號（同名字）就能接著用。','停用',true))return;busy(e.target,true,'停用中…');try{await STORE.removeSeat(x);admAccounts()}catch(err){toast(err.message||'失敗');busy(e.target,false,'⛔ 停用')}}})}
+
+/* 講義小遊戲排行榜：學生不能讀別人的資料，讀不到時只顯示自己的 */
+{const _top=FIRE_LB.top;FIRE_LB.top=async function(key){try{return await _top.call(this,key)}catch(e){const k=lbKey(key);const r=ME&&(ME.fire||{})[k];return r&&r.t>0?[{name:ME.name,t:+r.t,d:r.d||0,sec:r.sec||0,me:true}]:[]}}}
 
 
 }
