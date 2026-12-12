@@ -1318,6 +1318,8 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 @media (prefers-color-scheme:dark){.pg-msg{background:#173a2c;color:#8ff0c4}.pg-goal{background:#241d3a}.pg-tile{background:#262934}.pg-best .pg-msg{background:#3a2e14;color:#ffd98a}.pg-tag{background:#173a2c;color:#8ff0c4}}
 @media (prefers-reduced-motion:reduce){.pg *,.pg{animation:none!important}.pg-line{stroke-dashoffset:0}.pg-area,.pg-pt{opacity:1}.pg-bar i{width:var(--w)}}
 
+.t-login{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-weight:700;font-size:14px;color:var(--soft);text-decoration:none}.t-login:hover{color:#4f46e5}
+
 </style>
 <script src="config.js"></script>
 <script>if(window.SITE_CONFIG&&SITE_CONFIG.firebase&&SITE_CONFIG.firebase.apiKey){document.write('<script src="firebase.js?v=seat1"><\/script>');document.title=SITE_CONFIG.siteName||document.title}</script>
@@ -3550,7 +3552,7 @@ showLogin=function(){setNav('');main.innerHTML=`<div class="login card"><h1>${es
  <label class="cap" for="lname">名字</label><input class="inp" id="lname" placeholder="例如：王小明" autocomplete="username" style="width:100%;margin:4px 0 10px">
  <label class="cap" for="lpw">密碼</label><div class="pw-wrap"><input class="inp" id="lpw" type="password" placeholder="老師給你的密碼" autocomplete="current-password" style="width:100%"><button type="button" class="pw-eye" id="leye" aria-label="顯示密碼">👁</button></div>
  <button class="btn main" id="lgo" style="width:100%;margin-top:14px">登入 →</button>
- <p class="cap" style="margin-top:16px">🔒 這是私人學習站，只有老師開好帳號的同學才能登入。忘記密碼請找老師重設。</p></div>`;
+ <p class="cap" style="margin-top:16px">🔒 這是私人學習站，只有老師開好帳號的同學才能登入。忘記密碼請找老師重設。</p><a class="t-login" href="#/admin">👩‍🏫 老師登入後台 →</a></div>`;
  const go=async()=>{const v=$('lname').value.trim(),pw=$('lpw').value;if(!v)return $('lname').focus();if(!pw)return $('lpw').focus();$('lgo').disabled=true;$('lgo').textContent='登入中…';
   try{await STORE.login(v,pw);ME=await STORE.loadMe();renderWho();route()}catch(e){toast(e.message||'登入失敗');$('lgo').disabled=false;$('lgo').textContent='登入 →';$('lpw').select()}};
  $('lgo').onclick=go;$('lname').onkeydown=e=>{if(e.key==='Enter')$('lpw').focus()};$('lpw').onkeydown=e=>{if(e.key==='Enter')go()};
