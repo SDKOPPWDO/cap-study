@@ -3551,6 +3551,32 @@ async function admAccounts(msg){main.innerHTML=adminNav('accounts')+'<p class="c
 /* 講義小遊戲排行榜：學生不能讀別人的資料，讀不到時只顯示自己的 */
 {const _top=FIRE_LB.top;FIRE_LB.top=async function(key){try{return await _top.call(this,key)}catch(e){const k=lbKey(key);const r=ME&&(ME.fire||{})[k];return r&&r.t>0?[{name:ME.name,t:+r.t,d:r.d||0,sec:r.sec||0,me:true}]:[]}}}
 
+/* ================= 數學批改：-(a±√b)/c 算最簡；舊錯題用新規則重新批改 ================= */
+{const _ms=mSimplestNum;mSimplestNum=function(p){const m=String(p).match(/^-(\([^()]+\)\/\d+)$/);return _ms(m?m[1]:p)}}
+
+/* 用現在的批改規則重新看「待訂正錯題」：最後一次寫的答案如果其實是對的，就從錯題移掉 */
+async function regradeWrong(wrong,attempts){const keys=Object.keys(wrong||{});if(!keys.length)return[];const SC={};const fixed=[];
+ for(const key of keys){const[setId,qi]=key.split('#');let last=null;
+  for(const a of attempts||[])for(const it of(a.items||[]))if(it.key===key&&!it.ok&&it.a!=null&&it.a!==''&&(!last||a.date>last.date))last={a:it.a,date:a.date};
+  if(!last)continue;let set=SC[setId];if(set===undefined){try{set=SC[setId]=await getSetAny(setId)}catch(e){set=SC[setId]=null}}
+  const q=set&&set.questions&&set.questions[+qi];if(!q||(q.type||'choice')!=='input')continue;
+  try{if(checkInput(q,String(last.a)))fixed.push(key)}catch(e){}}
+ return fixed}
+
+/* 學生：首頁載入時檢查一次 */
+{let done=false;const _sh=showHome;showHome=async function(){const r=await _sh.apply(this,arguments);
+ if(!done&&ME&&!ME.guest&&STORE.sid){done=true;try{const A=await STORE.myAttempts(300);const F=await regradeWrong(ME.wrong,A);
+  if(F.length){await patchMe(F.map(k=>[['wrong',k],undefined]));F.forEach(k=>{if(ME.wrong)delete ME.wrong[k]});toast(`✅ 有 ${F.length} 題其實寫對了，已從錯題移除`);if(/^#\/?$/.test(location.hash||'#/'))route()}}catch(e){console.warn(e)}}
+ return r}}
+
+/* 老師：打開學生頁時檢查，並直接更新那位學生的錯題 */
+FirebaseStore.prototype.adminDropWrong=async function(sid,keys){const F=this.F;const args=[];keys.forEach(k=>{args.push(new F.FieldPath('wrong',k));args.push(F.deleteField())});await F.updateDoc(this._ref('students',sid),...args)};
+LocalStore.prototype.adminDropWrong=async function(sid,keys){const s=this.db.students[sid];if(s&&s.wrong)keys.forEach(k=>delete s.wrong[k]);this._save()};
+{const _as=admStudent;admStudent=async function(sid){try{const S=await students();const s=S.find(x=>x.sid===sid);
+ if(s&&Object.keys(s.wrong||{}).length){const A=await STORE.studentAttempts(sid,300);const F=await regradeWrong(s.wrong,A);
+  if(F.length){await STORE.adminDropWrong(sid,F);F.forEach(k=>delete s.wrong[k]);setTimeout(()=>toast(`✅ 用新的批改規則重看：${F.length} 題其實是對的，已從待訂正移除`),600)}}}catch(e){console.warn(e)}
+ return _as.apply(this,arguments)}}
+
 
 }
 </script>
