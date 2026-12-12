@@ -3569,12 +3569,36 @@ async function regradeWrong(wrong,attempts){const keys=Object.keys(wrong||{});if
   if(F.length){await patchMe(F.map(k=>[['wrong',k],undefined]));F.forEach(k=>{if(ME.wrong)delete ME.wrong[k]});toast(`✅ 有 ${F.length} 題其實寫對了，已從錯題移除`);if(/^#\/?$/.test(location.hash||'#/'))route()}}catch(e){console.warn(e)}}
  return r}}
 
-/* 老師：打開學生頁時檢查，並直接更新那位學生的錯題 */
-FirebaseStore.prototype.adminDropWrong=async function(sid,keys){const F=this.F;const args=[];keys.forEach(k=>{args.push(new F.FieldPath('wrong',k));args.push(F.deleteField())});await F.updateDoc(this._ref('students',sid),...args)};
-LocalStore.prototype.adminDropWrong=async function(sid,keys){const s=this.db.students[sid];if(s&&s.wrong)keys.forEach(k=>delete s.wrong[k]);this._save()};
-{const _as=admStudent;admStudent=async function(sid){try{const S=await students();const s=S.find(x=>x.sid===sid);
- if(s&&Object.keys(s.wrong||{}).length){const A=await STORE.studentAttempts(sid,300);const F=await regradeWrong(s.wrong,A);
-  if(F.length){await STORE.adminDropWrong(sid,F);F.forEach(k=>delete s.wrong[k]);setTimeout(()=>toast(`✅ 用新的批改規則重看：${F.length} 題其實是對的，已從待訂正移除`),600)}}}catch(e){console.warn(e)}
+
+/* ================= 用新的批改規則重新批改學生「已經寫過」的作答：分數、各題對錯、錯題一起更新 ================= */
+FirebaseStore.prototype.adminUpdateAttempt=async function(sid,att,data){await this.F.updateDoc(this._ref('students',sid,'attempts',att.id),JSON.parse(JSON.stringify(data)))};
+LocalStore.prototype.adminUpdateAttempt=async function(sid,att,data){const L=this.db.attempts[sid]||[];const a=L.find(x=>x.date===att.date&&x.setId===att.setId);if(a)Object.assign(a,JSON.parse(JSON.stringify(data)));this._save()};
+FirebaseStore.prototype.adminPatchStudent=async function(sid,changes){if(!changes.length)return;const F=this.F;const args=[];
+ changes.forEach(([p,v])=>{args.push(new F.FieldPath(...p));args.push(v===undefined?F.deleteField():JSON.parse(JSON.stringify(v)))});await F.updateDoc(this._ref('students',sid),...args)};
+LocalStore.prototype.adminPatchStudent=async function(sid,changes){const s=this.db.students[sid];if(!s)return;changes.forEach(([p,v])=>applyPatch(s,p,v));this._save()};
+
+async function regradeStudent(sid){const S=await students();const s=S.find(x=>x.sid===sid);if(!s)return null;
+ const A=await STORE.studentAttempts(sid,1000);const SC={};const getQ=async key=>{const[setId,qi]=String(key).split('#');let set=SC[setId];
+  if(set===undefined){try{set=SC[setId]=await getSetAny(setId)}catch(e){set=SC[setId]=null}}return set&&set.questions?set.questions[+qi]:null};
+ const out={atts:0,qs:0,changes:[],detail:[]};const latest=JSON.parse(JSON.stringify(s.latest||{})),exams=JSON.parse(JSON.stringify(s.exams||{}));let touchL=new Set(),touchE=new Set();
+ for(const att of A){let ch=0;const items=(att.items||[]).map(it=>({...it}));
+  for(const it of items){if(it.ok||it.a===null||it.a===undefined||it.a==='')continue;const q=await getQ(it.key);if(!q||(q.type||'choice')!=='input')continue;
+   let ok=false;try{ok=checkInput(q,String(it.a))}catch(e){}if(!ok)continue;it.ok=true;ch++;
+   /* 這份作答如果就是「最新成績」或考試成績，也一起改 */
+   const L=att.setId&&latest[att.setId];if(att.kind!=='exam'&&L&&L.date===att.date){if(L.q&&L.q[it.i]===0){L.q[it.i]=1;L.score=(+L.score||0)+1;const t=L.topics&&L.topics[it.topic];if(t)t[0]++;touchL.add(att.setId)}}
+   const X=att.kind==='exam'&&att.examId&&exams[att.examId];if(X&&X.date===att.date&&X.q&&X.q[it.i]===0){X.q[it.i]=1;X.score=(+X.score||0)+1;X.p=Math.round(X.score/X.total*100);const t=X.topics&&X.topics[it.topic];if(t)t[0]++;touchE.add(att.examId)}}
+  if(ch){const score=items.filter(x=>x.ok).length;await STORE.adminUpdateAttempt(sid,att,{items,score});out.detail.push({title:att.title,date:att.date,from:att.score,to:score});att.items=items;att.score=score;out.atts++;out.qs+=ch}}
+ touchL.forEach(id=>out.changes.push([['latest',id],latest[id]]));touchE.forEach(id=>out.changes.push([['exams',id],exams[id]]));
+ /* 錯題：每一題看「最後一次作答」，如果現在算對就移除 */
+ const lastOf={};for(const att of A)for(const it of(att.items||[]))if(!lastOf[it.key]||att.date>lastOf[it.key].date)lastOf[it.key]={date:att.date,ok:it.ok};
+ const drop=Object.keys(s.wrong||{}).filter(k=>lastOf[k]&&lastOf[k].ok);drop.forEach(k=>out.changes.push([['wrong',k],undefined]));out.dropped=drop.length;
+ if(out.changes.length){await STORE.adminPatchStudent(sid,out.changes);ADM.students=null}
+ return out}
+
+/* 後台學生頁：每次開啟（每位學生每次登入後台一次）自動重新批改 */
+{const RG=new Set();const _as=admStudent;admStudent=async function(sid){
+ if(!RG.has(sid)){RG.add(sid);try{const r=await regradeStudent(sid);
+  if(r&&(r.qs||r.dropped)){ADM.lastRegrade={sid,...r};setTimeout(()=>toast(`✅ 用新的批改規則重新批改：${r.qs} 題改成對（${r.atts} 份作答的分數已更新）${r.dropped?`，錯題移除 ${r.dropped} 題`:''}`),700)}}catch(e){console.warn('regrade',e)}}
  return _as.apply(this,arguments)}}
 
 
