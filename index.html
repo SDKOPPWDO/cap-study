@@ -697,7 +697,7 @@ details.hist[open]{padding-bottom:10px;border-bottom:1px dashed var(--line)}
 .rankwrap .rlist{margin-top:0}
 @media(max-width:860px){.hmlay,.rankwrap{grid-template-columns:minmax(0,1fr)}.hmside .hmsum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* ===== 成績走勢 ===== */
-.trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
+.trends{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .trc{border-top:5px solid var(--sc)}
 .trh{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .trh .sn{font-size:20px;color:var(--sc)}
@@ -1320,6 +1320,11 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 
 .t-login{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-weight:700;font-size:14px;color:var(--soft);text-decoration:none}.t-login:hover{color:#4f46e5}
 .pvbar.pv-as{background:linear-gradient(90deg,#4f46e5,#3fa3e8);color:#fff}.pvbar.pv-as .btn{background:#fff;color:#4338ca;border-color:#fff}
+
+.pg-subj{font-weight:900;font-size:18px;color:#fff;background:var(--sc);padding:5px 16px;border-radius:999px;letter-spacing:.06em}
+.pg-head .pg-k{font-size:14px;color:var(--ink,#333)}
+.pg-head .pg-tag{margin-left:auto}
+.pg-hs{display:inline-block;margin-right:10px;padding:0 10px;border-radius:10px;background:color-mix(in srgb,var(--sc) 14%,transparent);color:var(--sc);font-size:.8em;vertical-align:.12em}
 
 </style>
 <script src="config.js"></script>
@@ -2012,7 +2017,7 @@ function subjSeries(A){const S={};A.filter(a=>a.kind!=='exam'&&!a.retry&&!a.wron
  Object.values(ME.exams||{}).filter(r=>r&&r.done).forEach(r=>{(S[r.subject]=S[r.subject]||[]).push({t:r.date,p:r.p,k:'x',n:r.title})});Object.values(S).forEach(v=>v.sort((a,b)=>a.t-b.t));return S}
 function trendOf(v){const p=v.map(x=>x.p);if(p.length<2)return{d:null,txt:'再多做幾次才看得出走勢',c:'soft'};const k=p.length>=6?3:Math.floor(p.length/2);const a=p.slice(-k),b=p.slice(-2*k,-k);const avg=x=>x.reduce((s,y)=>s+y,0)/x.length;const d=Math.round(avg(a)-avg(b));
  return d>=5?{d,txt:`📈 進步 ${d} 分`,c:'g'}:d<=-5?{d,txt:`📉 退步 ${-d} 分`,c:'b'}:{d,txt:'➡️ 持平',c:'m'}}
-function trendSVG(v,color){v=v.slice(-30);const W=520,H=180,L=30,R=12,T=14,B=26,n=v.length;const x=i=>L+(W-L-R)*(n<=1?.5:i/(n-1)),y=p=>T+(100-p)/100*(H-T-B);
+function trendSVG(v,color){v=v.slice(-30);const W=innerWidth<640?520:960,H=innerWidth<640?180:190,L=30,R=12,T=14,B=26,n=v.length;const x=i=>L+(W-L-R)*(n<=1?.5:i/(n-1)),y=p=>T+(100-p)/100*(H-T-B);
  let g='';[0,60,80,100].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t===60?'stroke-dasharray="4 4"':''}/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--soft)">${t}</text>`});
  if(n>=3){const xs=v.map((_,i)=>i),mx=(n-1)/2,my=v.reduce((s,q)=>s+q.p,0)/n;let num=0,den=0;xs.forEach(i=>{num+=(i-mx)*(v[i].p-my);den+=(i-mx)**2});const sl=den?num/den:0,b0=my-sl*mx;g+=`<line x1="${x(0)}" y1="${y(Math.max(0,Math.min(100,b0)))}" x2="${x(n-1)}" y2="${y(Math.max(0,Math.min(100,b0+sl*(n-1))))}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5" opacity=".45"/>`}
  if(n>1)g+=`<polyline points="${v.map((q,i)=>`${x(i)},${y(q.p)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>`;
@@ -3646,15 +3651,15 @@ const PG_QUOTES=['卡住的地方，就是正在變強的地方。','錯題不�
 const pgSeries=t=>String(t||'').replace(/[（(][^）)]*[）)]/g,'').replace(/\s*\d+\s*$/,'').replace(/[｜|].*$/,'').trim();
 function pgData(A){/* 每份練習只取「第一次正式作答」，依系列（例如 根號分數複習 1～10）排成時間線 */
  const first={};A.filter(a=>a.kind!=='exam'&&!a.retry&&!a.wrongbook&&a.total>0&&a.setId).forEach(a=>{if(!first[a.setId]||a.date<first[a.setId].date)first[a.setId]=a});
- const S={};Object.values(first).forEach(a=>{const k=pgSeries(a.title);(S[k]=S[k]||[]).push({p:Math.round(a.score/a.total*100),score:a.score,total:a.total,date:a.date,title:a.title})});
+ const S={};Object.values(first).forEach(a=>{const sk=subjKey(a.subject);const k=sk+'|'+pgSeries(a.title);(S[k]=S[k]||[]).push({sk,p:Math.round(a.score/a.total*100),score:a.score,total:a.total,date:a.date,title:a.title})});
  let best=null;Object.entries(S).forEach(([k,L])=>{if(L.length<2)return;L.sort((x,y)=>x.date-y.date);L=L.slice(-8);const f=L[0].p,top=Math.max(...L.map(x=>x.p)),gain=top-f,last=L[L.length-1];
-  const sc=gain*2+L.length+(Date.now()-last.date<14*864e5?10:0);if(!best||sc>best.sc)best={k,L,f,top,gain,last,prev:L[L.length-2],sc}});
+  const sc=gain*2+L.length+(Date.now()-last.date<14*864e5?10:0);if(!best||sc>best.sc)best={k:k.split('|')[1],sk:L[0].sk,L,f,top,gain,last,prev:L[L.length-2],sc}});
  return best}
 function pgGoal(last){const g=[60,70,80,90,100].find(x=>x>last.p);if(!g)return null;const need=Math.ceil(g*last.total/100)-last.score;return need>0?{g,need}:null}
-function pgChart(L,top){const W=600,H=170,x0=60,x1=560,y=p=>140-(p/100)*110,xs=i=>L.length===1?(x0+x1)/2:x0+(x1-x0)*i/(L.length-1);
+function pgChart(L,top){const W=620,H=170,x0=40,x1=545,y=p=>140-(p/100)*110,xs=i=>L.length===1?(x0+x1)/2:x0+(x1-x0)*i/(L.length-1);
  const pts=L.map((d,i)=>`${xs(i)},${y(d.p)}`).join(' ');const ti=L.findIndex(d=>d.p===top);
  return`<svg class="pg-chart" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="pgfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3ecf8e" stop-opacity=".35"/><stop offset="1" stop-color="#3ecf8e" stop-opacity="0"/></linearGradient></defs>
-  <line x1="${x0}" x2="${x1}" y1="${y(80)}" y2="${y(80)}" class="pg-80"/><text x="${x0-8}" y="${y(80)+4}" text-anchor="end" class="pg-80t">80%</text>
+  <line x1="${x0}" x2="${x1}" y1="${y(80)}" y2="${y(80)}" class="pg-80"/><text x="${x1+14}" y="${y(80)+4}" text-anchor="start" class="pg-80t">80%</text>
   <polygon points="${xs(0)},140 ${pts} ${xs(L.length-1)},140" fill="url(#pgfill)" class="pg-area"/>
   <polyline points="${pts}" class="pg-line" pathLength="1"/>
   ${L.map((d,i)=>`<g class="pg-pt" style="--d:${.25+i*.12}s"><circle cx="${xs(i)}" cy="${y(d.p)}" r="${i===ti?9:6}" class="${i===0?'pg-c0':i===ti?'pg-ctop':'pg-c'}"/><text x="${xs(i)}" y="${y(d.p)-15}" text-anchor="middle" class="pg-v">${d.p}%</text><text x="${xs(i)}" y="${H-6}" text-anchor="middle" class="pg-x">${i===0?'第一次':i===ti?'🏆 最佳':'第 '+(i+1)+' 份'}</text></g>`).join('')}</svg>`}
@@ -3664,15 +3669,14 @@ function pgCard(A){const B=pgData(A);const fixed=+ME.fixed||0;const wk=Date.now(
   <div class="pg-tiles"><div class="pg-tile"><span>錯題變成會的</span><b data-count="${fixed}">0</b><em>題</em></div><div class="pg-tile"><span>這週練習</span><b data-count="${days}">0</b><em>天</em></div></div><p class="pg-q">「${esc(q)}」</p></section>`;
  const{L,f,top,gain,last,prev}=B;const isBest=last.p===top&&L.length>1&&last.p>Math.max(...L.slice(0,-1).map(x=>x.p));const d=last.p-prev.p;const goal=pgGoal(last);
  const msg=isBest?`🏆 新紀錄！這是你目前最好的一次，你真的做到了！`:d>0?`🚀 比上一份又進步了 ${d} 分，你正在往上衝！`:d===0?`穩穩守住了 ${last.p}%，實力是真的。下一份往上推一把！`:`這次 ${last.p}%，還是比第一次多了 ${last.p-f} 分。高手也會有起伏，下一份把它拉回來！`;
- return`<section class="pg${isBest?' pg-best':''}"><div class="pg-head"><span class="pg-tag">📈 你的進步</span><span class="pg-k">${esc(B.k)}</span></div>
+ return`<section class="pg${isBest?' pg-best':''}"><div class="pg-head"><span class="pg-subj" style="--sc:${(SUBJECTS[B.sk]||{}).color||'#4f46e5'}">${(SUBJECTS[B.sk]||{}).name||''}</span><span class="pg-k">${esc(B.k)}</span><span class="pg-tag">📈 你的進步</span></div>
   <div class="pg-top"><div><h3 class="pg-h">從 <s>${f}%</s> 進步到 <b>${top}%</b></h3><p class="pg-sub">和第一次比，你多答對了這麼多 👉</p></div><div class="pg-gain">+<b data-count="${gain}">0</b><small>分</small></div></div>
   ${pgChart(L,top)}
-  <div class="pg-msg">${msg}</div>
   ${goal?`<div class="pg-goal"><div class="pg-gl"><span>🎯 下一個目標：<b>${goal.g}%</b></span><span>再多答對 <b>${goal.need}</b> 題就達成！</span></div><div class="pg-bar"><i style="--w:${Math.min(100,last.p/goal.g*100)}%"></i></div></div>`:`<div class="pg-goal done">🌟 已經滿分了，你是這個單元的高手！</div>`}
   <div class="pg-tiles"><div class="pg-tile"><span>錯題變成會的</span><b data-count="${fixed}">0</b><em>題</em></div><div class="pg-tile"><span>這週練習</span><b data-count="${days}">0</b><em>天</em></div></div>
   <p class="pg-q">「${esc(q)}」</p></section>`}
 {const _sh=showHome;showHome=async function(){const r=await _sh.apply(this,arguments);
- try{const hero=main.querySelector('.h-hero');if(hero&&ME&&!main.querySelector('.pg')){const A=await STORE.myAttempts(300);hero.insertAdjacentHTML('afterend',pgCard(A));
+ try{const hero=main.querySelector('.h-hero');if(hero&&ME&&!hero.dataset.pg){hero.dataset.pg=1;const A=await STORE.myAttempts(300);if(!hero.isConnected)return r;main.querySelectorAll('.pg').forEach(x=>x.remove());hero.insertAdjacentHTML('afterend',pgCard(A));
   const c=main.querySelector('.pg');if(typeof oneCount==='function')oneCount(c);
   if(c.classList.contains('pg-best')){const k='cap-pgbest-'+(STORE.sid||'')+'-'+(A[0]&&A[0].date);let seen=false;try{seen=localStorage.getItem(k)}catch(e){}
    if(!seen){try{localStorage.setItem(k,1)}catch(e){}setTimeout(()=>{const b=c.getBoundingClientRect();burst(b.left+b.width*.8,b.top+60,{n:40,v:120,up:90})},900)}}}}catch(e){console.warn(e)}
