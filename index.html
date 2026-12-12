@@ -1047,6 +1047,86 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .wans .mono{font-family:ui-monospace,Menlo,monospace}
 .mtex{font-size:1.08em;white-space:nowrap;display:inline-block;vertical-align:middle;margin:0 1px}
 .mtex .ML__latex{font-size:1em}
+/* ===== 一對一後台 ===== */
+@keyframes oUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes oPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes oShine{from{background-position:-200% 0}to{background-position:200% 0}}
+.o-hero{position:relative;padding:18px 22px;margin:0 0 16px;border-radius:20px;background:linear-gradient(120deg,#6d5ce8 0%,#4a8fe7 55%,#38c3b5 100%);color:#fff;overflow:hidden;animation:oUp .5s both}
+.o-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);background-size:200% 100%;animation:oShine 4s linear infinite;pointer-events:none}
+.o-hero h1{margin:0;color:#fff}.o-hero .lede{color:rgba(255,255,255,.92);margin:4px 0 0}.o-hero .crumbs,.o-hero .crumbs a{color:#fff}
+.o-search{margin-top:10px;border-radius:999px;border:0;padding:8px 14px;width:min(280px,100%)}
+.o-list{display:grid;gap:18px}
+.o-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:0 6px 24px rgba(40,40,90,.07);animation:oUp .55s both;animation-delay:var(--d);transition:transform .2s,box-shadow .2s}
+.o-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(40,40,90,.13)}
+.o-head{display:flex;align-items:center;gap:14px}.o-head h2{margin:0;font-size:22px}
+.o-av{--h:220;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,hsl(var(--h) 75% 62%),hsl(calc(var(--h) + 40) 70% 52%));color:#fff;font-weight:800;font-size:13px;flex:none;box-shadow:0 3px 10px hsl(var(--h) 60% 50% / .35)}
+.o-av.big{width:58px;height:58px;font-size:19px;animation:oPop .6s both}
+.o-avg{margin-left:auto;position:relative;display:grid;place-items:center;text-align:center}
+.o-avg b{position:absolute;top:22px;font-size:22px}.o-avg small{font-size:11px;color:var(--soft)}
+.o-ring{transform:rotate(-90deg)}.o-ring-bg{fill:none;stroke:var(--line);stroke-width:9}.o-ring-fg{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.o-alerts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.o-alerts span{background:#fdecea;color:#b3261e;border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:700}
+.o-alerts.ok span{background:#e6f6ec;color:#18864a}
+.o-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.o-grid section{background:var(--tint,#f6f7fb);border-radius:16px;padding:12px 14px}.o-grid h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:6px}
+.o-n{margin-left:auto;font-size:20px;color:#e0473e}
+.o-bar{display:grid;grid-template-columns:minmax(0,1fr) 90px 38px;gap:8px;align-items:center;font-size:13.5px;margin:5px 0}.o-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-bar i{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.o-bar i b{display:block;height:100%;width:var(--w);border-radius:9px;animation:oGrow 1s both}
+@keyframes oGrow{from{width:0}}.o-bar em{font-style:normal;font-weight:800;text-align:right}
+.o-chips{display:flex;flex-wrap:wrap;gap:6px}
+.o-pill{border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}.o-pill.miss{background:#fdecea;color:#c62828}.o-pill.todo{background:#e8f0fd;color:#2f5fb8}.o-pill.done{background:#e6f6ec;color:#18864a}
+.o-spark{display:flex;align-items:flex-end;gap:8px;height:86px;padding-top:16px}.o-spark i{position:relative;flex:1;height:var(--h);border-radius:8px 8px 3px 3px;animation:oRise .8s both}.o-spark i em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-size:11.5px;font-weight:800}
+@keyframes oRise{from{height:0}}
+.o-card footer{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
+.o-in{animation:oUp .5s both;animation-delay:var(--d)}
+.o-one{grid-template-columns:1fr!important}.o-one .ad-qd{height:480px;border-radius:0 0 0 6px;background:linear-gradient(to top right,rgba(214,69,69,.06),transparent 45%,rgba(63,157,87,.07))}
+.o-one .ad-qp b{font-size:13.5px}.o-one .ad-qp i{width:14px;height:14px;box-shadow:0 0 0 4px rgba(0,0,0,.05)}
+.o-tree{display:grid;gap:10px}
+.o-sub{border:1px solid var(--line);border-left:6px solid var(--sc);border-radius:14px;background:var(--card,#fff);overflow:hidden}
+.o-sub>summary,.o-unit>summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
+.o-sub>summary::-webkit-details-marker,.o-unit>summary::-webkit-details-marker{display:none}
+.o-sub>summary b{font-size:18px}.o-dot{width:12px;height:12px;border-radius:50%;background:var(--sc)}
+.o-cnt{margin-left:auto;background:var(--tint,#f3f4f8);border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
+.o-sub>summary:after,.o-unit>summary:after{content:"▸";transition:transform .2s;color:var(--soft)}.o-sub[open]>summary:after,.o-unit[open]>summary:after{transform:rotate(90deg)}
+.o-units{padding:0 12px 12px;display:grid;gap:8px}.o-unit{border-radius:12px;background:var(--tint,#f6f7fb)}.o-unit>summary{padding:10px 14px}
+.o-papers{padding:0 10px 10px;display:grid;gap:8px}.o-papers .wfd{margin:0}
+.o-seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--tint,#f1f2f7);padding:4px;border-radius:999px;margin:4px 0 10px;align-items:center}
+.o-seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--soft);transition:all .2s}
+.o-seg button.on{background:#fff;color:#4a3fc0;box-shadow:0 2px 8px rgba(60,50,160,.18)}.o-seg .cap{padding:0 10px}
+.o-people{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.o-person{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:5px 14px 5px 5px;font:inherit;font-weight:700;cursor:pointer;transition:all .2s}
+.o-person small{color:var(--soft);font-weight:500}.o-person:hover{transform:translateY(-2px)}.o-person.on{border-color:#6d5ce8;box-shadow:0 0 0 3px rgba(109,92,232,.18)}
+.o-sum{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;animation:oUp .5s both}
+@media(max-width:760px){.o-sum{grid-template-columns:1fr}}
+.o-big{position:relative;display:grid;place-items:center}.o-big>div{position:absolute;text-align:center;line-height:1.1}.o-big b{font-size:30px}.o-big span,.o-big em{display:block;font-size:12px;color:var(--soft);font-style:normal}
+.o-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.o-tile{border:2px solid transparent;border-radius:16px;padding:12px;text-align:left;background:color-mix(in srgb,var(--c) 10%,var(--card,#fff));cursor:pointer;font:inherit;transition:all .2s;display:grid;gap:2px}
+.o-tile span{font-weight:800}.o-tile b{font-size:30px;color:var(--c)}.o-tile em{font-style:normal;font-size:12px;color:var(--soft)}
+.o-tile:hover{transform:translateY(-3px)}.o-tile.on{border-color:var(--c);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 30%,transparent)}
+.o-tlw h3{margin:0 0 10px}.o-tl{display:grid;grid-template-columns:repeat(15,minmax(42px,1fr));gap:4px;overflow-x:auto}
+.o-tld{border-radius:12px;background:var(--tint,#f6f7fb);padding:6px 4px;text-align:center;min-height:86px}.o-tld span{display:block;font-weight:800;font-size:13px}.o-tld em{font-style:normal;font-size:11px;color:var(--soft)}
+.o-tld.t{background:linear-gradient(160deg,#6d5ce8,#4a8fe7);color:#fff}.o-tld.t em{color:#e8e6ff}
+.o-tld div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:4px}.o-tld i{font-style:normal;font-size:15px;animation:oPop .5s both}
+.o-gh{display:flex;align-items:center;gap:10px;margin:22px 0 10px;color:var(--c)}.o-gh span{background:var(--c);color:#fff;border-radius:999px;padding:1px 10px;font-size:14px}
+.o-hws{display:grid;gap:8px}
+.o-hw{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card,#fff);border:1px solid var(--line);border-left:6px solid var(--sc);border-radius:14px;padding:10px 14px;animation:oUp .45s both;animation-delay:var(--d);transition:transform .15s}
+.o-hw:hover{transform:translateX(4px)}.o-hwic{font-size:24px;text-align:center}.o-hw.miss{background:linear-gradient(90deg,#fff3f2,var(--card,#fff) 60%)}
+.o-hwm b{font-size:16px}.o-hwr{text-align:right;display:grid;gap:2px}.o-sc{font-size:22px}.o-sc small{font-size:12px}.o-sc.g{color:#2fa35a}.o-sc.y{color:#e0901f}.o-sc.r{color:#e0473e}
+.o-warn{color:#e0901f}.o-bad{color:#e0473e}
+.o-asum{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.o-astat{display:flex;gap:16px}.o-astat b{font-size:24px;color:#5a4bd6}
+.o-qs-list{display:grid;gap:10px;margin-top:12px}
+.o-q{background:var(--card,#fff);border:1px solid var(--line);border-left:6px solid #2fa35a;border-radius:14px;padding:12px 16px;animation:oUp .4s both;animation-delay:var(--d)}.o-q.no{border-left-color:#e0473e}
+.o-q header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.o-qs{font-weight:800;color:#2fa35a}.o-q.no .o-qs{color:#e0473e}
+.o-qt{margin-left:auto;display:flex;align-items:center;gap:8px}.o-qt i{width:110px;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.o-qt i:before{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#4a8fe7,#6d5ce8);animation:oGrow .9s both}.o-qt em{font-style:normal;font-weight:700;font-size:13px}
+.o-qq{margin:8px 0}.o-qa{display:grid;gap:4px}.o-qa>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:baseline}
+.o-pass summary{cursor:pointer;color:var(--soft);font-size:13px}.o-pass div{background:var(--tint,#f6f7fb);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}
+.o-pause{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:rgba(30,26,70,.55);backdrop-filter:blur(6px);animation:oUp .3s both}
+.o-pause>div{background:#fff;border-radius:24px;padding:28px 34px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:oPop .45s both}.o-pz{font-size:54px}
+.o-resume{border-radius:18px;padding:14px 16px;margin:0 0 16px;background:linear-gradient(120deg,#fff7e6,#fff);border:1px solid #f6d58a;animation:oUp .5s both}.o-resume h2{margin:0 0 10px;font-size:17px}
+.o-resume>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.o-rs{display:grid;gap:2px;background:#fff;border:1px solid #f1e2b8;border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;transition:transform .15s}.o-rs:hover{transform:translateY(-2px)}
+.o-rs i{height:6px;border-radius:9px;background:#f3e6c4;overflow:hidden;margin-top:4px}.o-rs i:before{content:"";display:block;height:100%;width:var(--w);background:#e0a800}
+.ad-sec{transition:box-shadow .2s}.ad-sec:hover{box-shadow:0 8px 26px rgba(40,40,90,.08)}
+@media (prefers-color-scheme:dark){.o-card,.o-q,.o-hw,.o-sub,.o-person{background:#1f2128}.o-grid section,.o-unit,.o-tld{background:#262934}.o-seg button.on{background:#333848;color:#c9c2ff}.o-pause>div{background:#22242c}.o-resume{background:#2b2516;border-color:#5c4b1e}.o-rs{background:#22242c;border-color:#4a3f20}.o-hw.miss{background:linear-gradient(90deg,#3a1f1d,#1f2128 60%)}}
 
 </style>
 <script src="config.js"></script>
@@ -1758,7 +1838,7 @@ async function showAdmin(a,b){window.scrollTo(0,0);
  if(STORE.mode==='firebase'&&!STORE.isAdmin()){main.innerHTML=`<div class="login card"><h1>老師後台</h1><p class="lede">請用你在 config.js 裡設定的 Google 帳號登入。</p><button class="btn main" id="glog" style="width:100%">用 Google 帳號登入</button><p class="cap" style="margin-top:12px"><a href="#/">← 回學生畫面</a></p></div>`;
   $('glog').onclick=async()=>{try{await STORE.adminLogin();ADM.students=null;route()}catch(e){toast(e.message||'登入失敗')}};return}
  try{
- if(a==='student')return admStudent(b);if(a==='exams')return b?admExamAnalysis(b):admExams();if(a==='due')return admDue();if(a==='hw')return admHw();if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
+ if(a==='student')return admStudent(b);if(a==='ans')return admAns(b);if(a==='exams')return b?admExamAnalysis(b):admExams();if(a==='due')return admDue();if(a==='hw')return admHw();if(a==='analysis')return b?admSetAnalysis(b):admAnalysisList();if(a==='sets')return admSets();if(a==='set')return admSetEditor(b);
  if(a==='board')return admBoard(b);if(a==='settings')return admSettings();return admOverview()}
  catch(e){main.innerHTML=adminNav('')+`<div class="card"><h3 class="err">發生錯誤</h3><p>${esc(e.message||e)}</p><p class="cap">如果是「Missing or insufficient permissions」，請確認 Firestore 規則裡的老師 email 是否正確。</p></div>`}}
 async function students(force){if(!ADM.students||force)ADM.students=await STORE.listStudents();return ADM.students}
@@ -2925,6 +3005,181 @@ function renderTex(root){root=root||main;if(!root||TEXBUSY||root.textContent.ind
 const TEXOBS=new MutationObserver(()=>{clearTimeout(TEXOBS.t);TEXOBS.t=setTimeout(()=>renderTex(main),30)});
 try{TEXOBS.observe(main,{childList:true,subtree:true,characterData:true})}catch(e){}
 
+
+/* ================= 一對一後台：學生首頁、作業完成、學生作答、錯題三層、作答歷程篩選 ================= */
+const ONE={sid:'',hf:'all',attR:'all',ansF:'all',ansSid:'',ansAtt:0,hwSid:''};
+const oneAvatar=(s,big)=>{const n=String(s.name||s.sid||'?');const h=[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%360;return`<span class="o-av${big?' big':''}" style="--h:${h}">${esc(n.slice(-2))}</span>`};
+const oneSorted=S=>S.slice().sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0));
+function oneCount(el){el.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count;if(!isFinite(to))return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function oneRing(p,c,size=86){const r=(size-10)/2,C=2*Math.PI*r;return`<svg class="o-ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" class="o-ring-bg"/><circle cx="${size/2}" cy="${size/2}" r="${r}" class="o-ring-fg" style="stroke:${c};--c:${C};--o:${C*(1-Math.max(0,Math.min(100,p))/100)}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`}
+async function oneDueItems(){await getDueMap(true);const[I,X]=await Promise.all([getIndex(),examList(true)]);const items=[];
+ I.sets.filter(s=>s.published!==false).forEach(s=>{if(DUE[s.id]&&OPEN[s.id])items.push({id:s.id,kind:'practice',title:s.title,subject:subjKey(s.subject),due:DUE[s.id]})});
+ X.forEach(x=>{if(DUE[x.id]&&(x.open||(x.openAt||0)>Date.now()))items.push({id:x.id,kind:'exam',title:x.title,subject:subjKey(x.subject),due:DUE[x.id]})});
+ return items.sort((a,b)=>a.due-b.due)}
+function oneScore(id,s){const r=((s.exams||{})[id]);if(r&&r.done&&r.total)return Math.round(r.score/r.total*100);const L=(s.latest||{})[id];return L&&L.total?Math.round(L.score/L.total*100):null}
+
+/* ---------- 1. 學生首頁（每個人自己的問題） ---------- */
+admOverview=async function(){main.innerHTML=adminNav('')+'<p class="cap">讀取學生資料中…</p>';
+ const[S]=await Promise.all([students(true),adExams(),getIndex()]);const items=await oneDueItems().catch(()=>[]);
+ const SS=oneSorted(S);
+ const card=(s,i)=>{const R=adRecs(s);const T=adTopics(R).filter(g=>g.n>=2);const weak=T.filter(g=>g.acc<60).sort((a,b)=>a.acc-b.acc).slice(0,4);
+  const W=Object.values(s.wrong||{});const bySub={};W.forEach(w=>{const k=SUBJECTS[w.subject]?w.subject:subjKey(w.subject);bySub[k]=(bySub[k]||0)+1});
+  const st=items.map(x=>({x,k:dueStatus(x.id,x.due,s)}));const miss=st.filter(o=>o.k==='miss'),todo=st.filter(o=>o.k==='todo');
+  const last=R.slice(-5);const avg=last.length?Math.round(last.reduce((a,r)=>a+r.p,0)/last.length):null;
+  const trend=R.length>=4?Math.round((R.slice(-2).reduce((a,r)=>a+r.p,0)/2)-(R.slice(-4,-2).reduce((a,r)=>a+r.p,0)/2)):null;
+  const alerts=[];if(miss.length)alerts.push(`❌ ${miss.length} 份作業過期沒交`);
+  const soon=todo.filter(o=>o.x.due-Date.now()<3*864e5);if(soon.length)alerts.push(`⏳ ${soon.length} 份 3 天內到期`);
+  if(W.length>=10)alerts.push(`📕 待訂正 ${W.length} 題`);if(trend!==null&&trend<=-10)alerts.push(`📉 最近成績下滑 ${-trend} 分`);
+  if((Date.now()-(s.lastSeen||0))>3*864e5)alerts.push(`💤 ${ago(s.lastSeen)}上線`);
+  return`<article class="o-card" style="--d:${i*70}ms" data-sid="${esc(s.sid)}">
+  <header class="o-head">${oneAvatar(s,1)}<div><h2>${esc(s.name||s.sid)}</h2><span class="cap">最後上線 ${ago(s.lastSeen)}</span></div>
+   <div class="o-avg">${avg===null?'<span class="cap">還沒有成績</span>':`${oneRing(avg,avg>=80?'#2fa35a':avg>=60?'#e0901f':'#e0473e',74)}<b data-count="${avg}">0</b><small>近 5 次平均</small>`}</div></header>
+  ${alerts.length?`<div class="o-alerts">${alerts.map(a=>`<span>${a}</span>`).join('')}</div>`:`<div class="o-alerts ok"><span>✨ 目前沒有需要特別注意的地方</span></div>`}
+  <div class="o-grid">
+   <section><h3>🧩 最弱的單元</h3>${weak.length?weak.map(g=>`<div class="o-bar"><span title="${esc(g.k)}">${esc(g.k)}</span><i><b style="--w:${g.acc}%;background:${g.acc<40?'#e0473e':'#e0901f'}"></b></i><em>${g.acc}%</em></div>`).join(''):'<p class="cap">沒有答對率低於 60% 的單元 👍</p>'}</section>
+   <section><h3>📕 待訂正錯題 <b class="o-n" data-count="${W.length}">0</b></h3>${W.length?`<div class="o-chips">${Object.entries(bySub).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span class="chip c" style="--sc:${SUBJECTS[k].color}">${SUBJECTS[k].name} ${n}</span>`).join('')}</div>`:'<p class="cap">全部訂正完了 🎉</p>'}
+    <h3 style="margin-top:12px">📋 作業</h3><div class="o-chips"><span class="o-pill miss">沒交 ${miss.length}</span><span class="o-pill todo">待完成 ${todo.length}</span><span class="o-pill done">已完成 ${st.length-miss.length-todo.length}</span></div></section>
+   <section><h3>📈 最近成績</h3>${last.length?`<div class="o-spark">${last.map(r=>`<i title="${esc(r.title)}：${r.p} 分" style="--h:${Math.max(6,r.p)}%;background:${r.p>=80?'#2fa35a':r.p>=60?'#e0901f':'#e0473e'}"><em>${r.p}</em></i>`).join('')}</div><p class="cap">${esc(last[last.length-1].title)}</p>`:'<p class="cap">還沒有成績</p>'}</section>
+  </div>
+  <footer><a class="btn main" href="#/admin/student/${encodeURIComponent(s.sid)}">看完整診斷 →</a><a class="btn" href="#/admin/hw">作業完成</a></footer></article>`};
+ main.innerHTML=adminNav('')+`<div class="o-hero"><h1>我的學生</h1><p class="lede">一對一：每位學生只看他自己的問題。點「看完整診斷」看細節。</p>${SS.length>3?'<input id="oq" class="o-search" placeholder="搜尋名字">':''}</div>
+ <div class="o-list">${SS.length?SS.map(card).join(''):'<div class="card"><p>還沒有學生。</p></div>'}</div>`;
+ oneCount(main);requestAnimationFrame(()=>main.querySelectorAll('.o-ring-fg').forEach(c=>c.style.strokeDashoffset=c.style.getPropertyValue('--o')));
+ const q=$('oq');if(q)q.oninput=()=>main.querySelectorAll('.o-card').forEach(c=>{const s=S.find(x=>x.sid===c.dataset.sid);c.style.display=!q.value||String(s&&s.name||'').includes(q.value)?'':'none'})};
+
+/* ---------- 2–4. 學生診斷頁：拿掉時段圖、放大四象限、錯題三層、作答歷程篩選 ---------- */
+const _admStudent20=admStudent;
+admStudent=async function(sid){const r=await _admStudent20.apply(this,arguments);try{await oneStudentPatch(sid)}catch(e){console.warn(e)}return r};
+async function oneStudentPatch(sid){
+ main.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='全班總覽')a.textContent='我的學生'});
+ const heat=$('heat');if(heat){const sec=heat.closest('section');const two=sec&&sec.parentElement;sec&&sec.remove();if(two)two.classList.add('o-one')}
+ const pick=main.querySelector('.ad-pick');if(pick){const b=pick.querySelector('.cap');if(b)b.remove()}
+ main.querySelectorAll('.ad-sec').forEach((s,i)=>{s.classList.add('o-in');s.style.setProperty('--d',(i*60)+'ms')});
+ /* 待訂正錯題：科目 → 單元 → 考卷 */
+ const S=await students();const s=S.find(x=>x.sid===sid);const W=Object.values((s&&s.wrong)||{});
+ const h2=[...main.querySelectorAll('h2')].find(h=>/^待訂正錯題/.test(h.textContent));
+ if(h2&&W.length){const ctx=await wrongCtx();const SO=Object.keys(SUBJECTS);const T={};
+  W.forEach(w=>{const sj=SUBJECTS[w.subject]?w.subject:subjKey(w.subject);const u=wrongUnitOf({...w,subject:sj},ctx);const t=w.title||'其他';
+   const A=T[sj]=T[sj]||{n:0,U:{}};A.n++;const B=A.U[u.k]=A.U[u.k]||{u,n:0,P:{}};B.n++;(B.P[t]=B.P[t]||{t,exam:w.src==='exam',L:[]}).L.push(w)});
+  const qi=w=>{const x=+String(w.key||'').split('#')[1];return isNaN(x)?999:x};
+  const html=`<h2>待訂正錯題（${W.length}）</h2><p class="cap">先點科目，再點單元，最後點考卷，就能看到學生寫了什麼答案。</p><div class="o-tree">${Object.entries(T).sort((a,b)=>SO.indexOf(a[0])-SO.indexOf(b[0])).map(([sj,A])=>`
+   <details class="o-sub" style="--sc:${SUBJECTS[sj].color}"><summary><span class="o-dot"></span><b>${SUBJECTS[sj].name}</b><span class="o-cnt">${A.n} 題</span></summary><div class="o-units">
+   ${Object.values(A.U).sort((a,b)=>String(a.u.o).localeCompare(String(b.u.o),'zh-Hant',{numeric:true})).map(B=>`<details class="o-unit"><summary><b>${esc(B.u.t)}</b><span class="o-cnt">${B.n} 題</span></summary><div class="o-papers">
+    ${Object.values(B.P).map(p=>`<details class="card wfd"><summary><b>${p.exam?'📝 ':'📄 '}${esc(p.t)}</b><span class="cap" style="margin-left:auto">${p.L.length} 題待訂正</span></summary><ul class="wl">${p.L.sort((a,b)=>qi(a)-qi(b)).map(w=>`<li data-wk="${esc(w.key||'')}"><span class="dotc" style="background:${SUBJECTS[sj].color}"></span><span><b>第 ${qi(w)+1} 題</b>・${esc(qShort(w.q))}<br><span class="cap">${esc(w.topic||'')}</span></span><span class="cnt${w.n>=2?' hot':''}">錯 ${w.n} 次</span></li>`).join('')}</ul></details>`).join('')}
+   </div></details>`).join('')}</div></details>`).join('')}</div>`;
+  /* 換掉舊的區塊：從 h2 到「作答歷程」前 */
+  const end=[...main.querySelectorAll('h2')].find(h=>/^作答歷程/.test(h.textContent));const wrap=document.createElement('div');wrap.innerHTML=html;
+  let n=h2;const kill=[];while(n&&n!==end){kill.push(n);n=n.nextSibling}h2.parentNode.insertBefore(wrap,h2);kill.forEach(k=>k.remove());
+  bindWrongAns(sid)}
+ /* 作答歷程：近 1 天／3 天／1 週 */
+ const ah=[...main.querySelectorAll('h2')].find(h=>/^作答歷程/.test(h.textContent));
+ if(ah){const A=await STORE.studentAttempts(sid,200);const box=ah.nextElementSibling&&ah.nextElementSibling.nextElementSibling;const ds=box?[...box.querySelectorAll('details.att')]:[];
+  ds.forEach((d,i)=>{if(A[i])d.dataset.date=A[i].date});
+  const bar=document.createElement('div');bar.className='o-seg';bar.innerHTML=[['1','近 1 天'],['3','近 3 天'],['7','近 1 週'],['all','全部']].map(([k,t])=>`<button data-ar="${k}"${ONE.attR===k?' class="on"':''}>${t}</button>`).join('')+'<span class="cap" id="arN"></span>';
+  ah.after(bar);
+  const apply=()=>{const lim=ONE.attR==='all'?0:Date.now()-(+ONE.attR)*864e5;let n=0;ds.forEach(d=>{const ok=!lim||(+d.dataset.date||0)>=lim;d.style.display=ok?'':'none';if(ok)n++});$('arN').textContent=`共 ${n} 筆`;bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.ar===ONE.attR))};
+  bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{ONE.attR=b.dataset.ar;apply()});apply()}
+}
+
+/* ---------- 5. 作業完成（一對一、一目瞭然） ---------- */
+admHw=async function(){main.innerHTML=adminNav('hw')+'<p class="cap">讀取中…</p>';
+ const[S]=await Promise.all([students(true)]);const items=await oneDueItems();const SS=oneSorted(S);
+ if(!ONE.hwSid||!SS.some(x=>x.sid===ONE.hwSid))ONE.hwSid=(SS[0]||{}).sid||'';
+ const s=SS.find(x=>x.sid===ONE.hwSid);
+ if(!s){main.innerHTML=adminNav('hw')+'<h1>作業完成</h1><div class="card"><p>還沒有學生。</p></div>';return}
+ const L=items.map(x=>({...x,k:dueStatus(x.id,x.due,s),at:doneAt(x.id,s),sc:oneScore(x.id,s)}));
+ const C={ontime:0,late:0,miss:0,todo:0};L.forEach(x=>C[x.k]++);const past=C.ontime+C.late+C.miss;const rate=past?Math.round((C.ontime+C.late)/past*100):null;const onr=past?Math.round(C.ontime/past*100):null;
+ const META={miss:['❌','沒交','過了截止還沒寫','#e0473e'],todo:['⏳','待完成','還沒到截止','#4a7bd8'],late:['🕒','遲交','過了截止才寫完','#e0901f'],ontime:['✅','準時','截止前寫完','#2fa35a']};
+ const f=ONE.hf;const show=L.filter(x=>f==='all'||x.k===f);
+ const groups=[['miss','⚠️ 需要處理：過期沒交'],['todo','⏳ 待完成'],['late','🕒 遲交'],['ontime','✅ 準時完成']];
+ const day=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()}（${'日一二三四五六'[d.getDay()]}）${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+ const rel=x=>{const h=(x.due-Date.now())/36e5;if(x.k==='todo')return h<24?`<b class="o-warn">剩 ${Math.max(1,Math.round(h))} 小時</b>`:`剩 ${Math.ceil(h/24)} 天`;if(x.k==='miss')return`<b class="o-bad">過期 ${Math.max(1,Math.floor(-h/24))} 天</b>`;if(x.k==='late')return`晚了 ${Math.max(1,Math.round((x.at-x.due)/36e5))} 小時`;return`提早 ${Math.max(0,Math.round((x.due-x.at)/864e5))} 天`};
+ const row=(x,i)=>`<div class="o-hw ${x.k}" style="--sc:${SUBJECTS[x.subject].color};--d:${i*40}ms"><span class="o-hwic">${META[x.k][0]}</span>
+  <div class="o-hwm"><div><span class="chip c" style="--sc:${SUBJECTS[x.subject].color}">${SUBJECTS[x.subject].name}</span>${x.kind==='exam'?'<span class="xtag">📝 考試</span>':''} <b>${esc(x.title)}</b></div>
+  <span class="cap">截止 ${day(x.due)}${x.at?`・完成 ${day(x.at)}`:''}</span></div>
+  <div class="o-hwr">${x.sc!=null?`<b class="o-sc ${x.sc>=80?'g':x.sc>=60?'y':'r'}">${x.sc}<small>分</small></b>`:''}<span class="cap">${rel(x)}</span></div></div>`;
+ /* 兩週時間軸 */
+ const t0=new Date();t0.setHours(0,0,0,0);const days=[];for(let i=-7;i<=7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);days.push(d)}
+ const tl=`<div class="o-tl">${days.map(d=>{const e=new Date(d);e.setDate(e.getDate()+1);const its=L.filter(x=>x.due>=d&&x.due<e);const isT=+d===+t0;
+  return`<div class="o-tld${isT?' t':''}"><span>${d.getMonth()+1}/${d.getDate()}</span><em>${'日一二三四五六'[d.getDay()]}</em><div>${its.map(x=>`<i class="${x.k}" title="${esc(x.title)}・${META[x.k][1]}">${META[x.k][0]}</i>`).join('')}</div></div>`}).join('')}</div>`;
+ main.innerHTML=adminNav('hw')+`<div class="o-hero"><h1>作業完成</h1><p class="lede">一次看一位學生：哪些準時、哪些遲交、哪些還沒交，一目瞭然。</p></div>
+ <div class="o-people">${SS.map(x=>`<button class="o-person${x.sid===s.sid?' on':''}" data-hs="${esc(x.sid)}">${oneAvatar(x)}<span>${esc(x.name||x.sid)}</span></button>`).join('')}</div>
+ <section class="o-sum card">
+  <div class="o-big">${rate===null?'<span class="cap">還沒有到期的作業</span>':`${oneRing(rate,rate>=80?'#2fa35a':rate>=60?'#e0901f':'#e0473e',120)}<div><b data-count="${rate}">0</b><small>%</small><span>完成率</span><em>準時率 ${onr}%</em></div>`}</div>
+  <div class="o-tiles">${['miss','todo','late','ontime'].map(k=>`<button class="o-tile ${k}${f===k?' on':''}" data-hf="${k}" style="--c:${META[k][3]}"><span>${META[k][0]} ${META[k][1]}</span><b data-count="${C[k]}">0</b><em>${META[k][2]}</em></button>`).join('')}<button class="o-tile all${f==='all'?' on':''}" data-hf="all" style="--c:#6b5bd2"><span>📋 全部</span><b data-count="${L.length}">0</b><em>有設截止的作業</em></button></div>
+ </section>
+ <section class="card o-tlw"><h3>🗓 前後兩週的截止日</h3>${tl}</section>
+ ${groups.filter(([k])=>f==='all'||f===k).map(([k,t])=>{const G=show.filter(x=>x.k===k).sort((a,b)=>k==='ontime'||k==='late'?b.due-a.due:a.due-b.due);return G.length?`<h2 class="o-gh" style="--c:${META[k][3]}">${t}<span>${G.length}</span></h2><div class="o-hws">${G.map(row).join('')}</div>`:''}).join('')||'<div class="card"><p class="cap">這一類沒有作業。</p></div>'}`;
+ oneCount(main);requestAnimationFrame(()=>main.querySelectorAll('.o-ring-fg').forEach(c=>c.style.strokeDashoffset=c.style.getPropertyValue('--o')));
+ main.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ONE.hwSid=b.dataset.hs;admHw()});
+ main.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{ONE.hf=b.dataset.hf;admHw()})};
+
+/* ---------- 7. 題目管理：學生每題的答案與耗時 ---------- */
+async function admAns(setId){main.innerHTML=adminNav('sets')+'<p class="cap">讀取中…</p>';
+ let set;try{set=await getSetAny(setId)}catch(e){main.innerHTML=adminNav('sets')+'<div class="card"><p>讀不到這份題組。</p></div>';return}
+ const S=oneSorted(await students());const per={};
+ await Promise.all(S.map(async s=>{const A=await STORE.studentAttempts(s.sid,200).catch(()=>[]);per[s.sid]=A.filter(a=>(a.items||[]).some(it=>String(it.key||'').startsWith(setId+'#')))}));
+ if(!ONE.ansSid||!per[ONE.ansSid])ONE.ansSid=(S.find(s=>per[s.sid]&&per[s.sid].length)||S[0]||{}).sid;
+ const s=S.find(x=>x.sid===ONE.ansSid);const AT=(s&&per[s.sid])||[];if(ONE.ansAtt>=AT.length)ONE.ansAtt=0;const a=AT[ONE.ansAtt];
+ const head=`<div class="o-hero">${crumbs([['題目管理','#/admin/sets'],[esc(set.title),'']])}<h1>學生作答：${esc(set.title)}</h1><p class="lede">看學生每一題寫了什麼、花了多久。可以只看答對或答錯的題目。</p></div>
+ <div class="o-people">${S.map(x=>`<button class="o-person${s&&x.sid===s.sid?' on':''}" data-as="${esc(x.sid)}">${oneAvatar(x)}<span>${esc(x.name||x.sid)}</span><small>${(per[x.sid]||[]).length} 次</small></button>`).join('')}</div>`;
+ if(!a){main.innerHTML=adminNav('sets')+head+'<div class="card"><p class="cap">這位學生還沒寫過這份題組。</p></div>';bindAns();return}
+ const items=a.items.filter(it=>String(it.key||'').startsWith(setId+'#'));const maxT=Math.max(1,...items.map(it=>it.t||0));
+ const nOk=items.filter(it=>it.ok).length,nNo=items.length-nOk;const tot=items.reduce((x,it)=>x+(it.t||0),0);
+ const vis=items.filter(it=>ONE.ansF==='all'||(ONE.ansF==='ok'?it.ok:!it.ok));
+ const ansTxt=(q,v)=>{if(v===null||v===undefined||v==='')return'<span class="cap">（沒作答）</span>';if((q.type||'choice')==='choice'){const t=(q.options||[])[+v];return t!=null?fmt(t):esc(String(v))}return typeof mShow==='function'&&/math|數學/.test(String(set.subject))?mShow(String(v)):`<span class="mono">${esc(String(v))}</span>`};
+ const right=q=>(q.type||'choice')==='choice'?fmt((q.options||[])[ansIndex(q.answer)]):(typeof mShow==='function'&&/math|數學/.test(String(set.subject))?mShow([].concat(q.answer)[0]):`<span class="mono">${esc([].concat(q.answer)[0])}</span>`);
+ const card=(it,i)=>{const qi=+String(it.key).split('#')[1];const q=set.questions[qi]||{q:'（題目已刪除）'};const t=it.t||0;
+  return`<article class="o-q ${it.ok?'ok':'no'}" style="--d:${i*30}ms"><header><b>第 ${qi+1} 題</b>${it.topic?`<span class="chip">${esc(it.topic)}</span>`:''}<span class="o-qs">${it.ok?'✔ 答對':'✘ 答錯'}</span>
+   <span class="o-qt" title="${t} 秒"><i style="--w:${Math.round(t/maxT*100)}%"></i><em>⏱ ${t>=60?Math.floor(t/60)+' 分 ':''}${t%60} 秒</em></span></header>
+   <div class="o-qq">${fmt(q.q||'')}</div>${q.passage?`<details class="o-pass"><summary>看文章</summary><div>${fmt(q.passage)}</div></details>`:''}
+   <div class="o-qa"><div><span class="wl1 ${it.ok?'ok':'no'}">學生寫</span><span>${ansTxt(q,it.a)}</span></div>${it.ok?'':`<div><span class="wl1 ok">正確答案</span><span>${right(q)}</span></div>`}</div></article>`};
+ main.innerHTML=adminNav('sets')+head+`<section class="card o-asum">
+  <label>作答紀錄 <select id="aAtt">${AT.map((x,i)=>`<option value="${i}"${i===ONE.ansAtt?' selected':''}>${new Date(x.date).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}${x.kind==='exam'?'（考試）':''}・${x.score}/${x.total}</option>`).join('')}</select></label>
+  <div class="o-astat"><span><b data-count="${Math.round(nOk/Math.max(1,items.length)*100)}">0</b>% 答對</span><span><b data-count="${Math.round(tot/60)}">0</b> 分鐘</span><span><b data-count="${Math.round(tot/Math.max(1,items.length))}">0</b> 秒／題</span></div>
+  <div class="o-seg">${[['all',`全部 ${items.length}`],['ok',`✔ 答對 ${nOk}`],['no',`✘ 答錯 ${nNo}`]].map(([k,t])=>`<button data-af="${k}"${ONE.ansF===k?' class="on"':''}>${t}</button>`).join('')}</div></section>
+  <div class="o-qs-list">${vis.map(card).join('')||'<div class="card"><p class="cap">沒有符合的題目。</p></div>'}</div>`;
+ oneCount(main);bindAns();
+ $('aAtt').onchange=e=>{ONE.ansAtt=+e.target.value;admAns(setId)};
+ main.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{ONE.ansF=b.dataset.af;admAns(setId)});
+ function bindAns(){main.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{ONE.ansSid=b.dataset.as;ONE.ansAtt=0;admAns(setId)})}}
+/* 題目管理清單加「學生作答」按鈕 */
+const _admFolders20=admFolders;
+admFolders=async function(mode){const r=await _admFolders20.apply(this,arguments);if(mode==='sets')main.querySelectorAll('.fd-act').forEach(box=>{const a=box.querySelector('a[href^="#/admin/analysis/"]');if(a&&!box.querySelector('.o-ansbtn')){const id=a.getAttribute('href').split('/').pop();box.insertAdjacentHTML('afterbegin',`<a class="btn small o-ansbtn" href="#/admin/ans/${id}">👀 學生作答</a>`)}});return r};
+
+/* ---------- 6. 錯題重做／單元練習也能暫停、存起來、回來繼續 ---------- */
+const WBK=()=>'cap-wb-'+((ME&&(ME.sid||ME.name))||'x');
+function wbAll(){try{return JSON.parse(localStorage.getItem(WBK())||'{}')}catch(e){return{}}}
+function wbPut(o){try{localStorage.setItem(WBK(),JSON.stringify(o))}catch(e){}}
+function wbSave(){const R=RUN;if(!R||!R.wrongbook||R.preview)return;const o=wbAll();
+ if(R.done){delete o[R.set.id];wbPut(o);return}
+ try{const inp=$('qin');if(inp&&!R.locked[R.idx])R.ans[R.idx]=inp.value}catch(e){}
+ if(!R.ans.some(a=>a!==null&&a!=='')&&!R.idx)return;
+ o[R.set.id]={t:Date.now(),hash:R._hash||location.hash,set:{id:R.set.id,subject:R.set.subject,title:R.set.title,feedback:R.set.feedback,topics:R.set.topics},list:R.list,ans:R.ans,locked:R.locked,idx:R.idx,elapsed:Date.now()-R.start,qt:R.qt};wbPut(o)}
+const _startSet20=startSet;
+startSet=async function(id,opts={}){if(opts&&opts.wrongbook&&opts.set){const o=wbAll();const sv=o[opts.set.id];
+  if(sv&&Date.now()-sv.t<7*864e5){const r=await modal(`<h3>要繼續上次的進度嗎？</h3><p class="cap">上次做到第 ${sv.idx+1} 題，已作答 ${sv.ans.filter(a=>a!==null&&a!=='').length} 題。</p>`,[{t:'重新開始'},{t:'繼續',main:1}]);
+   if(r.i===1){const set={...sv.set,questions:sv.list};CTX={subj:subjKey(set.subject),kind:'practice'};
+    RUN={active:true,set,list:sv.list,lv:new Set(sv.list.map(q=>q.level||1)).size>1,ans:sv.ans,locked:sv.locked,idx:sv.idx,start:Date.now()-(sv.elapsed||0),preview:false,retry:null,wrongbook:true,each:set.feedback==='each',sc:SUBJECTS[subjKey(set.subject)].color,live:false,qt:sv.qt&&sv.qt.length===sv.list.length?sv.qt:sv.list.map(()=>0)};
+    RUN._hash=sv.hash;drawQ();return}
+   delete o[opts.set.id];wbPut(o)}}
+ const h=location.hash;const r=await _startSet20.apply(this,arguments);if(opts&&opts.wrongbook&&RUN)RUN._hash=h;return r};
+const _drawQ20=drawQ;
+drawQ=function(){_drawQ20.apply(this,arguments);const R=RUN;if(!R||R.preview)return;
+ if(R.wrongbook){wbSave();const top=main.querySelector('.qtop');if(top&&!top.querySelector('#saveLater')){top.insertAdjacentHTML('beforeend',`<button class="btn small savelater" id="saveLater">💾 先存起來，晚點再寫</button>`);$('saveLater').onclick=()=>{wbSave();R.active=false;toast(`已存好！下次從第 ${R.idx+1} 題繼續`);location.hash='#/mistakes/'+subjKey(R.set.subject)}}}
+ const top=main.querySelector('.qtop');if(top&&!top.querySelector('#pauseBtn')&&(R.live||R.wrongbook)&&!R.exam){top.insertAdjacentHTML('beforeend',`<button class="btn small" id="pauseBtn">⏸ 暫停</button>`);$('pauseBtn').onclick=()=>onePause()}};
+function onePause(){const R=RUN;if(!R)return;try{qtStamp(R)}catch(e){}R.qtAt=null;const t0=Date.now();
+ const ov=document.createElement('div');ov.className='o-pause';ov.innerHTML=`<div><div class="o-pz">⏸</div><h2>暫停中</h2><p>計時已經停下來了，休息一下再回來。</p><button class="btn main" id="pzGo">▶ 繼續作答</button></div>`;document.body.appendChild(ov);
+ $('pzGo').onclick=()=>{const d=Date.now()-t0;R.start+=d;R.qtAt=Date.now();ov.remove()}}
+addEventListener('hashchange',()=>{if(RUN&&RUN.wrongbook)wbSave()});addEventListener('pagehide',()=>{if(RUN&&RUN.wrongbook)wbSave()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&RUN&&RUN.wrongbook)wbSave()});
+/* 首頁：還沒寫完的作答，一鍵回去 */
+const _showHome20=showHome;
+showHome=async function(){const r=await _showHome20.apply(this,arguments);try{const L=[];
+ Object.entries((ME&&ME.progress)||{}).forEach(([id,p])=>{if(p&&p.ans)L.push({href:'#/set/'+encodeURIComponent(id),t:(FILESETS[id]&&FILESETS[id].title)||'練習',n:p.ans.filter(a=>a!==null&&a!=='').length,tot:p.n,idx:p.idx})});
+ Object.values(wbAll()).forEach(sv=>L.push({href:sv.hash||'#/mistakes',t:sv.set.title,n:sv.ans.filter(a=>a!==null&&a!=='').length,tot:sv.list.length,idx:sv.idx}));
+ if(L.length){const box=document.createElement('section');box.className='o-resume';box.innerHTML=`<h2>⏯ 還沒寫完，點一下回到剛剛的地方</h2><div>${L.slice(0,4).map(x=>`<a href="${x.href}" class="o-rs"><b>${esc(x.t)}</b><span class="cap">寫到第 ${x.idx+1} 題・已作答 ${x.n}/${x.tot}</span><i style="--w:${Math.round(x.n/Math.max(1,x.tot)*100)}%"></i></a>`).join('')}</div>`;
+  const first=main.querySelector('section,.card');first?first.before(box):main.prepend(box)}}catch(e){console.warn(e)}return r};
 
 
 }
