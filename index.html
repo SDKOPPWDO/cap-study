@@ -3487,7 +3487,7 @@ async function homeDress(){const old=main.querySelector('section.hero');if(!old)
   <a class="h-stat" href="#/practice" style="--c:#9b6dff"><span>🆕 新試卷</span><b data-count="${NEW.length}">0</b><em>份</em></a>
   <a class="h-stat" href="#/record" style="--c:#3ecf8e"><span>🏅 做過</span><b data-count="${A.length}">0</b><em>次</em></a></div>
  ${NEW.length?`<section class="h-sec"><h2>🆕 老師新開的試卷</h2><div class="h-new">${NEW.slice(0,6).map((x,i)=>{const k=subjKey(x.subject);return`<a class="h-nc" href="#/set/${encodeURIComponent(x.id)}" style="--sc:${SUBJECTS[k].color};--d:${i*70}ms"><span class="h-ncs">${SUBJECTS[k].name}</span><b>${esc(x.title)}</b><span class="h-go">開始 →</span></a>`}).join('')}</div></section>`:''}
- ${subs.length?`<section class="h-sec"><h2>📚 我的各科</h2><div class="h-subj">${subs.map((o,i)=>`<a class="h-sc" href="#/practice/${o.k}" style="--sc:${SUBJECTS[o.k].color};--d:${i*70}ms"><div><b>${SUBJECTS[o.k].name}</b><span>${o.n?`最近 ${o.n} 次`:'還沒有成績'}${o.w?`・錯題 ${o.w}`:''}</span></div>${o.avg===null?'<i class="h-na">—</i>':`<div class="h-mini">${ring(o.avg,'var(--sc)',64)}<em>${o.avg}</em></div>`}</a>`).join('')}</div></section>`:''}`;
+ `;
  old.replaceWith(hero);
  const rs=main.querySelector('.o-resume');if(rs)hero.querySelector('.h-stats').after(rs);
  const ah=main.querySelector('.addhint,.addHint');
