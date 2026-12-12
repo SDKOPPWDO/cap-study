@@ -2369,7 +2369,7 @@ async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀�
  <section class="ad-sec"><div class="ad-h"><h2>📈 學習曲線<span class="ad-q" title="每一點是一天花的分鐘數。標題比較的是最近 7 天和前 7 天的平均。">?</span></h2>
  ${sel('ccs',[['all','全部科目'],...usedAll.map(k=>[k,ad_sn(k)])],ADS.cs)}${sel('ccc',[['all','講義＋練習＋考試'],['r','只看講義'],['p','只看練習'],['x','只看考試']],ADS.cc)}
  <div class="ad-rng">${sel('crp',[['14','最近 2 週'],['28','最近 4 週'],['56','最近 8 週'],['91','最近 3 個月'],['120','最近 4 個月'],['c','自訂日期']],ADS.rp)}<label>從 <input type="date" id="cfr" value="${ADS.from}"></label><label>到 <input type="date" id="cto" value="${ADS.to}"></label></div></div><div id="scurve"></div></section>
- <section class="ad-sec"><div class="ad-h"><h2>⏱ 各科花的時間（本月）</h2><span id="tseg"></span></div><div id="tbars"></div></section>
+
  <section class="ad-sec"><div class="ad-h"><h2>📚 各科學習紀錄<span class="ad-q" title="這個學生每一次寫練習和考試的紀錄，依科目分開。考試用紅色標記。">?</span></h2><span class="cap">練習＋考試，<span class="xtag">📝 考試</span> 特別標記</span></div><div id="qcount"></div></section>
  <section class="ad-sec"><div class="ad-h"><h2>📊 每一題花的時間<span class="ad-q" title="X 軸是題號、Y 軸是秒數。綠色答對、紅色答錯；虛線是全班這一題的平均；紫框＝花了全班平均兩倍以上。練習算第一次作答。">?</span></h2><span id="hsel"></span></div><div id="hist"></div></section>
  <div class="ad-two"><section class="ad-sec"><div class="ad-h"><h2>🎯 單元四象限<span class="ad-q" title="每個點是一個單元。往右＝每題花比較久，往上＝答對率比較高。中間的直線是這科每題平均秒數，橫線是 60%。">?</span></h2>${rsub.length?sel('qsub',rsub.map(k=>[k,ad_sn(k)]),ADS.qs):''}</div><div id="quad"></div></section>
@@ -2411,7 +2411,7 @@ async function admStudent(sid){main.innerHTML=adminNav('')+'<p class="cap">讀�
  /* 各科花的時間（本月） */
  const drawT=()=>{$('tseg').innerHTML=adSeg(ADS.seg,'data-ts');const L=usedAll.map(k=>({k,v:adSum(s,mon.from,mon.to,k,ADS.seg),c:ad_avg(S.map(x=>adSum(x,mon.from,mon.to,k,ADS.seg)))||0})).filter(x=>x.v||x.c).sort((a,b)=>b.v-a.v);const mx=Math.max(1,...L.map(x=>Math.max(x.v,x.c)));
   $('tbars').innerHTML=L.length?`<div class="ad-bars">${L.map(x=>`<div class="ad-br"><b>${ad_sn(x.k)}</b><div class="ad-track"><i style="width:${x.v/mx*100}%;background:${AKC[ADS.seg]}"></i><em style="left:${x.c/mx*100}%" title="全班平均"></em></div><span class="n"><b>${ad_h(x.v)}</b> <small>班 ${ad_h(x.c)}</small></span></div>`).join('')}</div><p class="cap" style="margin:10px 0 0">黑色直線＝全班平均。</p>`:'<p class="cap">本月還沒有紀錄。</p>';
-  main.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{ADS.seg=b.dataset.ts;drawT()})};drawT();
+  main.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{ADS.seg=b.dataset.ts;drawT()})};if($('tbars'))drawT();
 
  /* 各科學習紀錄（練習＋考試） */
  (()=>{const G={};A.forEach(a=>{const k=subjKey(a.subject);if(!SUBJECTS[k])return;(G[k]=G[k]||[]).push(a)});const SO=Object.keys(SUBJECTS);
