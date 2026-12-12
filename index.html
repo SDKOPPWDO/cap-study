@@ -1325,6 +1325,37 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .pg-head .pg-k{font-size:14px;color:var(--ink,#333)}
 .pg-head .pg-tag{margin-left:auto}
 .pg-hs{display:inline-block;margin-right:10px;padding:0 10px;border-radius:10px;background:color-mix(in srgb,var(--sc) 14%,transparent);color:var(--sc);font-size:.8em;vertical-align:.12em}
+/* ===== 各科成績：等級徽章＋成績柱 ===== */
+.lvs{display:grid;gap:14px}
+.lvc{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:stretch;padding:18px 20px;border-radius:20px;background:var(--card,#fff);border:1px solid var(--line);border-left:6px solid var(--sc);animation:oUp .5s var(--d0) both}
+.lv-l{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.lv-sn{font-weight:900;font-size:18px;color:var(--sc);letter-spacing:.08em}
+.lv-badge{width:108px;height:108px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--lc) 70%,#fff),var(--lc) 65%);box-shadow:0 10px 22px color-mix(in srgb,var(--lc) 40%,transparent),inset 0 -6px 0 rgba(0,0,0,.08);position:relative;animation:lvPop .7s calc(var(--d0) + .2s) both}
+.lv-badge:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px dashed color-mix(in srgb,var(--lc) 45%,transparent);animation:lvSpin 14s linear infinite}
+.lv-badge b{font-size:36px;line-height:1;font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.12)}.lv-badge span{font-size:13px;font-weight:800;opacity:.95;margin-top:3px}
+@keyframes lvPop{0%{transform:scale(.3) rotate(-20deg);opacity:0}70%{transform:scale(1.08) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes lvSpin{to{transform:rotate(360deg)}}
+.lv-cap{font-size:12px;color:var(--soft)}
+.lv-tr{display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:18px;line-height:1.1;padding:6px 12px;border-radius:12px}
+.lv-tr small{font-size:11px;font-weight:700;opacity:.85}
+.lv-tr.up{color:#0f9a63;background:#e4f8ef;animation:lvBob 1.6s ease-in-out infinite}.lv-tr.down{color:#d43a4f;background:#ffeef0}.lv-tr.flat{color:#6a6f7a;background:#f0f1f4}.lv-tr.soft{font-size:12px;font-weight:700;color:var(--soft)}
+@keyframes lvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.lv-r{display:flex;flex-direction:column;min-width:0}
+.lv-plot{position:relative;flex:1;min-height:190px;display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,14px);padding:26px 4px 0 30px;border-bottom:2px solid var(--line)}
+.lv-g{position:absolute;left:30px;right:0;border-top:1px dashed var(--line);pointer-events:none}.lv-g em{position:absolute;left:-28px;top:-8px;font-style:normal;font-size:11px;color:var(--soft)}
+.lv-bar{position:relative;flex:1;max-width:58px;height:var(--h);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transform-origin:bottom;animation:lvGrow .8s var(--d) cubic-bezier(.2,.9,.25,1.15) both;cursor:default}
+.lv-bar>i{position:absolute;inset:0;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 70%,#fff),var(--bc));box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.lv-bar.ex>i{background:repeating-linear-gradient(135deg,var(--bc) 0 8px,color-mix(in srgb,var(--bc) 75%,#fff) 8px 14px)}
+.lv-bar:hover>i{filter:brightness(1.08)}
+.lv-bar.last>i{box-shadow:0 0 0 3px color-mix(in srgb,var(--bc) 35%,transparent),inset 0 3px 0 rgba(255,255,255,.35)}
+.lv-v{position:absolute;top:-22px;font-size:13px;font-weight:900;white-space:nowrap;color:var(--ink,#222);z-index:1}
+.lv-new{position:absolute;bottom:-24px;font-size:11px;font-weight:800;color:#fff;background:var(--bc);padding:1px 7px;border-radius:999px;white-space:nowrap}
+@keyframes lvGrow{from{transform:scaleY(0);opacity:.2}to{transform:none;opacity:1}}
+.lv-x{display:flex;justify-content:space-between;gap:10px;margin-top:28px;font-size:12px;color:var(--soft);padding-left:30px}.lv-meta b{color:var(--ink,#222)}
+.lv-leg i{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:4px;vertical-align:-1px}
+@media(max-width:640px){.lvc{grid-template-columns:1fr;padding:14px}.lv-l{flex-direction:row;flex-wrap:wrap;justify-content:center}.lv-badge{width:86px;height:86px}.lv-badge b{font-size:28px}.lv-cap{width:100%;order:3}.lv-plot{min-height:160px;padding-left:24px}.lv-g{left:24px}.lv-v{font-size:11px}.lv-x{padding-left:24px}.lv-meta{display:none}}
+@media (prefers-reduced-motion:reduce){.lvc,.lv-badge,.lv-bar,.lv-tr,.lv-badge:after{animation:none!important}}
+@media (prefers-color-scheme:dark){.lv-tr.up{background:#173a2c;color:#8ff0c4}.lv-tr.down{background:#3a1d22;color:#ff9aa8}.lv-tr.flat{background:#262934;color:#b9bec9}}
 
 </style>
 <script src="config.js"></script>
@@ -2041,7 +2072,7 @@ async function showHome(){CTX=null;const tot=timeTotals();const all=Object.value
   <div class="hkpi"><a href="#/mistakes" class="${wr.length?'warn':''}"><b class="n">${wr.length}<small>題</small></b><span>待訂正錯題 →</span></a></div></section>
  ${addHint()}
  <section id="boardSec" hidden></section>
- <section><div class="dh"><h2>📈 各科成績走勢</h2><span class="cap">每一點是一次練習或考試；看最近幾次比之前進步還是退步</span></div><div id="trendBox"><p class="cap">讀取成績中…</p></div><p class="cap" style="margin-top:8px">哪些單元要加強，整理在 <a href="#/mistakes">❌ 錯題</a> 頁。</p></section>`;
+ <section><div class="dh"><h2>📈 各科成績走勢</h2><span class="cap">每一根柱子是一次練習或考試；左邊的等級看最近 3 次</span></div><div id="trendBox"><p class="cap">讀取成績中…</p></div><p class="cap" style="margin-top:8px">哪些單元要加強，整理在 <a href="#/mistakes">❌ 錯題</a> 頁。</p></section>`;
  boardHome();
  let A=[];try{A=await STORE.myAttempts(200)}catch(e){}if($('trendBox'))$('trendBox').innerHTML=trendCards(A)}
 
@@ -3709,6 +3740,23 @@ function pvViewAs(sid){if(!pvAllowed())return;students().then(()=>{PV_AS=sid;try
  main.querySelectorAll('.ac-row[data-uid]').forEach(row=>{const nm=row.querySelector('.ac-info b');const sid=nm&&sidOf(nm.textContent);const box=row.querySelector('.ac-btns');
   if(sid&&box&&!box.querySelector('.pv-go')){box.insertAdjacentHTML('afterbegin','<button class="btn small pv-go">👤 查看</button>');box.querySelector('.pv-go').onclick=()=>pvViewAs(sid)}});
  return r}}
+
+/* ================= 各科成績走勢 改版：等級徽章＋成績柱（取代曲線圖） ================= */
+const TLV=[[95,'A++','#f5a300'],[88,'A+','#1fb57a'],[80,'A','#15a3a0'],[70,'B++','#3d8bfd'],[60,'B+','#7b61ff'],[45,'B','#ff8a3d'],[0,'C','#9aa1ad']];
+const tlvOf=p=>TLV.find(l=>p>=l[0]);
+trendCards=function(A){const S=subjSeries(A);const ks=Object.keys(SUBJECTS).filter(k=>S[k]&&S[k].length).sort((a,b)=>S[b][S[b].length-1].t-S[a][S[a].length-1].t);const none=Object.keys(SUBJECTS).filter(k=>!ks.includes(k));
+ if(!ks.length)return'<div class="card"><p style="margin:0">還沒有成績。做完練習或考試後，這裡會出現每一科的成績柱。</p></div>';
+ const dl=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()}`};
+ return`<div class="lvs">${ks.map((k,ci)=>{const all=S[k],v=all.slice(-12),t=trendOf(all),s=SUBJECTS[k];const rec=all.slice(-3);const avg=Math.round(rec.reduce((a,b)=>a+b.p,0)/rec.length);const L=tlvOf(avg);
+  const top=Math.max(...all.map(q=>q.p));const ti=v.map(q=>q.p).lastIndexOf(top);
+  const arrow=t.d===null?'<span class="lv-tr soft">再多做幾次<br>才看得出走勢</span>':t.d>=5?`<span class="lv-tr up">▲ ${t.d}<small>比之前進步</small></span>`:t.d<=-5?`<span class="lv-tr down">▼ ${-t.d}<small>比之前退步</small></span>`:`<span class="lv-tr flat">● 持平<small>穩穩的</small></span>`;
+  return`<div class="lvc" style="--sc:${s.color};--lc:${L[2]};--d0:${ci*.12}s">
+   <div class="lv-l"><span class="lv-sn">${s.name}</span><div class="lv-badge"><b>${L[1]}</b><span>${avg} 分</span></div><span class="lv-cap">最近 ${rec.length} 次程度（參考）</span>${arrow}</div>
+   <div class="lv-r"><div class="lv-plot">${[90,80,60].map(g=>`<i class="lv-g" style="bottom:calc((100% - 26px) * ${g/100})"><em>${g}</em></i>`).join('')}
+    ${v.map((q,i)=>{const l=tlvOf(q.p);const last=i===v.length-1;return`<div class="lv-bar${q.k==='x'?' ex':''}${last?' last':''}" style="--h:${Math.max(4,q.p)}%;--bc:${l[2]};--d:${(ci*.12+i*.06).toFixed(2)}s" title="${dl(q.t)} ${q.k==='x'?'考試':'練習'}：${esc(q.n)} ${q.p} 分">
+      <span class="lv-v">${i===ti?'👑':''}${q.k==='x'?'⭐':''}${q.p}</span><i></i>${last?'<span class="lv-new">最新</span>':''}</div>`}).join('')}</div>
+    <div class="lv-x"><span>${dl(v[0].t)}</span><span class="lv-meta">最高 <b>${top}</b>・練習 ${all.filter(q=>q.k==='p').length} 次・考試 ${all.filter(q=>q.k==='x').length} 次</span><span>${dl(v[v.length-1].t)}</span></div></div></div>`}).join('')}</div>
+ <div class="trleg lv-leg">${TLV.map(l=>`<span><i style="background:${l[2]}"></i>${l[1]}${l[0]?` ≥${l[0]}`:''}</span>`).join('')}<span>⭐ 考試</span><span>👑 最高分</span>${none.length?`<span class="cap">還沒有成績：${none.map(k=>SUBJECTS[k].name).join('、')}</span>`:''}</div>`};
 
 
 }
