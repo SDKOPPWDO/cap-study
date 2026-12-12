@@ -1199,6 +1199,8 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .cf{position:fixed;z-index:9999;width:9px;height:13px;border-radius:2px;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.qa-in,.qa-next,.qa-prev,.qa-shake,.inquiz .opt,.h-blob,.h-wave,.h-empty{animation:none!important}}
 @media (prefers-color-scheme:dark){.h-stat,.h-sc{background:#1f2128}.inquiz .qtop{background:rgba(24,26,32,.85)}.inquiz .opt b{background:#2b2e38}}
+.o-unfl{display:grid;gap:8px}.o-uf{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--tint,#f6f7fb);border-left:5px solid var(--sc)}
+.o-uf .cap{display:block;margin-top:2px}.o-uf i{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.o-uf i b{display:block;height:100%;width:var(--w);background:var(--sc);border-radius:9px;animation:oGrow 1s both}.o-uf em{font-style:normal;font-weight:800;text-align:right}
 
 </style>
 <script src="config.js"></script>
@@ -3102,6 +3104,7 @@ admOverview=async function(){main.innerHTML=adminNav('')+'<p class="cap">讀取�
   const alerts=[];if(miss.length)alerts.push(`❌ ${miss.length} 份作業過期沒交`);
   const soon=todo.filter(o=>o.x.due-Date.now()<3*864e5);if(soon.length)alerts.push(`⏳ ${soon.length} 份 3 天內到期`);
   if(W.length>=10)alerts.push(`📕 待訂正 ${W.length} 題`);if(trend!==null&&trend<=-10)alerts.push(`📉 最近成績下滑 ${-trend} 分`);
+  const UF=oneUnfinished(s);if(UF.length)alerts.push(`⏸ ${UF.length} 份存起來還沒寫完`);
   if((Date.now()-(s.lastSeen||0))>3*864e5)alerts.push(`💤 ${ago(s.lastSeen)}上線`);
   return`<article class="o-card" style="--d:${i*70}ms" data-sid="${esc(s.sid)}">
   <header class="o-head">${oneAvatar(s,1)}<div><h2>${esc(s.name||s.sid)}</h2><span class="cap">最後上線 ${ago(s.lastSeen)}</span></div>
@@ -3123,6 +3126,7 @@ admOverview=async function(){main.innerHTML=adminNav('')+'<p class="cap">讀取�
 const _admStudent20=admStudent;
 admStudent=async function(sid){const r=await _admStudent20.apply(this,arguments);try{await oneStudentPatch(sid)}catch(e){console.warn(e)}return r};
 async function oneStudentPatch(sid){
+ {const S0=await students();const s0=S0.find(x=>x.sid===sid);const k=main.querySelector('.ad-kpis');if(s0&&k&&!main.querySelector('.o-unf'))k.insertAdjacentHTML('afterend',oneUnfinishedHTML(oneUnfinished(s0)))}
  main.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='全班總覽')a.textContent='我的學生'});
  const heat=$('heat');if(heat){const sec=heat.closest('section');const two=sec&&sec.parentElement;sec&&sec.remove();if(two)two.classList.add('o-one')}
  const pick=main.querySelector('.ad-pick');if(pick){const b=pick.querySelector('.cap');if(b)b.remove()}
@@ -3223,18 +3227,19 @@ admFolders=async function(mode){const r=await _admFolders20.apply(this,arguments
 const WBK=()=>'cap-wb-'+((ME&&(ME.sid||ME.name))||'x');
 function wbAll(){try{return JSON.parse(localStorage.getItem(WBK())||'{}')}catch(e){return{}}}
 function wbPut(o){try{localStorage.setItem(WBK(),JSON.stringify(o))}catch(e){}}
+let WBT=null;function wbSync(id,v){clearTimeout(WBT);WBT=setTimeout(()=>{try{patchMe([[['wbprog',id],v]])}catch(e){}},v===undefined?0:1500)}
 function wbSave(){const R=RUN;if(!R||!R.wrongbook||R.preview)return;const o=wbAll();
- if(R.done){delete o[R.set.id];wbPut(o);return}
+ if(R.done){delete o[R.set.id];wbPut(o);if(ME&&ME.wbprog&&ME.wbprog[R.set.id])wbSync(R.set.id,undefined);return}
  try{const inp=$('qin');if(inp&&!R.locked[R.idx])R.ans[R.idx]=inp.value}catch(e){}
  if(!R.ans.some(a=>a!==null&&a!=='')&&!R.idx)return;
- o[R.set.id]={t:Date.now(),hash:R._hash||location.hash,set:{id:R.set.id,subject:R.set.subject,title:R.set.title,feedback:R.set.feedback,topics:R.set.topics},list:R.list,ans:R.ans,locked:R.locked,idx:R.idx,elapsed:Date.now()-R.start,qt:R.qt};wbPut(o)}
+ o[R.set.id]={t:Date.now(),hash:R._hash||location.hash,set:{id:R.set.id,subject:R.set.subject,title:R.set.title,feedback:R.set.feedback,topics:R.set.topics},list:R.list,ans:R.ans,locked:R.locked,idx:R.idx,elapsed:Date.now()-R.start,qt:R.qt};wbPut(o);wbSync(R.set.id,{title:R.set.title,subject:subjKey(R.set.subject),n:R.list.length,done:R.ans.filter(a=>a!==null&&a!=='').length,idx:R.idx,t:Date.now(),min:Math.round((Date.now()-R.start)/60000)})}
 const _startSet20=startSet;
 startSet=async function(id,opts={}){if(opts&&opts.wrongbook&&opts.set){const o=wbAll();const sv=o[opts.set.id];
   if(sv&&Date.now()-sv.t<7*864e5){const r=await modal(`<h3>要繼續上次的進度嗎？</h3><p class="cap">上次做到第 ${sv.idx+1} 題，已作答 ${sv.ans.filter(a=>a!==null&&a!=='').length} 題。</p>`,[{t:'重新開始'},{t:'繼續',main:1}]);
    if(r.i===1){const set={...sv.set,questions:sv.list};CTX={subj:subjKey(set.subject),kind:'practice'};
     RUN={active:true,set,list:sv.list,lv:new Set(sv.list.map(q=>q.level||1)).size>1,ans:sv.ans,locked:sv.locked,idx:sv.idx,start:Date.now()-(sv.elapsed||0),preview:false,retry:null,wrongbook:true,each:set.feedback==='each',sc:SUBJECTS[subjKey(set.subject)].color,live:false,qt:sv.qt&&sv.qt.length===sv.list.length?sv.qt:sv.list.map(()=>0)};
     RUN._hash=sv.hash;drawQ();return}
-   delete o[opts.set.id];wbPut(o)}}
+   delete o[opts.set.id];wbPut(o);if(ME&&ME.wbprog&&ME.wbprog[opts.set.id])wbSync(opts.set.id,undefined)}}
  const h=location.hash;const r=await _startSet20.apply(this,arguments);if(opts&&opts.wrongbook&&RUN)RUN._hash=h;return r};
 const _drawQ20=drawQ;
 drawQ=function(){_drawQ20.apply(this,arguments);const R=RUN;if(!R||R.preview)return;
@@ -3252,6 +3257,11 @@ showHome=async function(){const r=await _showHome20.apply(this,arguments);try{co
  Object.values(wbAll()).forEach(sv=>L.push({href:sv.hash||'#/mistakes',t:sv.set.title,n:sv.ans.filter(a=>a!==null&&a!=='').length,tot:sv.list.length,idx:sv.idx}));
  if(L.length){const box=document.createElement('section');box.className='o-resume';box.innerHTML=`<h2>⏯ 還沒寫完，點一下回到剛剛的地方</h2><div>${L.slice(0,4).map(x=>`<a href="${x.href}" class="o-rs"><b>${esc(x.t)}</b><span class="cap">寫到第 ${x.idx+1} 題・已作答 ${x.n}/${x.tot}</span><i style="--w:${Math.round(x.n/Math.max(1,x.tot)*100)}%"></i></a>`).join('')}</div>`;
   const first=main.querySelector('section,.card');first?first.before(box):main.prepend(box)}}catch(e){console.warn(e)}return r};
+
+/* 後台：學生存起來、還沒寫完的作答 */
+function oneUnfinished(s){const L=[];Object.entries(s.progress||{}).forEach(([id,p])=>{if(!p||!p.ans)return;L.push({kind:'練習卷',title:(FILESETS[id]&&FILESETS[id].title)||id,subject:subjKey((FILESETS[id]&&FILESETS[id].subject)||''),done:p.ans.filter(a=>a!==null&&a!=='').length,n:p.n||p.ans.length,idx:p.idx||0,min:Math.round((p.elapsed||0)/60000)})});
+ Object.values(s.wbprog||{}).forEach(w=>{if(w)L.push({kind:'訂正／單元練習',title:w.title,subject:w.subject,done:w.done,n:w.n,idx:w.idx,min:w.min,t:w.t})});return L}
+function oneUnfinishedHTML(L){return`<section class="ad-sec o-unf"><div class="ad-h"><h2>⏸ 存起來、還沒寫完（${L.length}）</h2><span class="cap">學生按「先存起來」或中途離開的作答</span></div>${L.length?`<div class="o-unfl">${L.map(x=>{const sc=SUBJECTS[x.subject]?SUBJECTS[x.subject].color:'#888';return`<div class="o-uf" style="--sc:${sc}"><div><span class="chip c" style="--sc:${sc}">${SUBJECTS[x.subject]?SUBJECTS[x.subject].name:'—'}</span> <span class="chip">${x.kind}</span> <b>${esc(x.title)}</b><span class="cap">停在第 ${x.idx+1} 題・已作答 ${x.done}/${x.n}${x.min?`・已花 ${x.min} 分鐘`:''}</span></div><i><b style="--w:${Math.round(x.done/Math.max(1,x.n)*100)}%"></b></i><em>${Math.round(x.done/Math.max(1,x.n)*100)}%</em></div>`}).join('')}</div>`:'<p class="cap">目前沒有寫到一半的作答。</p>'}</section>`}
 
 /* ================= 學生端美化：首頁＋做題體驗 ================= */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
