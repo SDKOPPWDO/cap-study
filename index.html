@@ -3252,16 +3252,21 @@ addEventListener('hashchange',()=>{if(RUN&&RUN.wrongbook)wbSave()});addEventList
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&RUN&&RUN.wrongbook)wbSave()});
 /* 首頁：還沒寫完的作答，一鍵回去 */
 const _showHome20=showHome;
-showHome=async function(){const r=await _showHome20.apply(this,arguments);try{const L=[];
- Object.entries((ME&&ME.progress)||{}).forEach(([id,p])=>{if(p&&p.ans)L.push({href:'#/set/'+encodeURIComponent(id),t:(FILESETS[id]&&FILESETS[id].title)||'練習',n:p.ans.filter(a=>a!==null&&a!=='').length,tot:p.n,idx:p.idx})});
+showHome=async function(){const r=await _showHome20.apply(this,arguments);try{try{await getIndex()}catch(e){}const L=[];
+ Object.entries((ME&&ME.progress)||{}).forEach(([id,p])=>{if(p&&p.ans&&oneSetExists(id))L.push({href:'#/set/'+encodeURIComponent(id),t:oneSetTitle(id),n:p.ans.filter(a=>a!==null&&a!=='').length,tot:p.n,idx:p.idx})});
  Object.values(wbAll()).forEach(sv=>L.push({href:sv.hash||'#/mistakes',t:sv.set.title,n:sv.ans.filter(a=>a!==null&&a!=='').length,tot:sv.list.length,idx:sv.idx}));
  if(L.length){const box=document.createElement('section');box.className='o-resume';box.innerHTML=`<h2>⏯ 還沒寫完，點一下回到剛剛的地方</h2><div>${L.slice(0,4).map(x=>`<a href="${x.href}" class="o-rs"><b>${esc(x.t)}</b><span class="cap">寫到第 ${x.idx+1} 題・已作答 ${x.n}/${x.tot}</span><i style="--w:${Math.round(x.n/Math.max(1,x.tot)*100)}%"></i></a>`).join('')}</div>`;
   const first=main.querySelector('section,.card');first?first.before(box):main.prepend(box)}}catch(e){console.warn(e)}return r};
 
 /* 後台：學生存起來、還沒寫完的作答 */
-function oneUnfinished(s){const L=[];Object.entries(s.progress||{}).forEach(([id,p])=>{if(!p||!p.ans)return;L.push({kind:'練習卷',title:(FILESETS[id]&&FILESETS[id].title)||id,subject:subjKey((FILESETS[id]&&FILESETS[id].subject)||''),done:p.ans.filter(a=>a!==null&&a!=='').length,n:p.n||p.ans.length,idx:p.idx||0,min:Math.round((p.elapsed||0)/60000)})});
+function oneUnfinished(s){const L=[];Object.entries(s.progress||{}).forEach(([id,p])=>{if(!p||!p.ans||!oneSetExists(id))return;L.push({kind:'練習卷',title:oneSetTitle(id),subject:subjKey(oneSetSubj(id)),done:p.ans.filter(a=>a!==null&&a!=='').length,n:p.n||p.ans.length,idx:p.idx||0,min:Math.round((p.elapsed||0)/60000)})});
  Object.values(s.wbprog||{}).forEach(w=>{if(w)L.push({kind:'訂正／單元練習',title:w.title,subject:w.subject,done:w.done,n:w.n,idx:w.idx,min:w.min,t:w.t})});return L}
 function oneUnfinishedHTML(L){return`<section class="ad-sec o-unf"><div class="ad-h"><h2>⏸ 存起來、還沒寫完（${L.length}）</h2><span class="cap">學生按「先存起來」或中途離開的作答</span></div>${L.length?`<div class="o-unfl">${L.map(x=>{const sc=SUBJECTS[x.subject]?SUBJECTS[x.subject].color:'#888';return`<div class="o-uf" style="--sc:${sc}"><div><span class="chip c" style="--sc:${sc}">${SUBJECTS[x.subject]?SUBJECTS[x.subject].name:'—'}</span> <span class="chip">${x.kind}</span> <b>${esc(x.title)}</b><span class="cap">停在第 ${x.idx+1} 題・已作答 ${x.done}/${x.n}${x.min?`・已花 ${x.min} 分鐘`:''}</span></div><i><b style="--w:${Math.round(x.done/Math.max(1,x.n)*100)}%"></b></i><em>${Math.round(x.done/Math.max(1,x.n)*100)}%</em></div>`}).join('')}</div>`:'<p class="cap">目前沒有寫到一半的作答。</p>'}</section>`}
+
+function oneSetMeta(id){return FILESETS[id]||((typeof INDEX!=='undefined'&&INDEX&&INDEX.sets)||[]).find(x=>x.id===id)}
+function oneSetExists(id){return!!oneSetMeta(id)}
+function oneSetTitle(id){const m=oneSetMeta(id);return(m&&m.title)||'練習'}
+function oneSetSubj(id){const m=oneSetMeta(id);return(m&&m.subject)||''}
 
 /* ================= 學生端美化：首頁＋做題體驗 ================= */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
