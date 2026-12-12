@@ -1280,6 +1280,43 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 @keyframes hSpark{0%,100%{opacity:.5}50%{opacity:1}}
 @media(max-width:640px){.h-hero{padding:24px 22px}.h-art{width:130px}.h-hero:after{-webkit-mask-image:linear-gradient(180deg,transparent 40%,#000);mask-image:linear-gradient(180deg,transparent 40%,#000)}}
 @media (prefers-reduced-motion:reduce){.h-art,.h-art *{animation:none!important}}
+/* ===== 首頁「你的進步」卡片 ===== */
+.pg{position:relative;overflow:hidden;padding:20px 22px;border-radius:22px;background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 10px 28px rgba(30,120,90,.10);animation:oUp .6s .1s both}
+.pg:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,#3ecf8e,#4a8fe7,#9b6dff)}
+.pg-best{border-color:#ffc145;box-shadow:0 12px 32px rgba(255,170,30,.22)}.pg-best:before{background:linear-gradient(90deg,#ffc145,#ff8a3d,#ff5d73);height:6px}
+.pg-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pg-tag{font-weight:800;font-size:13px;color:#0f8a5f;background:#e4f8ef;padding:4px 10px;border-radius:999px}.pg-best .pg-tag{color:#a35a00;background:#fff3d6}
+.pg-k{font-size:13px;color:var(--soft);font-weight:700}
+.pg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.pg-h{margin:0;font-size:clamp(20px,3vw,26px);line-height:1.3}.pg-h s{color:var(--soft);text-decoration-thickness:2px;font-weight:600}.pg-h b{color:#14a86d;font-size:1.15em}
+.pg-sub{margin:4px 0 0;color:var(--soft);font-size:14px}
+.pg-gain{flex:none;display:flex;align-items:baseline;gap:2px;padding:10px 16px;border-radius:18px;background:linear-gradient(135deg,#3ecf8e,#2bb3a0);color:#fff;font-weight:800;font-size:22px;box-shadow:0 8px 18px rgba(46,180,130,.35);animation:pgPop .7s .3s both}
+.pg-gain b{font-size:44px;line-height:1}.pg-gain small{font-size:15px;margin-left:2px}
+.pg-best .pg-gain{background:linear-gradient(135deg,#ffc145,#ff8a3d);box-shadow:0 8px 18px rgba(255,150,40,.35)}
+@keyframes pgPop{0%{transform:scale(.4) rotate(-8deg);opacity:0}70%{transform:scale(1.1) rotate(2deg);opacity:1}100%{transform:none}}
+.pg-chart{width:100%;height:auto;margin-top:10px;overflow:visible}
+.pg-80{stroke:#ffc145;stroke-width:1.5;stroke-dasharray:5 5}.pg-80t{fill:#d48a00;font-size:12px;font-weight:700}
+.pg-line{fill:none;stroke:#2bb37d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:pgDraw 1.2s .2s ease-out forwards}
+.pg-area{opacity:0;animation:pgFade .8s 1s forwards}
+@keyframes pgDraw{to{stroke-dashoffset:0}}@keyframes pgFade{to{opacity:1}}
+.pg-pt{opacity:0;animation:pgFade .4s var(--d) forwards}
+.pg-c{fill:#2bb37d;stroke:#fff;stroke-width:3}.pg-c0{fill:#b8bcc6;stroke:#fff;stroke-width:3}.pg-ctop{fill:#ffc145;stroke:#fff;stroke-width:3;animation:pgPulse 1.8s 1.4s infinite}
+@keyframes pgPulse{0%,100%{r:9}50%{r:12}}
+.pg-v{font-size:15px;font-weight:800;fill:var(--ink,#222)}.pg-x{font-size:12px;fill:var(--soft,#777);font-weight:700}
+.pg-msg{margin-top:10px;padding:12px 14px;border-radius:14px;background:#e9f9f1;color:#0c7a52;font-weight:700;font-size:15px}
+.pg-best .pg-msg{background:#fff5dc;color:#8a5200}
+.pg-goal{margin-top:12px;padding:12px 14px;border-radius:14px;border:1.5px dashed #9b6dff;background:#f6f2ff}
+.pg-goal.done{border-color:#ffc145;background:#fff8e6;font-weight:700}
+.pg-gl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:#5b3fc4;font-size:15px}.pg-gl b{font-size:18px}
+.pg-bar{height:10px;border-radius:999px;background:#e5dcff;margin-top:8px;overflow:hidden}.pg-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#9b6dff,#4a8fe7);animation:pgBar 1.2s .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pgBar{to{width:var(--w)}}
+.pg-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pg-tile{padding:10px 14px;border-radius:14px;background:var(--bg2,#f5f6f8);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.pg-tile span{width:100%;font-size:13px;color:var(--soft);font-weight:700}.pg-tile b{font-size:28px;color:#4a8fe7;line-height:1.1}.pg-tile em{font-style:normal;color:var(--soft);font-size:13px}
+.pg-q{margin:14px 0 0;text-align:center;font-size:16px;font-weight:700;color:#5b4be0;letter-spacing:.02em}
+.pg-lite .pg-h{margin-top:8px}
+@media(max-width:640px){.pg{padding:16px}.pg-gain b{font-size:34px}.pg-top{align-items:flex-start}.pg-v{font-size:26px}.pg-x{font-size:21px}.pg-80t{font-size:20px}.pg-line{stroke-width:6}}
+@media (prefers-color-scheme:dark){.pg-msg{background:#173a2c;color:#8ff0c4}.pg-goal{background:#241d3a}.pg-tile{background:#262934}.pg-best .pg-msg{background:#3a2e14;color:#ffd98a}.pg-tag{background:#173a2c;color:#8ff0c4}}
+@media (prefers-reduced-motion:reduce){.pg *,.pg{animation:none!important}.pg-line{stroke-dashoffset:0}.pg-area,.pg-pt{opacity:1}.pg-bar i{width:var(--w)}}
 
 </style>
 <script src="config.js"></script>
@@ -3600,6 +3637,43 @@ async function regradeStudent(sid){const S=await students();const s=S.find(x=>x.
  if(!RG.has(sid)){RG.add(sid);try{const r=await regradeStudent(sid);
   if(r&&(r.qs||r.dropped)){ADM.lastRegrade={sid,...r};setTimeout(()=>toast(`✅ 用新的批改規則重新批改：${r.qs} 題改成對（${r.atts} 份作答的分數已更新）${r.dropped?`，錯題移除 ${r.dropped} 題`:''}`),700)}}catch(e){console.warn('regrade',e)}}
  return _as.apply(this,arguments)}}
+
+/* ================= 首頁「你的進步」卡片：只跟自己比，激勵往前 ================= */
+const PG_QUOTES=['卡住的地方，就是正在變強的地方。','錯題不是失敗，是你找到了還沒學會的地方。','今天比昨天多會一題，就是進步。','會考考的是那天的你，不是今天的你。','不用一次全對，只要每次比上次好一點。','慢慢來，比較快。','你已經走了這麼遠，別在這裡停下來。','每一題錯題，都是送給會考那天的禮物。','厲害的人不是不會錯，是錯了還願意再寫一次。','累的時候休息，但不要放棄。','分數會起伏，努力不會白費。','你現在流的汗，會變成會考那天的自信。','別跟別人比，跟昨天的自己比就好。','能堅持寫完一份，就已經贏過昨天的自己。','把會的變熟，把不會的變會，就這麼簡單。','今天的一小步，是會考那天的一大步。','相信自己，你比你想像的更有實力。','先求有，再求好，最後一定會越來越好。','困難的題目，正在幫你長出新的能力。','每一次訂正，都讓你離目標更近一點。'];
+const pgSeries=t=>String(t||'').replace(/[（(][^）)]*[）)]/g,'').replace(/\s*\d+\s*$/,'').replace(/[｜|].*$/,'').trim();
+function pgData(A){/* 每份練習只取「第一次正式作答」，依系列（例如 根號分數複習 1～10）排成時間線 */
+ const first={};A.filter(a=>a.kind!=='exam'&&!a.retry&&!a.wrongbook&&a.total>0&&a.setId).forEach(a=>{if(!first[a.setId]||a.date<first[a.setId].date)first[a.setId]=a});
+ const S={};Object.values(first).forEach(a=>{const k=pgSeries(a.title);(S[k]=S[k]||[]).push({p:Math.round(a.score/a.total*100),score:a.score,total:a.total,date:a.date,title:a.title})});
+ let best=null;Object.entries(S).forEach(([k,L])=>{if(L.length<2)return;L.sort((x,y)=>x.date-y.date);L=L.slice(-8);const f=L[0].p,top=Math.max(...L.map(x=>x.p)),gain=top-f,last=L[L.length-1];
+  const sc=gain*2+L.length+(Date.now()-last.date<14*864e5?10:0);if(!best||sc>best.sc)best={k,L,f,top,gain,last,prev:L[L.length-2],sc}});
+ return best}
+function pgGoal(last){const g=[60,70,80,90,100].find(x=>x>last.p);if(!g)return null;const need=Math.ceil(g*last.total/100)-last.score;return need>0?{g,need}:null}
+function pgChart(L,top){const W=600,H=170,x0=60,x1=560,y=p=>140-(p/100)*110,xs=i=>L.length===1?(x0+x1)/2:x0+(x1-x0)*i/(L.length-1);
+ const pts=L.map((d,i)=>`${xs(i)},${y(d.p)}`).join(' ');const ti=L.findIndex(d=>d.p===top);
+ return`<svg class="pg-chart" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="pgfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3ecf8e" stop-opacity=".35"/><stop offset="1" stop-color="#3ecf8e" stop-opacity="0"/></linearGradient></defs>
+  <line x1="${x0}" x2="${x1}" y1="${y(80)}" y2="${y(80)}" class="pg-80"/><text x="${x0-8}" y="${y(80)+4}" text-anchor="end" class="pg-80t">80%</text>
+  <polygon points="${xs(0)},140 ${pts} ${xs(L.length-1)},140" fill="url(#pgfill)" class="pg-area"/>
+  <polyline points="${pts}" class="pg-line" pathLength="1"/>
+  ${L.map((d,i)=>`<g class="pg-pt" style="--d:${.25+i*.12}s"><circle cx="${xs(i)}" cy="${y(d.p)}" r="${i===ti?9:6}" class="${i===0?'pg-c0':i===ti?'pg-ctop':'pg-c'}"/><text x="${xs(i)}" y="${y(d.p)-15}" text-anchor="middle" class="pg-v">${d.p}%</text><text x="${xs(i)}" y="${H-6}" text-anchor="middle" class="pg-x">${i===0?'第一次':i===ti?'🏆 最佳':'第 '+(i+1)+' 份'}</text></g>`).join('')}</svg>`}
+function pgCard(A){const B=pgData(A);const fixed=+ME.fixed||0;const wk=Date.now()-7*864e5;const days=new Set(A.filter(a=>a.date>=wk).map(a=>dkey(new Date(a.date)))).size;
+ const q=PG_QUOTES[Math.floor(Date.now()/864e5)%PG_QUOTES.length];
+ if(!B)return`<section class="pg pg-lite"><div class="pg-head"><span class="pg-tag">💪 你的努力</span></div><h3 class="pg-h">每寫一份，都是在幫會考那天的自己加分</h3>
+  <div class="pg-tiles"><div class="pg-tile"><span>錯題變成會的</span><b data-count="${fixed}">0</b><em>題</em></div><div class="pg-tile"><span>這週練習</span><b data-count="${days}">0</b><em>天</em></div></div><p class="pg-q">「${esc(q)}」</p></section>`;
+ const{L,f,top,gain,last,prev}=B;const isBest=last.p===top&&L.length>1&&last.p>Math.max(...L.slice(0,-1).map(x=>x.p));const d=last.p-prev.p;const goal=pgGoal(last);
+ const msg=isBest?`🏆 新紀錄！這是你目前最好的一次，你真的做到了！`:d>0?`🚀 比上一份又進步了 ${d} 分，你正在往上衝！`:d===0?`穩穩守住了 ${last.p}%，實力是真的。下一份往上推一把！`:`這次 ${last.p}%，還是比第一次多了 ${last.p-f} 分。高手也會有起伏，下一份把它拉回來！`;
+ return`<section class="pg${isBest?' pg-best':''}"><div class="pg-head"><span class="pg-tag">📈 你的進步</span><span class="pg-k">${esc(B.k)}</span></div>
+  <div class="pg-top"><div><h3 class="pg-h">從 <s>${f}%</s> 進步到 <b>${top}%</b></h3><p class="pg-sub">和第一次比，你多答對了這麼多 👉</p></div><div class="pg-gain">+<b data-count="${gain}">0</b><small>分</small></div></div>
+  ${pgChart(L,top)}
+  <div class="pg-msg">${msg}</div>
+  ${goal?`<div class="pg-goal"><div class="pg-gl"><span>🎯 下一個目標：<b>${goal.g}%</b></span><span>再多答對 <b>${goal.need}</b> 題就達成！</span></div><div class="pg-bar"><i style="--w:${Math.min(100,last.p/goal.g*100)}%"></i></div></div>`:`<div class="pg-goal done">🌟 已經滿分了，你是這個單元的高手！</div>`}
+  <div class="pg-tiles"><div class="pg-tile"><span>錯題變成會的</span><b data-count="${fixed}">0</b><em>題</em></div><div class="pg-tile"><span>這週練習</span><b data-count="${days}">0</b><em>天</em></div></div>
+  <p class="pg-q">「${esc(q)}」</p></section>`}
+{const _sh=showHome;showHome=async function(){const r=await _sh.apply(this,arguments);
+ try{const hero=main.querySelector('.h-hero');if(hero&&ME&&!main.querySelector('.pg')){const A=await STORE.myAttempts(300);hero.insertAdjacentHTML('afterend',pgCard(A));
+  const c=main.querySelector('.pg');if(typeof oneCount==='function')oneCount(c);
+  if(c.classList.contains('pg-best')){const k='cap-pgbest-'+(STORE.sid||'')+'-'+(A[0]&&A[0].date);let seen=false;try{seen=localStorage.getItem(k)}catch(e){}
+   if(!seen){try{localStorage.setItem(k,1)}catch(e){}setTimeout(()=>{const b=c.getBoundingClientRect();burst(b.left+b.width*.8,b.top+60,{n:40,v:120,up:90})},900)}}}}catch(e){console.warn(e)}
+ return r}}
 
 
 }
