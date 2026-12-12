@@ -1259,6 +1259,27 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 .ac-done h3{margin-top:0}
 .ac-cred{display:flex;gap:24px;flex-wrap:wrap;font-size:18px;margin:8px 0 12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px dashed #3ec7a0}
 .ac-cred b{font-size:22px;letter-spacing:1px}
+/* ===== 學生首頁橫幅（改版：乾淨、有插圖） ===== */
+.h-hero{background:linear-gradient(135deg,#4f46e5 0%,#5b6cf0 45%,#3fa3e8 100%);box-shadow:0 16px 36px rgba(79,70,229,.25);padding:30px 32px;min-height:180px}
+.h-hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:18px 18px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 85%);mask-image:linear-gradient(90deg,transparent 30%,#000 85%);pointer-events:none}
+.h-bgart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.h-l,.h-r{z-index:2}
+.h-date{display:flex;align-items:center;gap:10px;font-size:14px;opacity:.8}
+.h-pv{font-size:12px;font-weight:800;letter-spacing:.02em;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);opacity:1}
+.h-hero h1{margin:6px 0 8px;font-size:clamp(28px,4vw,40px);letter-spacing:.02em;line-height:1.2}
+.h-msg{font-size:16px;opacity:.88}
+.h-cta{margin-top:20px}
+.h-btn{padding:11px 22px}
+.h-btn.main{color:#4338ca;box-shadow:0 6px 16px rgba(20,20,80,.18)}
+.h-arr{display:inline-block;transition:transform .2s}.h-btn.main:hover .h-arr{transform:translateX(4px)}
+.h-art{width:210px;height:auto;filter:drop-shadow(0 10px 18px rgba(20,20,80,.2));animation:hArt 6s ease-in-out infinite}
+.h-art .h-pen{animation:hPen 3.2s ease-in-out infinite;transform-origin:140px 90px}
+.h-art .h-spark{animation:hSpark 2.6s ease-in-out infinite}
+@keyframes hArt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hPen{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translate(-3px,2px)}}
+@keyframes hSpark{0%,100%{opacity:.5}50%{opacity:1}}
+@media(max-width:640px){.h-hero{padding:24px 22px}.h-art{width:130px}.h-hero:after{-webkit-mask-image:linear-gradient(180deg,transparent 40%,#000);mask-image:linear-gradient(180deg,transparent 40%,#000)}}
+@media (prefers-reduced-motion:reduce){.h-art,.h-art *{animation:none!important}}
 
 </style>
 <script src="config.js"></script>
@@ -3373,11 +3394,17 @@ async function homeDress(){const old=main.querySelector('section.hero');if(!old)
  const ring=(p,c,s)=>{const R=(s-12)/2,C=2*Math.PI*R;return`<svg class="h-ring" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s/2}" cy="${s/2}" r="${R}" class="h-rbg"/><circle cx="${s/2}" cy="${s/2}" r="${R}" class="h-rfg" style="stroke:${c}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-p/100)}"/></svg>`};
  const col=p=>p>=80?'#3ecf8e':p>=60?'#ffb020':'#ff5d73';
  const hero=document.createElement('div');hero.className='h-wrap';
- hero.innerHTML=`<section class="h-hero"><span class="h-blob b1"></span><span class="h-blob b2"></span><span class="h-blob b3"></span>
-  <div class="h-l"><p class="h-date">${ds}</p><h1>${hi}，${esc(ME.name)} <span class="h-wave">👋</span></h1><p class="h-msg">${msg}</p>
+ hero.innerHTML=`<section class="h-hero"><svg class="h-bgart" viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><circle cx="560" cy="-10" r="150" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/><circle cx="560" cy="-10" r="105" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2"/><circle cx="430" cy="250" r="90" fill="rgba(255,255,255,.06)"/></svg>
+  <div class="h-l"><p class="h-date">${ds}${ME.guest?'<span class="h-pv">老師預覽</span>':''}</p><h1>${hi}${ME.guest?'！':`，${esc(ME.name)}`}</h1><p class="h-msg">${msg}</p>
    ${F[0]?`<p class="h-focus">🎯 最需要加強：<b>${SUBJECTS[F[0].s].name}・${esc(F[0].k)}</b>（答對 ${Math.round(F[0].ok/F[0].n*100)}%）</p>`:''}
-   <div class="h-cta"><a class="h-btn main" href="#/practice">✏️ 開始練習</a>${wr.length?`<a class="h-btn" href="#/mistakes">📕 訂正錯題 <b>${wr.length}</b></a>`:''}</div></div>
-  <div class="h-r">${avg===null?'<div class="h-empty">🌱</div>':`${ring(avg,col(avg),150)}<div class="h-rt"><b data-count="${avg}">0</b><small>近 5 次平均</small></div>`}</div></section>
+   <div class="h-cta"><a class="h-btn main" href="#/practice">開始練習 <span class="h-arr">→</span></a>${wr.length?`<a class="h-btn" href="#/mistakes">訂正錯題 <b>${wr.length}</b></a>`:''}</div></div>
+  <div class="h-r">${avg===null?`<svg class="h-art" viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="hpg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9ecff"/></linearGradient></defs>
+<ellipse cx="100" cy="132" rx="78" ry="9" fill="rgba(20,20,60,.18)"/>
+<path d="M100 44 C78 34 46 34 26 42 L26 122 C46 114 78 114 100 124 Z" fill="url(#hpg)"/><path d="M100 44 C122 34 154 34 174 42 L174 122 C154 114 122 114 100 124 Z" fill="url(#hpg)"/>
+<path d="M100 44 V124" stroke="#c9cdf5" stroke-width="2"/>
+<g stroke="#c3c8f2" stroke-width="3" stroke-linecap="round"><path d="M40 58 C58 53 74 53 88 57"/><path d="M40 72 C58 67 74 67 88 71"/><path d="M40 86 C58 81 70 81 80 84"/><path d="M112 57 C126 53 142 53 160 58"/><path d="M112 71 C126 67 142 67 160 72"/></g>
+<g class="h-pen"><rect x="118" y="80" width="54" height="11" rx="3" transform="rotate(-28 145 85)" fill="#ffc145"/><path d="M118 98 l-9 9 l13 -3 z" fill="#ffe2b0" transform="rotate(0)"/><rect x="163" y="58" width="9" height="11" rx="2" transform="rotate(-28 167 63)" fill="#ff7eb3"/></g>
+<g class="h-spark" fill="#fff"><path d="M30 18 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/><path d="M178 14 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z" opacity=".8"/><circle cx="160" cy="30" r="3" opacity=".7"/><circle cx="52" cy="10" r="2" opacity=".6"/></g></svg>`:`${ring(avg,col(avg),150)}<div class="h-rt"><b data-count="${avg}">0</b><small>近 5 次平均</small></div>`}</div></section>
  <div class="h-stats">
   <a class="h-stat" href="#/mistakes" style="--c:#ff5d73"><span>📕 待訂正</span><b data-count="${wr.length}">0</b><em>題</em></a>
   <div class="h-stat" style="--c:#4a8fe7"><span>📝 這週完成</span><b data-count="${week}">0</b><em>份</em></div>
