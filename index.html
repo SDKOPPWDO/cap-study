@@ -1356,6 +1356,24 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 @media(max-width:640px){.lvc{grid-template-columns:1fr;padding:14px}.lv-l{flex-direction:row;flex-wrap:wrap;justify-content:center}.lv-badge{width:86px;height:86px}.lv-badge b{font-size:28px}.lv-cap{width:100%;order:3}.lv-plot{min-height:160px;padding-left:24px}.lv-g{left:24px}.lv-v{font-size:11px}.lv-x{padding-left:24px}.lv-meta{display:none}}
 @media (prefers-reduced-motion:reduce){.lvc,.lv-badge,.lv-bar,.lv-tr,.lv-badge:after{animation:none!important}}
 @media (prefers-color-scheme:dark){.lv-tr.up{background:#173a2c;color:#8ff0c4}.lv-tr.down{background:#3a1d22;color:#ff9aa8}.lv-tr.flat{background:#262934;color:#b9bec9}}
+/* ===== 進步卡片：左邊選科目、單元 ===== */
+.pgw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start}
+.pg-side{position:sticky;top:76px;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:var(--card,#fff);border:1px solid var(--line);max-height:calc(100vh - 100px);animation:oUp .5s both}
+.pg-sl{font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.08em}
+.pg-subs{display:flex;flex-wrap:wrap;gap:6px}
+.pg-sb{border:2px solid var(--sc);background:transparent;color:var(--sc);font-weight:900;font-size:15px;padding:6px 14px;border-radius:999px;cursor:pointer;transition:transform .15s,background .15s}
+.pg-sb:hover{transform:translateY(-1px)}.pg-sb.on{background:var(--sc);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--sc) 35%,transparent)}
+.pg-units{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0;padding-right:2px}
+.pg-ub{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--line);background:var(--bg2,#f6f7f9);border-radius:12px;padding:9px 11px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,background .15s,transform .15s}
+.pg-ub:hover{border-color:var(--sc);transform:translateX(2px)}
+.pg-ub.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,#fff);box-shadow:inset 4px 0 0 var(--sc)}
+.pg-un{font-weight:800;font-size:14px;line-height:1.25}.pg-up{flex:none;font-weight:900;font-size:13px;color:var(--soft)}.pg-ub.on .pg-up{color:var(--sc)}
+.pg-up i{font-style:normal;font-size:11px}.pg-up i.u{color:#14a86d}.pg-up i.d{color:#e04a5f}
+.pg-mainw{min-width:0}
+@media(max-width:760px){.pgw{grid-template-columns:minmax(0,1fr)}.pg-side{position:static;max-height:none;padding:10px 12px;gap:6px}
+ .pg-subs,.pg-units{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pg-subs::-webkit-scrollbar,.pg-units::-webkit-scrollbar{display:none}
+ .pg-sb{flex:none}.pg-ub{flex:none;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 12px}.pg-ub:hover{transform:none}.pg-ub.on{box-shadow:inset 0 -3px 0 var(--sc)}.pg-sl{display:none}}
+@media (prefers-color-scheme:dark){.pg-ub{background:#262934}.pg-ub.on{background:color-mix(in srgb,var(--sc) 22%,#1f2128)}}
 
 </style>
 <script src="config.js"></script>
@@ -3706,11 +3724,44 @@ function pgCard(A){const B=pgData(A);const fixed=+ME.fixed||0;const wk=Date.now(
   ${goal?`<div class="pg-goal"><div class="pg-gl"><span>🎯 下一個目標：<b>${goal.g}%</b></span><span>再多答對 <b>${goal.need}</b> 題就達成！</span></div><div class="pg-bar"><i style="--w:${Math.min(100,last.p/goal.g*100)}%"></i></div></div>`:`<div class="pg-goal done">🌟 已經滿分了，你是這個單元的高手！</div>`}
   <div class="pg-tiles"><div class="pg-tile"><span>錯題變成會的</span><b data-count="${fixed}">0</b><em>題</em></div><div class="pg-tile"><span>這週練習</span><b data-count="${days}">0</b><em>天</em></div></div>
   <p class="pg-q">「${esc(q)}」</p></section>`}
+/* ===== 依「科目＋課本單元」整理每份練習第一次作答的答對率 ===== */
+const pgUnit=t=>{t=String(t||'').trim();if(!t)return'其他';const i=t.indexOf('・');return i>0?t.slice(0,i):t};
+function pgBuild(A){const first={};A.filter(a=>a.kind!=='exam'&&!a.retry&&!a.wrongbook&&a.setId&&(a.items||[]).length).forEach(a=>{if(!first[a.setId]||a.date<first[a.setId].date)first[a.setId]=a});
+ const D={};Object.values(first).forEach(a=>{const sk=subjKey(a.subject);const g={};a.items.forEach(it=>{const u=pgUnit(it.topic);const z=g[u]=g[u]||[0,0];z[1]++;if(it.ok)z[0]++});
+  Object.entries(g).forEach(([u,[ok,n]])=>{((D[sk]=D[sk]||{})[u]=D[sk][u]||[]).push({p:Math.round(ok/n*100),score:ok,total:n,date:a.date,title:a.title})})});
+ Object.values(D).forEach(o=>Object.values(o).forEach(L=>L.sort((x,y)=>x.date-y.date)));
+ /* 預設：最近交卷的那一份 → 它的科目、題目最多的單元 */
+ const last=A.filter(a=>a.kind!=='exam'&&(a.items||[]).length).sort((x,y)=>y.date-x.date)[0];let sk=null,u=null;
+ if(last){sk=subjKey(last.subject);const c={};last.items.forEach(it=>{const k=pgUnit(it.topic);c[k]=(c[k]||0)+1});u=Object.keys(c).sort((x,y)=>c[y]-c[x])[0]}
+ if(!sk||!D[sk]){sk=Object.keys(D)[0]||null;u=null}if(sk&&(!u||!D[sk][u]))u=Object.keys(D[sk]).sort((x,y)=>D[sk][y].length-D[sk][x].length)[0];
+ return{D,sk,u}}
+function pgMain(L,sk,u,A){const fixed=+ME.fixed||0;const wk=Date.now()-7*864e5;const days=new Set(A.filter(a=>a.date>=wk).map(a=>dkey(new Date(a.date)))).size;
+ const q=PG_QUOTES[Math.floor(Date.now()/864e5)%PG_QUOTES.length];L=L.slice(-8);const f=L[0].p,top=Math.max(...L.map(x=>x.p)),last=L[L.length-1],gain=top-f;
+ const isBest=L.length>1&&last.p===top&&last.p>Math.max(...L.slice(0,-1).map(x=>x.p));const goal=pgGoal(last);const S=SUBJECTS[sk]||{};
+ const tiles=`<div class="pg-tiles"><div class="pg-tile"><span>錯題變成會的</span><b data-count="${fixed}">0</b><em>題</em></div><div class="pg-tile"><span>這週練習</span><b data-count="${days}">0</b><em>天</em></div></div><p class="pg-q">「${esc(q)}」</p>`;
+ const head=`<div class="pg-head"><span class="pg-subj" style="--sc:${S.color||'#4f46e5'}">${S.name||''}</span><span class="pg-k">${esc(u)}</span><span class="pg-tag">📈 你的進步</span></div>`;
+ if(L.length<2)return`<section class="pg">${head}<div class="pg-top"><div><h3 class="pg-h">目前 <b>${last.p}%</b></h3><p class="pg-sub">再寫一份有「${esc(u)}」的練習，就能看到你的進步 💪</p></div></div>${pgChart(L,top)}
+  ${goal?`<div class="pg-goal"><div class="pg-gl"><span>🎯 下一個目標：<b>${goal.g}%</b></span></div><div class="pg-bar"><i style="--w:${Math.min(100,last.p/goal.g*100)}%"></i></div></div>`:''}${tiles}</section>`;
+ return`<section class="pg${isBest?' pg-best':''}">${head}
+  <div class="pg-top"><div><h3 class="pg-h">${gain>0?`從 <s>${f}%</s> 進步到 <b>${top}%</b>`:`目前 <b>${last.p}%</b>，最高 <b>${top}%</b>`}</h3><p class="pg-sub">${gain>0?'和第一次比，你多答對了這麼多 👉':'每一份都是在累積實力，繼續往上衝！'}</p></div>${gain>0?`<div class="pg-gain">+<b data-count="${gain}">0</b><small>分</small></div>`:''}</div>
+  ${pgChart(L,top)}
+  ${goal?`<div class="pg-goal"><div class="pg-gl"><span>🎯 下一個目標：<b>${goal.g}%</b></span><span>${goal.need>0&&last.total>=goal.need?`這個單元再多答對 <b>${goal.need}</b> 題就達成！`:'下一份就衝過去！'}</span></div><div class="pg-bar"><i style="--w:${Math.min(100,last.p/goal.g*100)}%"></i></div></div>`:`<div class="pg-goal done">🌟 已經滿分了，你是這個單元的高手！</div>`}
+  ${tiles}</section>`}
+function pgWidget(A,host){const B=pgBuild(A);if(!B.sk){host.innerHTML=pgCard([]);return}let sk=B.sk,u=B.u;const D=B.D;
+ const draw=(anim)=>{const units=Object.keys(D[sk]).sort((x,y)=>D[sk][y][D[sk][y].length-1].date-D[sk][x][D[sk][x].length-1].date);if(!D[sk][u])u=units[0];
+  const side=`<aside class="pg-side"><div class="pg-sl">科目</div><div class="pg-subs">${Object.keys(D).map(k=>`<button class="pg-sb${k===sk?' on':''}" data-sk="${k}" style="--sc:${SUBJECTS[k].color}">${SUBJECTS[k].name}</button>`).join('')}</div>
+   <div class="pg-sl">單元</div><div class="pg-units">${units.map(k=>{const L=D[sk][k],l=L[L.length-1],d=L.length>1?l.p-L[L.length-2].p:null;return`<button class="pg-ub${k===u?' on':''}" data-u="${esc(k)}"><span class="pg-un">${esc(k)}</span><span class="pg-up">${l.p}%${d===null?'':d>0?' <i class="u">▲</i>':d<0?' <i class="d">▼</i>':''}</span></button>`}).join('')}</div></aside>`;
+  host.innerHTML=`<div class="pgw" style="--sc:${SUBJECTS[sk].color}">${side}<div class="pg-mainw">${pgMain(D[sk][u],sk,u,A)}</div></div>`;
+  if(typeof oneCount==='function')oneCount(host);
+  host.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{if(b.dataset.sk===sk)return;sk=b.dataset.sk;u=null;draw(true)});
+  host.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(b.dataset.u===u)return;u=b.dataset.u;draw(true)});
+  const on=host.querySelector('.pg-ub.on');if(on&&anim===undefined)on.scrollIntoView({block:'nearest',inline:'center'});
+  const c=host.querySelector('.pg');if(c&&c.classList.contains('pg-best')&&anim===undefined){const k='cap-pgbest-'+(STORE.sid||'')+'-'+sk+u+D[sk][u].length;let seen=false;try{seen=localStorage.getItem(k)}catch(e){}
+   if(!seen){try{localStorage.setItem(k,1)}catch(e){}setTimeout(()=>{const b=c.getBoundingClientRect();burst(b.left+b.width*.8,b.top+60,{n:40,v:120,up:90})},900)}}};
+ draw()}
 {const _sh=showHome;showHome=async function(){const r=await _sh.apply(this,arguments);
- try{const hero=main.querySelector('.h-hero');if(hero&&ME&&!hero.dataset.pg){hero.dataset.pg=1;const A=await STORE.myAttempts(300);if(!hero.isConnected)return r;main.querySelectorAll('.pg').forEach(x=>x.remove());hero.insertAdjacentHTML('afterend',pgCard(A));
-  const c=main.querySelector('.pg');if(typeof oneCount==='function')oneCount(c);
-  if(c.classList.contains('pg-best')){const k='cap-pgbest-'+(STORE.sid||'')+'-'+(A[0]&&A[0].date);let seen=false;try{seen=localStorage.getItem(k)}catch(e){}
-   if(!seen){try{localStorage.setItem(k,1)}catch(e){}setTimeout(()=>{const b=c.getBoundingClientRect();burst(b.left+b.width*.8,b.top+60,{n:40,v:120,up:90})},900)}}}}catch(e){console.warn(e)}
+ try{const hero=main.querySelector('.h-hero');if(hero&&ME&&!hero.dataset.pg){hero.dataset.pg=1;const A=await STORE.myAttempts(300);if(!hero.isConnected)return r;main.querySelectorAll('.pgw-host').forEach(x=>x.remove());
+  const host=document.createElement('div');host.className='pgw-host';hero.after(host);pgWidget(A,host)}}catch(e){console.warn(e)}
  return r}}
 
 /* ================= 老師用學生身分查看（唯讀）：看到的和學生一模一樣，但不會寫進她的紀錄 ================= */
