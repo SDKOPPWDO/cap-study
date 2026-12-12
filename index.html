@@ -1319,6 +1319,7 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 @media (prefers-reduced-motion:reduce){.pg *,.pg{animation:none!important}.pg-line{stroke-dashoffset:0}.pg-area,.pg-pt{opacity:1}.pg-bar i{width:var(--w)}}
 
 .t-login{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-weight:700;font-size:14px;color:var(--soft);text-decoration:none}.t-login:hover{color:#4f46e5}
+.pvbar.pv-as{background:linear-gradient(90deg,#4f46e5,#3fa3e8);color:#fff}.pvbar.pv-as .btn{background:#fff;color:#4338ca;border-color:#fff}
 
 </style>
 <script src="config.js"></script>
@@ -3675,6 +3676,34 @@ function pgCard(A){const B=pgData(A);const fixed=+ME.fixed||0;const wk=Date.now(
   const c=main.querySelector('.pg');if(typeof oneCount==='function')oneCount(c);
   if(c.classList.contains('pg-best')){const k='cap-pgbest-'+(STORE.sid||'')+'-'+(A[0]&&A[0].date);let seen=false;try{seen=localStorage.getItem(k)}catch(e){}
    if(!seen){try{localStorage.setItem(k,1)}catch(e){}setTimeout(()=>{const b=c.getBoundingClientRect();burst(b.left+b.width*.8,b.top+60,{n:40,v:120,up:90})},900)}}}}catch(e){console.warn(e)}
+ return r}}
+
+/* ================= 老師用學生身分查看（唯讀）：看到的和學生一模一樣，但不會寫進她的紀錄 ================= */
+let PV_AS=null;
+{const _pvStart=pvStart;pvStart=function(){let s=null;try{s=sessionStorage.getItem('cap-pv')}catch(e){}
+ const sid=PV_AS||(s&&s.startsWith('as:')?s.slice(3):null);PV_AS=null;
+ if(!sid)return _pvStart();
+ if(PV.on)return;const S=(ADM.students||[]).find(x=>x.sid===sid);if(!S){try{sessionStorage.removeItem('cap-pv')}catch(e){}return _pvStart()}
+ PV.on=true;PV.real=ME;PV.as=sid;
+ STORE.patchMe=async()=>{};STORE.saveAttempt=async()=>{};STORE.myAttempts=async(n=60)=>STORE.studentAttempts(sid,n);
+ ME=JSON.parse(JSON.stringify(S));delete ME.sid;ME.viewAs=true;
+ try{sessionStorage.setItem('cap-pv','as:'+sid)}catch(e){}
+ document.body.classList.add('pvmode');
+ const d=document.createElement('div');d.id='pvbar';d.className='pvbar pv-as';
+ d.innerHTML=`<span>👤 <b>正在用「${esc(ME.name)}」的帳號查看</b><span class="pvt">：畫面和她看到的一樣；你在這裡作答、操作都不會記錄，也不會改到她的資料</span></span><a class="btn small" href="#/admin/student/${encodeURIComponent(sid)}">← 回後台</a>`;
+ document.body.insertBefore(d,document.body.firstChild);renderWho()}}
+{const _stop=pvStop;pvStop=function(){if(PV.on&&PV.as){PV.as=null}return _stop()}}
+{const _rw=renderWho;renderWho=function(){_rw();if(PV.on&&PV.as&&ME)$('who').innerHTML=`👤 <span>${esc(ME.name)}（老師檢視）・回後台</span>`}}
+function pvViewAs(sid){if(!pvAllowed())return;students().then(()=>{PV_AS=sid;try{sessionStorage.setItem('cap-pv','as:'+sid)}catch(e){}if(PV.on)pvStop();
+ document.body.classList.remove('adminmode');pvStart();location.hash='#/';route()})}
+/* 後台學生頁：加「👤 用她的帳號查看」 */
+{const _as=admStudent;admStudent=async function(sid){const r=await _as.apply(this,arguments);
+ const row=main.querySelector('.ad-row');if(row&&!row.querySelector('.pv-go')){row.insertAdjacentHTML('afterbegin',`<button class="btn small main pv-go">👤 用她的帳號查看</button>`);row.querySelector('.pv-go').onclick=()=>pvViewAs(sid)}
+ return r}}
+/* 學生帳號頁：每個帳號旁邊也有 */
+{const _aa=admAccounts;admAccounts=async function(){const r=await _aa.apply(this,arguments);
+ main.querySelectorAll('.ac-row[data-uid]').forEach(row=>{const nm=row.querySelector('.ac-info b');const sid=nm&&sidOf(nm.textContent);const box=row.querySelector('.ac-btns');
+  if(sid&&box&&!box.querySelector('.pv-go')){box.insertAdjacentHTML('afterbegin','<button class="btn small pv-go">👤 查看</button>');box.querySelector('.pv-go').onclick=()=>pvViewAs(sid)}});
  return r}}
 
 
