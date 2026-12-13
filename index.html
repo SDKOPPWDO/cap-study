@@ -1386,6 +1386,25 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
  .pg-subs,.pg-units{flex-wrap:nowrap;overflow-x:auto}.pg-ub{flex-direction:column;align-items:flex-start;gap:2px}}
 .pg-side{align-items:start}.pg-side .pg-sl{padding-top:9px}
 .en-part{margin:16px 0 8px;font-size:17px}.en-part small{font-size:13px;color:var(--soft);font-weight:600;margin-left:4px}
+/* ===== 段考範圍：邊框閃爍 ===== */
+@keyframes scBlink{0%,100%{border-color:#ff5d73;box-shadow:0 0 0 0 rgba(255,93,115,.55),0 6px 18px rgba(255,93,115,.18)}50%{border-color:#ffc145;box-shadow:0 0 0 6px rgba(255,193,69,0),0 6px 22px rgba(255,170,40,.35)}}
+.scope{margin:14px 0 18px;padding:16px 18px;border-radius:20px;border:3px solid #ff5d73;background:linear-gradient(180deg,#fff7f8,#fff);animation:scBlink 1.6s ease-in-out infinite}
+.scope-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.scope-h b{font-size:20px;color:#d43a4f}
+.scope-pin{display:inline-block;font-size:22px;animation:lvBob 1.4s ease-in-out infinite}
+.scope-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.scope-sub{padding:12px;border-radius:16px;border:2.5px solid var(--sc);background:#fff;animation:scBlink2 1.6s ease-in-out infinite}
+.scope-sub:nth-child(2){animation-delay:.25s}.scope-sub:nth-child(3){animation-delay:.5s}
+@keyframes scBlink2{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sc) 45%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--sc) 0%,transparent),0 0 16px color-mix(in srgb,var(--sc) 35%,transparent)}}
+.scope-sn{display:inline-block;font-weight:900;color:#fff;background:var(--sc);padding:3px 12px;border-radius:999px;margin-bottom:8px;letter-spacing:.06em}
+.scope-it{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;margin-top:6px;border-radius:10px;background:color-mix(in srgb,var(--sc) 9%,#fff);color:inherit;text-decoration:none;font-weight:800;transition:transform .15s,background .15s}
+.scope-it:hover{transform:translateX(3px);background:color-mix(in srgb,var(--sc) 18%,#fff)}.scope-it span{color:var(--sc)}
+.scope.compact{padding:12px 14px}.scope.compact .scope-h b{font-size:17px}
+a.hscope{border:3px solid #ff5d73!important;animation:scBlink 1.6s ease-in-out infinite;position:relative}
+.scope-tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(90deg,#ff5d73,#ff8a3d);padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.scope-adm{margin-top:16px}.scope-pick{margin:12px 0;display:grid;gap:8px}.scope-pick details{border:1px solid var(--line);border-radius:12px;padding:8px 12px}.scope-pick summary{cursor:pointer}
+.scope-ck{display:flex;align-items:center;gap:8px;padding:5px 2px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.scope,.scope-sub,a.hscope,.scope-pin{animation:none!important}}
+@media (prefers-color-scheme:dark){.scope{background:linear-gradient(180deg,#2a1a1e,#1f2128)}.scope-sub{background:#1f2128}.scope-it{background:color-mix(in srgb,var(--sc) 16%,#1f2128)}}
 
 </style>
 <script src="config.js"></script>
@@ -3820,6 +3839,40 @@ trendCards=function(A){const S=subjSeries(A);const ks=Object.keys(SUBJECTS).filt
       <span class="lv-v">${i===ti?'👑':''}${q.k==='x'?'⭐':''}${q.p}</span><i></i>${last?'<span class="lv-new">最新</span>':''}</div>`}).join('')}</div>
     <div class="lv-x"><span>${dl(v[0].t)}</span><span class="lv-meta">最高 <b>${top}</b>・練習 ${all.filter(q=>q.k==='p').length} 次・考試 ${all.filter(q=>q.k==='x').length} 次</span><span>${dl(v[v.length-1].t)}</span></div></div></div>`}).join('')}</div>
  <div class="trleg lv-leg">${TLV.map(l=>`<span><i style="background:${l[2]}"></i>${l[1]}${l[0]?` ≥${l[0]}`:''}</span>`).join('')}<span>⭐ 考試</span><span>👑 最高分</span>${none.length?`<span class="cap">還沒有成績：${none.map(k=>SUBJECTS[k].name).join('、')}</span>`:''}</div>`};
+
+/* ================= 段考範圍：老師在後台勾選講義，學生端邊框閃爍標示 ================= */
+FirebaseStore.prototype.getScope=async function(){const s=await this.F.getDoc(this._ref('meta','scope'));return s.exists()?s.data():null};
+FirebaseStore.prototype.saveScope=async function(x){await this.F.setDoc(this._ref('meta','scope'),JSON.parse(JSON.stringify(x)))};
+LocalStore.prototype.getScope=async function(){return this.db.scope?JSON.parse(JSON.stringify(this.db.scope)):null};
+LocalStore.prototype.saveScope=async function(x){this.db.scope=JSON.parse(JSON.stringify(x));this._save()};
+let SCOPE=null;
+async function getScope(force){if(SCOPE&&!force)return SCOPE;let s=null;try{s=await STORE.getScope()}catch(e){}
+ const I=await getIndex();const H=allHandouts(I);
+ if(!s){s={label:'第三次段考',ids:H.filter(h=>/段考範圍/.test(h.desc||'')).map(h=>h.id),on:true}}
+ s.ids=(s.ids||[]).filter(id=>H.some(h=>h.id===id));SCOPE=s;return s}
+const SC_ORDER=['geo','hist','civ','soc','chi','eng','math','sci','bio','earth'];
+function scopeBanner(s,H,compact){if(!s||!s.on||!s.ids.length)return'';const L=H.filter(h=>s.ids.includes(h.id));const by={};L.forEach(h=>(by[h.subject]=by[h.subject]||[]).push(h));
+ const ks=Object.keys(by).sort((a,b)=>SC_ORDER.indexOf(a)-SC_ORDER.indexOf(b));
+ return`<section class="scope${compact?' compact':''}"><div class="scope-h"><span class="scope-pin">📌</span><b>${esc(s.label||'段考')}範圍</b><span class="cap">共 ${L.length} 個單元，點進去複習</span></div>
+ <div class="scope-g">${ks.map(k=>`<div class="scope-sub" style="--sc:${SUBJECTS[k].color}"><div class="scope-sn">${SUBJECTS[k].name}</div>${by[k].sort((a,b)=>(a.order||0)-(b.order||0)).map(h=>`<a class="scope-it" href="#/read/${encodeURIComponent(h.id)}">${esc(h.title)}<span>→</span></a>`).join('')}</div>`).join('')}</div></section>`}
+/* 講義頁：最上方放範圍；各科清單裡的範圍講義閃爍 */
+{const _sh=showHandoutList;showHandoutList=async function(s,g){const r=await _sh.apply(this,arguments);try{const sc=await getScope();if(!sc.on||!sc.ids.length)return r;const I=await getIndex();const H=allHandouts(I);
+ if(!SUBJECTS[s]){const h1=main.querySelector('h1');if(h1&&!main.querySelector('.scope'))h1.insertAdjacentHTML('afterend',scopeBanner(sc,H))}
+ else main.querySelectorAll('a.hcard').forEach(a=>{const id=decodeURIComponent((a.getAttribute('href')||'').replace('#/read/',''));if(sc.ids.includes(id)){a.classList.add('hscope');a.insertAdjacentHTML('afterbegin',`<span class="scope-tag">📌 ${esc(sc.label)}範圍</span>`)}})}catch(e){console.warn(e)}return r}}
+/* 首頁：橫幅下面放範圍 */
+{const _sh=showHome;showHome=async function(){const r=await _sh.apply(this,arguments);try{const hero=main.querySelector('.h-hero');if(hero&&!main.querySelector('.scope')){const sc=await getScope();const I=await getIndex();const html=scopeBanner(sc,allHandouts(I),true);if(html&&hero.isConnected&&!main.querySelector('.scope'))hero.insertAdjacentHTML('afterend',html)}}catch(e){console.warn(e)}return r}}
+/* 後台設定：勾選段考範圍 */
+{const _as=admSettings;admSettings=async function(){const r=await _as.apply(this,arguments);try{const sc=JSON.parse(JSON.stringify(await getScope(true)));const I=await getIndex(true);const H=allHandouts(I);
+ const by={};H.forEach(h=>(by[h.subject]=by[h.subject]||[]).push(h));const ks=Object.keys(by).sort((a,b)=>SC_ORDER.indexOf(a)-SC_ORDER.indexOf(b));
+ const box=document.createElement('div');box.className='card scope-adm';box.innerHTML=`<h2>📌 段考範圍</h2><p class="cap">勾選的講義會在學生的首頁和講義頁出現，邊框會閃爍提醒。換下一次段考時，改名稱、重新勾選就好。</p>
+ <div class="row"><label class="row" style="gap:6px"><input type="checkbox" id="scOn" ${sc.on?'checked':''}> 顯示給學生</label><label class="row" style="gap:6px">名稱 <input class="inp" id="scLb" value="${esc(sc.label||'')}" style="width:160px"></label><span class="cap">（會顯示成「${esc(sc.label||'')}範圍」）</span></div>
+ <div class="scope-pick">${ks.map(k=>`<details${by[k].some(h=>sc.ids.includes(h.id))?' open':''}><summary style="color:${SUBJECTS[k].color}"><b>${SUBJECTS[k].name}</b> <span class="cap">已選 <span data-c="${k}">${by[k].filter(h=>sc.ids.includes(h.id)).length}</span> / ${by[k].length}</span></summary>
+  ${by[k].sort((a,b)=>GRADES.indexOf((a.grades||[])[0])-GRADES.indexOf((b.grades||[])[0])||(a.order||0)-(b.order||0)).map(h=>`<label class="scope-ck"><input type="checkbox" data-id="${esc(h.id)}" data-k="${k}" ${sc.ids.includes(h.id)?'checked':''}> <span class="chip">${esc((h.grades||[])[0]||'')}</span> ${esc(h.title)}</label>`).join('')}</details>`).join('')}</div>
+ <button class="btn main" id="scSave">儲存段考範圍</button>`;
+ main.appendChild(box);
+ box.querySelectorAll('[data-id]').forEach(c=>c.onchange=()=>{const k=c.dataset.k;box.querySelector(`[data-c="${k}"]`).textContent=box.querySelectorAll(`[data-k="${k}"]:checked`).length});
+ $('scSave').onclick=async()=>{const x={label:$('scLb').value.trim()||'段考',on:$('scOn').checked,ids:[...box.querySelectorAll('[data-id]:checked')].map(c=>c.dataset.id)};
+  $('scSave').disabled=true;try{await STORE.saveScope(x);SCOPE=null;toast('已儲存段考範圍')}catch(e){toast('儲存失敗：'+(e.message||e))}$('scSave').disabled=false}}catch(e){console.warn(e)}return r}}
 
 
 }
