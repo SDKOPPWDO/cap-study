@@ -1405,6 +1405,10 @@ a.hscope{border:3px solid #ff5d73!important;animation:scBlink 1.6s ease-in-out i
 .scope-ck{display:flex;align-items:center;gap:8px;padding:5px 2px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.scope,.scope-sub,a.hscope,.scope-pin{animation:none!important}}
 @media (prefers-color-scheme:dark){.scope{background:linear-gradient(180deg,#2a1a1e,#1f2128)}.scope-sub{background:#1f2128}.scope-it{background:color-mix(in srgb,var(--sc) 16%,#1f2128)}}
+/* 段考範圍：文字顏色固定，不受外層影響 */
+.scope{color:#222;text-shadow:none}.scope .cap{color:#6b7080}
+.scope-it{color:#1f2330!important;text-shadow:none}
+@media (prefers-color-scheme:dark){.scope{color:#eef0f5}.scope-it{color:#f1f3f8!important}.scope .cap{color:#a9afbd}}
 
 </style>
 <script src="config.js"></script>
@@ -3857,7 +3861,7 @@ function scopeBanner(s,H,compact){if(!s||!s.on||!s.ids.length)return'';const L=H
  <div class="scope-g">${ks.map(k=>`<div class="scope-sub" style="--sc:${SUBJECTS[k].color}"><div class="scope-sn">${SUBJECTS[k].name}</div>${by[k].sort((a,b)=>(a.order||0)-(b.order||0)).map(h=>`<a class="scope-it" href="#/read/${encodeURIComponent(h.id)}">${esc(h.title)}<span>→</span></a>`).join('')}</div>`).join('')}</div></section>`}
 /* 講義頁：最上方放範圍；各科清單裡的範圍講義閃爍 */
 {const _sh=showHandoutList;showHandoutList=async function(s,g){const r=await _sh.apply(this,arguments);try{const sc=await getScope();if(!sc.on||!sc.ids.length)return r;const I=await getIndex();const H=allHandouts(I);
- if(!SUBJECTS[s]){const h1=main.querySelector('h1');if(h1&&!main.querySelector('.scope'))h1.insertAdjacentHTML('afterend',scopeBanner(sc,H))}
+ if(!SUBJECTS[s]){const anchor=main.querySelector('.s-hero')||main.querySelector('h1');if(anchor&&!main.querySelector('.scope'))anchor.insertAdjacentHTML('afterend',scopeBanner(sc,H))}
  else main.querySelectorAll('a.hcard').forEach(a=>{const id=decodeURIComponent((a.getAttribute('href')||'').replace('#/read/',''));if(sc.ids.includes(id)){a.classList.add('hscope');a.insertAdjacentHTML('afterbegin',`<span class="scope-tag">📌 ${esc(sc.label)}範圍</span>`)}})}catch(e){console.warn(e)}return r}}
 /* 首頁：橫幅下面放範圍 */
 {const _sh=showHome;showHome=async function(){const r=await _sh.apply(this,arguments);try{const hero=main.querySelector('.h-hero');if(hero&&!main.querySelector('.scope')){const sc=await getScope();const I=await getIndex();const html=scopeBanner(sc,allHandouts(I),true);if(html&&hero.isConnected&&!main.querySelector('.scope'))hero.insertAdjacentHTML('afterend',html)}}catch(e){console.warn(e)}return r}}
