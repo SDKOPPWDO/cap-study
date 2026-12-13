@@ -1385,6 +1385,7 @@ math-field.mfield::part(virtual-keyboard-toggle),math-field.mfield::part(menu-to
 @media(max-width:760px){.pg-side{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 12px}.pg-sl{display:none}
  .pg-subs,.pg-units{flex-wrap:nowrap;overflow-x:auto}.pg-ub{flex-direction:column;align-items:flex-start;gap:2px}}
 .pg-side{align-items:start}.pg-side .pg-sl{padding-top:9px}
+.en-part{margin:16px 0 8px;font-size:17px}.en-part small{font-size:13px;color:var(--soft);font-weight:600;margin-left:4px}
 
 </style>
 <script src="config.js"></script>
@@ -2601,7 +2602,7 @@ async function admFolders(mode){const nav=mode==='sets'?'sets':'analysis';main.i
  const[I,S]=await Promise.all([getIndex(true),students(true),getDueMap(true)]);const f=ADM.setFilter||'all';
  const L=I.sets.filter(x=>f==='all'||subjKey(x.subject)===f);
  if(f==='eng')return admEng(mode,I,S,L);
- const G={};L.forEach(m=>{const eng=subjKey(m.subject)==='eng';const k=eng?'eng||英文試卷':subjKey(m.subject)+'|'+(m.grade||'')+'|'+seriesName(m);(G[k]=G[k]||{k,eng,subj:subjKey(m.subject),grade:eng?'':m.grade||'',name:eng?'英文試卷（依單字、文法單元標示）':seriesName(m),list:[]}).list.push(m)});
+ const G={};L.forEach(m=>{const eng=subjKey(m.subject)==='eng';const dct=eng&&isDictSet(m);const k=eng?(dct?'eng||英文默寫卷':'eng||英文試卷'):subjKey(m.subject)+'|'+(m.grade||'')+'|'+seriesName(m);(G[k]=G[k]||{k,eng,subj:subjKey(m.subject),grade:eng?'':m.grade||'',name:eng?(dct?'✍️ 英文默寫卷':'英文練習卷（依單字、文法單元標示）'):seriesName(m),list:[]}).list.push(m)});
  const GN=engGrammarMap(I);
  const stat=m=>{const Ls=S.map(s=>(s.latest||{})[m.id]).filter(Boolean);return{n:Ls.length,avg:Ls.length?Math.round(Ls.reduce((a,x)=>a+x.score/x.total,0)/Ls.length*100):null}};
  const folders=Object.values(G).map(g=>{g.list.sort((a,b)=>seriesNo(a)-seriesNo(b)||a.title.localeCompare(b.title,'zh-Hant'));g.st=g.list.map(m=>({m,r:relState(m),...stat(m)}));g.on=g.st.filter(x=>x.r[0]==='on').length;g.sch=g.st.filter(x=>x.r[0]==='sch').length;g.done=g.st.reduce((a,x)=>a+x.n,0);const av=g.st.filter(x=>x.avg!==null);g.avg=av.length?Math.round(av.reduce((a,x)=>a+x.avg,0)/av.length):null;return g})
@@ -2710,10 +2711,10 @@ function engUnits(m,GN){const s=FILESETS[m.id];const V=new Set(),G=new Map();
  return{V:[...V],G:[...G.values()].sort((a,b)=>a.no-b.no)}}
 const gLabel=g=>(g.no<99?`文法 ${g.no}｜`:'')+g.name;
 function engRow(x,mode,S,GN){const m=x.m,u=engUnits(m,GN);const d=ts=>ts?new Date(ts).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
- return`<div class="fd-row en-row"><span class="fd-no n">${seriesNo(m)||'•'}</span><span class="fd-t"><b>${esc(/^英文默寫/.test(m.title||'')?m.title:m.title.replace(/[｜|].*$/,''))}</b><span class="en-u">${u.V.map(v=>`<span class="chip en-v">📗 ${esc(v)}</span>`).join('')}${u.G.map(g=>`<span class="chip en-g">📘 ${esc(gLabel(g))}</span>`).join('')}</span><span class="cap">${m.count} 題${mode==='sets'?'・'+esc(m.id):''}</span></span>
+ return`<div class="fd-row en-row"><span class="fd-no n">${isDictSet(m)?'✍️':seriesNo(m)||'•'}</span><span class="fd-t"><b>${esc(/^英文默寫/.test(m.title||'')?m.title:m.title.replace(/[｜|].*$/,''))}</b><span class="en-u">${u.V.map(v=>`<span class="chip en-v">📗 ${esc(v)}</span>`).join('')}${u.G.map(g=>`<span class="chip en-g">📘 ${esc(gLabel(g))}</span>`).join('')}</span><span class="cap">${m.count} 題${mode==='sets'?'・'+esc(m.id):''}</span></span>
  <span class="fd-st ${x.r[0]}">${x.r[1]}${x.r[2]?`<small>${d(x.r[2])}</small>`:''}</span><span class="fd-n"><b class="n">${x.n}</b> / ${S.length} 人寫過</span><b class="fd-avg ${x.avg===null?'':band(x.avg)[0]}">${x.avg===null?'—':'平均 '+x.avg}</b>
  <span class="row fd-act">${mode==='sets'&&!m.fromFile?`<a class="btn small" href="#/admin/set/${encodeURIComponent(m.id)}">編輯</a>`:''}<button class="btn small" data-pv="${esc(m.id)}">預覽</button><a class="btn small" href="#/admin/analysis/${encodeURIComponent(m.id)}">分析</a></span></div>`}
-const ENGF={v:'',g:'',k:''};const isDictSet=m=>/^英文默寫/.test(m.title||'');
+const ENGF={v:'',g:'',k:''};const isDictSet=m=>/^dict-/.test(String(m.id||''))||/英文默寫/.test(m.title||'');
 function admEng(mode,I,S,L){const nav=mode==='sets'?'sets':'analysis';const GN=engGrammarMap(I);
  const stat=m=>{const Ls=S.map(s=>(s.latest||{})[m.id]).filter(Boolean);return{n:Ls.length,avg:Ls.length?Math.round(Ls.reduce((a,x)=>a+x.score/x.total,0)/Ls.length*100):null}};
  const all=L.map(m=>({m,r:relState(m),...stat(m),u:engUnits(m,GN)})).sort((a,b)=>seriesNo(a.m)-seriesNo(b.m)||a.m.title.localeCompare(b.m.title,'zh-Hant'));
@@ -2726,7 +2727,7 @@ function admEng(mode,I,S,L){const nav=mode==='sets'?'sets':'analysis';const GN=e
  <div class="card en-f"><div class="en-fr"><b>📄 類型</b>${[['','全部'],['p','練習卷'],['d','✍️ 默寫卷']].map(([k,n])=>`<button class="btn small${ENGF.k===k?' on':''}" data-ek="${k}">${n} <small>${k?all.filter(x=>(k==='d')===isDictSet(x.m)).length:all.length}</small></button>`).join('')}</div><div class="en-fr"><b>📗 單字單元</b><button class="btn small${!ENGF.v?' on':''}" data-ev="">全部</button>${VS.map(v=>`<button class="btn small${ENGF.v===v?' on':''}" data-ev="${esc(v)}">${esc(v)} <small>${cnt('v',v)}</small></button>`).join('')}</div>
  <div class="en-fr"><b>📘 文法單元</b><button class="btn small${!ENGF.g?' on':''}" data-eg="">全部</button>${GS.map(g=>`<button class="btn small${ENGF.g===g.name?' on':''}" data-eg="${esc(g.name)}">${esc(gLabel(g))} <small>${cnt('g',g.name)}</small></button>`).join('')}</div></div>
  <p class="cap">共 ${all.length} 份英文試卷${show.length!==all.length?`，符合條件 ${show.length} 份`:''}・已出 ${all.filter(x=>x.r[0]==='on').length} 份</p>
- <div class="card fd-list">${show.length?show.map(x=>engRow(x,mode,S,GN)).join(''):'<p class="cap" style="margin:0">沒有符合的試卷。</p>'}</div>`;
+ ${!show.length?'<div class="card fd-list"><p class="cap" style="margin:0">沒有符合的試卷。</p></div>':[['p','📄 練習卷'],['d','✍️ 默寫卷']].map(([k,n])=>{const part=show.filter(x=>(k==='d')===isDictSet(x.m));return part.length?`<h3 class="en-part">${n} <small>${part.length} 份</small></h3><div class="card fd-list">${part.map(x=>engRow(x,mode,S,GN)).join('')}</div>`:''}).join('')}`;
  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ADM.setFilter=b.dataset.f;admFolders(mode)});
  main.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ENGF.v=b.dataset.ev;admEng(mode,I,S,L)});
  main.querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>{ENGF.k=b.dataset.ek;admEng(mode,I,S,L)});
@@ -2967,7 +2968,7 @@ getIndex=async function(force){const I=await _getIndex0(force);(I.sets||[]).forE
 const NEW_DAYS=7;
 function isNewSet(x){try{const t=OPEN[x.id];if(!t||t>Date.now()||Date.now()-t>NEW_DAYS*864e5)return false;return!(ME&&((ME.latest||{})[x.id]||(ME.progress||{})[x.id]))}catch(e){return false}}
 const PVM={get(){try{return localStorage.getItem('cap-pv-mode')||'paper'}catch(e){return'paper'}},set(v){try{localStorage.setItem('cap-pv-mode',v)}catch(e){}}};
-const isDictId=x=>/^dict-/.test(String(x.id))||/^英文默寫/.test(x.title||'');
+const isDictId=x=>/^dict-/.test(String(x.id))||/英文默寫/.test(x.title||'');
 /* 英文：一份試卷含有哪些單字主題／文法單元（看題目的「單元」） */
 function engUnitsOf(x,GN){const V=new Set(),G=new Map();const full=FILESETS[x.id];
  const keys=Object.keys((full&&full.topics)||x.topics||{});
