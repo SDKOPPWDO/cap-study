@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta name="description" content="拋物線、頂點式與配方法、最大值最小值、和 x 軸的交點、生活應用"><script>try{localStorage.setItem("m9b-tab","0")}catch(e){};if(window.top!==window)document.documentElement.classList.add("inapp")</script><style>.wrap{max-width:none!important}html{zoom:1.08}@media(min-width:600px){html{zoom:1.15}}@media(min-width:1000px){html{zoom:1.25}}@media(min-width:1500px){html{zoom:1.35}}.wm-cap{position:fixed;right:10px;bottom:8px;font:600 12px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.12em;color:rgba(40,40,40,.32);pointer-events:none;z-index:9999;user-select:none}.wm-end{text-align:center;margin:28px 0 8px;font:600 13px/1.4 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.15em;color:rgba(40,40,40,.4)}</style><style>html.inapp header h1,html.inapp header .lede,html.inapp header .tabs{display:none!important}html.inapp header{padding-top:10px!important}@media(max-width:999px){html.inapp body{padding-bottom:84px}}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國三下數學互動教室</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>[role=tabpanel]>.fig{max-width:480px;margin-left:auto;margin-right:auto}/* VOICE patient tutor: exact, encouraging, never cluttered
+   IDEA a math notebook where every formula can be pulled apart and rebuilt
+   PICTURE colored area models, number lines, graphs and shapes that move when you touch the sliders
+   COLOUR paper white, graphite ink; quantity a blue, b amber, result green, highlight yellow; level badges green/amber/rose
+   TYPE Noto Sans TC for words, Inter Tight for numbers and formulas
+   LAYOUT phone first: one column, big sliders and buttons; wider screens get two columns for picture + controls */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#121417);--paper:light-dark(#fff,#1b1e22);--ink:light-dark(#1b1d21,#eeece6);--soft:light-dark(#62666d,#a7abb2);--line:light-dark(#dcdcd4,#30353c);--grid:light-dark(#e8ecf0,#262c33);--tint:light-dark(#f7f7f2,#22262b);--hl:light-dark(#ffe14a,#6f5c00);
+--A:light-dark(#2f6fe0,#86a8ff);--B:light-dark(#d98200,#ffb44d);--C:light-dark(#18864a,#4fd18a);--D:light-dark(#8a4fd6,#c4a0ff);--R:light-dark(#d7261e,#ff6b61);
+--ok:light-dark(#18864a,#4fd18a);--no:light-dark(#d7261e,#ff6b61)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.n,.fx{font-family:"Inter Tight","Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header{padding:18px 0 0}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:0;font-weight:900}
+.lede{color:var(--soft);margin:4px 0 14px;font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:inherit;font-weight:800;font-size:15px;padding:9px 14px;min-height:46px;border:0;border-radius:12px 12px 0 0;background:transparent;color:var(--soft);cursor:pointer}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+.sheet{background:var(--paper);border-radius:0 16px 16px 16px;padding:16px 14px 30px;margin-bottom:30px}
+[role=tabpanel][hidden]{display:none}
+h2{font-size:21px;margin:30px 0 4px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 15px "Inter Tight",sans-serif;flex:none}
+h3{font-size:17px;margin:14px 0 6px}
+.intro{color:var(--soft);font-size:14.5px;margin:0 0 12px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--paper);margin:10px 0}
+.tint{background:var(--tint);border-color:transparent}
+.cap{font-size:13px;color:var(--soft)}
+.key{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:800}
+.fx{font-weight:700}
+sup,sub{font-size:.68em;line-height:0}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.92em;line-height:1.15;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+.sq{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:-.22em;margin:0 1px}.sq svg{width:.6em;height:auto;flex:none;overflow:visible;margin-right:-1px}.sq i{display:inline-block;font-style:normal;border-top:1.5px solid currentColor;padding:.12em 3px 0 2px;line-height:1.1}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cA{color:var(--A)}.cB{color:var(--B)}.cC{color:var(--C)}.cD{color:var(--D)}.cR{color:var(--R)}
+/* must-memorize */
+.must{border:2px solid var(--ink);border-radius:18px;padding:12px 14px;margin:6px 0 4px;background:var(--paper)}
+.must .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.must .mh b{font-size:17px}
+.must ol{margin:0;padding:0;list-style:none;counter-reset:m}
+.must li{counter-increment:m;position:relative;padding:9px 0 9px 32px;border-top:1px dashed var(--line)}
+.must li:first-child{border-top:0}
+.must li::before{content:counter(m);position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:var(--hl);font:800 12px/22px "Inter Tight",sans-serif;text-align:center;color:#1b1d21}
+.must .f{font:700 17px/1.6 "Inter Tight","Noto Sans TC",sans-serif;display:block;transition:filter .2s}
+.must .why{font-size:13.5px;color:var(--soft);display:block}
+.must.hide .f{filter:blur(7px);cursor:pointer;user-select:none}
+.must.hide .f.peek{filter:none}
+/* controls */
+.btn{font:inherit;font-weight:700;font-size:15px;padding:8px 15px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.3}
+.btn.on,.btn.main{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.small{min-height:36px;padding:4px 12px;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.sl{margin:6px 0}
+.sl .lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px}
+.sl .lab b{font:800 20px "Inter Tight",sans-serif}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;--c:var(--ink);--p:50%;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--grid) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--p),var(--grid) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--paper);border:4px solid var(--c);margin-top:-10px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:4px solid var(--c)}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.step button{border:0;background:transparent;color:var(--ink);font:800 20px "Inter Tight",sans-serif;width:42px;height:42px;cursor:pointer}
+.step span{min-width:44px;text-align:center;font:800 18px "Inter Tight",sans-serif}
+.steplab{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.ctl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.inp{font:700 18px "Inter Tight","Noto Sans TC",sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--tint);color:var(--ink);min-height:46px;width:min(220px,100%)}
+/* figures */
+.fig{border:1.5px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.fig svg{display:block;width:100%;height:auto;max-height:460px}
+svg text{font-family:"Inter Tight","Noto Sans TC",system-ui,sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text:not([fill]){fill:var(--ink)}
+.mv{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.out{font:700 19px/1.7 "Inter Tight","Noto Sans TC",sans-serif;background:var(--tint);border-radius:12px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.out small{font:500 13px "Noto Sans TC",sans-serif;color:var(--soft);display:block}
+.steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 36px;border-top:1px dashed var(--line);line-height:1.8}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/26px "Inter Tight",system-ui,sans-serif;text-align:center}
+.steps li.dim{opacity:.25}
+.two{display:grid;gap:12px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.wrap{padding:0 22px}.sheet{padding:22px 24px 34px}}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.tbl th{background:var(--tint)}
+.tblw{overflow-x:auto}
+.tip{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--tint);font-size:14.5px}
+.tip b{color:var(--no)}
+/* quiz */
+.lv{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:2px}
+.lv1{background:#3f8f2f}.lv2{background:#c47f00}.lv3{background:#c0245a}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.score{font-size:13px;color:var(--soft)}.score b{font:800 17px "Inter Tight",system-ui,sans-serif;color:var(--ink)}
+.qline{font:600 18px/1.75 "Noto Sans TC","Inter Tight",sans-serif;margin:12px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{font:600 17px "Inter Tight","Noto Sans TC",sans-serif;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:52px;display:grid;grid-template-columns:2.3em minmax(0,1fr);align-items:baseline}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 8%,var(--paper))}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.qbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fb{font-weight:800;margin:8px 0 2px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.sol{border-left:4px solid var(--hl);padding:4px 0 4px 12px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ld{width:auto;margin:6px 0}.ld td{border:0;padding:4px 10px;font:700 17px "Inter Tight",sans-serif;text-align:center;white-space:nowrap}
+.ld .top{border-top:2px solid var(--ink)}.ld .pr{border-bottom:2px solid var(--ink);color:var(--B)}.ld .qrow{color:var(--A)}.ld .dv{text-align:right;color:var(--soft)}.ld .minus{color:var(--B)}.ld .df{color:var(--C)}
+.pair{border:2px solid var(--C);border-radius:10px;padding:3px 10px;font:800 15px "Inter Tight",sans-serif;color:var(--C)}.single{border:2px solid var(--line);border-radius:10px;padding:3px 10px;font:800 15px "Inter Tight",sans-serif;color:var(--soft)}
+.memm{margin-bottom:8px}
+.memtop{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.memprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.memprog .pb{flex:1;margin:0}
+.chip.sm{min-height:32px;padding:3px 11px;font-size:13px}
+.mcard{display:flex;flex-direction:column;gap:8px;width:100%;min-height:200px;border:2px solid var(--line);border-radius:20px;background:var(--paper);padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:transform .2s}
+.mcard:active{transform:scale(.98)}.mcard.flip{border-color:var(--C);background:color-mix(in srgb,var(--C) 6%,var(--paper))}
+.mtag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;color:#fff;background:var(--A);margin-right:6px;display:inline-block}
+.t-w{background:var(--D)}.t-c{background:var(--B)}.t-j{background:var(--C)}.t-t{background:var(--R)}.t-f{background:var(--A)}
+.msub{font-size:12px;color:var(--soft);font-weight:700}
+.mf{font-size:21px;font-weight:800;line-height:1.5}.mb{font-size:17px;line-height:1.7;border-top:1.5px dashed var(--line);padding-top:10px}
+.mhint{color:var(--soft);font-size:13px;margin-top:auto}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbtn{border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:16px;cursor:pointer}
+.mbtn.show{grid-column:1/-1;background:var(--ink);color:var(--paper)}.mbtn.again{background:color-mix(in srgb,var(--B) 22%,var(--paper));color:var(--ink)}.mbtn.ok{background:var(--C);color:#fff}
+.clz2{padding-left:22px}.clz2 li{padding:9px 0;border-bottom:1px dashed var(--line)}.clz2 .f{font-weight:700;font-size:16px;line-height:1.9}.clz2 .mx{color:var(--soft);font-size:14px;margin-top:3px;line-height:1.9}
+.blk2{border:0;border-bottom:2.5px solid var(--A);background:color-mix(in srgb,var(--A) 12%,transparent);border-radius:6px 6px 0 0;padding:0 6px;cursor:pointer;font:inherit;font-weight:800;color:var(--A)}
+.blk2 span{visibility:hidden}.blk2.rev span{visibility:visible}.blk2.rev{background:var(--hl);color:var(--ink);border-color:var(--B)}
+details.why2{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+details.why2 summary{font-weight:800;cursor:pointer;line-height:1.6;list-style:none}details.why2 summary::-webkit-details-marker{display:none}
+details.why2 summary::after{content:' ▾ 看解答';color:var(--A);font-size:13px}details.why2[open] summary::after{content:' ▴'}
+details.why2>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.7}
+.mn{display:block;margin-top:6px;font-size:14px;color:var(--soft);line-height:1.6}
+.msub{display:block}
+.mo{display:flex;flex-wrap:wrap;gap:6px}.mo i{font-style:normal;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--paper)}
+.mo i.ok{background:var(--C);color:#fff;border-color:var(--C);box-shadow:0 0 0 3px color-mix(in srgb,var(--C) 35%,transparent);animation:pop .35s}
+.mo i.dim{opacity:.45}
+.mb mark,.mcard.flip mark{background:var(--C);color:#fff;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px color-mix(in srgb,var(--C) 30%,transparent)}
+.pz{margin:34px -12px 0;padding:0 12px 22px;background:color-mix(in srgb,var(--C) 8%,var(--bg,var(--paper)));border-top:5px solid var(--C);border-radius:0 0 18px 18px}
+.pzb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 6px;margin-bottom:6px;border-bottom:1.5px dashed color-mix(in srgb,var(--C) 45%,transparent)}
+.pzt{background:var(--C);color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:5px 16px;letter-spacing:.05em}
+.pzs{color:var(--soft);font-size:13px;font-weight:700}
+.pz h3{margin-top:12px}
+.hotag{display:inline-block;font-size:12px;font-weight:800;color:var(--A);border:1.5px solid var(--A);border-radius:999px;padding:1px 9px}
+.memwrap{margin-top:10px}
+.memwrap h3{font-size:19px;margin:0 0 4px}
+.memwrap .note{font-size:13px;color:var(--soft)}
+.memwrap .ib{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.memwrap .tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.memwrap .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.memwrap .chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.memwrap .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.memwrap .pb{height:6px;border-radius:3px;background:var(--grid);overflow:hidden;display:block}.memwrap .pb i{display:block;height:100%;background:var(--C);border-radius:3px}
+.memwrap .card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:8px 0}
+.memwrap .res{text-align:center}.memwrap .big{font-size:40px;font-weight:800}
+.memwrap mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;font-weight:800}
+</style></head><body><div class="wrap"><header><h1>國三下數學互動教室</h1><p class="lede">必背公式、看得到的推導、隨堂練習。</p><div class="tabs" role="tablist"><button class="tab" role="tab" id="t0" aria-controls="p0">二次函數</button><button class="tab" role="tab" id="t1" aria-controls="p1">統計與機率</button><button class="tab" role="tab" id="t2" aria-controls="p2">立體圖形</button></div></header>
+<div class="sheet"><section role="tabpanel" id="p0" aria-labelledby="t0" hidden></section><section role="tabpanel" id="p1" aria-labelledby="t1" hidden></section><section role="tabpanel" id="p2" aria-labelledby="t2" hidden></section></div></div>
+<script>{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const riNZ=(a,b)=>{let v;do v=ri(a,b);while(!v);return v};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const M=n=>(n<0?'−':'')+Math.abs(n);           /* number with real minus sign */
+const P=n=>n<0?`(${M(n)})`:String(n);          /* parenthesised when negative */
+const sup=n=>`<sup>${n}</sup>`;
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const sq=x=>`<span class="sq"><span class="vh">√</span><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.5,12.5 L2.6,11.2 L5.4,19.2 L9.6,.75 L10,.75" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><i>${x}</i></span>`;
+/* fraction n/d simplified, as html */
+function fracH(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;if(d===1)return M(n);return(n<0?'−':'')+fr(Math.abs(n),d)}
+function fracT(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):`${n}/${d}`}
+/* polynomial (descending coefficients) → html; v = variable */
+function poly(c,v='x'){const n=c.length-1;let s='';c.forEach((k,i)=>{if(!k)return;const p=n-i;const abs=Math.abs(k);const body=p===0?String(abs):(abs===1?'':abs)+v+(p>1?sup(p):'');s+=s?(k<0?' − ':' + ')+body:(k<0?'−':'')+body});return s||'0'}
+function term(k,p,v='x'){const abs=Math.abs(k);return(k<0?'−':'')+(p===0?abs:(abs===1?'':abs)+v+(p>1?sup(p):''))}
+/* simplest radical √n → [outside, inside] */
+function simpRad(n){let o=1,i=n;for(let k=Math.floor(Math.sqrt(n));k>1;k--){if(n%(k*k)===0){o=k;i=n/(k*k);break}}return[o,i]}
+function radH(n){if(n===0)return'0';const[o,i]=simpRad(n);if(i===1)return String(o);return(o>1?o:'')+sq(i)}
+function radT(n){const[o,i]=simpRad(n);return i===1?String(o):(o>1?o:'')+'√'+i}
+const setP=r=>r.style.setProperty('--p',((+r.value-+r.min)/(+r.max-+r.min)*100)+'%');
+/* slider factory: returns {get,set,el}; calls fn on input */
+function Slider(host,{label,min,max,step=1,value,color='var(--ink)',fmt=v=>v,fn}){const d=document.createElement('div');d.className='sl';
+ d.innerHTML=`<div class="lab"><span>${label}</span><b style="color:${color}"></b></div><input type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label.replace(/<[^>]+>/g,'')}">`;host.appendChild(d);
+ const r=d.querySelector('input'),b=d.querySelector('b');r.style.setProperty('--c',color);
+ const upd=()=>{setP(r);b.innerHTML=fmt(+r.value)};r.addEventListener('input',()=>{upd();fn&&fn(+r.value)});upd();
+ return{get:()=>+r.value,set:v=>{r.value=v;upd()},el:d,input:r}}
+/* stepper: − value + */
+function Stepper(host,{label,min,max,value,fn,fmt=M}){const d=document.createElement('span');d.className='steplab';d.innerHTML=`${label}<span class="step"><button aria-label="減少">−</button><span></span><button aria-label="增加">+</button></span>`;host.appendChild(d);
+ let v=value;const sp=d.querySelector('.step span');const[m,p]=d.querySelectorAll('button');const upd=()=>{sp.innerHTML=fmt(v)};
+ m.onclick=()=>{if(v>min){v--;upd();fn&&fn(v)}};p.onclick=()=>{if(v<max){v++;upd();fn&&fn(v)}};upd();return{get:()=>v,set:x=>{v=x;upd()}}}
+function chipRow(host,list,cur,fn){host.innerHTML=list.map((t,i)=>`<button class="btn small${i===cur?' on':''}" data-i="${i}">${t}</button>`).join('');host.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{host.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x===b));fn(+b.dataset.i)})}
+/* must-memorize card with recite mode */
+function must(items,title='必背重點'){return`<div class="must"><div class="mh"><b>📌 ${title}</b><button class="btn small" data-recite>背誦模式</button></div><ol>${items.map(([f,w])=>`<li><span class="f">${f}</span>${w?`<span class="why">${w}</span>`:''}</li>`).join('')}</ol></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-recite]');if(b){const m=b.closest('.must');const on=m.classList.toggle('hide');b.textContent=on?'顯示全部':'背誦模式';b.classList.toggle('on',on);m.querySelectorAll('.peek').forEach(x=>x.classList.remove('peek'));return}
+ const f=e.target.closest('.must.hide .f');if(f)f.classList.toggle('peek')});
+const sec=(no,title,intro)=>`<h2><span class="no">${no}</span>${title}</h2>${intro?`<p class="intro">${intro}</p>`:''}`;
+/* step-by-step reveal list */
+function Reveal(host,items){let k=1;const draw=()=>{host.innerHTML=`<ol class="steps">${items.map((t,i)=>`<li class="${i<k?'':'dim'}">${t}</li>`).join('')}</ol><div class="qbar"><button class="btn small" data-a="p" ${k>1?'':'disabled'}>上一步</button><button class="btn small main" data-a="n" ${k<items.length?'':'disabled'}>下一步</button><button class="btn small" data-a="all">全部顯示</button></div>`;
+ host.querySelector('[data-a=p]').onclick=()=>{k--;draw()};host.querySelector('[data-a=n]').onclick=()=>{k++;draw()};host.querySelector('[data-a=all]').onclick=()=>{k=items.length;draw()}};draw()}
+/* ---------- quiz engine ---------- */
+const LV=['','基礎','進階','困難'];const pickLv=()=>{const r=Math.random();return r<.6?1:r<.85?2:3};
+const normA=s=>String(s).replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/^[a-z]=/i,'').toLowerCase();
+function numOf(s){s=normA(s);const f=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(f)return f[1]/f[2];return/^-?\d+(\.\d+)?$/.test(s)?+s:NaN}
+function Quiz(box,title,gen){let sc=0,tot=0,lvSel='r',cur;
+ box.innerHTML=`<div class="qhead"><div><h2 style="margin-top:0">✏️ ${title}</h2><p class="cap" style="margin:0">「隨機」依 60% 基礎、25% 進階、15% 困難出題，題目由程式組合，可以一直練。</p></div><div class="score">答對 <b data-s>0</b> ／ <b data-t>0</b></div></div><div class="chips"><button class="btn small on" data-l="r">隨機</button><button class="btn small" data-l="1">基礎</button><button class="btn small" data-l="2">進階</button><button class="btn small" data-l="3">困難</button></div><div data-b></div>`;
+ const body=box.querySelector('[data-b]');box.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lvSel=b.dataset.l;box.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b));next()});
+ function next(){const lv=lvSel==='r'?pickLv():+lvSel;cur=gen(lv);cur.done=false;if(cur.choices){const c=[...new Set(cur.choices)];if(!c.includes(cur.a))c[0]=cur.a;cur.choices=shuffle(c)}
+  body.innerHTML=`<p class="qline"><span class="lv lv${lv}">${LV[lv]}</span>${cur.q}</p>${cur.choices?`<div class="opts">${cur.choices.map((c,i)=>`<button class="opt" data-k="${i}"><b>(${'ABCD'[i]})</b><span>${c}</span></button>`).join('')}</div>`:`<div class="ans"><input class="inp" data-in placeholder="${cur.ph||'輸入答案'}" autocomplete="off" inputmode="${cur.text?'text':'decimal'}"><button class="btn main" data-go>對答案</button></div>`}<div class="qbar"><button class="btn small" data-sh>看解析</button><button class="btn small main" data-nx>下一題 →</button></div><div data-o></div>`;
+  const reveal=(ok,shown,k)=>{if(cur.done)return;cur.done=true;if(!shown){tot++;if(ok)sc++}box.querySelector('[data-s]').textContent=sc;box.querySelector('[data-t]').textContent=tot;
+   if(cur.choices)body.querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;if(cur.choices[kk]===cur.a)b.classList.add('ok');else if(kk===k)b.classList.add('no')});
+   body.querySelector('[data-o]').innerHTML=`${shown?'':`<p class="fb ${ok?'ok':'no'}">${ok?'答對了！':'還差一點，看看解析：'}</p>`}<div class="sol"><p style="margin:2px 0"><b>答案：</b><span class="key">${cur.show||cur.a}</span></p><ol class="steps">${cur.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${cur.tip?`<div class="tip"><b>提醒　</b>${cur.tip}</div>`:''}</div>`};
+  if(cur.choices)body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>reveal(cur.choices[+b.dataset.k]===cur.a,false,+b.dataset.k));
+  else{const inp=body.querySelector('[data-in]');const go=()=>{if(!inp.value.trim())return inp.focus();const v=inp.value;const ok=cur.check?cur.check(v):(()=>{const a=numOf(cur.a),x=numOf(v);return!isNaN(a)&&!isNaN(x)?Math.abs(a-x)<1e-6:normA(v)===normA(cur.a)})();reveal(ok,false)};body.querySelector('[data-go]').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+  body.querySelector('[data-sh]').onclick=()=>reveal(false,true,-1);body.querySelector('[data-nx]').onclick=next}
+ next()}
+/* ---------- svg helpers ---------- */
+const S=(tag,attrs,inner='')=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}>${inner}</${tag}>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||14}" font-weight="${o.w||700}" ${o.c?`fill="${o.c}"`:''}>${t}</text>`;
+const L=(x1,y1,x2,y2,c='var(--ink)',w=2,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const R=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${fill}" ${extra}/>`;
+const PG=(pts,fill,extra='')=>`<polygon points="${pts.map(p=>p.map(v=>+v.toFixed(2)).join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
+const fade=(c,p=22)=>`color-mix(in srgb,${c} ${p}%,var(--paper))`;
+const deg=Math.PI/180;
+function arc(cx,cy,r,a0,a1){/* angles in degrees, math orientation (counterclockwise, y up) drawn in svg (y down) */const p=a=>[cx+r*Math.cos(a*deg),cy-r*Math.sin(a*deg)];const[x0,y0]=p(a0),[x1,y1]=p(a1);const large=((a1-a0)%360+360)%360>180?1:0;return`M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${large} 0 ${x1.toFixed(1)},${y1.toFixed(1)} Z`}
+/* tabs */
+function setupTabs(key){const tabs=[...document.querySelectorAll('[role=tab]')];const show=i=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);$(t.getAttribute('aria-controls')).hidden=i!==j});try{localStorage.setItem(key,i)}catch(e){}window.dispatchEvent(new Event('resize'))};
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));let s=0;try{s=+(localStorage.getItem(key)||0)}catch(e){}show(s<tabs.length?s:0)}
+/* ===================== 國三共用：幾何工具 ===================== */
+const r1=v=>Math.round(v*10)/10;const r2=v=>Math.round(v*100)/100;
+const fx1=v=>{const s=String(r1(v));return s.startsWith('-')?'−'+s.slice(1):s};
+const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+/* interior angle at V (degrees) */
+const angAt=(V,P,Q)=>{const a=Math.atan2(P[1]-V[1],P[0]-V[0]),b=Math.atan2(Q[1]-V[1],Q[0]-V[0]);let d=Math.abs(a-b)/deg;return d>180?360-d:d};
+function circum(A,B,C){const d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1]));if(Math.abs(d)<1e-9)return null;const a2=A[0]**2+A[1]**2,b2=B[0]**2+B[1]**2,c2=C[0]**2+C[1]**2;return[(a2*(B[1]-C[1])+b2*(C[1]-A[1])+c2*(A[1]-B[1]))/d,(a2*(C[0]-B[0])+b2*(A[0]-C[0])+c2*(B[0]-A[0]))/d]}
+function incen(A,B,C){const a=dist(B,C),b=dist(C,A),c=dist(A,B),s=a+b+c;return[(a*A[0]+b*B[0]+c*C[0])/s,(a*A[1]+b*B[1]+c*C[1])/s]}
+const foot=(P,A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1];const t=((P[0]-A[0])*dx+(P[1]-A[1])*dy)/(dx*dx+dy*dy);return[A[0]+t*dx,A[1]+t*dy]};
+const area3=(A,B,C)=>Math.abs((B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]))/2;
+/* svg pieces */
+const dotP=(p,c='var(--ink)',r=5)=>`<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${r}" fill="${c}"/>`;
+const handle=(p,c='var(--A)')=>`<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="13" fill="${fade(c,30)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="3 2"/>`+dotP(p,c,6);
+const LP=(p,q,c='var(--ink)',w=2,ex='')=>L(r1(p[0]),r1(p[1]),r1(q[0]),r1(q[1]),c,w,ex);
+const poly2=(pts,fill='none',stroke='var(--ink)',w=2.2,ex='')=>`<polygon points="${pts.map(p=>p.map(r1).join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" ${ex}/>`;
+const circ=(c,r,stroke='var(--ink)',fill='none',w=2,ex='')=>`<circle cx="${r1(c[0])}" cy="${r1(c[1])}" r="${r1(r)}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" ${ex}/>`;
+const lab=(p,t,c='var(--ink)',dx=0,dy=0,s=14)=>T(r1(p[0]+dx),r1(p[1]+dy),t,{s,c});
+/* put a label outside the polygon near vertex p (centroid g) */
+const vlab=(p,g,t,c='var(--ink)',k=18)=>{const d=dist(p,g)||1;return T(r1(p[0]+(p[0]-g[0])/d*k),r1(p[1]+(p[1]-g[1])/d*k+5),t,{s:15,c})};
+/* tick marks on segment (n ticks) */
+function ticks(p,q,n=1,c='var(--ink)'){const m=mid(p,q),dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,nx=-uy*6,ny=ux*6;let s='';for(let i=0;i<n;i++){const o=(i-(n-1)/2)*5;const c0=[m[0]+ux*o,m[1]+uy*o];s+=L(r1(c0[0]-nx),r1(c0[1]-ny),r1(c0[0]+nx),r1(c0[1]+ny),c,2)}return s}
+/* right-angle mark at V between directions to P and Q */
+function rmark(V,P,Q,c='var(--ink)',s=10){const u=(X)=>{const d=dist(V,X)||1;return[(X[0]-V[0])/d*s,(X[1]-V[1])/d*s]};const a=u(P),b=u(Q);return`<path d="M${r1(V[0]+a[0])},${r1(V[1]+a[1])} L${r1(V[0]+a[0]+b[0])},${r1(V[1]+a[1]+b[1])} L${r1(V[0]+b[0])},${r1(V[1]+b[1])}" fill="none" stroke="${c}" stroke-width="1.6"/>`}
+/* angle arc at V from P to Q (smaller angle) */
+function aArc(V,P,Q,r,c,label,fill=true){const a0=Math.atan2(-(P[1]-V[1]),P[0]-V[0])/deg,a1=Math.atan2(-(Q[1]-V[1]),Q[0]-V[0])/deg;let s=a0,d=((a1-a0)%360+360)%360;if(d>180){s=a1;d=360-d}const m=(s+d/2)*deg;
+ return`<path d="${arc(r1(V[0]),r1(V[1]),r,s,s+d)}" fill="${fill?fade(c,40):'none'}" stroke="${c}" stroke-width="1.5"/>`+(label?T(r1(V[0]+(r+13)*Math.cos(m)),r1(V[1]-(r+13)*Math.sin(m)+5),label,{s:12,c}):'')}
+/* extend line through p,q to box */
+function lineThru(p,q,c,w=1.6,ex='',box=[0,0,340,340]){const dx=q[0]-p[0],dy=q[1]-p[1];const t=1e4/(Math.hypot(dx,dy)||1);return`<line x1="${r1(p[0]-dx*t)}" y1="${r1(p[1]-dy*t)}" x2="${r1(p[0]+dx*t)}" y2="${r1(p[1]+dy*t)}" stroke="${c}" stroke-width="${w}" ${ex}/>`}
+/* pointer dragging inside an svg: pts = array of [x,y] (mutated) */
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x,q.y]}
+function Drag(svg,pts,draw,clamp){let cur=-1;svg.style.touchAction='none';svg.style.cursor='grab';
+ svg.addEventListener('pointerdown',e=>{const[x,y]=svgPt(svg,e);let best=-1,bd=26*26;pts.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;best=i}});if(best>=0){cur=best;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
+ svg.addEventListener('pointermove',e=>{if(cur<0)return;let[x,y]=svgPt(svg,e);const vb=svg.viewBox.baseVal;x=Math.max(vb.x+8,Math.min(vb.x+vb.width-8,x));y=Math.max(vb.y+8,Math.min(vb.y+vb.height-8,y));if(clamp)[x,y]=clamp(x,y,cur);pts[cur][0]=x;pts[cur][1]=y;draw()});
+ const up=()=>{cur=-1};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up)}
+const piT=k=>k===0?'0':(k===1?'':k===-1?'−':fx1(k))+'π';
+const piCheck=a=>v=>{const s=normA(v).replace(/pi|π/g,'π');return s===normA(a).replace(/pi|π/g,'π')};
+const tbl=(head,rows)=>`<div class="tblw"><table class="tbl"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const AR=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--soft)"/></marker></defs>`;
+/* ===================== 二次函數 ===================== */
+function QAX(){let g='';const G=v=>170+v*15;for(let i=-10;i<=10;i++){g+=L(G(i),20,G(i),320,i===0?'var(--soft)':'var(--grid)',i===0?1.6:1)+L(20,G(i),320,G(i),i===0?'var(--soft)':'var(--grid)',i===0?1.6:1)}for(const i of[-10,-5,5,10])g+=T(G(i),184,i,{s:10,c:'var(--soft)',w:500})+T(160,340-G(i)+4,i,{s:10,c:'var(--soft)',w:500,a:'end'});return g+T(316,164,'x',{s:12})+T(178,28,'y',{s:12})}
+const qx=v=>170+v*15,qy=v=>170-v*15;
+function qCurve(f,col,w=3.5,ex=''){let d='';for(let x=-10;x<=10.001;x+=.1){const y=f(x);if(!isFinite(y))continue;const Y=Math.max(-30,Math.min(30,y));d+=(d?'L':'M')+r1(qx(x))+','+r1(qy(Y))}return`<clipPath id="qcp"><rect x="20" y="20" width="300" height="300"/></clipPath><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" clip-path="url(#qcp)" ${ex}/>`}
+const qPoly=(a,b,c)=>{let s=poly([a,b,c]);return s};
+function U_quad(root){
+ root.innerHTML=must([
+  ['二次函數：y = ax² + bx + c（a ≠ 0），圖形是<b>拋物線</b>','a > 0 開口向上（有最小值）；a < 0 開口向下（有最大值）'],
+  ['|a| 越大，開口越窄','a 只管「開口方向」和「寬窄」'],
+  ['頂點式：y = a(x − h)² + k','頂點 (h, k)，對稱軸 x = h'],
+  ['y = a(x − h)² + k 是把 y = ax² 右移 h、上移 k','注意 (x − h)：x − 3 是往<b>右</b> 3'],
+  ['a > 0：x = h 時有最小值 k；a < 0：x = h 時有最大值 k','最大值、最小值就是頂點的 y 坐標'],
+  ['一般式配方：y = ax² + bx + c → 頂點 x 坐標 = −b ÷ 2a','再把 x = −b/2a 代回去求 y'],
+  ['和 y 軸交點：(0, c)','令 x = 0'],
+  ['和 x 軸交點：解 ax² + bx + c = 0','b² − 4ac > 0 兩個交點、= 0 一個（頂點在 x 軸上）、< 0 沒有交點']])+
+ sec(1,'y = ax²：a 管什麼？','灰色虛線是 y = x²。拉動 a 看看開口怎麼變。')+
+ `<div class="two"><div class="fig"><svg id="qd1" viewBox="0 0 340 340"></svg></div><div><div id="qd1s"></div><div class="out" id="qd1o"></div></div></div>`+
+ sec(2,'頂點式 y = a(x − h)² + k','拉動 h、k，拋物線整個平移；紅點是頂點。')+
+ `<div class="two"><div class="fig"><svg id="qd2" viewBox="0 0 340 340"></svg></div><div><div id="qd2s"></div><div class="out" id="qd2o"></div></div></div>`+
+ sec(3,'配方法：一般式變頂點式','用 − / + 調整係數，看配方的每一步；綠點是和 x 軸的交點。')+
+ `<div class="card tint"><div class="ctl" id="qd3c"></div></div><div class="two"><div class="fig"><svg id="qd3" viewBox="0 0 340 340"></svg></div><div id="qd3o"></div></div>`+
+ sec(4,'生活應用：圍出最大的面積','用固定長度的籬笆圍一個長方形，什麼時候面積最大？')+
+ `<div class="two"><div class="fig"><svg id="qd4" viewBox="0 0 340 260"></svg></div><div><div id="qd4s"></div><div class="out" id="qd4o"></div></div></div>`+
+ `<div class="card" id="qdq" style="margin-top:30px"></div>`;
+ /* 1 */
+ const as=Slider($('qd1s'),{label:'a',min:-3,max:3,step:.25,value:2,color:'var(--A)',fmt:v=>v===0?'0（不行！）':fx1(v),fn:d1});
+ function d1(){const a=as.get();let g=QAX()+qCurve(x=>x*x,'var(--soft)',2,'stroke-dasharray="5 4"');if(a!==0)g+=qCurve(x=>a*x*x,'var(--A)');else g+=L(20,170,320,170,'var(--R)',3.5);g+=dotP([170,170],'var(--R)',6);
+  $('qd1').innerHTML=g;$('qd1o').innerHTML=a===0?'a = 0 時 y = 0，不是二次函數（變成一條直線）':`y = ${a===1?'':a===-1?'−':fx1(a)}x²<small>${a>0?'a > 0：開口<b>向上</b>，頂點 (0, 0) 是最低點 → 最小值 0':'a < 0：開口<b>向下</b>，頂點 (0, 0) 是最高點 → 最大值 0'}</small><small>|a| = ${Math.abs(a)}，${Math.abs(a)>1?'比 y = x² 窄':Math.abs(a)<1?'比 y = x² 寬':'和 y = x² 一樣寬'}</small><small>對稱軸：x = 0（y 軸）</small>`}
+ d1();
+ /* 2 */
+ const a2=Slider($('qd2s'),{label:'a',min:-2,max:2,step:.5,value:1,color:'var(--A)',fmt:v=>v===0?'0（不行）':fx1(v),fn:d2}),h2=Slider($('qd2s'),{label:'h',min:-6,max:6,value:3,color:'var(--B)',fmt:M,fn:d2}),k2=Slider($('qd2s'),{label:'k',min:-6,max:6,value:-2,color:'var(--C)',fmt:M,fn:d2});
+ function d2(){let a=a2.get()||.5,h=h2.get(),k=k2.get();let g=QAX()+qCurve(x=>a*x*x,'var(--soft)',2,'stroke-dasharray="5 4"')+L(qx(h),20,qx(h),320,'var(--B)',2,'stroke-dasharray="6 4"')+qCurve(x=>a*(x-h)**2+k,'var(--A)')+dotP([qx(h),qy(k)],'var(--R)',7)+T(qx(h)+8,qy(k)+(a>0?20:-10),`(${M(h)}, ${M(k)})`,{s:13,c:'var(--R)',a:'start'});
+  const hs=h===0?'x²':`(x ${h>0?'−':'+'} ${Math.abs(h)})²`,ks=k===0?'':` ${k>0?'+':'−'} ${Math.abs(k)}`;
+  $('qd2').innerHTML=g;$('qd2o').innerHTML=`y = ${a===1?'':a===-1?'−':fx1(a)}${hs}${ks}<small>頂點 <b class="cR">(${M(h)}, ${M(k)})</b>，對稱軸 <b class="cB">x = ${M(h)}</b></small><small>y = ${a===1?'':a===-1?'−':fx1(a)}x² ${h>=0?'右':'左'}移 ${Math.abs(h)}、${k>=0?'上':'下'}移 ${Math.abs(k)}</small><small>${a>0?`x = ${M(h)} 時有<b>最小值 ${M(k)}</b>`:`x = ${M(h)} 時有<b>最大值 ${M(k)}</b>`}</small>`}
+ d2();
+ /* 3 */
+ let A3=1,B3=-4,C3=1;const h3=$('qd3c');Stepper(h3,{label:'a',min:-2,max:2,value:1,fn:v=>{A3=v||(A3>0?-1:1);d3()}});Stepper(h3,{label:'b',min:-8,max:8,value:-4,fn:v=>{B3=v;d3()}});Stepper(h3,{label:'c',min:-8,max:8,value:1,fn:v=>{C3=v;d3()}});
+ function d3(){const a=A3,b=B3,c=C3;const hN=-b,hD=2*a;const kN=4*a*c-b*b,kD=4*a;const h=-b/(2*a),k=c-b*b/(4*a);const D=b*b-4*a*c;
+  let g=QAX()+L(qx(h),20,qx(h),320,'var(--B)',1.6,'stroke-dasharray="6 4"')+qCurve(x=>a*x*x+b*x+c,'var(--A)')+dotP([qx(h),qy(k)],'var(--R)',7)+dotP([qx(0),qy(c)],'var(--D)',6);
+  let roots='';if(D>0){const s=Math.sqrt(D);[(-b-s)/(2*a),(-b+s)/(2*a)].forEach(x=>{if(Math.abs(x)<=10)g+=dotP([qx(x),qy(0)],'var(--C)',6)});roots=`b² − 4ac = ${D} > 0 → 和 x 軸<b>有 2 個交點</b>`}else if(D===0)roots=`b² − 4ac = 0 → 和 x 軸<b>只有 1 個交點</b>（頂點）`;else roots=`b² − 4ac = ${D} < 0 → 和 x 軸<b>沒有交點</b>`;
+  $('qd3').innerHTML=g;const aa=a===1?'':a===-1?'−':String(a);
+  const bo=fracH(b,a);const half=fracH(b,2*a);const sqT=fracH(b*b,4*a*a);
+  const st=a===1?[`y = ${qPoly(a,b,c)}`,`x² ${b<0?'−':'+'} ${Math.abs(b)}x 要配成完全平方：加上（一次項係數 ÷ 2）² = (${half})² = ${sqT}，再減回去`,`y = (x² ${b<0?'−':'+'} ${Math.abs(b)}x + ${sqT}) − ${sqT} ${c<0?'−':'+'} ${Math.abs(c)}`,`y = (x ${b<0?'−':'+'} ${fracH(Math.abs(b),2)})² ${k<0?'−':'+'} ${fracH(Math.abs(kN),Math.abs(kD))}`]
+   :[`y = ${qPoly(a,b,c)}`,`先把 a 提出來：y = ${aa}(x² ${b/a<0?'−':'+'} ${fracH(Math.abs(b),Math.abs(a))}x) ${c<0?'−':'+'} ${Math.abs(c)}`,`括號內配方：加上 (${fracH(b,2*a)})² 再減回去`,`y = ${aa}(x ${h>0?'−':'+'} ${fracH(Math.abs(hN),Math.abs(hD))})² ${k<0?'−':'+'} ${fracH(Math.abs(kN),Math.abs(kD))}`];
+  if(b===0)st.splice(1,st.length-1,'沒有 x 的一次項，本來就是頂點式：y = '+aa+'x² '+(c<0?'− ':'+ ')+Math.abs(c));
+  $('qd3o').innerHTML=`<ol class="steps">${st.map(s=>`<li>${s}</li>`).join('')}</ol><div class="out">頂點 <b class="cR">(${fracH(hN,hD)}, ${fracH(kN,kD)})</b><small>公式：頂點 x = −b ÷ 2a = ${fracH(hN,hD)}</small><small>和 y 軸交於 <span class="cD">(0, ${M(c)})</span></small><small>${roots}</small><small>${a>0?'a > 0：有最小值 '+fracH(kN,kD):'a < 0：有最大值 '+fracH(kN,kD)}</small></div>`}
+ d3();
+ /* 4 */
+ const Ls=Slider($('qd4s'),{label:'籬笆總長（公尺）',min:12,max:40,step:4,value:24,color:'var(--B)',fn:d4}),xs=Slider($('qd4s'),{label:'長方形的寬 x',min:1,max:11,value:4,color:'var(--A)',fn:d4});
+ function d4(){const Lt=Ls.get(),half=Lt/2;xs.input.max=half-1;if(xs.get()>half-1)xs.set(half-1);const x=xs.get(),y=half-x,A=x*y,best=half/2;
+  let g='';const u=Math.min(14,150/half);g+=R(20,20+(0),y*u,x*u,fade('var(--C)',25),'stroke="var(--C)" stroke-width="3"')+T(20+y*u/2,16,`長 ${y}`,{s:12,c:'var(--C)'})+T(20+y*u+6,24+x*u/2,`寬 ${x}`,{s:12,c:'var(--A)',a:'start'});
+  const gx0=190,gy0=240,sx=140/half,sy=180/(best*best);g+=L(gx0,gy0,330,gy0,'var(--soft)',1.5)+L(gx0,gy0,gx0,40,'var(--soft)',1.5)+T(326,254,'x',{s:11})+T(gx0-6,48,'面積',{s:11,a:'end'});let d='';for(let t=0;t<=half;t+=half/60)d+=(d?'L':'M')+r1(gx0+t*sx)+','+r1(gy0-t*(half-t)*sy);g+=`<path d="${d}" fill="none" stroke="var(--A)" stroke-width="3"/>`+dotP([gx0+x*sx,gy0-A*sy],'var(--R)',6)+L(r1(gx0+best*sx),gy0,r1(gx0+best*sx),r1(gy0-best*best*sy),'var(--B)',1.4,'stroke-dasharray="4 3"');
+  $('qd4').innerHTML=g;$('qd4o').innerHTML=`面積 y = x(${half} − x) = −x² + ${half}x<br>現在面積 = ${x} × ${y} = <b>${A}</b><small>配方：y = −(x − ${best})² + ${best*best}</small><small>x = ${best}（正方形）時面積最大 = <b class="cR">${best*best}</b> 平方公尺</small>`}
+ d4();
+ Quiz($('qdq'),'練習：二次函數',genQuad)}
+const fct=r=>r===0?'x':`(x ${r>0?'−':'+'} ${Math.abs(r)})`;
+function genQuad(lv){const vs=(h,k,a=1)=>`y = ${a===1?'':a===-1?'−':a}${h===0?'x²':`(x ${h>0?'−':'+'} ${Math.abs(h)})²`}${k===0?'':` ${k>0?'+':'−'} ${Math.abs(k)}`}`;
+ if(lv===1){const t=pick([0,1,2]);const h=riNZ(-6,6),k=ri(-6,6),a=pick([1,-1,2,-2,3]);
+  if(t===0)return{q:`${vs(h,k,a)} 的頂點坐標是？`,choices:[`(${M(h)}, ${M(k)})`,`(${M(-h)}, ${M(k)})`,`(${M(k)}, ${M(h)})`,`(${M(-h)}, ${M(-k)})`],a:`(${M(h)}, ${M(k)})`,steps:['y = a(x − h)² + k 的頂點是 (h, k)',`(x ${h>0?'−':'+'} ${Math.abs(h)}) → h = ${M(h)}`],tip:'x − 3 的 h 是正 3'};
+  if(t===1)return{q:`${vs(h,k,a)} 的圖形開口方向和最值是？`,choices:[`開口向上，最小值 ${M(k)}`,`開口向下，最大值 ${M(k)}`,`開口向上，最大值 ${M(k)}`,`開口向下，最小值 ${M(k)}`],a:a>0?`開口向上，最小值 ${M(k)}`:`開口向下，最大值 ${M(k)}`,steps:[`a = ${a} ${a>0?'> 0 開口向上，頂點最低':'< 0 開口向下，頂點最高'}`,`最值 = 頂點的 y 坐標 = ${M(k)}`]};
+  return{q:`${vs(h,k,a)} 的對稱軸是？`,choices:[`x = ${M(h)}`,`x = ${M(-h)}`,`y = ${M(k)}`,`x = ${M(k)}`],a:`x = ${M(h)}`,steps:['對稱軸通過頂點：x = h',`x = ${M(h)}`]}}
+ if(lv===2){const t=pick([0,1,2]);
+  if(t===0){const h=riNZ(-5,5),k=ri(-9,9);const b=-2*h,c=h*h+k;return{q:`把 y = ${poly([1,b,c])} 配方，頂點坐標是？`,choices:[`(${M(h)}, ${M(k)})`,`(${M(-h)}, ${M(k)})`,`(${M(h)}, ${M(c)})`,`(${M(-h)}, ${M(-k)})`],a:`(${M(h)}, ${M(k)})`,steps:[`頂點 x = −b ÷ 2a = ${M(-b)} ÷ 2 = ${M(h)}`,`代回：y = ${M(h)}² ${b<0?'−':'+'} ${Math.abs(b)} × ${P(h)} ${c<0?'−':'+'} ${Math.abs(c)} = ${M(k)}`,`y = (x ${h>0?'−':'+'} ${Math.abs(h)})² ${k<0?'−':'+'} ${Math.abs(k)}`]}}
+  if(t===1){const a=pick([1,-1]),b=ri(-6,6),c=ri(-6,6);const D=b*b-4*a*c;const ans=D>0?'2 個':D===0?'1 個':'0 個';return{q:`y = ${poly([a,b,c])} 的圖形和 x 軸有幾個交點？`,choices:['0 個','1 個','2 個'],a:ans,steps:[`b² − 4ac = ${P(b)}² − 4 × ${P(a)} × ${P(c)} = ${D}`,D>0?'> 0：2 個交點':D===0?'= 0：1 個交點':'< 0：沒有交點']}}
+  const h=ri(-4,4),k=ri(-9,9),a=pick([1,-1,2]);return{q:`y = ${poly([a,-2*a*h,a*h*h+k])} 的${a>0?'最小值':'最大值'}是多少？`,a:String(k),steps:[`頂點 x = −b ÷ 2a = ${M(h)}`,`代回 y = ${M(k)}`,`a ${a>0?'> 0，有最小值':'< 0，有最大值'} ${M(k)}`]}}
+ const t=pick([0,1,2]);
+ if(t===0){const h=ri(-3,3),k=ri(-5,5),a=riNZ(-3,3),x0=h+pick([-2,-1,1,2]);const y0=a*(x0-h)**2+k;return{q:`二次函數的頂點是 (${M(h)}, ${M(k)})，圖形通過 (${M(x0)}, ${M(y0)})，則 a = ？`,a:String(a),steps:[`設 y = a(x − ${P(h)})² + ${P(k)}`,`代入：${M(y0)} = a(${M(x0)} − ${P(h)})² + ${P(k)}`,`${M(y0-k)} = ${(x0-h)**2}a，a = ${M(a)}`]}}
+ if(t===1){const Lt=4*ri(4,12);return{q:`用 ${Lt} 公尺的籬笆圍成長方形，最大面積是多少平方公尺？`,a:String((Lt/4)**2),steps:[`長 + 寬 = ${Lt/2}，設寬 x，面積 y = x(${Lt/2} − x)`,`y = −(x − ${Lt/4})² + ${(Lt/4)**2}`,`x = ${Lt/4} 時，最大面積 ${(Lt/4)**2}`]}}
+ const r1_=ri(-5,4),r2_=r1_+ri(1,5);return{q:`y = ${poly([1,-(r1_+r2_),r1_*r2_])} 和 x 軸兩個交點之間的距離是多少？`,a:String(r2_-r1_),steps:[`令 y = 0：${poly([1,-(r1_+r2_),r1_*r2_])} = 0`,`${fct(r1_)}${fct(r2_)} = 0，x = ${M(r1_)} 或 ${M(r2_)}`,`距離 = ${M(r2_)} − ${P(r1_)} = ${r2_-r1_}`]}}
+/* ===================== 統計與機率 ===================== */
+const med=a=>{const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
+function quart(d){d=d.slice().sort((a,b)=>a-b);const n=d.length;const h=n%2?[d.slice(0,(n-1)/2),d.slice((n+1)/2)]:[d.slice(0,n/2),d.slice(n/2)];return{d,n,Q1:med(h[0]),Q2:med(d),Q3:med(h[1]),lo:h[0],hi:h[1]}}
+function boxSVG(rows,lo=0,hi=100,W=340){/* rows: [{q, col, name}] */const x=v=>30+(v-lo)/(hi-lo)*(W-50);let g='';const H=rows.length*70+36;g+=L(30,H-24,W-20,H-24,'var(--soft)',1.5);for(let v=lo;v<=hi;v+=10)g+=L(r1(x(v)),H-28,r1(x(v)),H-20,'var(--soft)',1.2)+T(r1(x(v)),H-6,v,{s:10,c:'var(--soft)',w:500});
+ rows.forEach((r,i)=>{const y=20+i*70,q=r.q,c=r.col;g+=(r.name?T(30,y+2,r.name,{s:12,c,a:'start'}):'')+L(r1(x(q.d[0])),y+28,r1(x(q.Q1)),y+28,c,2)+L(r1(x(q.Q3)),y+28,r1(x(q.d[q.n-1])),y+28,c,2)+L(r1(x(q.d[0])),y+18,r1(x(q.d[0])),y+38,c,2)+L(r1(x(q.d[q.n-1])),y+18,r1(x(q.d[q.n-1])),y+38,c,2)+R(r1(x(q.Q1)),y+12,r1(x(q.Q3)-x(q.Q1)),32,fade(c,25),`stroke="${c}" stroke-width="2"`)+L(r1(x(q.Q2)),y+12,r1(x(q.Q2)),y+44,'var(--R)',3);
+  if(r.lab)[['最小',q.d[0]],['Q₁',q.Q1],['Q₂',q.Q2],['Q₃',q.Q3],['最大',q.d[q.n-1]]].forEach(([t,v],k)=>g+=T(r1(x(v)),y+(k%2?60:8),`${t} ${r1(v)}`,{s:10,c:k===2?'var(--R)':'var(--ink)'}))});return[g,H]}
+function U_stat9(root){
+ root.innerHTML=must([
+  ['四分位數：資料由小到大排好，分成四等分','Q₁（第 1 四分位數）、Q₂（= 中位數）、Q₃（第 3 四分位數）'],
+  ['求法：先找中位數 Q₂，把資料分成前半、後半','前半的中位數 = Q₁；後半的中位數 = Q₃（資料個數是奇數時，中位數不放進兩半）'],
+  ['全距 = 最大值 − 最小值；四分位距 = Q₃ − Q₁','四分位距看中間 50% 的資料，不受極端值影響'],
+  ['盒狀圖：最小值、Q₁、Q₂、Q₃、最大值 五個數','盒子裡是中間 50% 的資料；每一段各約占 25%'],
+  ['機率 = 該事件的情況數 ÷ 所有可能的情況數（每種情況出現機會相同）','0 ≤ 機率 ≤ 1；一定發生 = 1，不可能發生 = 0'],
+  ['兩件事（例：擲兩枚硬幣、兩顆骰子）用樹狀圖或表格列出所有情況','擲兩顆骰子共 6 × 6 = 36 種情況'],
+  ['實驗次數越多，「次數 ÷ 總次數」會越接近理論機率','擲 10 次不一定剛好 5 次正面']])+
+ sec(1,'四分位數怎麼找？','按「換一組資料」或調整資料個數，看 Q₁、Q₂、Q₃ 怎麼來。')+
+ `<div class="card tint"><div class="ctl" id="st1c"></div></div><div id="st1d"></div><div class="out" id="st1o"></div>`+
+ sec(2,'盒狀圖','上面那組資料畫成盒狀圖。按「加入極端值」，看全距和四分位距誰比較穩定。')+
+ `<div class="fig"><svg id="st2" viewBox="0 0 340 120"></svg></div><div class="qbar"><button class="btn small" id="st2x">加入極端值</button></div><div class="out" id="st2o"></div>`+
+ sec(3,'擲擲看：實驗機率 vs 理論機率','選實驗，一直擲，看看次數 ÷ 總次數會不會越來越接近理論機率。')+
+ `<div class="chips" id="st3c"></div><div class="qbar"><button class="btn small main" data-n="1">擲 1 次</button><button class="btn small main" data-n="10">擲 10 次</button><button class="btn small main" data-n="100">擲 100 次</button><button class="btn small" data-n="0">重來</button></div><div class="fig"><svg id="st3" viewBox="0 0 340 220"></svg></div><div class="out" id="st3o"></div>`+
+ sec(4,'兩顆骰子的點數和','選一個點數和，數數看表格裡有幾格。')+
+ `<div class="ctl" id="st4c"></div><div id="st4t"></div><div class="out" id="st4o"></div>`+
+ `<div class="card" id="stq" style="margin-top:30px"></div>`;
+ /* 1+2 */
+ let data=[],extra=false;let n=9;const gen=()=>{data=Array.from({length:n},()=>ri(45,98))};
+ const c1=$('st1c');Stepper(c1,{label:'資料個數',min:6,max:13,value:9,fn:v=>{n=v;gen();extra=false;d1()}});c1.insertAdjacentHTML('beforeend','<button class="btn small main" id="st1g">換一組資料</button>');$('st1g').onclick=()=>{gen();extra=false;d1()};
+ $('st2x').onclick=()=>{extra=!extra;d1()};
+ function d1(){const arr=extra?[...data,12]:data;const q=quart(arr);const N=q.n;
+  const half=N%2?(N-1)/2:N/2;const col=i=>{if(N%2&&i===half)return'var(--R)';const k=N%2&&i>half?i-1:i;const hl=half;return k<hl?(k<hl/2?'var(--A)':'var(--C)'):(k-hl<hl/2?'var(--B)':'var(--D)')};
+  $('st1d').innerHTML=`<div class="chips" style="gap:5px">${q.d.map((v,i)=>`<span class="btn small" style="min-width:42px;justify-content:center;border-color:${col(i)};background:${fade(col(i),N%2&&i===half?35:18)}">${v}</span>`).join('')}</div>`;
+  const how=h=>h.length%2?`中間那個 = ${med(h)}`:`中間兩個的平均 = (${h[h.length/2-1]} + ${h[h.length/2]}) ÷ 2 = ${med(h)}`;
+  $('st1o').innerHTML=`共 ${N} 筆資料<small>${N%2?`奇數筆：中位數是第 ${(N+1)/2} 個，前半、後半各 ${(N-1)/2} 個（不含中位數）`:`偶數筆：中位數是第 ${N/2}、${N/2+1} 個的平均，前半、後半各 ${N/2} 個`}</small>Q₂（中位數）= <b class="cR">${q.Q2}</b><br>Q₁ = 前半的${how(q.lo)} → <b>${q.Q1}</b><br>Q₃ = 後半的${how(q.hi)} → <b>${q.Q3}</b>`;
+  const[g,H]=boxSVG([{q,col:'var(--A)',lab:true}],0,100);const sv=$('st2');sv.setAttribute('viewBox',`0 0 340 ${H}`);sv.innerHTML=g;
+  $('st2o').innerHTML=`全距 = ${q.d[N-1]} − ${q.d[0]} = <b>${q.d[N-1]-q.d[0]}</b><br>四分位距 = ${q.Q3} − ${q.Q1} = <b>${r2(q.Q3-q.Q1)}</b><small>${extra?'加入了極端值 12：全距一下子變很大，四分位距只動了一點點。':'盒子（Q₁ 到 Q₃）裡大約有一半的資料。'}</small>`;$('st2x').textContent=extra?'拿掉極端值':'加入極端值 12'}
+ gen();d1();
+ /* 3 */
+ const EX=[{n:'擲一枚硬幣',out:['正面','反面'],p:[1,1],roll:()=>ri(0,1)},{n:'擲一顆骰子',out:['1','2','3','4','5','6'],p:[1,1,1,1,1,1],roll:()=>ri(0,5)},{n:'擲兩枚硬幣',out:['兩正','一正一反','兩反'],p:[1,2,1],roll:()=>ri(0,1)+ri(0,1)}];let ex=0,cnt=[],tot=0;
+ chipRow($('st3c'),EX.map(e=>e.n),0,i=>{ex=i;cnt=EX[i].out.map(()=>0);tot=0;d3()});cnt=[0,0];
+ root.querySelectorAll('#st3c ~ .qbar [data-n]').forEach(b=>b.onclick=()=>{const k=+b.dataset.n;if(!k){cnt=cnt.map(()=>0);tot=0}else for(let i=0;i<k;i++){cnt[EX[ex].roll()]++;tot++}d3()});
+ function d3(){const e=EX[ex],ps=e.p.reduce((a,b)=>a+b,0);const m=e.out.length,bw=Math.min(60,260/m);let g=L(30,190,330,190,'var(--soft)',1.5);
+  e.out.forEach((o,i)=>{const x=40+i*(290/m),th=e.p[i]/ps,ob=tot?cnt[i]/tot:0;g+=R(r1(x),r1(190-ob*160),r1(bw*.9),r1(ob*160),fade('var(--A)',45),'stroke="var(--A)" stroke-width="1.5"')+L(r1(x-4),r1(190-th*160),r1(x+bw*.9+4),r1(190-th*160),'var(--R)',3)+T(r1(x+bw*.45),206,o,{s:11})+T(r1(x+bw*.45),r1(186-ob*160),tot?Math.round(ob*100)+'%':'',{s:10,c:'var(--A)'})});
+  g+=T(330,22,'紅線 = 理論機率',{s:11,c:'var(--R)',a:'end'});$('st3').innerHTML=g;
+  $('st3o').innerHTML=`共擲 <b>${tot}</b> 次<small>${e.out.map((o,i)=>`${o}：${cnt[i]} 次（理論 ${fracH(e.p[i],ps)}）`).join('　')}</small>${ex===2?'<small>為什麼「一正一反」比較多？列出來：正正、正反、反正、反反 → 一正一反有 2 種，機率 2/4 = 1/2</small>':''}`}
+ d3();
+ /* 4 */
+ let sum=7;Stepper($('st4c'),{label:'點數和',min:2,max:12,value:7,fn:v=>{sum=v;d4()}});
+ function d4(){let k=0,h='<div class="tblw"><table class="tbl"><tr><th>+</th>'+[1,2,3,4,5,6].map(j=>`<th>${j}</th>`).join('')+'</tr>';for(let i=1;i<=6;i++){h+=`<tr><th>${i}</th>`;for(let j=1;j<=6;j++){const on=i+j===sum;if(on)k++;h+=`<td style="${on?'background:'+fade('var(--B)',45)+';font-weight:800':''}">${i+j}</td>`}h+='</tr>'}
+  $('st4t').innerHTML=h+'</table></div>';$('st4o').innerHTML=`點數和 = ${sum} 有 <b>${k}</b> 種<br>機率 = ${k} / 36 = <b class="key">${fracH(k,36)}</b><small>點數和 7 的機率最大（6 種）；2 和 12 最小（各 1 種）</small>`}
+ d4();
+ Quiz($('stq'),'練習：統計與機率',genStat9)}
+function genStat9(lv){
+ if(lv===1){const t=pick([0,1,2]);
+  if(t===0){const n=pick([5,7,6,8]);const d=Array.from({length:n},()=>ri(10,60)).sort((a,b)=>a-b);const s=shuffle(d);return{q:`資料 ${s.join('、')} 的中位數是多少？`,a:String(med(d)),steps:[`由小到大：${d.join('、')}`,n%2?`第 ${(n+1)/2} 個是 ${med(d)}`:`第 ${n/2}、${n/2+1} 個的平均：(${d[n/2-1]} + ${d[n/2]}) ÷ 2 = ${med(d)}`]}}
+  if(t===1){const E=[['點數是偶數',3],['點數大於 4',2],['點數是 3 的倍數',2],['點數小於 7',6],['點數是質數',3],['點數是 7',0]];const[e,k]=pick(E);return{q:`擲一顆公正的骰子，「${e}」的機率是多少？（用分數，例如 1/2）`,a:fracT(k,6),check:v=>Math.abs(numOf(v)-k/6)<1e-6,show:fracH(k,6),steps:['所有情況 6 種',`符合的有 ${k} 種`,`機率 = ${k}/6 = ${fracT(k,6)}`]}}
+  const r=ri(2,6),b=ri(2,6);return{q:`袋子裡有 ${r} 顆紅球、${b} 顆藍球，隨機拿 1 顆，拿到紅球的機率是？`,a:fracT(r,r+b),check:v=>Math.abs(numOf(v)-r/(r+b))<1e-6,show:fracH(r,r+b),steps:[`共 ${r+b} 顆`,`紅球 ${r} 顆，機率 ${r}/${r+b}${gcd(r,r+b)>1?' = '+fracT(r,r+b):''}`]}}
+ if(lv===2){const t=pick([0,1,2]);
+  if(t===0||t===1){const n=pick([8,9,10,11]);const d=Array.from({length:n},()=>ri(20,90)).sort((a,b)=>a-b);const q=quart(d);const which=t===0?'Q₁':'Q₃';const v=t===0?q.Q1:q.Q3;return{q:`資料（已排序）：${d.join('、')}，求${which === 'Q₁'?'第 1 四分位數 Q₁':'第 3 四分位數 Q₃'}。`,a:String(v),steps:[`共 ${n} 筆，中位數 Q₂ = ${q.Q2}`,`${t===0?'前':'後'}半：${(t===0?q.lo:q.hi).join('、')}`,`${which} = ${t===0?'前':'後'}半的中位數 = ${v}`],tip:n%2?'奇數筆時，中位數不放進前半或後半':''}}
+  return{q:'同時擲兩枚公正的硬幣，出現「一正一反」的機率是？',a:'1/2',check:v=>Math.abs(numOf(v)-.5)<1e-6,show:fr(1,2),steps:['所有情況：正正、正反、反正、反反，共 4 種','一正一反：正反、反正，2 種','機率 = 2/4 = 1/2']}}
+ const t=pick([0,1,2]);
+ if(t===0){const s=ri(3,11);const k=6-Math.abs(7-s);return{q:`同時擲兩顆公正的骰子，點數和是 ${s} 的機率是？`,a:fracT(k,36),check:v=>Math.abs(numOf(v)-k/36)<1e-6,show:fracH(k,36),steps:['所有情況 6 × 6 = 36 種',`和是 ${s}：${Array.from({length:6},(_,i)=>i+1).filter(i=>s-i>=1&&s-i<=6).map(i=>`(${i},${s-i})`).join('、')}，共 ${k} 種`,`機率 = ${k}/36 = ${fracT(k,36)}`]}}
+ if(t===1){const N=4*ri(5,15);return{q:`某班 ${N} 位學生的成績畫成盒狀圖，成績大於或等於 Q₃ 的大約有幾人？`,a:String(N/4),steps:['盒狀圖把資料分成四段，每段約 25%',`${N} × 1/4 = ${N/4}`]}}
+ const lo=ri(30,50),q1=lo+ri(5,15),q2=q1+ri(3,10),q3=q2+ri(3,10),hi=q3+ri(5,20);return{q:`一組資料的盒狀圖：最小值 ${lo}、Q₁ = ${q1}、Q₂ = ${q2}、Q₃ = ${q3}、最大值 ${hi}。四分位距是多少？`,a:String(q3-q1),steps:['四分位距 = Q₃ − Q₁',`${q3} − ${q1} = ${q3-q1}`],tip:`全距是 ${hi} − ${lo} = ${hi-lo}，不要搞混`}}
+/* ===================== 立體圖形 ===================== */
+function U_solid(root){
+ root.innerHTML=must([
+  ['空間中兩直線：平行、相交、或「不平行也不相交」（歪斜）','長方體中，和一條邊歪斜的邊有 4 條'],
+  ['直線垂直平面：直線和平面上「通過交點的所有直線」都垂直','長方體的高垂直底面'],
+  ['n 角柱：頂點 2n、邊 3n、面 n + 2','兩個底面全等且平行，側面是長方形'],
+  ['n 角錐：頂點 n + 1、邊 2n、面 n + 1','一個底面，側面是三角形'],
+  ['柱體體積 = 底面積 × 高','圓柱 = πr²h'],
+  ['錐體體積 = ⅓ × 底面積 × 高','同底等高：圓錐體積是圓柱的 ⅓'],
+  ['圓柱側面展開是長方形：長 = 底圓周長 2πr、寬 = 高 h','側面積 = 2πrh；表面積 = 2πr² + 2πrh'],
+  ['圓錐側面展開是扇形：半徑 = 母線 l，弧長 = 底圓周長 2πr','扇形圓心角 = 360° × r ÷ l；側面積 = πrl'],
+  ['表面積 = 所有面（底面 + 側面）的面積和','先畫展開圖，再一塊一塊算']])+
+ sec(1,'長方體裡的線與面','以邊 AB 為準，點選關係，看看是哪些邊或面。')+
+ `<div class="chips" id="so1c"></div><div class="two"><div class="fig"><svg id="so1" viewBox="0 0 340 250"></svg></div><div class="out" id="so1o"></div></div>`+
+ sec(2,'角柱與角錐：數頂點、邊、面','用 − / + 改變底面的邊數 n。')+
+ `<div class="ctl" id="so2c"></div><div class="two"><div class="fig"><svg id="so2" viewBox="0 0 340 230"></svg></div><div id="so2o"></div></div>`+
+ sec(3,'展開圖與表面積','選一種立體圖形，拉動滑桿，看展開圖怎麼變。')+
+ `<div class="chips" id="so3c"></div><div class="two"><div class="fig"><svg id="so3" viewBox="0 0 340 300"></svg></div><div><div id="so3s"></div><div class="out" id="so3o"></div></div></div>`+
+ sec(4,'體積：柱體和錐體','同底等高的圓錐裝滿水，倒幾次才能把圓柱倒滿？')+
+ `<div class="two"><div class="fig"><svg id="so4" viewBox="0 0 340 200"></svg></div><div><div class="qbar"><button class="btn small main" id="so4b">倒一杯</button><button class="btn small" id="so4r">重來</button></div><div class="out" id="so4o"></div></div></div>`+
+ `<div class="card" id="soq" style="margin-top:30px"></div>`;
+ /* 1 cuboid: A B C D bottom? use top ABCD, bottom EFGH */
+ const pr=([x,y,z])=>[60+x*150+y*70,200-z*120-y*55];const P={A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],E:[0,0,1],F:[1,0,1],G:[1,1,1],H:[0,1,1]};
+ const ED=['AB','BC','CD','DA','EF','FG','GH','HE','AE','BF','CG','DH'];const hid=new Set(['CD','DA','DH']);
+ const REL=[['平行的邊',['CD','EF','GH'],[],'和 AB 平行的邊有 3 條'],['相交（垂直）的邊',['BC','DA','AE','BF'],[],'和 AB 相交的邊有 4 條，而且都和 AB 垂直'],['歪斜的邊',['CG','DH','FG','HE'],[],'不平行也不相交：和 AB 歪斜的邊有 4 條'],['垂直 AB 的面',[],['ADHE','BCGF'],'AB 垂直於面 ADHE 和面 BCGF'],['包含 AB 的面',[],['ABCD','ABFE'],'AB 在面 ABCD 和面 ABFE 上'],['和 AB 平行的面',[],['EFGH','DCGH'],'AB 和面 EFGH、面 DCGH 平行（不相交）']];
+ chipRow($('so1c'),REL.map(r=>r[0]),0,d1);
+ function d1(i){const[_,es,fs,t]=REL[i];let g='';fs.forEach(f=>g+=poly2([...f].map(k=>pr(P[k])),fade('var(--C)',35),'var(--C)',1.5));
+  ED.forEach(e=>{const on=es.includes(e),ab=e==='AB';g+=LP(pr(P[e[0]]),pr(P[e[1]]),ab?'var(--R)':on?'var(--A)':'var(--ink)',ab?5:on?4.5:1.8,hid.has(e)?'stroke-dasharray="6 4"':'')});
+  Object.entries(P).forEach(([k,v])=>{const p=pr(v);g+=T(r1(p[0]+(v[0]?12:-12)),r1(p[1]+(v[2]?-6:16)),k,{s:14})});
+  $('so1').innerHTML=g;$('so1o').innerHTML=`<b>${REL[i][0]}</b><small>${t}</small>${es.length?`<span class="cA">${es.join('、')}</span>`:`<span class="cC">${fs.map(f=>'面 '+f).join('、')}</span>`}`}
+ d1(0);
+ /* 2 prism & pyramid */
+ let n=4;Stepper($('so2c'),{label:'底面邊數 n',min:3,max:8,value:4,fn:v=>{n=v;d2()}});
+ function d2(){let g='';const base=(cx,cy,rx,ry)=>Array.from({length:n},(_,i)=>{const a=(90+360*i/n+(n%2?0:180/n)+17)*deg;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
+  const B1=base(85,190,62,22),T1=B1.map(p=>[p[0],p[1]-110]);const vis=p=>p[1]>=190-2;
+  B1.forEach((p,i)=>{const q=B1[(i+1)%n];const back=!(vis(p)&&vis(q))&&(p[1]+q[1])/2<190;g+=LP(p,q,'var(--A)',2,back?'stroke-dasharray="5 4"':'')+LP(T1[i],T1[(i+1)%n],'var(--A)',2);g+=LP(p,T1[i],'var(--A)',2,(p[1]<186)?'stroke-dasharray="5 4"':'')});
+  const B2=base(255,190,62,22),Ap=[255,60];B2.forEach((p,i)=>{const q=B2[(i+1)%n];const back=(p[1]+q[1])/2<190&&!(vis(p)&&vis(q));g+=LP(p,q,'var(--C)',2,back?'stroke-dasharray="5 4"':'')+LP(p,Ap,'var(--C)',2,p[1]<186?'stroke-dasharray="5 4"':'')});
+  g+=T(85,224,`${n} 角柱`,{s:13,c:'var(--A)'})+T(255,224,`${n} 角錐`,{s:13,c:'var(--C)'});$('so2').innerHTML=g;
+  $('so2o').innerHTML=tbl(['',`${n} 角柱`,`${n} 角錐`],[['頂點',`2n = <b>${2*n}</b>`,`n + 1 = <b>${n+1}</b>`],['邊',`3n = <b>${3*n}</b>`,`2n = <b>${2*n}</b>`],['面',`n + 2 = <b>${n+2}</b>`,`n + 1 = <b>${n+1}</b>`],['頂點 − 邊 + 面',`${2*n} − ${3*n} + ${n+2} = 2`,`${n+1} − ${2*n} + ${n+1} = 2`]])+`<p class="cap">頂點 − 邊 + 面 永遠等於 2（尤拉公式）</p>`}
+ d2();
+ /* 3 nets */
+ let kind=0;const s3=$('so3s');let sA,sB;
+ const KS=['圓柱','圓錐','正四角錐','長方體'];chipRow($('so3c'),KS,0,i=>{kind=i;setup()});
+ function setup(){s3.innerHTML='';if(kind===0){sA=Slider(s3,{label:'底圓半徑 r',min:1,max:4,value:2,color:'var(--A)',fn:d3});sB=Slider(s3,{label:'高 h',min:2,max:8,value:5,color:'var(--B)',fn:d3})}
+  if(kind===1){sA=Slider(s3,{label:'底圓半徑 r',min:1,max:5,value:2,color:'var(--A)',fn:d3});sB=Slider(s3,{label:'母線 l',min:3,max:10,value:6,color:'var(--B)',fn:d3})}
+  if(kind===2){sA=Slider(s3,{label:'底面邊長 a',min:2,max:8,value:6,color:'var(--A)',fn:d3});sB=Slider(s3,{label:'側面三角形的高（斜高）',min:3,max:10,value:5,color:'var(--B)',fn:d3})}
+  if(kind===3){sA=Slider(s3,{label:'長',min:2,max:6,value:4,color:'var(--A)',fn:d3});sB=Slider(s3,{label:'寬',min:1,max:4,value:2,color:'var(--B)',fn:d3});s3._c=Slider(s3,{label:'高',min:1,max:4,value:3,color:'var(--C)',fn:d3})}d3()}
+ function d3(){const a=sA.get(),b=sB.get();let g='',o='';
+  if(kind===0){const u=Math.min(14,300/(2*Math.PI*a+.1),70/(2*a+b)*2.2);const W=2*Math.PI*a*u,H=b*u,x0=(340-W)/2,y0=150-H/2;g+=R(r1(x0),r1(y0),r1(W),r1(H),fade('var(--B)',25),'stroke="var(--B)" stroke-width="2"')+circ([x0+W/2,y0-a*u],a*u,'var(--A)',fade('var(--A)',22))+circ([x0+W/2,y0+H+a*u],a*u,'var(--A)',fade('var(--A)',22))+T(r1(x0+W/2),r1(y0+H/2+5),`長 = 2πr = ${piT(2*a)}`,{s:12})+T(r1(x0+W+4),r1(y0+H/2),`h = ${b}`,{s:12,c:'var(--B)',a:'start'});
+   o=`側面積 = 2πrh = 2π × ${a} × ${b} = <b>${piT(2*a*b)}</b><br>兩個底面 = 2 × π × ${a}² = <b>${piT(2*a*a)}</b><br>表面積 = <b class="key">${piT(2*a*b+2*a*a)}</b><small>體積 = πr²h = ${piT(a*a*b)}</small>`}
+  if(kind===1){const l=Math.max(b,a+.5),u=Math.min(18,120/l);const th=360*a/l;const C=[170,135];const st=90+th/2;let pth=`M${C[0]},${C[1]} `;for(let t=0;t<=th;t+=th/40){const ang=(st-t)*deg;pth+=`L${r1(C[0]+l*u*Math.cos(ang))},${r1(C[1]-l*u*Math.sin(ang))} `}g+=`<path d="${pth}Z" fill="${fade('var(--B)',25)}" stroke="var(--B)" stroke-width="2"/>`+aArc(C,[C[0]+Math.cos(st*deg),C[1]-Math.sin(st*deg)],[C[0]+Math.cos((st-th)*deg),C[1]-Math.sin((st-th)*deg)],22,'var(--R)','');
+   const bot=[C[0],C[1]+18+a*u];g+=circ(bot,a*u,'var(--A)',fade('var(--A)',22))+T(C[0],r1(C[1]-14),`${r1(th)}°`,{s:12,c:'var(--R)'})+T(r1(C[0]+l*u*.5*Math.cos(st*deg)-10),r1(C[1]-l*u*.5*Math.sin(st*deg)),`l = ${b}`,{s:12,c:'var(--B)',a:'end'});
+   o=`扇形圓心角 = 360° × r ÷ l = 360° × ${a} ÷ ${b} = <b class="cR">${r1(360*a/b)}°</b><small>扇形弧長 = 底圓周長 = 2πr = ${piT(2*a)}</small>側面積 = πrl = π × ${a} × ${b} = <b>${piT(a*b)}</b><br>底面積 = πr² = <b>${piT(a*a)}</b><br>表面積 = <b class="key">${piT(a*b+a*a)}</b>${b<=a?'<small class="cR">母線要比半徑長，才做得出圓錐！</small>':''}`}
+  if(kind===2){const u=Math.min(12,280/(a+2*b));const c=[170,150],s=a*u/2,hh=b*u;g+=R(r1(c[0]-s),r1(c[1]-s),r1(2*s),r1(2*s),fade('var(--A)',25),'stroke="var(--A)" stroke-width="2"');[[0,-1],[1,0],[0,1],[-1,0]].forEach(([dx,dy])=>{const p1=[c[0]+dx*s-dy*s,c[1]+dy*s+dx*s],p2=[c[0]+dx*s+dy*s,c[1]+dy*s-dx*s],tip=[c[0]+dx*(s+hh),c[1]+dy*(s+hh)];g+=poly2([p1,p2,tip],fade('var(--B)',25),'var(--B)',2)});g+=T(c[0],c[1]+5,`${a} × ${a}`,{s:12})+T(r1(c[0]+s+hh/2+6),r1(c[1]-6),`斜高 ${b}`,{s:11,c:'var(--B)',a:'start'});
+   o=`底面 = ${a} × ${a} = <b>${a*a}</b><br>4 個三角形 = 4 × (${a} × ${b} ÷ 2) = <b>${2*a*b}</b><br>表面積 = <b class="key">${a*a+2*a*b}</b>`}
+  if(kind===3){const c3=s3._c.get();const u=Math.min(14,300/(2*a+2*b),250/(2*c3+2*b));const L_=a*u,W_=b*u,H_=c3*u;const x0=(340-(2*L_+2*W_))/2,y0=(300-(2*W_+H_))/2;const rc=(x,y,w,h,c)=>R(r1(x),r1(y),r1(w),r1(h),fade(c,25),`stroke="${c}" stroke-width="1.8"`);
+   g+=rc(x0,y0+W_,W_,H_,'var(--B)')+rc(x0+W_,y0+W_,L_,H_,'var(--A)')+rc(x0+W_+L_,y0+W_,W_,H_,'var(--B)')+rc(x0+2*W_+L_,y0+W_,L_,H_,'var(--A)')+rc(x0+W_,y0,L_,W_,'var(--C)')+rc(x0+W_,y0+W_+H_,L_,W_,'var(--C)');
+   o=`表面積 = 2 × (長×寬 + 長×高 + 寬×高)<br>= 2 × (${a*b} + ${a*c3} + ${b*c3}) = <b class="key">${2*(a*b+a*c3+b*c3)}</b><small>同顏色的兩個面一樣大</small><small>體積 = ${a} × ${b} × ${c3} = ${a*b*c3}</small>`}
+  $('so3').innerHTML=g;$('so3o').innerHTML=o}
+ setup();
+ /* 4 */
+ let pours=0;const d4=()=>{let g='';const cy=[60,40,90,140],co=[220,40,90,140];g+=R(cy[0],cy[1],cy[2],cy[3],'none','stroke="var(--ink)" stroke-width="2.5"')+R(cy[0]+1,r1(cy[1]+cy[3]*(1-pours/3)),cy[2]-2,r1(cy[3]*pours/3),fade('var(--A)',55));
+  g+=poly2([[co[0],co[1]],[co[0]+co[2],co[1]],[co[0]+co[2]/2,co[1]+co[3]]],fade('var(--A)',pours<3?55:10),'var(--ink)',2.5)+T(105,198,'圓柱',{s:13})+T(265,198,'圓錐（同底、同高）',{s:13});
+  $('so4').innerHTML=g;$('so4o').innerHTML=`已經倒了 <b>${pours}</b> 杯<small>${pours>=3?'剛好 3 杯倒滿！所以 圓錐體積 = ⅓ × 圓柱體積 = ⅓ πr²h':'繼續倒…'}</small>`};
+ $('so4b').onclick=()=>{if(pours<3)pours++;d4()};$('so4r').onclick=()=>{pours=0;d4()};d4();
+ Quiz($('soq'),'練習：立體圖形',genSolid)}
+function genSolid(lv){
+ if(lv===1){const t=pick([0,1,2]);const n=ri(3,9);
+  if(t===0){const w=pick(['頂點','邊','面']);const v=w==='頂點'?2*n:w==='邊'?3*n:n+2;return{q:`${n} 角柱有幾個${w}？`,a:String(v),steps:[`n 角柱：頂點 2n、邊 3n、面 n + 2`,`n = ${n} → ${w} ${v}`]}}
+  if(t===1){const w=pick(['頂點','邊','面']);const v=w==='頂點'?n+1:w==='邊'?2*n:n+1;return{q:`${n} 角錐有幾個${w}？`,a:String(v),steps:[`n 角錐：頂點 n + 1、邊 2n、面 n + 1`,`n = ${n} → ${w} ${v}`]}}
+  const r=ri(1,6),h=ri(2,9);return{q:`圓柱的底圓半徑 ${r}、高 ${h}，側面積是多少？（用 π 表示，例如 12π）`,a:`${2*r*h}π`,check:piCheck(`${2*r*h}π`),text:true,ph:'例如 12π',steps:['側面展開是長方形：長 = 2πr、寬 = h',`2π × ${r} × ${h} = ${2*r*h}π`]}}
+ if(lv===2){const t=pick([0,1,2]);
+  if(t===0){const[r,l]=pick([[1,3],[1,4],[2,6],[1,6],[2,5],[3,4],[1,2],[3,5],[2,3]]);return{q:`圓錐的底圓半徑 ${r}、母線長 ${l}，側面展開成扇形，扇形的圓心角是幾度？`,a:String(r2(360*r/l)),steps:['扇形弧長 = 底圓周長','圓心角 = 360° × r ÷ l',`360° × ${r} ÷ ${l} = ${r2(360*r/l)}°`]}}
+  if(t===1){const r=ri(1,5),l=r+ri(1,6);return{q:`圓錐的底圓半徑 ${r}、母線長 ${l}，表面積是多少？（用 π 表示）`,a:`${r*l+r*r}π`,check:piCheck(`${r*l+r*r}π`),text:true,ph:'例如 12π',steps:[`側面積 = πrl = ${r*l}π`,`底面積 = πr² = ${r*r}π`,`表面積 = ${r*l+r*r}π`]}}
+  const a=ri(2,6),b=ri(2,6),c=ri(2,6);return{q:`長方體的長 ${a}、寬 ${b}、高 ${c}，表面積是多少？`,a:String(2*(a*b+b*c+a*c)),steps:['表面積 = 2 × (長×寬 + 長×高 + 寬×高)',`2 × (${a*b} + ${a*c} + ${b*c}) = ${2*(a*b+b*c+a*c)}`]}}
+ const t=pick([0,1,2]);
+ if(t===0){const r=ri(1,6),h=3*ri(1,4);return{q:`圓錐的底圓半徑 ${r}、高 ${h}，體積是多少？（用 π 表示）`,a:`${r*r*h/3}π`,check:piCheck(`${r*r*h/3}π`),text:true,ph:'例如 12π',steps:['錐體體積 = ⅓ × 底面積 × 高',`⅓ × π × ${r}² × ${h} = ${r*r*h/3}π`]}}
+ if(t===1){const[r,h,l]=pick([[3,4,5],[6,8,10],[5,12,13],[8,6,10]]);return{q:`圓錐的底圓半徑 ${r}、高 ${h}，側面積是多少？（用 π 表示）`,a:`${r*l}π`,check:piCheck(`${r*l}π`),text:true,ph:'例如 12π',steps:[`母線 l = √(${r}² + ${h}²) = ${l}`,`側面積 = πrl = π × ${r} × ${l} = ${r*l}π`],tip:'側面積要用母線，不是高'}}
+ const a=ri(2,8),h=ri(3,9);return{q:`正四角錐的底面邊長 ${a}、高 ${h}；正四角柱（底面邊長 ${a}、高 ${h}）的體積是正四角錐的幾倍？`,a:'3',steps:['同底等高：柱體體積 = 3 × 錐體體積',`四角柱 ${a*a*h}，四角錐 ${a*a*h}/3`]}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mk=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>').replace(/\^\{(.+?)\}/g,'<sup>$1</sup>').replace(/_\{(.+?)\}/g,'<sub>$1</sub>');
+function beep(){}
+const MC={
+sim:{must:[['比例式 a : b = c : d → [[ad = bc]]','外項乘積 = 內項乘積'],['DE // BC → AD : DB = [[AE : EC]]',''],['DE // BC → DE : BC = [[AD : AB]]','用全段 AB'],['相似比 a : b → 周長比 [[a : b]]、面積比 [[a² : b²]]',''],['相似三角形判別：[[AA、SAS、SSS]]',''],['母子相似：AD² = [[BD × CD]]','']],
+ cards:[['DE // BC，DE : BC 等於什麼比？','[[AD : AB]]（全段），不是 AD : DB','k'],['相似比 2 : 3，面積比是？','[[4 : 9]]（平方）','f'],['為什麼相似三角形只要 AA 就夠？','兩個角相等，第三個角也一定相等（內角和 [[180°]]）。','w'],['SAS 相似的條件？','兩邊[[成比例]]，而且[[夾角]]相等。','k'],['影子測高的原理？','同一時間太陽光平行，物高 : 影長 都[[相等]]。','w'],['直角三角形斜邊上的高 AD，AD² = ？','[[BD × CD]]','f'],['為什麼面積比是相似比的平方？','長和寬[[都]]放大 k 倍，面積放大 k × k 倍。','w'],['相似形和全等形的關係？','全等是相似比 [[1 : 1]] 的相似。','c']]},
+circ:{must:[['直線與圓：d < r [[相交]]、d = r [[相切]]、d > r [[不相交]]',''],['切線 [[⊥]] 過切點的半徑',''],['半弦² + 弦心距² = [[半徑²]]',''],['圓周角 = [[½ 圓心角]]',''],['直徑所對的圓周角 = [[90°]]',''],['圓內接四邊形對角[[互補]]','']],
+ cards:[['看到切線要想到什麼？','連接圓心和切點：半徑 [[⊥]] 切線，造出直角三角形。','k'],['圓外一點的兩條切線段？','兩切線段[[等長]]。','k'],['為什麼直徑所對的圓周角是 90°？','直徑對的圓心角是 [[180°]]，圓周角是一半。','w'],['同弧所對的圓周角？','都[[相等]]。','k'],['圓內接四邊形 ∠A = 70°，∠C = ？','[[110°]]','f'],['半徑 5、弦心距 3，弦長 = ？','半弦 = 4，弦長 [[8]]。','f'],['圓心角和弧的度數？','圓心角度數 = 所對[[弧]]的度數。','k'],['圓周角 vs 圓心角，誰的頂點在圓上？','[[圓周角]]的頂點在圓上；圓心角的頂點在圓心。','c']]},
+proof:{must:[['證明的格式：[[已知、求證、證明]]',''],['全等判別：[[SSS、SAS、ASA、AAS、RHS]]',''],['[[SSA、AAA]] 不能證全等',''],['中垂線上的點到線段[[兩端]]等距',''],['角平分線上的點到角的[[兩邊]]等距','']],
+ cards:[['證兩條線段相等，常用什麼方法？','找兩個[[全等三角形]]，再用對應邊相等。','k'],['兩直線相交，對頂角？','[[相等]]','k'],['兩直線平行，內錯角？同側內角？','內錯角[[相等]]；同側內角[[互補]]。','k'],['SAS 的 A 一定要在哪？','夾在兩邊[[中間]]（夾角）。','k'],['為什麼 SSA 不能判別全等？','同樣的兩邊和非夾角，可能畫出[[兩種]]三角形。','w'],['為什麼 AAA 不能判別全等？','三角相等只能說[[相似]]，大小可以不同。','w'],['「共用邊」是什麼理由？','兩個三角形有同一條邊，所以這條邊[[自己等於自己]]。','k'],['RHS 只能用在什麼三角形？','[[直角三角形]]（斜邊 + 一股）。','c']]},
+center:{must:[['外心：三邊[[中垂線]]交點，到三[[頂點]]等距',''],['內心：三內角[[角平分線]]交點，到三[[邊]]等距',''],['重心：三條[[中線]]交點，中線分成 [[2 : 1]]',''],['直角三角形外心在[[斜邊中點]]',''],['∠BIC = [[90° + ½∠A]]',''],['內切圓半徑 r = [[2 × 面積 ÷ 周長]]','']],
+ cards:[['外心的位置跟三角形種類有什麼關係？','銳角在[[內部]]、直角在[[斜邊中點]]、鈍角在[[外部]]。','k'],['哪兩個心一定在三角形內部？','[[內心、重心]]','k'],['銳角三角形 ∠A = 50°，∠BOC（外心）= ？','[[100°]]（2∠A）','f'],['∠A = 50°，∠BIC（內心）= ？','90° + 25° = [[115°]]','f'],['3、4、5 直角三角形的內切圓半徑？','(3 + 4 − 5) ÷ 2 = [[1]]','f'],['3、4、5 直角三角形的外接圓半徑？','斜邊 ÷ 2 = [[2.5]]','f'],['為什麼外心到三頂點等距？','中垂線上的點到線段[[兩端]]等距，外心在三條中垂線上。','w'],['為什麼 r = 2 × 面積 ÷ 周長？','從內心切成三個三角形，高都是 r：面積 = [[周長 × r ÷ 2]]。','w'],['重心把三角形分成幾塊等面積？','和三頂點連線：[[3]] 塊；加上中線：[[6]] 塊。','k'],['正三角形的外心、內心、重心？','是[[同一點]]。','c']]},
+quad:{must:[['a > 0 開口[[向上]]（最小值）；a < 0 開口[[向下]]（最大值）',''],['|a| 越大，開口越[[窄]]',''],['y = a(x − h)² + k 的頂點 [[(h, k)]]、對稱軸 [[x = h]]',''],['頂點 x 坐標 = [[−b ÷ 2a]]',''],['和 y 軸交於 [[(0, c)]]',''],['b² − 4ac > 0 和 x 軸有 [[2]] 個交點','']],
+ cards:[['y = 2(x − 3)² + 1 的頂點？','[[(3, 1)]]','f'],['y = −(x + 2)² − 5 的頂點？','[[(−2, −5)]]，有最大值 −5','f'],['y = (x − 3)² 是 y = x² 怎麼移動？','往[[右]]移 3。','k'],['最大值、最小值在哪裡？','在[[頂點]]：值就是頂點的 y 坐標。','k'],['為什麼 a = 0 不是二次函數？','沒有 x² 項，變成[[一次函數]]（直線）。','w'],['b² − 4ac < 0 代表什麼？','拋物線和 x 軸[[沒有交點]]。','k'],['周長固定的長方形，什麼時候面積最大？','[[正方形]]的時候。','w'],['y = x² − 6x + 5 配方？','[[(x − 3)² − 4]]','f']]},
+stat9:{must:[['Q₂ = [[中位數]]',''],['Q₁ = [[前半]]的中位數；Q₃ = [[後半]]的中位數','奇數筆：中位數不放進兩半'],['四分位距 = [[Q₃ − Q₁]]',''],['盒狀圖五個數：[[最小、Q₁、Q₂、Q₃、最大]]',''],['機率 = [[符合的情況數 ÷ 全部情況數]]',''],['擲兩顆骰子共 [[36]] 種情況','']],
+ cards:[['盒狀圖的盒子代表什麼？','中間 [[50%]] 的資料（Q₁ 到 Q₃）。','k'],['全距和四分位距，哪個比較不受極端值影響？','[[四分位距]]','c'],['擲兩枚硬幣，一正一反的機率？','[[1/2]]（正反、反正）','f'],['擲兩顆骰子，點數和 7 的機率？','[[6/36 = 1/6]]','f'],['為什麼擲 10 次硬幣不一定剛好 5 次正面？','機率是[[長期]]的趨勢，次數越多越接近 1/2。','w'],['機率的範圍？','[[0 到 1]]','k'],['資料 9 筆，Q₁ 是第幾個？','前半 4 個（第 1～4 個），Q₁ = 第 [[2、3]] 個的平均。','w'],['一定會發生的事件，機率是？','[[1]]','k']]},
+solid:{must:[['n 角柱：頂點 [[2n]]、邊 [[3n]]、面 [[n + 2]]',''],['n 角錐：頂點 [[n + 1]]、邊 [[2n]]、面 [[n + 1]]',''],['錐體體積 = [[⅓ × 底面積 × 高]]',''],['圓柱側面積 = [[2πrh]]',''],['圓錐側面積 = [[πrl]]','l 是母線'],['圓錐展開扇形圓心角 = [[360° × r ÷ l]]','']],
+ cards:[['長方體中，和一條邊歪斜的邊有幾條？','[[4]] 條','k'],['什麼是「歪斜」？','兩直線[[不平行也不相交]]。','k'],['圓柱的側面展開圖是什麼形狀？','[[長方形]]（長 = 2πr，寬 = h）','k'],['圓錐的側面展開圖是什麼形狀？','[[扇形]]（半徑 = 母線）','k'],['為什麼扇形弧長 = 底圓周長？','扇形捲起來，弧剛好圍成[[底圓]]。','w'],['同底等高，圓錐倒幾杯水能裝滿圓柱？','[[3]] 杯','w'],['圓錐側面積用高還是母線？','用[[母線 l]]。','c'],['6 角柱有幾條邊？','3 × 6 = [[18]]','f'],['頂點 − 邊 + 面 = ？','[[2]]（尤拉公式）','f']]}};
+function memMath(root,id,key){const s=document.createElement('section');s.className='memwrap';s.innerHTML=PZ('<h3>🔢 計算練習</h3><p class="note">每次換數字，練到熟為止。</p><div class="qslot"></div><h3>🧠 記憶練習：公式與觀念</h3><p class="note">翻卡自評、公式填空、想一想為什麼。</p><div class="mh2"></div>');const qz=[...root.children].find(x=>x.classList.contains('card')&&/margin-top:\s*30px/.test(x.getAttribute('style')||''));if(qz){qz.style.marginTop='6px';s.querySelector('.qslot').appendChild(qz)}root.appendChild(s);MEMORY(s.querySelector('.mh2'),{must:MC[id].must,cards:MC[id].cards,blocks:[],quiz:[]},key)}
+/* ========== 記憶練習模組（翻卡自評、重點填空、為什麼卡） ========== */
+/* 需要外部提供：esc、mk、shuffle、beep（mk 支援 [[重點]]） */
+const MEM_T={k:'重點',w:'為什麼',c:'比較',j:'判斷',t:'年代',f:'公式'};
+const strip=s=>String(s).replace(/^小遊戲[：:]\s*/,'').replace(/^翻卡[：:]\s*/,'').replace(/^翻卡複習[：:]\s*/,'');
+function buildDeck(u){const d=[];const add=(f,b,t,sub,n,o,a)=>d.push({f,b,t,sub,n,o,a});
+ (u.cards||[]).forEach(([f,b,t])=>add(f,b,t||'w'));
+ (u.blocks||[]).forEach(bl=>{
+  if(bl.k==='cards')bl.items.forEach(([f,b])=>add(f,b,'k'));
+  if(bl.k==='sort'){const hq=strip(bl.h);bl.items.forEach(([w,ci,why])=>{const cat=bl.cats[ci];
+   const front=bl.ask?bl.ask(w):/[？?]$/.test(hq)?`「${w}」── ${hq}`:`「${w}」屬於哪一個？（${bl.cats.join('／')}）`;
+   const full=bl.full?bl.full(w,ci,cat):'';
+   if(full)add(front,full,'j',bl.note?strip(bl.note):'',`${cat}${why?'：'+why:''}`);else add(front,`[[${cat}]]${why?'　'+why:''}`,'j',bl.note?strip(bl.note):'')})}
+  if(bl.k==='tl')bl.items.forEach(([y,t,dd])=>add(`「${t}」是哪一年？`,`[[${y}]]　${dd||''}`,'t'));
+ });
+ (u.quiz||[]).forEach(([q,ch,ai,why])=>{if(/下列|何者|不包括|不是|錯誤|正確|Which/.test(q))return;const a=ch[ai];
+  if(q.includes('___'))add(q.replace('___','＿＿＿'),q.replace('___','[['+a+']]'),'k','選出正確的答案填入空格',why||'',ch,a);
+  else add(q,`[[${a}]]${why?'　'+why:''}`,'k')});
+ return d}
+function MEMORY(host,u,key){const deck=buildDeck(u);const SK='mem:'+key;let st={};try{st=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}st.known=st.known||{};
+ const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};let mode=0;
+ const has=t=>deck.some(c=>c.t===t);
+ const modes=[['🃏 翻卡自評',1],['✍️ 重點填空',(u.must||[]).some(m=>/\[\[/.test(m[0]+(m[1]||'')))],['💡 想一想為什麼',has('w')||has('c')]].map((m,i)=>[...m,i]).filter(m=>m[1]);
+ host.innerHTML=`<div class="chips memm">${modes.map(([l,_,i])=>`<button class="chip${i===mode?' on':''}" data-m="${i}">${l}</button>`).join('')}</div><div class="memb"></div>`;
+ const body=host.querySelector('.memb');host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ const knownN=()=>deck.filter((c,i)=>st.known[i]).length;
+ /* ---- 翻卡 ---- */
+ let filt='all',queue=null,cur=null,flipped=false,round={ok:0,again:0};
+ const pool=()=>deck.map((c,i)=>i).filter(i=>filt==='all'||deck[i].t===filt||(filt==='w'&&deck[i].t==='c'));
+ const startQ=(onlyNew)=>{let p=pool();if(onlyNew){const left=p.filter(i=>!st.known[i]);if(left.length)p=left}queue=shuffle(p);round={ok:0,again:0};next()};
+ const next=()=>{cur=queue.shift();flipped=false;drawFlash()};
+ function drawFlash(){const types=[...new Set(deck.map(c=>c.t==='c'?'w':c.t))];const tot=deck.length,kn=knownN();
+  let h=`<div class="memtop"><div class="memprog"><span>已記住 <b>${kn}</b> / ${tot}</span><span class="pb"><i style="width:${tot?kn/tot*100:0}%"></i></span></div>
+  <div class="chips">${[['all','全部'],...types.map(t=>[t,MEM_T[t]])].map(([k,l])=>`<button class="chip sm${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>`;
+  if(cur===undefined){const all=pool().every(i=>st.known[i]);h+=`<div class="card res"><div class="big">${all?'🎉':'👍'}</div><p>${all?'這一組全部記住了！隔幾天再來複習一次，記得更牢。':`這一輪看完了：記住 ${round.ok} 張，要再看的 ${round.again} 次。`}</p><div class="tools" style="justify-content:center"><button class="ib" data-q="new">只練還沒記住的</button><button class="ib" data-q="all">全部重來</button><button class="ib" data-q="reset">清除記錄</button></div></div>`}
+  else{const c=deck[cur];h+=`<button class="mcard${flipped?' flip':''}" data-flip><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${c.sub?`<span class="msub">${esc(c.sub)}</span>`:''}<span class="mf">${mk(c.f)}</span>${c.o?`<span class="mo">${c.o.map(x=>`<i class="${flipped&&x===c.a?'ok':flipped?'dim':''}">${flipped&&x===c.a?'✓ ':''}${esc(x)}</i>`).join('')}</span>`:''}${flipped?`<span class="mb">${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</span>`:'<span class="mhint">先在心裡想答案，再點卡片翻面</span>'}</button>
+   <div class="mbtns">${flipped?`<button class="mbtn again" data-r="0">😅 再看一次</button><button class="mbtn ok" data-r="1">✅ 記住了</button>`:`<button class="mbtn show" data-flip>翻面看答案</button>`}</div><p class="note" style="text-align:center">這一輪還剩 ${queue.length+1} 張・按「再看一次」的卡等一下會再出現</p>`}
+  body.innerHTML=h;
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;startQ(true)});
+  body.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{if(!flipped){flipped=true;drawFlash()}});
+  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const ok=b.dataset.r==='1';if(ok){st.known[cur]=1;round.ok++;beep(true)}else{delete st.known[cur];round.again++;queue.splice(Math.min(3,queue.length),0,cur)}save();next()});
+  body.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==='reset'){st.known={};save()}startQ(q==='new')})}
+ /* ---- 填空 ---- */
+ function drawCloze(){let k=0;const blank=s=>mk(s).replace(/<mark>(.*?)<\/mark>/g,(_,x)=>`<button class="blk2" data-b="${k++}"><span>${x}</span></button>`);
+  body.innerHTML=`<div class="tools"><button class="ib" data-all="1">全部揭曉</button><button class="ib" data-all="0">全部遮住</button><button class="ib" data-all="h">隨機遮一半</button></div><p class="note">先說出空格裡的內容，再點一下確認。</p><ol class="clz2">${u.must.map(([a,b])=>`<li><div class="f">${blank(a)}</div>${b?`<div class="mx">${blank(b)}</div>`:''}</li>`).join('')}</ol>`;
+  const bs=[...body.querySelectorAll('.blk2')];bs.forEach(x=>x.onclick=()=>x.classList.toggle('rev'));
+  body.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const v=b.dataset.all;bs.forEach(x=>x.classList.toggle('rev',v==='1'||(v==='h'&&Math.random()<.5)))})}
+ /* ---- 為什麼 ---- */
+ function drawWhy(){const list=deck.filter(c=>c.t==='w'||c.t==='c');
+  body.innerHTML=`<p class="note">每一題先自己想、說說看，再打開解答比對。</p>${list.map(c=>`<details class="why2"><summary><span class="mtag t-${c.t}">${MEM_T[c.t]}</span>${mk(c.f)}</summary><div>${mk(c.b)}${c.n?`<span class="mn">${mk(c.n)}</span>`:''}</div></details>`).join('')}`}
+ function draw(){[drawFlash,drawCloze,drawWhy][mode]()}
+ queue=shuffle(pool().filter(i=>!st.known[i]));if(!queue.length)queue=shuffle(pool());cur=queue.shift();draw()}
+
+function PZ(inner,sub){return`<div class="pz"><div class="pzb"><span class="pzt">✏️ 小練習</span><span class="pzs">${sub||'講義內容到這裡結束，下面是練習'}</span></div>${inner}</div>`}
+
+try{U_quad($("p0"));memMath($("p0"),"quad","m9b-tab:0")}catch(e){console.error(e)};try{U_stat9($("p1"));memMath($("p1"),"stat9","m9b-tab:1")}catch(e){console.error(e)};try{U_solid($("p2"));memMath($("p2"),"solid","m9b-tab:2")}catch(e){console.error(e)};
+setupTabs("m9b-tab");
+}</script><div class="wm-end">鍾少華製作</div><div class="wm-cap" aria-hidden="true">鍾少華製作</div><script>(function(){function fit(){document.querySelectorAll(".mapw,svg,canvas").forEach(function(e){if(e.dataset.fit||e.closest(".mapw")&&e.tagName!=="DIV")return;var w=e.getBoundingClientRect().width;if(w>760){e.dataset.fit=1;e.style.maxWidth="760px";e.style.marginLeft="auto";e.style.marginRight="auto";if(e.tagName!=="DIV")e.style.display="block"}})}fit();new MutationObserver(function(){clearTimeout(window.__ft);window.__ft=setTimeout(fit,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden","style"]})})()</script><script>(function(){var t=document.querySelectorAll("[role=tab]")[0];if(t)t.click();})()</script></body></html>
