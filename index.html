@@ -1409,6 +1409,13 @@ a.hscope{border:3px solid #ff5d73!important;animation:scBlink 1.6s ease-in-out i
 .scope{color:#222;text-shadow:none}.scope .cap{color:#6b7080}
 .scope-it{color:#1f2330!important;text-shadow:none}
 @media (prefers-color-scheme:dark){.scope{color:#eef0f5}.scope-it{color:#f1f3f8!important}.scope .cap{color:#a9afbd}}
+/* 特別框起來的題目（例：基測考古題） */
+.qcard.qbox,.rv2.qbox{border:3px solid #e8a400;box-shadow:0 0 0 5px rgba(232,164,0,.16);background:linear-gradient(180deg,rgba(255,199,0,.10),transparent 160px)}
+.qbox-h{display:inline-flex;align-items:center;gap:6px;background:#e8a400;color:#fff;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;margin:0 0 10px}
+.rv2.qbox{position:relative;flex-wrap:wrap}.rv2.qbox>.qbox-h{flex-basis:100%;width:max-content;max-width:100%}
+.dot.bx{box-shadow:0 0 0 3px #e8a400}
+.qimg{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:10px;background:#fff}
+.rm-box{margin-top:14px}.rm-box summary{cursor:pointer;list-style:none}.rm-box .fd-row{opacity:.8}
 
 </style>
 <script src="config.js"></script>
@@ -1789,10 +1796,10 @@ function drawQ(){qtStamp(RUN);document.body.classList.add('inquiz');const R=RUN,
  let fb='';if(lock){const ok=isRight(q,a);fb=`<div class="fb"><div class="t ${ok?'ok':'no'}">${ok?'✔ 答對了！':'✘ 答錯了'}</div><div>正確答案：<span class="key">${q.type==='choice'?'('+'ABCDEFGH'[q._ord.indexOf(q._ans)]+') '+fmt(q.options[q._ans]):esc([].concat(q.answer)[0])}</span></div>${q.explain?`<div style="margin-top:4px">${fmt(q.explain)}</div>`:''}</div>`}
  main.innerHTML=`<div style="--sc:${R.sc}"><div class="qtop"><div><span class="chip c">${SUBJECTS[subjKey(R.set.subject)].name}</span> <b>${esc(R.set.title)}</b>${R.preview?' <span class="chip">預覽模式（不存紀錄）</span>':''}${R.retry?' <span class="chip">錯題再練</span>':''}${R.exam?' <span class="chip examchip">📝 考試</span>':''}</div>${R.exam?`<span class="etimer n" id="etimer">${examClock(R)}</span>`:''}<span class="cap n">已作答 ${answered} ／ ${n}</span></div>
  <div class="prog"><i style="width:${answered/n*100}%"></i></div>
- <div class="card qcard"><div class="row" style="gap:8px"><b class="n" style="font-size:20px">第 ${R.idx+1} 題</b>${q.level&&R.lv?`<span class="pill lv${q.level}">${LV[q.level]||''}</span>`:''}<span class="chip">${esc(q.topic)}</span></div>
+ <div class="card qcard${q.box?' qbox':''}">${q.box?`<div class="qbox-h">📌 ${esc(q.box)}</div>`:''}<div class="row" style="gap:8px"><b class="n" style="font-size:20px">第 ${R.idx+1} 題</b>${q.level&&R.lv?`<span class="pill lv${q.level}">${LV[q.level]||''}</span>`:''}<span class="chip">${esc(q.topic)}</span></div>
  ${q.passage?`<div class="passage">${q.passage}</div>`:''}${q.listen?`<div class="listen"><button class="btn main lbtn" data-sp="1">🔊 播放聽力</button><button class="btn lbtn" data-sp=".6">🐢 慢速</button><span class="cap">可以重複聽</span></div>`:''}<div class="qtext">${fmt(q.q)}</div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="題目圖片">`:''}${body}${fb}
  <div class="qnav"><button class="btn" id="prev" ${R.idx?'':'disabled'}>← 上一題</button>${R.idx<n-1?'<button class="btn main" id="next">下一題 →</button>':'<button class="btn main" id="submit">交卷，看分析</button>'}</div></div>
- <div class="dots" id="dots">${R.list.map((qq,j)=>{const aa=R.ans[j];let c=(aa!==null&&aa!=='')?' a':'';if(R.locked[j])c=isRight(qq,aa)?' ok':' no';return`<button class="dot${R.lv?' lv'+(qq.level||1):''}${c}${j===R.idx?' cur':''}" data-j="${j}" title="${R.lv?LV[qq.level||1]:''}">${j+1}</button>`}).join('')}</div>${R.lv?`<div class="dotlegend">${[1,2,3,4].filter(v=>R.list.some(q=>(q.level||1)===v)).map(v=>`<span><i class="dot lv${v}"></i>${LV[v]}</span>`).join('')}<span>　顏色變深＝已作答</span></div>`:''}
+ <div class="dots" id="dots">${R.list.map((qq,j)=>{const aa=R.ans[j];let c=(aa!==null&&aa!=='')?' a':'';if(R.locked[j])c=isRight(qq,aa)?' ok':' no';return`<button class="dot${R.lv?' lv'+(qq.level||1):''}${qq.box?' bx':''}${c}${j===R.idx?' cur':''}" data-j="${j}" title="${R.lv?LV[qq.level||1]:''}">${j+1}</button>`}).join('')}</div>${R.lv?`<div class="dotlegend">${[1,2,3,4].filter(v=>R.list.some(q=>(q.level||1)===v)).map(v=>`<span><i class="dot lv${v}"></i>${LV[v]}</span>`).join('')}<span>　顏色變深＝已作答</span></div>`:''}
  ${R.idx<n-1?'<div style="margin-top:16px"><button class="btn small" id="submit2">交卷</button></div>':''}</div>`;
  const go=j=>{saveInput();R.idx=j;persist();drawQ()};
  main.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>speakEN(q.listen,+b.dataset.sp===1?.9:.6));if(q.listen){R.heard=R.heard||{};if(!R.heard[R.idx]){R.heard[R.idx]=1;setTimeout(()=>speakEN(q.listen,.9),350)}}
@@ -1852,7 +1859,7 @@ function reviewHTML(R,set){const wrong=[],right=[];R.list.forEach((q,j)=>(isRigh
   const yours=none?'<i>沒有作答</i>':q.type==='choice'?`(${ABC[q._ord.indexOf(a)]}) ${fmt(q.options[a])}`:isDict(q)&&!isRight(q,a)?dictDiff(a,[].concat(q.answer)[0]):esc(a);
   const redo=q.type==='choice'?`<div class="ropts">${q._ord.map((o,k)=>`<button class="ropt${o===a?' was':''}" data-o="${o}"><b>${ABC[k]}</b><span>${fmt(q.options[o])}</span>${o===a?'<em>原本選的</em>':''}</button>`).join('')}</div>`
    :`<div class="rin"><input class="inp" placeholder="${isDict(q)?'把整句英文重新打一次':'把你重新算的答案填在這裡'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn main rchk">檢查</button></div>${q.unit?`<p class="cap">單位：${esc(q.unit)}（只要填數字）</p>`:''}`;
-  return`<article class="rv2" data-j="${j}"><div class="rvL">
+  return`<article class="rv2${q.box?' qbox':''}" data-j="${j}">${q.box?`<div class="qbox-h">📌 ${esc(q.box)}</div>`:''}<div class="rvL">
    <header class="rvh"><span class="rvno n">${j+1}</span><div class="rvtags">${q.level&&R.lv!==false?`<span class="pill lv${q.level}">${LV[q.level]}</span>`:''}<span class="chip">${esc(q.topic)}</span></div><span class="rvst">待訂正</span></header>
    ${q.passage?`<details class="rvpass"><summary>📄 看文章</summary><div class="passage">${q.passage}</div></details>`:''}${q.listen?`<div class="lscript"><button class="btn small" data-lsp="${esc(q.listen)}">🔊 再聽一次</button><span>聽力內容：<i>${esc(q.listen)}</i></span></div>`:''}<div class="rvq">${fmt(q.q)}</div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="題目圖片">`:''}
    <div class="rvmine"><span>你原本的答案</span><s>${yours}</s></div>
@@ -3877,6 +3884,28 @@ function scopeBanner(s,H,compact){if(!s||!s.on||!s.ids.length)return'';const L=H
  box.querySelectorAll('[data-id]').forEach(c=>c.onchange=()=>{const k=c.dataset.k;box.querySelector(`[data-c="${k}"]`).textContent=box.querySelectorAll(`[data-k="${k}"]:checked`).length});
  $('scSave').onclick=async()=>{const x={label:$('scLb').value.trim()||'段考',on:$('scOn').checked,ids:[...box.querySelectorAll('[data-id]:checked')].map(c=>c.dataset.id)};
   $('scSave').disabled=true;try{await STORE.saveScope(x);SCOPE=null;toast('已儲存段考範圍')}catch(e){toast('儲存失敗：'+(e.message||e))}$('scSave').disabled=false}}catch(e){console.warn(e)}return r}}
+
+/* ================= 題目管理：老師可以刪除考卷（GitHub 檔案的試卷從網站移除，可以復原） ================= */
+FirebaseStore.prototype.getRemoved=async function(){const s=await this.F.getDoc(this._ref('meta','removed'));return s.exists()?(s.data().ids||{}):{}};
+FirebaseStore.prototype.saveRemoved=async function(ids){await this.F.setDoc(this._ref('meta','removed'),{ids:JSON.parse(JSON.stringify(ids))})};
+LocalStore.prototype.getRemoved=async function(){return Object.assign({},this.db.removed||{})};
+LocalStore.prototype.saveRemoved=async function(ids){this.db.removed=Object.assign({},ids);this._save()};
+let REMOVED=null;
+async function getRemoved(force){if(REMOVED&&!force)return REMOVED;try{REMOVED=await STORE.getRemoved()}catch(e){REMOVED={}}return REMOVED}
+{const _gi30=getIndex;getIndex=async function(force){const I=await _gi30.apply(this,arguments);const R=await getRemoved(force);if(Object.keys(R).length)I.sets=(I.sets||[]).filter(s=>!R[s.id]);return I}}
+async function removeSet(id){const I=await getIndex();const m=(I.sets||[]).find(x=>x.id===id)||FILESETMETA.find(x=>x.id===id);if(!m)return;
+ const file=m.fromFile;if(!await confirmBox(`刪除「${esc(m.title)}」？`,file?'學生就看不到這份考卷了，已經寫過的成績會保留。這份是 GitHub 檔案，之後可以在「🗑 已刪除的考卷」復原。':'學生的成績紀錄會保留，但這份題組會永久刪除，無法復原。','刪除',true))return;
+ try{if(file){const R=Object.assign({},await getRemoved(true));R[id]=Date.now();await STORE.saveRemoved(R);REMOVED=R}else await STORE.deleteSet(id);INDEX=null;toast('已刪除');admFolders('sets')}catch(e){toast('刪除失敗：'+(e.message||e))}}
+async function restoreSet(id){const R=Object.assign({},await getRemoved(true));delete R[id];try{await STORE.saveRemoved(R);REMOVED=R;INDEX=null;toast('已復原');admFolders('sets')}catch(e){toast('復原失敗：'+(e.message||e))}}
+{const _af30=admFolders;admFolders=async function(mode){const r=await _af30.apply(this,arguments);if(mode!=='sets')return r;
+ main.querySelectorAll('.fd-act').forEach(box=>{const a=box.querySelector('a[href^="#/admin/analysis/"]');if(!a||box.querySelector('.o-del'))return;const id=decodeURIComponent(a.getAttribute('href').split('/').pop());box.insertAdjacentHTML('beforeend',`<button class="btn small danger o-del" data-del="${esc(id)}" title="刪除這份考卷">🗑 刪除</button>`)});
+ main.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();removeSet(b.dataset.del)});
+ const R=await getRemoved();const L=FILESETMETA.filter(m=>R[m.id]).sort((a,b)=>R[b.id]-R[a.id]);
+ if(L.length&&!main.querySelector('.rm-box')){const d=ts=>new Date(ts).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'});
+  main.insertAdjacentHTML('beforeend',`<details class="card rm-box"><summary><b>🗑 已刪除的考卷（${L.length}）</b><span class="cap">　學生看不到；按「復原」就會再出現</span></summary><div class="fd-list">${L.map(m=>`<div class="fd-row"><span class="fd-no n">•</span><span class="fd-t"><b>${esc(m.title)}</b><span class="cap">${esc(m.subject||'')} ${esc(m.grade||'')}・${d(R[m.id])} 刪除</span></span><span class="row fd-act"><button class="btn small" data-rs="${esc(m.id)}">↩ 復原</button></span></div>`).join('')}</div></details>`);
+  main.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>restoreSet(b.dataset.rs))}
+ return r}}
+/* 檔案試卷的說明頁也能刪除 */
 
 
 }
