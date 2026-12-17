@@ -89,7 +89,9 @@ function parseTxt(text, file) {
   const set = { title: '', description: '', feedback: 'end', topics: {}, questions: [], handoutName: '' };
   let sec = '', secLv = 0;
   let q = null, field = null; const errs = [];
-  const KEY = /^(標題|說明|回饋|講義|答案|解析|單元|難度|提示|引導|聽力|文章)\s*[：:]\s*(.*)$/;
+  const KEY = /^(標題|說明|回饋|講義|答案|解析|單元|難度|提示|引導|聽力|文章|圖片)\s*[：:]\s*(.*)$/;
+  // 段落名稱有「考古題、基測、會考、特別、★」→ 這段的題目在作答畫面特別框起來
+  const BOXSEC = t => /考古|基測|會考|特別|★/.test(t);
   const SEC = /^(?:【\s*([^】]+?)\s*】|#+\s*(.+))$/;
   const SECLV = t => /超難|超級|魔王/.test(t) ? 4 : /複習/.test(t) ? 2 : /基礎|基本|簡單/.test(t) ? 1 : /進階|中等|普通/.test(t) ? 2 : /困難|挑戰|難/.test(t) ? 3 : 0;
   const finish = () => {
@@ -108,7 +110,7 @@ function parseTxt(text, file) {
     if (q.topic && !set.topics[q.topic]) set.topics[q.topic] = {};
     if (q.tip && q.topic) set.topics[q.topic].tip = q.tip;
     q.q = chartify(q.q); if (q.options) q.options = q.options.map(chartify);
-    q._sec = sec; delete q.tip; delete q._n; set.questions.push(q); q = null;
+    q._sec = sec; if (BOXSEC(sec)) q.box = sec.replace(/^★\s*/, ''); delete q.tip; delete q._n; set.questions.push(q); q = null;
   };
   for (const raw of lines) {
     const line = raw.trim();
@@ -129,6 +131,7 @@ function parseTxt(text, file) {
       else if (k === '聽力') q.listen = v.trim();
       else if (k === '文章') q.passage = chartify(fmtPassage(v));
       else if (k === '提示') q.tip = v;
+      else if (k === '圖片') q.img = v.trim();
       else if (k === '引導') q.guide = v.split(/[／]/).map(x => esc(x.trim())).filter(Boolean);
       continue;
     }
