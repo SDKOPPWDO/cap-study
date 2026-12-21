@@ -1416,6 +1416,24 @@ a.hscope{border:3px solid #ff5d73!important;animation:scBlink 1.6s ease-in-out i
 .dot.bx{box-shadow:0 0 0 3px #e8a400}
 .qimg{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:10px;background:#fff}
 .rm-box{margin-top:14px}.rm-box summary{cursor:pointer;list-style:none}.rm-box .fd-row{opacity:.8}
+/* 學生首頁外觀：背景圖＋頭貼 */
+.h-hero.has-bg{background:linear-gradient(90deg,rgba(18,16,48,.74) 0%,rgba(18,16,48,.45) 42%,rgba(18,16,48,.08) 75%,rgba(18,16,48,0) 100%),var(--lkbg) center/cover no-repeat!important}
+.h-hero.has-bg .h-art{display:none}
+.h-hero.has-bg h1,.h-hero.has-bg .h-date,.h-hero.has-bg .h-msg{text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.h-hero.has-bg:after,.h-hero.has-bg .h-bgart{display:none}
+.h-hero.has-bg .h-ring text,.h-hero.has-bg .h-r{text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.lk-id{display:flex;align-items:center;gap:16px;margin-bottom:4px}.lk-tx{min-width:0}.lk-tx h1{margin-bottom:4px!important}
+.lk-av{position:relative;flex:none;width:84px;height:84px;border-radius:50%;padding:0;border:3px solid #fff;background:rgba(255,255,255,.22);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;display:grid;place-items:center}
+.lk-av:disabled{cursor:default}.lk-av img{width:100%;height:100%;object-fit:cover;display:block}
+.lk-ph{font-size:34px;font-weight:900;color:#fff}
+.lk-cam{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.lk-bgbtn{position:absolute;z-index:2;top:12px;right:12px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
+.lk-bgbtn:hover{background:rgba(0,0,0,.4)}
+.lk-who{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;border:1.5px solid var(--line)}
+.lk-prev{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#4f46e5,#3fa3e8)}
+.lk-prev.has-bg{background:linear-gradient(90deg,rgba(22,20,60,.8),rgba(22,20,60,.3)),var(--lkbg) center/cover}
+.lk-av.sm{width:56px;height:56px;cursor:default}.lk-av.sm .lk-ph{font-size:22px}
+@media(max-width:600px){.lk-av{width:64px;height:64px}.lk-ph{font-size:26px}.lk-id{gap:12px}.lk-bgbtn{top:8px;right:8px;font-size:12px;padding:4px 10px}}
 
 </style>
 <script src="config.js"></script>
@@ -3906,6 +3924,34 @@ async function restoreSet(id){const R=Object.assign({},await getRemoved(true));d
   main.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>restoreSet(b.dataset.rs))}
  return r}}
 /* 檔案試卷的說明頁也能刪除 */
+
+/* ================= 學生首頁外觀：自訂背景圖＋頭貼（存在學生資料 look 欄位，圖片自動壓縮） ================= */
+function lookShrink(file,max,q){return new Promise((res,rej)=>{if(!file||!/^image\//.test(file.type))return rej(new Error('請選擇圖片檔'));const fr=new FileReader();fr.onerror=()=>rej(new Error('讀取失敗'));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('圖片格式不支援'));im.onload=()=>{
+ let w=im.naturalWidth,h=im.naturalHeight;const sq=max<=400;let sx=0,sy=0,sw=w,sh=h;if(sq){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;sw=sh=m;w=h=Math.min(max,m)}else{const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k)}
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,sx,sy,sw,sh,0,0,w,h);res(c.toDataURL('image/jpeg',q))};im.src=fr.result};fr.readAsDataURL(file)})}
+function lookPick(){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>res(i.files[0]||null);i.click()})}
+async function lookSave(sid,key,val){await STORE.adminPatchStudent(sid,[[['look',key],val===null?undefined:val]])}
+async function lookChange(sid,key,obj,after){const f=await lookPick();if(!f)return;try{const d=key==='av'?await lookShrink(f,320,.86):await lookShrink(f,1400,.8);if(d.length>700000)throw new Error('圖片太大，請換一張小一點的');await lookSave(sid,key,d);obj.look=Object.assign({},obj.look||{},{[key]:d});toast(key==='av'?'頭貼已更新':'背景已更新');after&&after()}catch(e){toast(e.message||'上傳失敗')}}
+async function lookRemove(sid,key,obj,after){try{await lookSave(sid,key,null);if(obj.look)delete obj.look[key];toast('已恢復預設');after&&after()}catch(e){toast(e.message||'失敗')}}
+const lookAvHTML=(look,name,big)=>look&&look.av?`<img src="${look.av}" alt="${esc(name||'')}的頭貼">`:`<span class="lk-ph">${esc(String(name||'？').slice(-1))}</span>`;
+function lookDress(){const hero=main.querySelector('.h-hero');if(!hero||!ME||hero.dataset.lk)return;hero.dataset.lk=1;const look=ME.look||{};const can=!ME.guest&&!ME.viewAs&&STORE&&STORE.sid;
+ if(look.bg){hero.classList.add('has-bg');hero.style.setProperty('--lkbg',`url("${look.bg}")`)}
+ const L=hero.querySelector('.h-l');const date=L&&L.querySelector('.h-date'),h1=L&&L.querySelector('h1');
+ if(L&&date&&h1){const id=document.createElement('div');id.className='lk-id';id.innerHTML=`<button class="lk-av" ${can?'':'disabled'} aria-label="${can?'更換頭貼':'頭貼'}">${lookAvHTML(look,ME.name)}${can?'<span class="lk-cam">📷</span>':''}</button><div class="lk-tx"></div>`;L.insertBefore(id,date);id.querySelector('.lk-tx').append(date,h1);
+  if(can)id.querySelector('.lk-av').onclick=()=>lookChange(STORE.sid,'av',ME,()=>{hero.dataset.lk='';showHome()})}
+ if(can){const b=document.createElement('button');b.className='lk-bgbtn';b.textContent='🖼 換背景';hero.appendChild(b);b.onclick=async e=>{e.stopPropagation();if(look.bg){const r=await modal('<h3>首頁背景</h3><p class="cap">要換一張新的背景圖，還是恢復原本的背景？</p>',[{t:'取消'},{t:'恢復預設'},{t:'換新圖片',main:true}]);if(r.i===2)lookChange(STORE.sid,'bg',ME,()=>showHome());else if(r.i===1)lookRemove(STORE.sid,'bg',ME,()=>showHome())}else lookChange(STORE.sid,'bg',ME,()=>showHome())}}
+ const who=$('who');if(who&&look.av&&!who.querySelector('img')){who.insertAdjacentHTML('afterbegin',`<img class="lk-who" src="${look.av}" alt="">`)}}
+{const _sh31=showHome;showHome=async function(){const r=await _sh31.apply(this,arguments);try{lookDress()}catch(e){console.error(e)}return r}}
+/* 老師後台：學生頁加「🎨 首頁外觀」 */
+{const _as31=admStudent;admStudent=async function(sid){const r=await _as31.apply(this,arguments);try{
+ if(main.querySelector('.lk-adm'))return r;let st=null;try{st=(await students()).find(x=>x.sid===sid)}catch(e){}
+ const look=(st&&st.look)||{};const card=document.createElement('section');card.className='card lk-adm';
+ const draw=()=>{const lk=(st&&st.look)||{};card.innerHTML=`<h3 style="margin:0 0 8px">🎨 首頁外觀</h3><p class="cap" style="margin:0 0 10px">換掉學生首頁最上面那一塊的背景圖和頭貼（學生自己也可以在首頁換）。</p>
+  <div class="lk-prev${lk.bg?' has-bg':''}" style="${lk.bg?`--lkbg:url('${lk.bg}')`:''}"><span class="lk-av sm">${lookAvHTML(lk,st&&st.name)}</span><b>${esc((st&&st.name)||'')}</b></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" data-lk="av">📷 換頭貼</button><button class="btn small" data-lk="bg">🖼 換背景</button>${lk.av?'<button class="btn small" data-lkx="av">移除頭貼</button>':''}${lk.bg?'<button class="btn small" data-lkx="bg">恢復預設背景</button>':''}</div>`;
+  card.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>lookChange(sid,b.dataset.lk,st,()=>{ADM.students=null;draw()}));
+  card.querySelectorAll('[data-lkx]').forEach(b=>b.onclick=()=>lookRemove(sid,b.dataset.lkx,st,()=>{ADM.students=null;draw()}))};
+ if(st){draw();const anchor=main.querySelector('.card');(anchor?anchor.parentNode:main).insertBefore(card,anchor?anchor.nextSibling:null)}}catch(e){console.error(e)}return r}}
 
 
 }
